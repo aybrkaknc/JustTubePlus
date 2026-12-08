@@ -158,6 +158,7 @@
     const metadata = document.querySelector('ytd-watch-flexy ytd-watch-metadata');
     const v = video();
     if (!metadata || !v || !canClip()) return;
+    document.dispatchEvent(new CustomEvent('justtube:panel', { detail: 'clip' }));
     const root = kit.el('div', 'jt-clip-panel');
     const head = kit.el('div', 'jt-clip-head');
     const close = button('✕', 'jt-clip-pill', closePanel);
@@ -436,6 +437,8 @@
     document.addEventListener('loadedmetadata', schedule, true);
     document.addEventListener('durationchange', schedule, true);
     document.addEventListener('yt-navigate-start', closePanel);
+    // Only one panel under the video.
+    document.addEventListener('justtube:panel', (e) => e.detail !== 'clip' && closePanel());
     document.addEventListener('yt-navigate-finish', schedule);
   }
 

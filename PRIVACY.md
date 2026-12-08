@@ -18,6 +18,12 @@ browser; clear it on the settings page. The list of fonts on your computer is
 read on the settings page, only if you allow it, and isn't sent or saved; only
 the names of the fonts you choose are kept with your settings.
 
+## Downloads
+
+The Download button asks a small helper program that you install on your
+computer. It passes the video's ID to yt-dlp, which fetches the video from
+YouTube without your account or cookies and saves it to your Downloads.
+
 ## What it sends
 
 - **Dislike counts:** the ID of the video you're watching is sent to the Return
@@ -51,6 +57,12 @@ hiçbir yere gönderilmez. İzleme geçmişin (video kimlikleri ve kaldığın y
 bu tarayıcıda kalır; ayarlar sayfasından silebilirsin. Bilgisayarındaki yazı
 tipi listesi yalnızca izin verirsen ayar sayfasında okunur, gönderilmez ve
 saklanmaz; yalnızca seçtiğin yazı tiplerinin adları ayarlarınla birlikte durur.
+
+## İndirmeler
+
+İndir düğmesi, bilgisayarına senin kurduğun küçük bir yardımcı programı
+çalıştırır. Yardımcı videonun kimliğini yt-dlp'ye verir; yt-dlp videoyu hesabın
+veya çerezlerin olmadan YouTube'dan alıp İndirilenler klasörüne kaydeder.
 
 ## Neleri gönderir
 

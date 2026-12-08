@@ -13,7 +13,8 @@
     "128": "icons/icon-128.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "nativeMessaging"
   ],
   "host_permissions": [
     "https://returnyoutubedislikeapi.com/*"
@@ -40,7 +41,8 @@
         "content/styles/tools.css",
         "content/styles/extras.css",
         "content/styles/clip.css",
-        "content/styles/watched.css"
+        "content/styles/watched.css",
+        "content/styles/download.css"
       ],
       "js": [
         "shared/settings.js",
@@ -63,6 +65,7 @@
         "content/playback.js",
         "content/extras.js",
         "content/clip.js",
+        "content/download.js",
         "content/history.js",
         "content/marks.js",
         "content/typography.js",

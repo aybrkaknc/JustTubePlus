@@ -38,6 +38,9 @@
   "1_sec_5b7206f3": {
     "message": "$1 sn"
   },
+  "1_2_3_left_c8471db1": {
+    "message": "%$1 · $2 · $3 kaldı"
+  },
   "12k_views_3_days_ago_92d8462d": {
     "message": "12 B görüntüleme · 3 gün önce"
   },
@@ -98,6 +101,12 @@
   "all_suggested_videos_b204a5fd": {
     "message": "Tüm önerilen videolar"
   },
+  "already_downloaded_1_a08345a1": {
+    "message": "Zaten indirilmiş: $1"
+  },
+  "also_download_subtitles_ba29ade7": {
+    "message": "Altyazıyı da indir"
+  },
   "alt_shift_with_and_change_the_speed_s_ta_71663e44": {
     "message": "Alt + Shift ile . ve , hızı değiştirir, S ekran görüntüsü alır, A A-B döngüsü kurar. Diğerlerini kendin ata."
   },
@@ -109,6 +118,9 @@
   },
   "audio_only_dcb8af75": {
     "message": "Yalnız ses"
+  },
+  "audio_only_mp3_a31c1f68": {
+    "message": "Yalnız ses (MP3)"
   },
   "auto_126befb6": {
     "message": "Otomatik"
@@ -182,6 +194,15 @@
   "channels_open_on_videos_387fe4bc": {
     "message": "Kanallar Videolar sekmesinde açılsın"
   },
+  "check_again_5162fccf": {
+    "message": "Yeniden denetle"
+  },
+  "check_setup_9f49b6": {
+    "message": "Kurulumu denetle"
+  },
+  "checking_732bdad5": {
+    "message": "Denetleniyor…"
+  },
   "choose_the_number_of_columns_on_the_home_2f2d424d": {
     "message": "Ana sayfa, Abonelikler ve Arama sayfasındaki sütun sayısını seç."
   },
@@ -221,8 +242,17 @@
   "comments_start_sorted_by_newest_instead__b25de31b": {
     "message": "Yorumlar En iyi yerine En yeni sıralamasıyla açılır."
   },
+  "connect_the_tools_to_the_extension_b6a17998": {
+    "message": "Araçları eklentiye bağla"
+  },
   "contrast_2456b993": {
     "message": "Kontrast"
+  },
+  "copied_8dc21305": {
+    "message": "Kopyalandı"
+  },
+  "copy_658f3664": {
+    "message": "Kopyala"
   },
   "corner_roundness_f6c3c673": {
     "message": "Köşe yuvarlaklığı"
@@ -232,6 +262,9 @@
   },
   "couldn_t_change_watch_later_b373f9f0": {
     "message": "Daha sonra izle listesi değiştirilemedi"
+  },
+  "couldn_t_copy_9228a2d0": {
+    "message": "Kopyalanamadı"
   },
   "couldn_t_subscribe_to_1_116b083": {
     "message": "$1 kanalına abone olunamadı"
@@ -271,6 +304,24 @@
   },
   "don_t_play_the_next_video_f592dc48": {
     "message": "Sıradaki videoyu oynatma"
+  },
+  "download_6964bb19": {
+    "message": "İndir"
+  },
+  "download_button_95d26243": {
+    "message": "İndir düğmesi"
+  },
+  "download_failed_1_b0b5d0df": {
+    "message": "İndirilemedi. $1"
+  },
+  "download_only_what_you_have_the_right_to_b00b39ec": {
+    "message": "Yalnızca indirme hakkın olan içeriği indir."
+  },
+  "download_setup_file_2798bf92": {
+    "message": "Kurulum dosyasını indir"
+  },
+  "download_the_setup_file_386fdbb3": {
+    "message": "Kurulum dosyasını indir"
   },
   "downloads_539307de": {
     "message": "İndirilenler"
@@ -337,6 +388,9 @@
   },
   "getting_ready_85086a16": {
     "message": "Hazırlanıyor…"
+  },
+  "getting_subtitles_a7aece88": {
+    "message": "Altyazılar alınıyor…"
   },
   "github_b22dd5f2": {
     "message": "GitHub"
@@ -452,6 +506,9 @@
   "hue_4617faf9": {
     "message": "Renk tonu"
   },
+  "if_the_browser_warns_choose_keep_if_wind_c0ade9a1": {
+    "message": "Tarayıcı uyarırsa \"Sakla\", Windows uyarırsa \"Ek bilgi\" ve \"Yine de çalıştır\". Eksik araçları da kurar."
+  },
   "import_settings_b438d81": {
     "message": "Ayarları içe aktar"
   },
@@ -469,6 +526,15 @@
   },
   "in_post_shelves_fca34936": {
     "message": "Gönderi raflarında."
+  },
+  "install_b50cbd40": {
+    "message": "Kur"
+  },
+  "install_the_tools_yt_dlp_ffmpeg_3aa3ad34": {
+    "message": "Araçları kur (yt-dlp, ffmpeg)"
+  },
+  "installing_this_can_take_a_few_minutes_da088f83": {
+    "message": "Kuruluyor… birkaç dakika sürebilir."
   },
   "invert_79fa82c1": {
     "message": "Ters renk"
@@ -596,11 +662,17 @@
   "next_dce2da08": {
     "message": "İleri"
   },
+  "no_turkish_or_english_subtitles_abc64a4": {
+    "message": "Türkçe veya İngilizce altyazı yok."
+  },
   "no_downloads_available_de9bb180": {
     "message": "İndirilen video yok"
   },
   "no_settings_match_3e235bd6": {
     "message": "Eşleşen ayar yok: “"
+  },
+  "no_winget_get_app_installer_from_the_mic_6fd6e5fd": {
+    "message": "winget yoksa Microsoft Store'dan \"App Installer\" kur. Elle indirmek için:"
   },
   "none_hidden_be5543d5": {
     "message": "Yok"
@@ -626,6 +698,9 @@
   "one_video_at_a_time_a8ba057b": {
     "message": "Aynı anda tek video"
   },
+  "one_time_setup_for_windows_c6ed8d2": {
+    "message": "Bir kerelik kurulum (Windows)."
+  },
   "only_a_search_box_on_the_home_page_52634307": {
     "message": "Ana sayfada yalnızca arama kutusu."
   },
@@ -634,6 +709,12 @@
   },
   "open_538b10e9": {
     "message": "Aç"
+  },
+  "open_justtubeplus_setup_bat_ccb780be": {
+    "message": "İnen JustTubePlus-setup.bat dosyasını aç"
+  },
+  "open_powershell_from_the_start_menu_copy_6fd1aaf7": {
+    "message": "Başlat menüsünden PowerShell'i aç. Komutu kopyala, sağ tıkla yapıştır, Enter'a bas."
   },
   "open_youtube_26279f78": {
     "message": "YouTube'u aç"
@@ -788,6 +869,9 @@
   "saved_to_downloads_1_mb_d52aabc1": {
     "message": "İndirilenler klasörüne kaydedildi ($1 MB)."
   },
+  "saved_to_downloads_1_b9a21819": {
+    "message": "İndirilenler klasörüne kaydedildi: $1"
+  },
   "saved_videos_ad178c6c": {
     "message": "Kayıtlı videolar"
   },
@@ -796,6 +880,9 @@
   },
   "saves_a_part_of_the_video_up_to_3_minute_c7be5d2b": {
     "message": "Videonun en fazla 3 dakikalık bir parçasını İndirilenler klasörüne kaydeder."
+  },
+  "saves_videos_with_yt_dlp_instead_of_yout_8c466ed1": {
+    "message": "Videoları YouTube'un İndir'i yerine yt-dlp ile kaydeder. Yardımcı program gerekir (Windows)."
   },
   "saves_your_settings_to_a_small_file_574d2b16": {
     "message": "Ayarlarını küçük bir dosyaya kaydeder."
@@ -838,6 +925,9 @@
   },
   "settings_already_sync_through_your_brows_269adad6": {
     "message": "Ayarlar zaten tarayıcı hesabınla eşitlenir. Başka tarayıcıya taşımak için dosya kullan."
+  },
+  "setup_file_easy_e931b379": {
+    "message": "Kurulum dosyası (kolay)"
   },
   "setup_steps_6002b549": {
     "message": "Kurulum adımları"
@@ -926,6 +1016,9 @@
   "starting_volume_e559c585": {
     "message": "Başlangıç sesi"
   },
+  "starting_15c5788d": {
+    "message": "Başlıyor…"
+  },
   "step_1_of_2_5e67c907": {
     "message": "Adım $1 / $2"
   },
@@ -970,6 +1063,15 @@
   },
   "the_channel_name_picture_and_subscribe_b_3418a8c9": {
     "message": "Videonun altındaki kanal adı, resmi ve Abone ol düğmesi."
+  },
+  "the_command_is_long_copy_takes_all_of_it_16b72a06": {
+    "message": "Komut uzundur; Kopyala tamamını alır."
+  },
+  "the_helper_didn_t_answer_6e7c0862": {
+    "message": "Yardımcı yanıt vermedi."
+  },
+  "the_helper_is_missing_yt_dlp_or_ffmpeg_b0ee6da4": {
+    "message": "Yardımcıda yt-dlp veya ffmpeg eksik."
   },
   "the_round_pictures_beside_comments_and_r_8398272c": {
     "message": "Yorum ve yanıtların yanındaki yuvarlak resimler."
@@ -1049,6 +1151,9 @@
   "up_to_3_minutes_saving_plays_that_part_o_76dd7029": {
     "message": "En fazla 3 dakika. Kaydederken o bölüm bir kez oynar."
   },
+  "update_the_tools_d05399d4": {
+    "message": "Araçları güncelle"
+  },
   "upload_video_d08b36ef": {
     "message": "Video yükle"
   },
@@ -1057,6 +1162,9 @@
   },
   "video_5b67c80c": {
     "message": "Video"
+  },
+  "video_mp4_fa612612": {
+    "message": "Video (MP4)"
   },
   "video_and_channel_boxes_over_the_last_se_e1f969d9": {
     "message": "Son saniyelerdeki video ve kanal kutuları ile bilgi kartları."
@@ -1135,6 +1243,9 @@
   },
   "wide_77501a0a": {
     "message": "Geniş"
+  },
+  "with_commands_cb956161": {
+    "message": "Komutla"
   },
   "you_can_access_the_settings_menu_here_4ba1c17b": {
     "message": "Ayar menüsüne buradan ulaşabilirsin"

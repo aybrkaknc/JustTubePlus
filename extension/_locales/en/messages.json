@@ -38,6 +38,9 @@
   "1_sec_5b7206f3": {
     "message": "$1 sec"
   },
+  "1_2_3_left_c8471db1": {
+    "message": "$1% · $2 · $3 left"
+  },
   "12k_views_3_days_ago_92d8462d": {
     "message": "12K views · 3 days ago"
   },
@@ -98,6 +101,12 @@
   "all_suggested_videos_b204a5fd": {
     "message": "All suggested videos"
   },
+  "already_downloaded_1_a08345a1": {
+    "message": "Already downloaded: $1"
+  },
+  "also_download_subtitles_ba29ade7": {
+    "message": "Also download subtitles"
+  },
   "alt_shift_with_and_change_the_speed_s_ta_71663e44": {
     "message": "Alt + Shift with . and , change the speed, S takes a screenshot, A sets an A-B loop. Set the others yourself."
   },
@@ -109,6 +118,9 @@
   },
   "audio_only_dcb8af75": {
     "message": "Audio only"
+  },
+  "audio_only_mp3_a31c1f68": {
+    "message": "Audio only (MP3)"
   },
   "auto_126befb6": {
     "message": "Auto"
@@ -182,6 +194,15 @@
   "channels_open_on_videos_387fe4bc": {
     "message": "Channels open on Videos"
   },
+  "check_again_5162fccf": {
+    "message": "Check again"
+  },
+  "check_setup_9f49b6": {
+    "message": "Check setup"
+  },
+  "checking_732bdad5": {
+    "message": "Checking…"
+  },
   "choose_the_number_of_columns_on_the_home_2f2d424d": {
     "message": "Choose the number of columns on the Home, Subscriptions and Search page."
   },
@@ -221,8 +242,17 @@
   "comments_start_sorted_by_newest_instead__b25de31b": {
     "message": "Comments start sorted by Newest instead of Top."
   },
+  "connect_the_tools_to_the_extension_b6a17998": {
+    "message": "Connect the tools to the extension"
+  },
   "contrast_2456b993": {
     "message": "Contrast"
+  },
+  "copied_8dc21305": {
+    "message": "Copied"
+  },
+  "copy_658f3664": {
+    "message": "Copy"
   },
   "corner_roundness_f6c3c673": {
     "message": "Corner roundness"
@@ -232,6 +262,9 @@
   },
   "couldn_t_change_watch_later_b373f9f0": {
     "message": "Couldn't change Watch later"
+  },
+  "couldn_t_copy_9228a2d0": {
+    "message": "Couldn't copy"
   },
   "couldn_t_subscribe_to_1_116b083": {
     "message": "Couldn't subscribe to $1"
@@ -271,6 +304,24 @@
   },
   "don_t_play_the_next_video_f592dc48": {
     "message": "Don't play the next video"
+  },
+  "download_6964bb19": {
+    "message": "Download"
+  },
+  "download_button_95d26243": {
+    "message": "Download button"
+  },
+  "download_failed_1_b0b5d0df": {
+    "message": "Download failed. $1"
+  },
+  "download_only_what_you_have_the_right_to_b00b39ec": {
+    "message": "Download only what you have the right to."
+  },
+  "download_setup_file_2798bf92": {
+    "message": "Download setup file"
+  },
+  "download_the_setup_file_386fdbb3": {
+    "message": "Download the setup file"
   },
   "downloads_539307de": {
     "message": "Downloads"
@@ -337,6 +388,9 @@
   },
   "getting_ready_85086a16": {
     "message": "Getting ready…"
+  },
+  "getting_subtitles_a7aece88": {
+    "message": "Getting subtitles…"
   },
   "github_b22dd5f2": {
     "message": "GitHub"
@@ -452,6 +506,9 @@
   "hue_4617faf9": {
     "message": "Hue"
   },
+  "if_the_browser_warns_choose_keep_if_wind_c0ade9a1": {
+    "message": "If the browser warns, choose Keep. If Windows warns, choose More info, then Run anyway. It also installs missing tools."
+  },
   "import_settings_b438d81": {
     "message": "Import settings"
   },
@@ -469,6 +526,15 @@
   },
   "in_post_shelves_fca34936": {
     "message": "In post shelves."
+  },
+  "install_b50cbd40": {
+    "message": "Install"
+  },
+  "install_the_tools_yt_dlp_ffmpeg_3aa3ad34": {
+    "message": "Install the tools (yt-dlp, ffmpeg)"
+  },
+  "installing_this_can_take_a_few_minutes_da088f83": {
+    "message": "Installing… this can take a few minutes."
   },
   "invert_79fa82c1": {
     "message": "Invert"
@@ -596,11 +662,17 @@
   "next_dce2da08": {
     "message": "Next"
   },
+  "no_turkish_or_english_subtitles_abc64a4": {
+    "message": "No Turkish or English subtitles."
+  },
   "no_downloads_available_de9bb180": {
     "message": "No downloads available"
   },
   "no_settings_match_3e235bd6": {
     "message": "No settings match “"
+  },
+  "no_winget_get_app_installer_from_the_mic_6fd6e5fd": {
+    "message": "No winget? Get \"App Installer\" from the Microsoft Store. To download by hand:"
   },
   "none_hidden_be5543d5": {
     "message": "None hidden"
@@ -626,6 +698,9 @@
   "one_video_at_a_time_a8ba057b": {
     "message": "One video at a time"
   },
+  "one_time_setup_for_windows_c6ed8d2": {
+    "message": "One-time setup, for Windows."
+  },
   "only_a_search_box_on_the_home_page_52634307": {
     "message": "Only a search box on the Home page."
   },
@@ -634,6 +709,12 @@
   },
   "open_538b10e9": {
     "message": "Open"
+  },
+  "open_justtubeplus_setup_bat_ccb780be": {
+    "message": "Open JustTubePlus-setup.bat"
+  },
+  "open_powershell_from_the_start_menu_copy_6fd1aaf7": {
+    "message": "Open PowerShell from the Start menu. Copy a command, right-click to paste, press Enter."
   },
   "open_youtube_26279f78": {
     "message": "Open YouTube"
@@ -788,6 +869,9 @@
   "saved_to_downloads_1_mb_d52aabc1": {
     "message": "Saved to Downloads ($1 MB)."
   },
+  "saved_to_downloads_1_b9a21819": {
+    "message": "Saved to Downloads: $1"
+  },
   "saved_videos_ad178c6c": {
     "message": "Saved videos"
   },
@@ -796,6 +880,9 @@
   },
   "saves_a_part_of_the_video_up_to_3_minute_c7be5d2b": {
     "message": "Saves a part of the video, up to 3 minutes, to your Downloads."
+  },
+  "saves_videos_with_yt_dlp_instead_of_yout_8c466ed1": {
+    "message": "Saves videos with yt-dlp, instead of YouTube's Download. Needs a helper program (Windows)."
   },
   "saves_your_settings_to_a_small_file_574d2b16": {
     "message": "Saves your settings to a small file."
@@ -838,6 +925,9 @@
   },
   "settings_already_sync_through_your_brows_269adad6": {
     "message": "Settings already sync through your browser account. Use a file to move them to another browser."
+  },
+  "setup_file_easy_e931b379": {
+    "message": "Setup file (easy)"
   },
   "setup_steps_6002b549": {
     "message": "Setup steps"
@@ -926,6 +1016,9 @@
   "starting_volume_e559c585": {
     "message": "Starting volume"
   },
+  "starting_15c5788d": {
+    "message": "Starting…"
+  },
   "step_1_of_2_5e67c907": {
     "message": "Step $1 of $2"
   },
@@ -970,6 +1063,15 @@
   },
   "the_channel_name_picture_and_subscribe_b_3418a8c9": {
     "message": "The channel name, picture and Subscribe button under the video."
+  },
+  "the_command_is_long_copy_takes_all_of_it_16b72a06": {
+    "message": "The command is long; Copy takes all of it."
+  },
+  "the_helper_didn_t_answer_6e7c0862": {
+    "message": "The helper didn't answer."
+  },
+  "the_helper_is_missing_yt_dlp_or_ffmpeg_b0ee6da4": {
+    "message": "The helper is missing yt-dlp or ffmpeg."
   },
   "the_round_pictures_beside_comments_and_r_8398272c": {
     "message": "The round pictures beside comments and replies."
@@ -1049,6 +1151,9 @@
   "up_to_3_minutes_saving_plays_that_part_o_76dd7029": {
     "message": "Up to 3 minutes. Saving plays that part once."
   },
+  "update_the_tools_d05399d4": {
+    "message": "Update the tools"
+  },
   "upload_video_d08b36ef": {
     "message": "Upload video"
   },
@@ -1057,6 +1162,9 @@
   },
   "video_5b67c80c": {
     "message": "Video"
+  },
+  "video_mp4_fa612612": {
+    "message": "Video (MP4)"
   },
   "video_and_channel_boxes_over_the_last_se_e1f969d9": {
     "message": "Video and channel boxes over the last seconds, and info cards."
@@ -1135,6 +1243,9 @@
   },
   "wide_77501a0a": {
     "message": "Wide"
+  },
+  "with_commands_cb956161": {
+    "message": "With commands"
   },
   "you_can_access_the_settings_menu_here_4ba1c17b": {
     "message": "You can access the settings menu here"

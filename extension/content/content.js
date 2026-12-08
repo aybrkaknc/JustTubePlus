@@ -128,6 +128,7 @@
     postsColumns: 'data-jt-posts-columns',
     themeShade: 'data-jt-theme-shade',
     fullTitles: 'data-jt-full-titles',
+    downloadButton: 'data-jt-download-button',
   };
 
   /** The value each of content.js's attributes should have. */

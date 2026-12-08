@@ -1,0 +1,105 @@
+/* Download: the button beside Clip and its panel (download.js). The panel uses
+   clip.css's looks. */
+
+/* The same as the Clip button. */
+:where(:root[data-jt="on"] .jt-download-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-surface);
+  color: var(--jt-text);
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-download-button {
+  flex: none;
+  margin-left: 8px;
+  padding: 0;
+}
+
+:root[data-jt="on"] .jt-download-subs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.jt-download-subs input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--jt-accent);
+}
+
+:root[data-jt="on"] .jt-download-panel .jt-download-start {
+  margin-left: 0;
+}
+
+:root[data-jt="on"] .jt-download-panel .jt-download-end {
+  margin-left: auto;
+}
+
+/* ---------- Setup steps ---------- */
+
+.jt-download-step {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.jt-download-step > div {
+  flex: 1;
+  min-width: 0;
+}
+
+:root[data-jt="on"] .jt-download-step > span {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--jt-surface);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.jt-download-step strong {
+  font-weight: 500;
+  line-height: 22px;
+}
+
+:root[data-jt="on"] .jt-download-code {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 6px 6px 6px 12px;
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-download-code code {
+  flex: 1;
+  min-width: 0;
+  font-family: Consolas, ui-monospace, monospace !important;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.jt-download-panel a {
+  color: var(--jt-link, #3ea6ff);
+}
+
+/* YouTube's own downloading. */
+:root[data-jt="on"][data-jt-download-button="on"] ytd-download-button-renderer,
+:root[data-jt="on"][data-jt-download-button="on"] ytd-menu-service-item-download-renderer,
+:root[data-jt="on"][data-jt-download-button="on"] ytd-guide-entry-renderer:has(a[href="/feed/downloads"]),
+:root[data-jt="on"][data-jt-download-button="on"] ytd-mini-guide-entry-renderer:has(a[href="/feed/downloads"]),
+:root[data-jt="on"][data-jt-download-button="on"] a[href="/feed/downloads"] {
+  display: none !important;
+}

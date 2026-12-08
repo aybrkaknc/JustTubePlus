@@ -70,6 +70,7 @@
     wheelControl: { type: 'bool', default: false }, // Wheel: volume; Ctrl+wheel: speed.
     playerTools: { type: 'bool', default: true }, // Tool tiles in the ⚙ menu.
     clipButton: { type: 'bool', default: true }, // Clip beside Like: save a part.
+    downloadButton: { type: 'bool', default: true }, // Download with yt-dlp, instead of YouTube's.
     flatPlayer: { type: 'bool', default: true },
     // YouTube's preview when you point at a video.
     hoverPreview: { type: 'bool', default: true },
