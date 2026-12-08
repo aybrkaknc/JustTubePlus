@@ -12,7 +12,8 @@ JustTubePlus is a browser extension based on [JustTube](https://github.com/TheCa
 **Calm interface**
 - Flat, minimal design; hide Shorts, Mixes, AI features, promos and any part of the watch page
 - Search-only Home, or open Subscriptions instead of Home
-- Search results as a grid, dislike counts, muted and dimmed ads
+- Search results as a grid and dislike counts
+- Ad blocking with uBlock Origin's YouTube rules; ads that get through are muted and dimmed
 - Dark mode shades and your own CSS
 
 **Playback**
@@ -45,15 +46,24 @@ Translations live in `scripts/i18n.py`. After changing any text, run:
 python scripts/i18n.py
 ```
 
+No ad blocker catches everything. When ads start getting through, update the rules and reload the extension:
+
+```bash
+node scripts/update_adblock.mjs
+```
+
 `scripts/package.sh` builds zip files into `dist/`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Original work © Catzi.
+JustTubePlus is free software under the GNU General Public License v3.0. See [LICENSE](LICENSE).
+
+It is built on JustTube, © 2026 Catzi, released under the MIT License. Catzi's notice and license text are kept in [LICENSE-JustTube-MIT](LICENSE-JustTube-MIT).
 
 ## Acknowledgments
 
-- [JustTube](https://github.com/TheCatzi/JustTube)
+- [JustTube](https://github.com/TheCatzi/JustTube) by Catzi
+- [uBlock Origin](https://github.com/gorhill/uBlock) by Raymond Hill and [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): ad blocking code and rules
 - [Return YouTube Dislike](https://returnyoutubedislike.com/)
 - [Inter](https://rsms.me/inter/)
 

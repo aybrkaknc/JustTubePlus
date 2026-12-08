@@ -12,7 +12,8 @@ JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklenti
 **Sade arayüz**
 - Düz ve minimal tasarım; Shorts, Mix listeleri, yapay zeka özellikleri, tanıtımlar ve izleme sayfasının istediğin parçaları gizlenir
 - Yalnızca aramalı ana sayfa veya ana sayfa yerine Abonelikler
-- Izgara görünümlü arama sonuçları, beğenmeme sayısı, susturulan ve karartılan reklamlar
+- Izgara görünümlü arama sonuçları ve beğenmeme sayısı
+- uBlock Origin'in YouTube kurallarıyla reklam engelleme; geçen reklamlar susturulur ve karartılır
 - Koyu tema tonları ve kendi CSS'in
 
 **Oynatma**
@@ -45,15 +46,24 @@ Chrome, Edge ve Brave için geliştirildi. Firefox'ta çalışabilir ama yeni ö
 python scripts/i18n.py
 ```
 
+Hiçbir reklam engelleyici her şeyi yakalamaz. Reklamlar geçmeye başlarsa kuralları güncelle ve eklentiyi yenile:
+
+```bash
+node scripts/update_adblock.mjs
+```
+
 `scripts/package.sh` zip dosyalarını `dist/` klasörüne üretir.
 
 ## Lisans
 
-MIT. [LICENSE](LICENSE) dosyasına bak. Asıl çalışma © Catzi.
+JustTubePlus, GNU Genel Kamu Lisansı v3.0 ile dağıtılan özgür bir yazılımdır. [LICENSE](LICENSE) dosyasına bak.
+
+Catzi'nin MIT lisansıyla yayınladığı JustTube (© 2026 Catzi) üzerine kuruludur. Catzi'nin telif satırı ve lisans metni [LICENSE-JustTube-MIT](LICENSE-JustTube-MIT) dosyasında korunur.
 
 ## Teşekkür
 
-- [JustTube](https://github.com/TheCatzi/JustTube)
+- Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklentisi
+- Raymond Hill'in [uBlock Origin](https://github.com/gorhill/uBlock) eklentisi ve [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): reklam engelleme kodu ve kuralları
 - [Return YouTube Dislike](https://returnyoutubedislike.com/)
 - [Inter](https://rsms.me/inter/)
 
