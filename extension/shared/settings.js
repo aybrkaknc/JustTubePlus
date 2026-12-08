@@ -61,6 +61,8 @@
     flatPlayer: { type: 'bool', default: true },
     // YouTube's preview when you point at a video.
     hoverPreview: { type: 'bool', default: true },
+    // Blocks ads (content/adblock.js, from uBlock Origin).
+    blockAds: { type: 'bool', default: true },
     // Video ads are muted (you can unmute) and dimmed. The name is from when it
     // also skipped them.
     adSkip: { type: 'bool', default: true },

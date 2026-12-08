@@ -62,6 +62,8 @@ TR = {
     'Best': 'En iyi',
     '4K': '4K',
     'Black': 'Siyah',
+    'Block ads': 'Reklamları engelle',
+    "Uses uBlock Origin's YouTube rules. Reload the page after changing this.": "uBlock Origin'in YouTube kurallarını kullanır. Değiştirdikten sonra sayfayı yenile.",
     'Block autoplay': 'Otomatik oynatmayı engelle',
     'Blur': 'Bulanıklık',
     'Bottom left': 'Sol alt',

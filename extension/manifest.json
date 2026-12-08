@@ -70,6 +70,7 @@
         "https://www.youtube.com/*"
       ],
       "js": [
+        "content/adblock.js",
         "content/codecs.js",
         "content/quality.js",
         "content/player-api.js",

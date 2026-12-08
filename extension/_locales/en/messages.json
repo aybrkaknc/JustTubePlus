@@ -128,6 +128,9 @@
   "black_2b043744": {
     "message": "Black"
   },
+  "block_ads_c6caa2e0": {
+    "message": "Block ads"
+  },
   "block_autoplay_6829e76f": {
     "message": "Block autoplay"
   },
@@ -922,6 +925,9 @@
   },
   "upload_video_d08b36ef": {
     "message": "Upload video"
+  },
+  "uses_ublock_origin_s_youtube_rules_reloa_f3cab501": {
+    "message": "Uses uBlock Origin's YouTube rules. Reload the page after changing this."
   },
   "video_5b67c80c": {
     "message": "Video"
