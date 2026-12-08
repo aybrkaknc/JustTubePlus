@@ -4,13 +4,19 @@
   display: none !important;
 }
 
-/* Small player while scrolling: size, and its corner until you drag it. */
-:root[data-jt="on"][data-jt-float-size="small"] ytd-watch-flexy[data-jt-float] #player-container {
-  width: min(300px, 32vw) !important;
-}
+/* Small player while scrolling: its width (16:9) and where it starts until
+   you drag it. It never gets wider or taller than the window allows. */
+:root[data-jt="on"][data-jt-float-size="small"] { --jt-float-width: min(300px, 32vw); }
+:root[data-jt="on"][data-jt-float-size="large"] { --jt-float-width: min(560px, 52vw); }
+:root[data-jt="on"][data-jt-float-size="320"] { --jt-float-width: 320px; }
+:root[data-jt="on"][data-jt-float-size="400"] { --jt-float-width: 400px; }
+:root[data-jt="on"][data-jt-float-size="480"] { --jt-float-width: 480px; }
+:root[data-jt="on"][data-jt-float-size="640"] { --jt-float-width: 640px; }
+:root[data-jt="on"][data-jt-float-size="854"] { --jt-float-width: 854px; }
+:root[data-jt="on"][data-jt-float-size="custom"] { --jt-float-width: var(--jt-float-custom, 480px); }
 
-:root[data-jt="on"][data-jt-float-size="large"] ytd-watch-flexy[data-jt-float] #player-container {
-  width: min(560px, 52vw) !important;
+:root[data-jt="on"]:not([data-jt-float-size="medium"]) ytd-watch-flexy[data-jt-float] #player-container {
+  width: min(var(--jt-float-width), calc(100vw - 32px), calc((100vh - var(--ytd-masthead-height, 56px) - 40px) * 16 / 9)) !important;
 }
 
 :root[data-jt="on"]:is([data-jt-float-corner="bottom-left"], [data-jt-float-corner="top-left"]) ytd-watch-flexy[data-jt-float]:not([style*="--jt-float-right"]) #player-container {
@@ -18,7 +24,13 @@
   left: 24px !important;
 }
 
-:root[data-jt="on"]:is([data-jt-float-corner="top-right"], [data-jt-float-corner="top-left"]) ytd-watch-flexy[data-jt-float]:not([style*="--jt-float-right"]) #player-container {
+:root[data-jt="on"]:is([data-jt-float-corner="bottom-center"], [data-jt-float-corner="top-center"]) ytd-watch-flexy[data-jt-float]:not([style*="--jt-float-right"]) #player-container {
+  right: 0 !important;
+  left: 0 !important;
+  margin-inline: auto !important;
+}
+
+:root[data-jt="on"]:is([data-jt-float-corner="top-right"], [data-jt-float-corner="top-left"], [data-jt-float-corner="top-center"]) ytd-watch-flexy[data-jt-float]:not([style*="--jt-float-right"]) #player-container {
   top: calc(var(--ytd-masthead-height, 56px) + 16px) !important;
   bottom: auto !important;
 }

@@ -137,6 +137,9 @@
   "blur_d2dcfbb8": {
     "message": "Blur"
   },
+  "bottom_center_8fb68b3": {
+    "message": "Bottom center"
+  },
   "bottom_left_7626220b": {
     "message": "Bottom left"
   },
@@ -217,6 +220,9 @@
   },
   "create_990de47d": {
     "message": "Create"
+  },
+  "custom_9525b78e": {
+    "message": "Custom"
   },
   "custom_css_eac8d2c1": {
     "message": "Custom CSS"
@@ -415,6 +421,9 @@
   },
   "in_shorts_shelves_when_shorts_are_kept_f2113e8": {
     "message": "In Shorts shelves, when Shorts are kept."
+  },
+  "in_pixels_200_to_1280_the_height_follows_63dbab56": {
+    "message": "In pixels, 200 to 1280. The height follows at 16:9."
   },
   "in_post_shelves_fca34936": {
     "message": "In post shelves."
@@ -791,6 +800,9 @@
   "small_player_when_scrolling_d7542e0c": {
     "message": "Small player when scrolling"
   },
+  "small_player_width_289001bd": {
+    "message": "Small player width"
+  },
   "some_text_ca6a1d44": {
     "message": "Some text"
   },
@@ -889,6 +901,9 @@
   },
   "top_bar_e5e63711": {
     "message": "Top bar"
+  },
+  "top_center_8b20f85d": {
+    "message": "Top center"
   },
   "top_left_28146935": {
     "message": "Top left"

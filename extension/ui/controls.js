@@ -50,6 +50,16 @@
       showRange(root, input);
     }
 
+    for (const input of root.querySelectorAll('input[type="number"][data-setting]')) {
+      if (document.activeElement !== input) input.value = String(settings[input.dataset.setting]);
+    }
+
+    // data-show-when="key=value": only shown while the setting has that value.
+    for (const el of root.querySelectorAll('[data-show-when]')) {
+      const [key, value] = el.dataset.showWhen.split('=');
+      el.style.display = String(settings[key]) === value ? '' : 'none';
+    }
+
     for (const el of root.querySelectorAll('[data-reflect]')) {
       const value = settings[el.dataset.reflect];
       el.dataset.value = String(value);
@@ -79,6 +89,14 @@
     }
     for (const select of root.querySelectorAll('select[data-setting]')) {
       select.addEventListener('change', () => save({ [select.dataset.setting]: select.value }));
+    }
+    for (const input of root.querySelectorAll('input[type="number"][data-setting]')) {
+      input.addEventListener('change', () => {
+        const value = Number(input.value);
+        if (!input.value || !Number.isFinite(value)) return;
+        input.value = String(Math.min(Number(input.max), Math.max(Number(input.min), Math.round(value))));
+        save({ [input.dataset.setting]: Number(input.value) });
+      });
     }
     // Saved when let go (storage.sync limits how often it can be written);
     // the number and previews follow while dragging.

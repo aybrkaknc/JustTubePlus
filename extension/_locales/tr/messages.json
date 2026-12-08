@@ -137,6 +137,9 @@
   "blur_d2dcfbb8": {
     "message": "Bulanıklık"
   },
+  "bottom_center_8fb68b3": {
+    "message": "Alt orta"
+  },
   "bottom_left_7626220b": {
     "message": "Sol alt"
   },
@@ -217,6 +220,9 @@
   },
   "create_990de47d": {
     "message": "Oluştur"
+  },
+  "custom_9525b78e": {
+    "message": "Özel"
   },
   "custom_css_eac8d2c1": {
     "message": "Özel CSS"
@@ -415,6 +421,9 @@
   },
   "in_shorts_shelves_when_shorts_are_kept_f2113e8": {
     "message": "Shorts gizlenmediğinde Shorts raflarında."
+  },
+  "in_pixels_200_to_1280_the_height_follows_63dbab56": {
+    "message": "Piksel olarak, 200 ile 1280 arası. Yükseklik 16:9 oranıyla belirlenir."
   },
   "in_post_shelves_fca34936": {
     "message": "Gönderi raflarında."
@@ -791,6 +800,9 @@
   "small_player_when_scrolling_d7542e0c": {
     "message": "Kaydırınca küçük oynatıcı"
   },
+  "small_player_width_289001bd": {
+    "message": "Küçük oynatıcı genişliği"
+  },
   "some_text_ca6a1d44": {
     "message": "Some text"
   },
@@ -889,6 +901,9 @@
   },
   "top_bar_e5e63711": {
     "message": "Üst çubuk"
+  },
+  "top_center_8b20f85d": {
+    "message": "Üst orta"
   },
   "top_left_28146935": {
     "message": "Sol üst"

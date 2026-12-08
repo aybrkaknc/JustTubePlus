@@ -1365,3 +1365,11 @@ label.field:hover {
 .topbar .logo-plus {
   line-height: 1;
 }
+
+.field > .number-input {
+  grid-area: control;
+  width: 112px;
+  padding-right: 8px;
+  background-image: none;
+  cursor: text;
+}

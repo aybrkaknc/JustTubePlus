@@ -155,6 +155,8 @@
     }
     const dim = String(s.dimLevel / 100);
     if (root.style.getPropertyValue('--jt-dim') !== dim) root.style.setProperty('--jt-dim', dim);
+    const floatWidth = `${s.floatWidth}px`;
+    if (root.style.getPropertyValue('--jt-float-custom') !== floatWidth) root.style.setProperty('--jt-float-custom', floatWidth);
     setDark(wantDark(s));
   }
 

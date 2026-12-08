@@ -82,8 +82,10 @@
     panelSize: { type: 'enum', values: ['small', 'medium', 'large'], default: 'medium' },
     // The video plays in a small player in the corner while scrolled off screen.
     floatPlayer: { type: 'bool', default: true },
-    floatSize: { type: 'enum', values: ['small', 'medium', 'large'], default: 'medium' },
-    floatCorner: { type: 'enum', values: ['bottom-right', 'bottom-left', 'top-right', 'top-left'], default: 'bottom-right' },
+    // A named size, a width in pixels (16:9), or 'custom' (floatWidth).
+    floatSize: { type: 'enum', values: ['small', 'medium', 'large', '320', '400', '480', '640', '854', 'custom'], default: 'medium' },
+    floatWidth: { type: 'number', min: 200, max: 1280, default: 480 },
+    floatCorner: { type: 'enum', values: ['bottom-right', 'bottom-left', 'bottom-center', 'top-right', 'top-left', 'top-center'], default: 'bottom-right' },
     hideLiveChat: { type: 'bool', default: false },
     // Live chat opens with a stream. Off, it starts closed.
     liveChat: { type: 'bool', default: false },

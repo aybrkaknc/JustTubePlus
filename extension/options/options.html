@@ -485,17 +485,30 @@
               </span>
               <input type="checkbox" class="switch" data-setting="playerTools" />
             </label>
-            <div class="field" data-keywords="mini floating small player size">
-              <div class="row-text">
-                <span class="row-label" id="floatSize-label">Small player size</span>
+            <label class="field" data-keywords="mini floating small player size resolution pixels">
+              <span class="row-text">
+                <span class="row-label">Small player size</span>
                 <span class="row-desc">The size of the small player.</span>
-              </div>
-              <div class="segmented" data-setting="floatSize" aria-labelledby="floatSize-label">
-                <button data-value="small">Small</button>
-                <button data-value="medium">Medium</button>
-                <button data-value="large">Large</button>
-              </div>
-            </div>
+              </span>
+              <select class="select" data-setting="floatSize">
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+                <option value="320">320×180</option>
+                <option value="400">400×225</option>
+                <option value="480">480×270</option>
+                <option value="640">640×360</option>
+                <option value="854">854×480</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <label class="field" data-keywords="mini floating small player width pixels custom resolution" data-show-when="floatSize=custom">
+              <span class="row-text">
+                <span class="row-label">Small player width</span>
+                <span class="row-desc">In pixels, 200 to 1280. The height follows at 16:9.</span>
+              </span>
+              <input type="number" class="select number-input" data-setting="floatWidth" min="200" max="1280" step="10" />
+            </label>
             <label class="field" data-keywords="mini floating small player position corner">
               <span class="row-text">
                 <span class="row-label">Small player corner</span>
@@ -504,8 +517,10 @@
               <select class="select" data-setting="floatCorner">
                 <option value="bottom-right">Bottom right</option>
                 <option value="bottom-left">Bottom left</option>
+                <option value="bottom-center">Bottom center</option>
                 <option value="top-right">Top right</option>
                 <option value="top-left">Top left</option>
+                <option value="top-center">Top center</option>
               </select>
             </label>
             <label class="field" data-keywords="live chat hide stream">

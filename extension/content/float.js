@@ -121,6 +121,8 @@
   function savedPosition() {
     try {
       const pos = JSON.parse(localStorage.getItem(POSITION_KEY));
+      // A spot dragged to under another position setting doesn't count.
+      if ((pos?.corner ?? 'bottom-right') !== settings.floatCorner) return null;
       return Number.isFinite(pos?.right) && Number.isFinite(pos?.bottom) ? pos : null;
     } catch {
       return null;
@@ -192,7 +194,7 @@
     const right = parseFloat(flexy.style.getPropertyValue('--jt-float-right'));
     const bottom = parseFloat(flexy.style.getPropertyValue('--jt-float-bottom'));
     try {
-      localStorage.setItem(POSITION_KEY, JSON.stringify({ right, bottom }));
+      localStorage.setItem(POSITION_KEY, JSON.stringify({ right, bottom, corner: settings.floatCorner }));
     } catch {}
     // Letting go doesn't also pause or play the video.
     const swallow = (c) => {
@@ -232,7 +234,20 @@
   }
 
   function update(next) {
+    const moved = settings.floatCorner && next.floatCorner !== settings.floatCorner;
+    const resized = settings.floatSize !== next.floatSize || settings.floatWidth !== next.floatWidth;
     settings = next;
+    // Picking a position forgets where it was dragged.
+    if (moved) {
+      try {
+        localStorage.removeItem(POSITION_KEY);
+      } catch {}
+    }
+    const flexy = watchFlexy();
+    if ((moved || resized) && flexy?.hasAttribute('data-jt-float')) {
+      applySaved(flexy);
+      requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+    }
     if (wanted()) attach();
     schedule();
   }
