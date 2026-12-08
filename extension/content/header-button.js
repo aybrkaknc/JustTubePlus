@@ -13,6 +13,7 @@
 
   const { api } = globalThis.JustTube;
   const kit = globalThis.JustTubeKit;
+  const { t } = globalThis.JustTubeI18n;
   const PANEL_URL = api.runtime.getURL('popup/popup.html');
   const PANEL_ORIGIN = new URL(PANEL_URL).origin;
 
@@ -36,7 +37,7 @@
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'jt-settings-button';
-    b.setAttribute('aria-label', 'JustTube settings');
+    b.setAttribute('aria-label', t('JustTubePlus settings'));
     b.setAttribute('aria-haspopup', 'dialog');
     b.setAttribute('aria-expanded', 'false');
     b.append(kit.svg(ICON));
@@ -58,9 +59,9 @@
     panel = document.createElement('div');
     panel.className = 'jt-settings-panel';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'JustTube settings');
+    panel.setAttribute('aria-label', t('JustTubePlus settings'));
     frame = document.createElement('iframe');
-    frame.title = 'JustTube settings';
+    frame.title = t('JustTubePlus settings');
     frame.className = 'jt-settings-frame';
     panel.append(frame);
     document.body.append(panel);
@@ -93,12 +94,12 @@
     box.className = 'jt-settings-updated';
     const title = document.createElement('p');
     title.className = 'jt-settings-updated-title';
-    title.textContent = 'JustTube was updated';
+    title.textContent = t('JustTubePlus was updated');
     const text = document.createElement('p');
-    text.textContent = 'Reload this page to open its settings.';
+    text.textContent = t('Reload this page to open its settings.');
     const reload = document.createElement('button');
     reload.type = 'button';
-    reload.textContent = 'Reload';
+    reload.textContent = t('Reload');
     reload.addEventListener('click', () => location.reload());
     box.append(title, text, reload);
     panel.append(box);
@@ -173,7 +174,7 @@
     svg.setAttribute('viewBox', '0 0 88 30');
     svg.setAttribute('class', 'jt-intro-logo');
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'JustTube');
+    svg.setAttribute('aria-label', 'JustTubePlus');
     LOGO.forEach((d, i) => {
       const path = document.createElementNS(NS, 'path');
       path.setAttribute('d', d);
@@ -182,7 +183,13 @@
       path.setAttribute('fill-rule', 'evenodd');
       svg.append(path);
     });
-    return svg;
+    const brand = document.createElement('div');
+    brand.className = 'jt-intro-brand';
+    const plus = document.createElement('span');
+    plus.className = 'jt-intro-plus';
+    plus.textContent = '+';
+    brand.append(svg, plus);
+    return brand;
   }
 
   function placeIntro() {
@@ -202,14 +209,14 @@
     intro = document.createElement('div');
     intro.className = 'jt-intro';
     intro.setAttribute('role', 'dialog');
-    intro.setAttribute('aria-label', 'JustTube settings');
+    intro.setAttribute('aria-label', t('JustTubePlus settings'));
     const text = document.createElement('p');
     text.className = 'jt-intro-text';
-    text.textContent = 'You can access the settings menu here';
+    text.textContent = t('You can access the settings menu here');
     const ok = document.createElement('button');
     ok.type = 'button';
     ok.className = 'jt-intro-close';
-    ok.textContent = 'Got it';
+    ok.textContent = t('Got it');
     ok.addEventListener('click', () => closeIntro(true));
     intro.append(makeLogo(), text, ok);
     document.body.append(intro);

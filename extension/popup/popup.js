@@ -3,10 +3,9 @@
 
   const { api } = globalThis.JustTube;
 
-  // The review link goes to the store this copy came from.
-  if (api.runtime.getURL('').startsWith('moz-extension:')) {
-    document.getElementById('review-link').href = 'https://addons.mozilla.org/firefox/addon/justtube-for-youtube/reviews/';
-  }
+  const { t, localize } = globalThis.JustTubeI18n;
+  document.documentElement.lang = api.i18n.getUILanguage();
+  localize();
 
   // Opened from the settings button in YouTube's top bar. Matches YouTube's
   // light/dark mode and tells the page how big the panel is.
@@ -29,24 +28,13 @@
   }
 
   // First open after installing: a note that more settings are in All
-  // settings (background.js sets showSettingsHint). After an update with new
-  // settings that haven't been looked at yet (whatsNewSeen, set on the
-  // settings page), it says so instead. Got it or All settings removes it for
-  // good.
-  const { WHATS_NEW } = globalThis.JustTube;
+  // settings (background.js sets showSettingsHint).
   const hint = document.getElementById('settings-hint');
   function closeHint() {
     hint.hidden = true;
     api.storage.local.remove('showSettingsHint').catch(() => {});
-    api.storage.local.set({ whatsNewHint: WHATS_NEW }).catch(() => {});
   }
-  api.storage.local.get(['showSettingsHint', 'whatsNewSeen', 'whatsNewHint']).then((s) => {
-    const updated = s.whatsNewSeen !== WHATS_NEW && s.whatsNewHint !== WHATS_NEW;
-    if (!s.showSettingsHint && updated) {
-      document.getElementById('settings-hint-text').textContent = 'New settings are in All settings.';
-    }
-    hint.hidden = !s.showSettingsHint && !updated;
-  }, () => {});
+  api.storage.local.get('showSettingsHint').then((s) => (hint.hidden = !s.showSettingsHint), () => {});
   document.getElementById('settings-hint-close').addEventListener('click', closeHint);
 
   // Closes only once the settings tab is open: Firefox drops the request if
@@ -75,7 +63,7 @@
   const mapRoot = document.querySelector('[data-focus-map]');
   mapRoot.addEventListener('fmap-change', (e) => {
     count.dataset.n = String(e.detail);
-    count.textContent = e.detail ? `${e.detail} hidden` : 'None hidden';
+    count.textContent = e.detail ? t('$1 hidden', e.detail) : t('None hidden');
   });
   globalThis.JustTubeFocusMap.mount(mapRoot);
   toggle.addEventListener('click', () => {

@@ -14,6 +14,7 @@
   'use strict';
 
   const kit = globalThis.JustTubeKit;
+  const { t } = globalThis.JustTubeI18n;
   const MENU_HOST = ':is(.ytLockupMetadataViewModelMenuButton, ytd-menu-renderer, #menu, #menu-button)';
   const MENU_BUTTON = `${MENU_HOST} :is(button, yt-icon-button)`;
   const ICONS = {
@@ -115,7 +116,7 @@
     item.dataset.state = state;
     item.disabled = state === 'loading';
     const label = item.querySelector('.jt-sub-label');
-    label.textContent = state === 'subscribed' ? 'Unsubscribe' : state === 'loading' ? 'Subscribe…' : 'Subscribe';
+    label.textContent = state === 'subscribed' ? t('Unsubscribe') : state === 'loading' ? t('Subscribe…') : t('Subscribe');
     item.querySelector('svg')?.replaceWith(icon(state === 'subscribed' ? 'unsubscribe' : 'subscribe'));
   }
 
@@ -198,12 +199,12 @@
     try {
       await setSubscribed(action.channelId, action.subscribe);
     } catch {
-      toast(`Couldn't ${action.subscribe ? 'subscribe to' : 'unsubscribe from'} ${action.name}`, null);
+      toast(action.subscribe ? t("Couldn't subscribe to $1", action.name) : t("Couldn't unsubscribe from $1", action.name), null);
       return;
     }
     stack.push(action);
     if (fresh) redoStack.length = 0;
-    toast(`${action.subscribe ? 'Subscribed to' : 'Unsubscribed from'} ${action.name}`, undoStack.length ? undo : null);
+    toast(action.subscribe ? t('Subscribed to $1', action.name) : t('Unsubscribed from $1', action.name), undoStack.length ? undo : null);
   }
 
   function undo() {
@@ -213,11 +214,11 @@
     setSubscribed(reverse.channelId, reverse.subscribe)
       .then(() => {
         redoStack.push(last);
-        toast(`${reverse.subscribe ? 'Subscribed to' : 'Unsubscribed from'} ${last.name}`, redoStack.length ? redo : null, 'Redo');
+        toast(reverse.subscribe ? t('Subscribed to $1', last.name) : t('Unsubscribed from $1', last.name), redoStack.length ? redo : null, 'Redo');
       })
       .catch(() => {
         undoStack.push(last);
-        toast(`Couldn't undo`, null);
+        toast(t("Couldn't undo"), null);
       });
     return true;
   }
@@ -249,7 +250,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'jt-toast-action';
-      button.textContent = actionLabel;
+      button.textContent = t(actionLabel);
       button.addEventListener('click', () => action());
       const keys = document.createElement('kbd');
       keys.className = 'jt-toast-keys';

@@ -600,7 +600,12 @@ label.field:hover {
   grid-area: control;
   justify-self: start;
   width: 100%;
-  max-width: 360px;
+  max-width: 420px;
+}
+
+/* A longer choice gets more of the row. */
+.field > .segmented button {
+  flex-basis: auto;
 }
 
 .field .row-label {
@@ -617,7 +622,8 @@ label.field:hover {
 }
 
 .field .text-button {
-  width: 96px;
+  min-width: 96px;
+  white-space: nowrap;
   height: 32px;
   padding: 0 16px;
   font-weight: 500;
@@ -1258,7 +1264,9 @@ label.field:hover {
     display: flex;
     gap: 8px;
     padding: 8px 16px;
-    overflow-x: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: auto;
     background: var(--bg);
     scrollbar-width: none;
   }
@@ -1331,4 +1339,29 @@ label.field:hover {
   .field:has(> .preview):has(> .segmented) {
     grid-template-areas: "preview preview" "text text" "control control";
   }
+}
+
+/* The Custom CSS box goes under its text, with Save under it. */
+.field:has(> .code-input) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+}
+
+.field:has(> .code-input) > * {
+  grid-area: auto;
+  justify-self: start;
+}
+
+.field > .code-input {
+  justify-self: stretch;
+}
+
+/* The logo and its "+" on one line. */
+.topbar .brand-name {
+  display: flex;
+  align-items: center;
+}
+
+.topbar .logo-plus {
+  line-height: 1;
 }

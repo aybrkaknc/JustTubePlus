@@ -1,35 +1,59 @@
-# JustTube for YouTube: Privacy Policy
+# JustTubePlus: Privacy Policy
 
-_Last updated: 29 November 2026_
+_Last updated: 8 December 2026_
 
-JustTube is a browser extension that changes how YouTube looks and works.
+[Türkçe aşağıda](#justtubeplus-gizlilik-politikası)
+
+JustTubePlus is a browser extension that changes how YouTube looks and works.
 It has no servers, no accounts, no analytics and no ads.
 
 ## What it stores
 
-Your JustTube settings, in your browser's extension storage. If you use
-browser sync, your browser may sync them between your devices. JustTube
-never sends them anywhere.
+Your settings, in your browser's extension storage. If you use browser sync,
+your browser may sync them between your devices. Your custom CSS stays in this
+browser. Screenshots are saved to your computer and copied to your clipboard.
 
 ## What it sends
 
-- **Dislike counts:** the ID of the video you're watching (for example
-  `dQw4w9WgXcQ`) is sent to the Return YouTube Dislike API
-  (`returnyoutubedislikeapi.com`) to get its dislike count. Nothing else is
-  sent, and no cookies. Their privacy policy:
-  https://returnyoutubedislike.com/
-- **YouTube:** when you use a JustTube button that does something on YouTube
-  (such as Subscribe), the request goes to YouTube just as if you had
-  clicked YouTube's own button.
+- **Dislike counts:** the ID of the video you're watching is sent to the Return
+  YouTube Dislike API (`returnyoutubedislikeapi.com`). Nothing else is sent,
+  and no cookies. Turn off "Show dislikes" to send nothing.
+- **YouTube:** when you use a button that does something on YouTube (such as
+  Subscribe), the request goes to YouTube as if you had clicked YouTube's own
+  button.
 
-Nothing else leaves your browser.
-
-## What it doesn't do
-
-- Collect, sell or share personal information.
-- Track your browsing or keep a list of what you watch.
-- Load code from the internet. Everything it runs is inside the extension.
+Nothing else leaves your browser. JustTubePlus collects, sells and shares no
+personal information, and loads no code from the internet.
 
 ## Contact
 
-Open an issue at https://github.com/AxonViper/JustTube-Extension/issues
+https://github.com/aybrkaknc/JustTubePlus/issues
+
+# JustTubePlus: Gizlilik Politikası
+
+_Son güncelleme: 8 Aralık 2026_
+
+JustTubePlus, YouTube'un görünümünü ve çalışmasını değiştiren bir tarayıcı
+eklentisidir. Sunucusu, hesabı, analizi ve reklamı yoktur.
+
+## Neleri saklar
+
+Ayarlarını tarayıcının eklenti deposunda saklar. Tarayıcı eşitlemesi açıksa
+tarayıcın bunları cihazların arasında eşitleyebilir. Özel CSS yalnızca bu
+tarayıcıda kalır. Ekran görüntüleri bilgisayarına kaydedilir ve panoya
+kopyalanır.
+
+## Neleri gönderir
+
+- **Beğenmeme sayısı:** izlediğin videonun kimliği Return YouTube Dislike
+  API'sine (`returnyoutubedislikeapi.com`) gönderilir. Başka veri ve çerez
+  gönderilmez. "Beğenmeme sayısını göster" kapalıyken hiçbir şey gönderilmez.
+- **YouTube:** YouTube'da bir işlem yapan bir düğme kullandığında (örneğin Abone
+  ol), istek YouTube'un kendi düğmesine basmışsın gibi YouTube'a gider.
+
+Tarayıcından başka hiçbir veri çıkmaz. JustTubePlus kişisel bilgi toplamaz,
+satmaz, paylaşmaz ve internetten kod yüklemez.
+
+## İletişim
+
+https://github.com/aybrkaknc/JustTubePlus/issues

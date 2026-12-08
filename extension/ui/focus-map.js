@@ -14,6 +14,7 @@
   'use strict';
 
   const { load, save, onChange } = globalThis.JustTube;
+  const { t } = globalThis.JustTubeI18n;
 
   // Drawing size. The map shrinks to fit smaller spaces.
   const W = 304;
@@ -130,7 +131,7 @@
   function mount(root) {
     root.classList.add('fmap');
     const stage = el('div', 'fmap-stage');
-    const page = el('div', 'fmap-page', { role: 'group', 'aria-label': 'A YouTube watch page: click a part to hide it' });
+    const page = el('div', 'fmap-page', { role: 'group', 'aria-label': t('A YouTube watch page: click a part to hide it') });
     page.style.width = `${W}px`;
     page.style.height = `${H}px`;
     stage.append(page);
@@ -143,7 +144,7 @@
     for (const part of PARTS) {
       let button = null;
       if (part.rect) {
-        button = el('button', 'fmap-part', { type: 'button', 'data-key': part.key, 'aria-label': part.label });
+        button = el('button', 'fmap-part', { type: 'button', 'data-key': part.key, 'aria-label': t(part.label) });
         place(button, part.rect);
         for (const [x, y, w, h, kind] of part.bits) {
           const bit = el('i', `fmap-bit ${kind}`.trim());
@@ -160,7 +161,7 @@
       }
 
       const chip = el('button', 'fmap-chip', { type: 'button', 'data-key': part.key });
-      chip.textContent = part.label;
+      chip.textContent = t(part.label);
       chips.append(chip);
       parts.set(part.key, { part, button, chip });
     }
@@ -169,24 +170,24 @@
     let hot = null;
 
     const hiddenBy = (part) => (part.impliedBy || []).find((k) => current?.[k]);
-    const labelOf = (key) => PARTS.find((p) => p.key === key)?.label ?? key;
+    const labelOf = (key) => t(PARTS.find((p) => p.key === key)?.label ?? key);
 
     function describe(part) {
       if (!part) {
         const n = PARTS.filter((p) => current?.[p.key]).length;
-        caption.textContent = n ? 'Click a hidden part to bring it back.' : 'Click a part of the page to hide it.';
+        caption.textContent = n ? t('Click a hidden part to bring it back.') : t('Click a part of the page to hide it.');
         caption.classList.remove('fmap-caption-part');
         return;
       }
       const by = hiddenBy(part);
-      const state = by ? `Hidden with ${labelOf(by)}` : current?.[part.key] ? 'Hidden' : 'Shown';
+      const state = by ? t('Hidden with $1', labelOf(by)) : current?.[part.key] ? t('Hidden') : t('Shown');
       caption.textContent = '';
       const name = el('strong');
-      name.textContent = part.label;
+      name.textContent = t(part.label);
       const tag = el('span', 'fmap-state');
       tag.textContent = state;
       const line = el('span');
-      line.append(name, ' ', tag, ' · ', part.desc);
+      line.append(name, ' ', tag, ' · ', t(part.desc));
       caption.append(line);
       caption.classList.add('fmap-caption-part');
     }
@@ -211,7 +212,7 @@
           if (by) n.setAttribute('aria-disabled', 'true');
           else n.removeAttribute('aria-disabled');
         }
-        if (button) button.title = `${part.label}: ${by ? `hidden with ${labelOf(by)}` : hidden ? 'hidden, click to show' : 'click to hide'}`;
+        if (button) button.title = `${t(part.label)}: ${by ? t('Hidden with $1', labelOf(by)) : hidden ? t('hidden, click to show') : t('click to hide')}`;
       }
       setHot(hot);
       root.dispatchEvent(new CustomEvent('fmap-change', { detail: PARTS.filter((p) => settings[p.key]).length }));

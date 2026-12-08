@@ -128,6 +128,8 @@ body {
 main {
   align-content: start;
   display: grid;
+  /* Long translations wrap instead of widening the column. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 16px;
   transition: opacity 120ms ease;
@@ -150,6 +152,7 @@ main .row {
 .popup-footer {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -196,11 +199,11 @@ main .row {
 /* First open after installing: a note above All settings, its arrow at the
    button, and the button outlined in red until it's dismissed. */
 .settings-hint {
-  position: absolute;
-  z-index: 20;
-  bottom: calc(100% + 4px);
-  left: 12px;
+  position: relative;
+  flex: 1 0 100%;
   display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
   align-items: center;
   gap: 12px;
   padding: 8px 8px 8px 12px;
@@ -209,8 +212,6 @@ main .row {
   color: var(--bg);
   font-size: 13px;
   font-weight: 500;
-  white-space: nowrap;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 0.2);
   animation: hint-in 200ms ease;
 }
 
@@ -257,7 +258,7 @@ main .select {
 }
 
 main .row-label {
-  white-space: nowrap;
+  min-width: 0;
 }
 
 /* ---------- Hide parts of YouTube ---------- */
@@ -275,7 +276,6 @@ main .row-label {
   border-top: var(--line) solid var(--hairline);
   background: none;
   text-align: left;
-  white-space: nowrap;
   cursor: pointer;
   transition: background-color 120ms ease;
 }
@@ -306,6 +306,7 @@ main .row-label {
 }
 
 .hide-parts-count {
+  white-space: nowrap;
   color: var(--text-2);
   font-size: 12px;
 }
@@ -365,4 +366,8 @@ main .row-label {
   .hide-parts-chevron {
     transition: none;
   }
+}
+
+.brand .logo-plus {
+  margin-left: -8px;
 }

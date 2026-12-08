@@ -117,6 +117,18 @@
     hideVideoChannel: 'data-jt-hide-video-channel',
     hideVideoDescription: 'data-jt-hide-video-description',
     hideHeader: 'data-jt-hide-header',
+    // Read by quality.js, player-api.js and codecs.js.
+    qualityFullscreen: 'data-jt-quality-fs',
+    qualityPlaylist: 'data-jt-quality-list',
+    standardCodecs: 'data-jt-standard-codecs',
+    defaultVolume: 'data-jt-volume',
+    wheelControl: 'data-jt-wheel',
+    floatSize: 'data-jt-float-size',
+    floatCorner: 'data-jt-float-corner',
+    hideLiveChat: 'data-jt-hide-live-chat',
+    shortsColumns: 'data-jt-shorts-columns',
+    postsColumns: 'data-jt-posts-columns',
+    themeShade: 'data-jt-theme-shade',
   };
 
   /** The value each of content.js's attributes should have. */

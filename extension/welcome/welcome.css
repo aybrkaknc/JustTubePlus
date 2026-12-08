@@ -1,0 +1,45 @@
+/* The setup steps. Cards and rows come from options.css. */
+
+.wizard {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.step[hidden] {
+  display: none;
+}
+
+.step .card {
+  margin-top: 16px;
+}
+
+.wizard-buttons {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.wizard-buttons [hidden] {
+  display: none;
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primary:hover {
+  background: var(--accent);
+}
+
+.done-links {
+  display: flex;
+  gap: 8px;
+}
+
+.done-links a {
+  text-decoration: none;
+}

@@ -149,7 +149,7 @@
   }
 
   & #secondary > .jt-upnext-tab .jt-upnext-label::before {
-    content: "More videos";
+    content: var(--jt-text-more-videos, "More videos");
   }
 
   & #secondary > .jt-upnext-tab .jt-key {
@@ -265,7 +265,7 @@
 
 /* Up next hidden (focus.css): the tab names what's left in the panel. */
 :root[data-jt="on"][data-jt-simple-watch="on"][data-jt-hide-up-next="on"] ytd-watch-flexy[data-jt-panel][playlist] #secondary > .jt-upnext-tab .jt-upnext-label::before {
-  content: "Playlist";
+  content: var(--jt-text-playlist, "Playlist");
 }
 
 @media (prefers-reduced-motion: reduce) {

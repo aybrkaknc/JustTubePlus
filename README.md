@@ -1,47 +1,59 @@
-<p align="center">
-  <img width="284" height="97" alt="JustTube-large" src="https://github.com/user-attachments/assets/1ef45bb4-1d4a-4d1a-a14f-7cbaa4113205" />
-<svg width="284" height="97" viewBox="0 0 284 97" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M38.6834 14.1467C40.9383 36.178 28.0136 45.3669 24.3511 47.5047C24.3813 47.732 24.3965 47.9749 24.3965 48.2174V79.6496L30.4199 82.9702H62.0959C62.1566 82.9702 62.2321 82.9702 62.2928 82.9854C69.5874 83.9861 69.8749 75.3434 69.8749 74.267C69.8298 73.7209 70.1325 73.1751 70.6621 72.9478C75.2325 70.9765 73.2955 64.7901 73.1138 64.2595C72.8718 63.6378 73.1593 62.9251 73.7645 62.6219C79.6972 59.741 75.959 54.5553 75.4749 53.9035C75.0812 53.479 75.0208 52.8268 75.3387 52.3114C86.0839 35.7991 52.5161 39.878 50.3671 40.1508C50.2005 40.1812 50.0188 40.1961 49.8371 40.1508C49.1258 40.0144 48.6718 39.3318 48.8083 38.6192C53.8177 13.1914 42.2701 13.4644 38.653 14.1164L38.6834 14.1467Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
-<path d="M22.2474 80.0289V48.2174C22.2474 47.4592 21.9447 46.777 21.4453 46.2916C20.9459 45.7914 20.2649 45.4882 19.5233 45.4882H2.72418C1.96746 45.4882 1.28642 45.7914 0.802119 46.2916C0.302686 46.7922 0 47.4744 0 48.2174V80.0289C0 80.7868 0.302686 81.4693 0.802119 81.9543C1.30155 82.4549 1.98259 82.7582 2.72418 82.7582H19.5233C20.28 82.7582 20.961 82.4549 21.4453 81.9543C21.854 81.545 22.1264 81.0144 22.2172 80.423C22.2172 80.3322 22.2172 80.2258 22.2474 80.1349C22.2474 80.1046 22.2474 80.0593 22.2474 80.0289Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF0033"/>
-<path d="M87.7819 78.8933V72.168C89.1589 72.168 90.2991 72.0816 91.2028 71.9093C92.1064 71.737 92.7948 71.435 93.2682 71.004C93.7846 70.5296 94.1502 69.8616 94.3655 68.9993C94.5808 68.094 94.6882 66.9516 94.6882 65.572V25.22H104.176V65.96C104.176 68.8916 103.832 71.3273 103.144 73.2673C102.455 75.1643 101.25 76.587 99.5291 77.5353C97.8509 78.4406 95.4628 78.8933 92.3646 78.8933H87.7819ZM114.966 78.182C113.504 78.182 112.299 77.8156 111.352 77.0826C110.405 76.3066 109.717 75.2936 109.286 74.0433C108.856 72.75 108.641 71.392 108.641 69.9693V40.2226H117.419V68.3526C117.419 69.4736 117.592 70.3573 117.936 71.004C118.323 71.6076 119.012 71.9093 120.001 71.9093C120.646 71.9093 121.292 71.737 121.937 71.392C122.626 71.047 123.293 70.6376 123.938 70.1633V40.2226H132.716V77.6H123.938V74.0433C122.691 75.2503 121.314 76.242 119.807 77.018C118.302 77.794 116.688 78.182 114.966 78.182ZM147.024 78.182C143.882 78.182 141.3 77.3413 139.278 75.66C137.256 73.9786 135.814 71.5213 134.954 68.288L141.473 65.766C141.989 67.7923 142.677 69.3443 143.538 70.422C144.399 71.4996 145.517 72.0386 146.895 72.0386C147.927 72.0386 148.702 71.78 149.218 71.2626C149.735 70.7453 149.993 70.034 149.993 69.1286C149.993 68.094 149.67 67.167 149.025 66.348C148.422 65.4856 147.368 64.4296 145.862 63.1793L141.344 59.364C139.708 57.9413 138.375 56.497 137.342 55.0313C136.352 53.5223 135.857 51.647 135.857 49.4053C135.857 47.379 136.309 45.6546 137.213 44.232C138.159 42.7663 139.429 41.6453 141.021 40.8693C142.656 40.0503 144.463 39.6406 146.443 39.6406C149.541 39.6406 152.015 40.546 153.865 42.3566C155.716 44.1243 156.92 46.4523 157.48 49.3406L151.542 51.798C151.327 50.7633 151.004 49.815 150.574 48.9526C150.186 48.0473 149.67 47.3143 149.025 46.754C148.379 46.1936 147.605 45.9133 146.701 45.9133C145.797 45.9133 145.066 46.1936 144.506 46.754C143.99 47.3143 143.732 48.0256 143.732 48.888C143.732 49.621 144.033 50.3753 144.635 51.1513C145.281 51.9273 146.185 52.811 147.346 53.8026L151.929 57.9413C152.919 58.8036 153.865 59.7303 154.769 60.722C155.673 61.7136 156.426 62.8343 157.028 64.0846C157.63 65.2916 157.932 66.693 157.932 68.288C157.932 70.4436 157.437 72.2543 156.447 73.72C155.5 75.1856 154.188 76.3066 152.51 77.0826C150.875 77.8156 149.046 78.182 147.024 78.182ZM170.995 78.0526C168.628 78.0526 166.756 77.6646 165.38 76.8886C164.046 76.1126 163.099 74.9916 162.54 73.526C161.98 72.0603 161.701 70.3143 161.701 68.288V46.0426H157.957V40.2226H161.701V29.0353H170.543V40.2226H176.223V46.0426H170.543V67.512C170.543 68.8053 170.823 69.7323 171.382 70.2926C171.942 70.81 172.781 71.0686 173.9 71.0686C174.373 71.0686 174.825 71.047 175.255 71.004C175.728 70.961 176.18 70.9176 176.611 70.8746V77.6C175.879 77.6863 175.018 77.7723 174.029 77.8586C173.082 77.988 172.071 78.0526 170.995 78.0526ZM183.612 77.6V32.2686H175.286V25.22H201.362V32.2686H193.165V77.6H183.612ZM206.059 78.182C204.596 78.182 203.391 77.8156 202.444 77.0826C201.498 76.3066 200.809 75.2936 200.379 74.0433C199.949 72.75 199.733 71.392 199.733 69.9693V40.2226H208.512V68.3526C208.512 69.4736 208.684 70.3573 209.028 71.004C209.415 71.6076 210.104 71.9093 211.093 71.9093C211.739 71.9093 212.384 71.737 213.03 71.392C213.718 71.047 214.385 70.6376 215.031 70.1633V40.2226H223.809V77.6H215.031V74.0433C213.783 75.2503 212.406 76.242 210.9 77.018C209.394 77.794 207.78 78.182 206.059 78.182ZM244.054 78.182C242.677 78.182 241.386 77.8586 240.181 77.212C238.976 76.5653 237.857 75.7676 236.825 74.8193V77.6H228.047V25.22H236.825V43.068C237.901 42.0333 239.063 41.2143 240.31 40.6106C241.601 39.964 242.978 39.6406 244.441 39.6406C246.119 39.6406 247.496 40.0286 248.572 40.8046C249.648 41.5806 250.487 42.6153 251.089 43.9086C251.692 45.159 252.101 46.517 252.316 47.9826C252.574 49.4053 252.703 50.785 252.703 52.1213V64.796C252.703 67.2533 252.402 69.495 251.799 71.5213C251.24 73.5476 250.315 75.1643 249.024 76.3713C247.776 77.5783 246.119 78.182 244.054 78.182ZM240.697 72.0386C241.644 72.0386 242.333 71.737 242.763 71.1333C243.236 70.4866 243.537 69.646 243.667 68.6113C243.839 67.5336 243.925 66.3696 243.925 65.1193V51.7333C243.925 50.5693 243.839 49.5346 243.667 48.6293C243.495 47.681 243.172 46.9263 242.698 46.366C242.268 45.8056 241.58 45.5253 240.633 45.5253C239.945 45.5253 239.277 45.6976 238.632 46.0426C237.987 46.3443 237.384 46.6893 236.825 47.0773V70.6806C237.384 71.0686 237.987 71.392 238.632 71.6506C239.321 71.9093 240.009 72.0386 240.697 72.0386ZM267.456 78.182C264.659 78.182 262.378 77.6646 260.614 76.63C258.85 75.5523 257.537 74.0003 256.677 71.974C255.859 69.9046 255.45 67.4256 255.45 64.5373V53.2853C255.45 50.3106 255.859 47.8103 256.677 45.784C257.537 43.7576 258.85 42.2273 260.614 41.1926C262.421 40.158 264.702 39.6406 267.456 39.6406C270.425 39.6406 272.727 40.201 274.362 41.322C276.04 42.443 277.224 44.081 277.912 46.2366C278.644 48.349 279.009 50.9356 279.009 53.9966V59.2993H264.164V66.6713C264.164 67.8783 264.271 68.87 264.487 69.646C264.745 70.422 265.132 70.9823 265.648 71.3273C266.165 71.6723 266.789 71.8446 267.52 71.8446C268.295 71.8446 268.919 71.6723 269.392 71.3273C269.866 70.9393 270.21 70.4003 270.425 69.7106C270.64 68.9776 270.748 68.0723 270.748 66.9946V63.8906H278.945V66.4126C278.945 70.2063 277.998 73.1163 276.105 75.1426C274.211 77.169 271.328 78.182 267.456 78.182ZM264.164 54.9666H270.748V51.41C270.748 50.1166 270.64 49.082 270.425 48.306C270.21 47.487 269.866 46.905 269.392 46.56C268.919 46.172 268.252 45.978 267.391 45.978C266.617 45.978 265.993 46.172 265.519 46.56C265.046 46.948 264.702 47.5946 264.487 48.5C264.271 49.4053 264.164 50.6986 264.164 52.38V54.9666Z" fill="white"/>
-</svg>
-</p>
+<p align="center"><img src="extension/icons/icon-128.png" alt="JustTubePlus" width="96" height="96"></p>
+<h1 align="center">JustTubePlus</h1>
+<p align="center">A calmer YouTube with the player tools you miss.<br>
+English | <a href="README.tr.md">Türkçe</a></p>
 
----
-A browser extension that makes YouTube calmer, simpler and less cluttered, while it still looks like YouTube. 
+## About
 
-### Highly customisable! Change the look to what you like best!
-
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/O5Y42BQQ6E)
-<a href="https://discord.gg/67cXpBF9dr"><img src="https://img.shields.io/badge/Join_our_Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join our Discord"></a>
-
-I made this for myself so you may not be a fan of all my design decisions, but feel free to leave feedback on what you like.
-
-<p align="center">
-<img width="1514" height="1941" alt="JustTube-Screenshots" src="https://github.com/user-attachments/assets/dc8a1c61-b2e7-450f-97b8-d88d30f20415" />
-</p>
+JustTubePlus is a browser extension based on [JustTube](https://github.com/TheCatzi/JustTube) by Catzi. It keeps JustTube's minimal look and adds playback controls and player tools.
 
 ## Features
 
-- **Cleaner Interface**: flat and minimal just the way it used to be!
-- **Less clutter**: removes Shorts, Mixes, Playables, AI features, promos and other extras YouTube adds to your pages.
-- **Hide parts of YouTube**: click and choose what you want hidden from YouTube's interface with a visual menu.
-- **A simpler watch page**: remove distractions so you can fully appreciate the video you have clicked on.
-- **Search-only Home**: Home can be just a search box with no recommended videos.
-- **Better search results**: shown as a grid of cards, with the matching channel at the top.
-- **Dislikes are back**: dislike counts and a like/dislike bar, using Return YouTube Dislike.
-- **Video quality**: every video starts at the quality you choose.
-- **Calmer ads**: video ads are muted and dimmed, with waiting music playing until you can skip. (I recommend pairing this extension with UBlock)
-- **Smooth motion**: the sidebar slides open and closed, and videos fade in as they load, making the interface feel more responsive and satisfying.
-- **Easy settings**: a quick menu in the top bar for everyday options, and a full settings page.
-- **Private**: no analytics and no tracking.
+**Calm interface**
+- Flat, minimal design; hide Shorts, Mixes, AI features, promos and any part of the watch page
+- Search-only Home, or open Subscriptions instead of Home
+- Search results as a grid, dislike counts, muted and dimmed ads
+- Dark mode shades and your own CSS
+
+**Playback**
+- Block autoplay, keep the next video from starting, one video at a time across tabs
+- Starting volume, volume boost, mouse wheel for volume and speed
+- Starting speed and quality; separate quality for full screen and playlists
+- H.264 at 30 fps for older computers
+
+**Player tools** (in the player's ⚙ menu)
+- Screenshot, A-B loop, flip, lights off, wide player, picture in picture, pop-up window
+- Volume boost and picture filters, reverse playlist
+- Keyboard shortcuts
+
+English and Turkish interface, a first-time setup, and no analytics or tracking.
 
 ## Install
 
-**[Chrome, Edge, Brave, Opera](https://chromewebstore.google.com/detail/cgjjkbbklbmggcdlmfmdmfenjmonhpjg?utm_source=item-share-cb)** (Chromium Browsers)
+1. Download or clone this repository.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the `extension` folder.
 
-**[Firefox](https://addons.mozilla.org/en-GB/firefox/addon/justtube-for-youtube/)** 
+Built for Chrome, Edge and Brave. Firefox may work, but the new features are not tested there.
 
----
+## Development
+
+Translations live in `scripts/i18n.py`. After changing any text, run:
+
+```bash
+python scripts/i18n.py
+```
+
+`scripts/package.sh` builds zip files into `dist/`.
+
+## License
+
+MIT. See [LICENSE](LICENSE). Original work © Catzi.
+
+## Acknowledgments
+
+- [JustTube](https://github.com/TheCatzi/JustTube)
+- [Return YouTube Dislike](https://returnyoutubedislike.com/)
+- [Inter](https://rsms.me/inter/)
 
 Not affiliated with YouTube or Google.

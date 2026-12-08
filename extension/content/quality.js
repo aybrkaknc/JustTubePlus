@@ -31,10 +31,38 @@
   let doneFor = ''; // The video it was last set for.
   let timer = 0;
 
+  /** The choice for where the video is: full screen, a playlist, or else. */
   function wanted() {
     if (root.getAttribute('data-jt') !== 'on') return 'auto';
-    return root.getAttribute('data-jt-quality') || 'auto';
+    const special = (name) => {
+      const value = root.getAttribute(name);
+      return value && value !== 'auto' ? value : null;
+    };
+    return (
+      (document.fullscreenElement && special('data-jt-quality-fs')) ||
+      (new URLSearchParams(location.search).has('list') && special('data-jt-quality-list')) ||
+      root.getAttribute('data-jt-quality') ||
+      'auto'
+    );
   }
+
+  // With no choice outside full screen, the quality from before comes back.
+  let beforeFullscreen = null;
+
+  document.addEventListener('fullscreenchange', () => {
+    const p = player();
+    if (!p) return;
+    const choice = root.getAttribute('data-jt-quality-fs');
+    if (document.fullscreenElement) {
+      if (!choice || choice === 'auto') return;
+      beforeFullscreen = p.getPlaybackQuality?.() ?? null;
+      schedule(true);
+    } else if (beforeFullscreen) {
+      if (wanted() === 'auto') p.setPlaybackQualityRange(beforeFullscreen, beforeFullscreen);
+      else schedule(true);
+      beforeFullscreen = null;
+    }
+  });
 
   /** The highest level at or below the choice, or else the lowest one. */
   function pick(levels, want) {

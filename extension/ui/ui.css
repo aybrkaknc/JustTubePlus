@@ -582,3 +582,23 @@ button {
 .fmap-chip.implied:hover {
   border-color: transparent;
 }
+
+.logo-plus {
+  margin-left: 2px;
+  color: var(--accent);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.code-input {
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 8px 10px;
+  border: var(--line) solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.5 ui-monospace, Consolas, monospace;
+  resize: vertical;
+}

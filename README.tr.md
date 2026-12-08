@@ -1,0 +1,59 @@
+<p align="center"><img src="extension/icons/icon-128.png" alt="JustTubePlus" width="96" height="96"></p>
+<h1 align="center">JustTubePlus</h1>
+<p align="center">Özlediğin oynatıcı araçlarıyla daha sakin bir YouTube.<br>
+<a href="README.md">English</a> | Türkçe</p>
+
+## Hakkında
+
+JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklentisini temel alan bir tarayıcı eklentisidir. JustTube'un sade görünümünü korur, oynatma kontrolleri ve oynatıcı araçları ekler.
+
+## Özellikler
+
+**Sade arayüz**
+- Düz ve minimal tasarım; Shorts, Mix listeleri, yapay zeka özellikleri, tanıtımlar ve izleme sayfasının istediğin parçaları gizlenir
+- Yalnızca aramalı ana sayfa veya ana sayfa yerine Abonelikler
+- Izgara görünümlü arama sonuçları, beğenmeme sayısı, susturulan ve karartılan reklamlar
+- Koyu tema tonları ve kendi CSS'in
+
+**Oynatma**
+- Otomatik oynatmayı engelleme, sıradaki videoya geçmeme, sekmeler arasında aynı anda tek video
+- Başlangıç sesi, ses artırıcı, fare tekerleğiyle ses ve hız
+- Başlangıç hızı ve kalitesi; tam ekran ve oynatma listeleri için ayrı kalite
+- Eski bilgisayarlar için 30 fps H.264
+
+**Oynatıcı araçları** (oynatıcının ⚙ menüsünde)
+- Ekran görüntüsü, A-B döngü, çevirme, karartma, geniş oynatıcı, resim içinde resim, açılır pencere
+- Ses artırıcı ve görüntü filtreleri, oynatma listesini tersten oynatma
+- Klavye kısayolları
+
+Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.
+
+## Kurulum
+
+1. Bu depoyu indir veya klonla.
+2. `chrome://extensions` adresini aç ve **Geliştirici modu**nu etkinleştir.
+3. **Paketlenmemiş öğe yükle**ye tıkla ve `extension` klasörünü seç.
+
+Chrome, Edge ve Brave için geliştirildi. Firefox'ta çalışabilir ama yeni özellikler orada test edilmedi.
+
+## Geliştirme
+
+Çeviriler `scripts/i18n.py` dosyasındadır. Bir metni değiştirdikten sonra çalıştır:
+
+```bash
+python scripts/i18n.py
+```
+
+`scripts/package.sh` zip dosyalarını `dist/` klasörüne üretir.
+
+## Lisans
+
+MIT. [LICENSE](LICENSE) dosyasına bak. Asıl çalışma © Catzi.
+
+## Teşekkür
+
+- [JustTube](https://github.com/TheCatzi/JustTube)
+- [Return YouTube Dislike](https://returnyoutubedislike.com/)
+- [Inter](https://rsms.me/inter/)
+
+YouTube veya Google ile bağlantılı değildir.

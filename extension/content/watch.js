@@ -18,10 +18,16 @@
   'use strict';
 
   const kit = globalThis.JustTubeKit;
+  const { t } = globalThis.JustTubeI18n;
   const html = document.documentElement;
+  // Labels that watch.css draws.
+  html.style.setProperty('--jt-text-more-videos', JSON.stringify(t('More videos')));
+  html.style.setProperty('--jt-text-playlist', JSON.stringify(t('Playlist')));
   const ACTIONS = 'ytd-watch-metadata #actions ytd-menu-renderer';
   const KEEP_LIKE = 'segmented-like-dislike-button-view-model, ytd-segmented-like-dislike-button-renderer, like-button-view-model, dislike-button-view-model';
-  const SAVE_LABEL = /^save\b/i;
+  // Icon-only buttons are matched by their label: "Save to playlist",
+  // "Oynatma listesine kaydet".
+  const SAVE_LABEL = /^save\b|kaydet/i;
   // Up next is a slide-out panel. syncPanelMode sets data-jt-panel for
   // watch.css. (A :has() in the CSS did this before, but it made the whole
   // watch page slow.)
@@ -124,7 +130,7 @@
     // YouTube's own row for a button that didn't fit, matched by its name.
     if (settings.hideAi) {
       for (const row of list.children) {
-        if (!row.classList.contains('jt-proxy-item') && /^ask$/i.test((row.textContent || '').trim())) row.hidden = true;
+        if (!row.classList.contains('jt-proxy-item') && /^(ask|sor)$/i.test((row.textContent || '').trim())) row.hidden = true;
       }
     }
     if (list.querySelector(':scope > .jt-proxy-item')) return;
@@ -150,7 +156,7 @@
     {
       key: 'autoplay',
       source: '.ytp-autonav-toggle, .ytp-button[data-tooltip-target-id="ytp-autonav-toggle-button"]',
-      label: () => 'Autoplay',
+      label: () => t('Autoplay'),
       icon: () => strokeIcon(AUTOPLAY_ICON),
       checked: (player) => player.querySelector('.ytp-autonav-toggle-button')?.getAttribute('aria-checked') === 'true',
     },
@@ -159,7 +165,7 @@
       // Minimal Video Player.
       key: 'loop',
       always: true,
-      label: () => 'Loop',
+      label: () => t('Loop'),
       icon: () => strokeIcon(LOOP_ICON),
       checked: () => loopOn,
       toggle: () => setLoop(!loopOn),
@@ -168,12 +174,12 @@
       key: 'theater',
       source: '.ytp-size-button',
       // Theatre mode is the centred video here (see toggleSideView).
-      label: () => 'Theatre',
+      label: () => t('Theatre'),
       checked: () => !sideView,
       toggle: () => toggleSideView(),
     },
-    { key: 'miniplayer', source: '.ytp-miniplayer-button', label: () => 'Miniplayer' },
-    { key: 'remote', source: '.ytp-remote-button', label: () => 'Play on TV' },
+    { key: 'miniplayer', source: '.ytp-miniplayer-button', label: () => t('Miniplayer') },
+    { key: 'remote', source: '.ytp-remote-button', label: () => t('Play on TV') },
   ];
 
   // Our switches are one row of tiles at the bottom of the ⚙ menu (a table
@@ -194,6 +200,17 @@
       const player = item.closest('.html5-video-player');
       const source = spec.source ? player?.querySelector(`.ytp-chrome-controls :is(${spec.source})`) : null;
       if (spec.source && !source) return;
+      // YouTube's Autoplay switch flips straight back when clicked with ⚙
+      // open. So ⚙ closes, the switch is clicked, and ⚙ opens to show it.
+      if (spec.source && spec.checked) {
+        const gear = player.querySelector('.ytp-settings-button');
+        gear?.click();
+        setTimeout(() => {
+          source.click();
+          setTimeout(() => gear?.click(), 250);
+        }, 300);
+        return;
+      }
       if (!spec.checked) player.querySelector('.ytp-settings-button')?.click(); // Closes ⚙ first.
       if (spec.toggle) spec.toggle();
       else source.click();
@@ -216,14 +233,44 @@
     if (spec.checked) item.setAttribute('aria-pressed', String(spec.checked(player)));
   }
 
+  /** The player tools (tools.js) as tiles, five to a row. */
+  function syncToolTiles(menu) {
+    const items = settings.enabled && settings.playerTools ? globalThis.JustTubeTools.items.filter((i) => i.visible?.() ?? true) : [];
+    const signature = items.map((i) => i.key).join(' ');
+    let rows = [...menu.querySelectorAll(':scope > .jt-ytp-tool-tiles')];
+    if (menu.dataset.jtTools !== signature || rows.length !== Math.ceil(items.length / 5)) {
+      for (const row of rows) row.remove();
+      menu.dataset.jtTools = signature;
+      for (let i = 0; i < items.length; i += 5) {
+        const row = kit.el('div', 'jt-ytp-tiles jt-ytp-tool-tiles');
+        const cell = kit.el('div', 'jt-ytp-tiles-cell');
+        const inner = kit.el('div', 'jt-ytp-tiles-inner');
+        for (const tool of items.slice(i, i + 5)) {
+          const spec = { key: tool.key, label: tool.label, icon: () => strokeIcon(tool.path), checked: tool.checked, toggle: tool.run };
+          const item = makePlayerItem(spec);
+          item.jtSpec = spec;
+          inner.append(item);
+        }
+        cell.append(inner);
+        row.append(cell);
+        menu.append(row);
+      }
+      rows = [...menu.querySelectorAll(':scope > .jt-ytp-tool-tiles')];
+    }
+    for (const row of rows) {
+      for (const item of row.querySelectorAll('.jt-ytp-tile')) refreshPlayerItem(item, item.jtSpec, menu.closest('.html5-video-player'));
+    }
+  }
+
   function syncPlayerMenu() {
     const player = document.querySelector('ytd-watch-flexy #movie_player');
     if (!player) return;
     const menu = mainSettingsMenu(player);
     if (!menu) return;
-    let row = menu.querySelector(':scope > .jt-ytp-tiles');
+    let row = menu.querySelector(':scope > .jt-ytp-tiles:not(.jt-ytp-tool-tiles)');
     if (!settings.enabled) {
       row?.remove();
+      syncToolTiles(menu);
       return;
     }
     if (!row) {
@@ -252,6 +299,7 @@
       refreshPlayerItem(item, spec, player, source);
       tiles.append(item); // In order.
     }
+    syncToolTiles(menu);
   }
 
   /** Makes room if the ⚙ menu is open and too short for our rows. */
@@ -535,7 +583,7 @@
       chatTab = document.createElement('button');
       chatTab.type = 'button';
       chatTab.className = 'jt-chat-tab';
-      chatTab.textContent = 'Show chat';
+      chatTab.textContent = t('Show chat');
       chatTab.addEventListener('click', () => {
         chatButton(chatFrame())?.click();
         schedule();

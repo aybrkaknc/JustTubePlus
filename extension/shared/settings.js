@@ -24,7 +24,11 @@
     iconOnlyMiniGuide: { type: 'bool', default: true },
     // Videos per row on Home and Subscriptions ('auto' = YouTube decides).
     columns: { type: 'enum', values: ['auto', '3', '4', '5'], default: '4' },
+    homeRedirect: { type: 'bool', default: false }, // Home opens Subscriptions.
+    shortsColumns: { type: 'enum', values: ['auto', '4', '6', '8'], default: 'auto' },
+    postsColumns: { type: 'enum', values: ['auto', '2', '3', '4'], default: 'auto' },
     // Appearance
+    themeShade: { type: 'enum', values: ['default', 'black', 'grey'], default: 'default' },
     // How round corners are: thumbnails, the player, buttons, menus.
     corners: { type: 'enum', values: ['square', 'small', 'medium', 'large'], default: 'medium' },
     // Size of video titles under thumbnails on Home, Subscriptions and search.
@@ -38,7 +42,20 @@
     // ('best'), or a height. Videos that don't go that high play at their best.
     quality: { type: 'enum', values: ['auto', 'best', '2160', '1440', '1080', '720', '480', '360'], default: 'auto' },
     // Playback speed each video starts at; 'auto' leaves it to YouTube.
-    speed: { type: 'enum', values: ['auto', '0.5', '0.75', '1', '1.25', '1.5', '1.75', '2'], default: 'auto' },
+    speed: { type: 'enum', values: ['auto', '0.5', '0.75', '1', '1.25', '1.5', '1.75', '2', '2.5', '3'], default: 'auto' },
+    // Other quality in full screen and in playlists ('auto' = the one above).
+    qualityFullscreen: { type: 'enum', values: ['auto', 'best', '2160', '1440', '1080', '720', '480', '360'], default: 'auto' },
+    qualityPlaylist: { type: 'enum', values: ['auto', 'best', '2160', '1440', '1080', '720', '480', '360'], default: 'auto' },
+    // H.264 at 30 fps or less instead of VP9/AV1 and high frame rates.
+    standardCodecs: { type: 'bool', default: false },
+    // Playback
+    defaultVolume: { type: 'enum', values: ['auto', '10', '25', '50', '75', '100'], default: 'auto' },
+    boostLevel: { type: 'enum', values: ['100', '150', '200', '300'], default: '100' },
+    blockAutoplay: { type: 'enum', values: ['off', 'background', 'always'], default: 'off' },
+    noAutonav: { type: 'bool', default: false }, // The next video doesn't start by itself.
+    pauseOthers: { type: 'bool', default: false }, // One video at a time, across tabs.
+    wheelControl: { type: 'bool', default: false }, // Wheel: volume; Ctrl+wheel: speed.
+    playerTools: { type: 'bool', default: true }, // Tool tiles in the ⚙ menu.
     flatPlayer: { type: 'bool', default: true },
     // YouTube's preview when you point at a video.
     hoverPreview: { type: 'bool', default: true },
@@ -61,6 +78,9 @@
     panelSize: { type: 'enum', values: ['small', 'medium', 'large'], default: 'medium' },
     // The video plays in a small player in the corner while scrolled off screen.
     floatPlayer: { type: 'bool', default: true },
+    floatSize: { type: 'enum', values: ['small', 'medium', 'large'], default: 'medium' },
+    floatCorner: { type: 'enum', values: ['bottom-right', 'bottom-left', 'top-right', 'top-left'], default: 'bottom-right' },
+    hideLiveChat: { type: 'bool', default: false },
     // Live chat opens with a stream. Off, it starts closed.
     liveChat: { type: 'bool', default: false },
     openDescription: { type: 'bool', default: false },
@@ -204,14 +224,8 @@
     return () => api.storage.onChanged.removeListener(listener);
   }
 
-  // Names the "New in this update" list on the settings page. Change it (and
-  // the list in options.js) for the next update's list; background.js marks
-  // it seen on a new install.
-  const WHATS_NEW = 'after-1.1.3';
-
   globalThis.JustTube = Object.freeze({
     api,
-    WHATS_NEW,
     SCHEMA,
     DEFAULTS,
     normalize,

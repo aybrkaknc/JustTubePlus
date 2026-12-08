@@ -730,6 +730,18 @@ ytd-masthead #end > .jt-settings-button svg {
   height: 30px;
 }
 
+.jt-intro-brand {
+  display: flex;
+  align-items: center;
+}
+
+.jt-intro-plus {
+  color: #ff0033;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+}
+
 /* Light mode: a red thumb, as on the settings pages. */
 :root:not([dark]) .jt-intro-thumb {
   fill: #ff0033;

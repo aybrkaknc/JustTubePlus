@@ -48,11 +48,11 @@ function getLiftMusic() {
 }
 
 api.runtime.onInstalled.addListener(({ reason }) => {
-  // A new install starts with the centred video (theatre mode).
-  // Everything is new to a new install, so it skips the "New in this update"
-  // list (same name as WHATS_NEW in shared/settings.js).
+  // A new install starts with the centred video (theatre mode) and the setup
+  // steps.
   if (reason === 'install') {
-    api.storage.local.set({ showIntro: true, showSettingsHint: true, sideView: false, whatsNewSeen: 'after-1.1.3' });
+    api.storage.local.set({ showIntro: true, showSettingsHint: true, sideView: false });
+    api.tabs.create({ url: api.runtime.getURL('welcome/welcome.html') });
   }
 });
 
@@ -70,4 +70,11 @@ api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   if (!msg || msg.type !== 'jt:dislikes' || typeof msg.videoId !== 'string' || !VIDEO_ID.test(msg.videoId)) return false;
   fetchDislikes(msg.videoId).then((votes) => sendResponse(votes ?? { dislikes: null, likes: null }));
   return true; // Keeps the message open for the reply.
+});
+
+// Keyboard shortcuts go to the active tab (extras.js). Other sites have no
+// JustTubePlus script, so the message just fails.
+api.commands?.onCommand.addListener(async (command) => {
+  const [tab] = await api.tabs.query({ active: true, lastFocusedWindow: true });
+  if (tab?.id) api.tabs.sendMessage(tab.id, { type: 'jt:command', command }).catch(() => {});
 });

@@ -39,9 +39,13 @@
     if (want === 'auto') return true;
     const rate = Number(want);
     const rates = p.getAvailablePlaybackRates?.() ?? [];
-    if (!rate || (rates.length && !rates.includes(rate))) return true;
+    if (!rate) return true;
     try {
-      p.setPlaybackRate(rate);
+      // The player only knows its own steps. Faster goes straight to the video.
+      if (rates.length && !rates.includes(rate)) {
+        const video = p.querySelector('video.html5-main-video');
+        if (video) video.playbackRate = rate;
+      } else p.setPlaybackRate(rate);
     } catch {
       doneFor = '';
       return false;

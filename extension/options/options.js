@@ -2,13 +2,13 @@
   'use strict';
 
   const { api, load, replaceAll, reset } = globalThis.JustTube;
+  const { t, localize } = globalThis.JustTubeI18n;
   const $ = (id) => document.getElementById(id);
 
-  $('version').textContent = `JustTube v${api.runtime.getManifest().version}`;
-  // The review link goes to the store this copy came from.
-  if (api.runtime.getURL('').startsWith('moz-extension:')) {
-    $('review-link').href = 'https://addons.mozilla.org/firefox/addon/justtube-for-youtube/reviews/';
-  }
+  document.documentElement.lang = api.i18n.getUILanguage();
+  localize();
+
+  $('version').textContent = `JustTubePlus v${api.runtime.getManifest().version}`;
   globalThis.JustTubeUI.bindControls();
   for (const el of document.querySelectorAll('[data-focus-map]')) globalThis.JustTubeFocusMap.mount(el);
 
@@ -159,79 +159,30 @@
     input.select();
   });
 
-  // ---- New in this update ----
-  // Settings added since the last public update, by section. Shown at the top
-  // with a "New" tag on each, until Got it (storage.local whatsNewSeen).
+  // ---- Custom CSS, shortcuts, setup ----
 
-  const NEW_SETTINGS = [
-    ['layout', ['dimLevel']],
-    ['appearance', ['corners', 'titleSize', 'font', 'textSize']],
-    ['player', ['speed', 'floatPlayer', 'liveChat', 'openDescription', 'newestComments', 'showDislikes', 'hoverSidebars', 'panelSize']],
-    ['cleanup', ['hideAi', 'hideFeedChips', 'quietSidebar', 'hideKeyHints', 'focusMap']],
-  ];
-  const { WHATS_NEW } = globalThis.JustTube;
-  const fieldFor = (key) =>
-    (key === 'focusMap' ? document.querySelector('[data-focus-map]') : document.querySelector(`[data-setting="${key}"]`))?.closest('.field');
-
-  function goTo(field) {
-    if (input.value) {
-      input.value = '';
-      search();
-    }
-    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    field.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'center' });
-    field.classList.remove('flash');
-    void field.offsetWidth;
-    field.classList.add('flash');
-  }
-
-  function showWhatsNew() {
-    const groups = $('whats-new-groups');
-    for (const [id, keys] of NEW_SETTINGS) {
-      const fields = keys.map(fieldFor).filter(Boolean);
-      if (!fields.length) continue;
-      const row = document.createElement('div');
-      row.className = 'whats-new-group';
-      const name = document.createElement('span');
-      name.className = 'whats-new-section';
-      name.textContent = $(id)?.querySelector('.section-title')?.textContent ?? '';
-      const chips = document.createElement('div');
-      chips.className = 'whats-new-chips';
-      for (const field of fields) {
-        field.dataset.new = '';
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'whats-new-chip';
-        chip.textContent = field.querySelector('.row-label')?.textContent ?? '';
-        chip.addEventListener('click', () => goTo(field));
-        chips.append(chip);
-      }
-      row.append(name, chips);
-      groups.append(row);
-    }
-    $('whats-new').hidden = false;
-  }
-
-  $('whats-new-done').addEventListener('click', () => {
-    $('whats-new').hidden = true;
-    for (const f of document.querySelectorAll('.field[data-new]')) delete f.dataset.new;
-    api.storage.local.set({ whatsNewSeen: WHATS_NEW }).catch(() => {});
+  const cssInput = $('custom-css');
+  api.storage.local.get('customCss').then(({ customCss }) => (cssInput.value = customCss ?? ''), () => {});
+  $('save-css').addEventListener('click', async () => {
+    await api.storage.local.set({ customCss: cssInput.value });
+    const status = $('css-status');
+    status.textContent = t('Saved.');
+    texts.set(status, status.textContent);
   });
-
-  api.storage.local.get('whatsNewSeen').then(({ whatsNewSeen }) => {
-    if (whatsNewSeen !== WHATS_NEW) showWhatsNew();
-  }, () => {});
+  // Firefox has no shortcuts page to open; it's under Add-ons there.
+  $('edit-shortcuts').addEventListener('click', () => api.tabs.create({ url: 'chrome://extensions/shortcuts' }).catch(() => {}));
+  $('run-setup').addEventListener('click', () => api.tabs.create({ url: api.runtime.getURL('welcome/welcome.html') }));
 
   // ---- Backup & reset ----
 
   $('export').addEventListener('click', async () => {
     const settings = await load();
-    const file = { app: 'JustTube', version: api.runtime.getManifest().version, settings };
+    const file = { app: 'JustTubePlus', version: api.runtime.getManifest().version, settings };
     const blob = new Blob([`${JSON.stringify(file, null, 2)}\n`], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'justtube-settings.json';
+    a.download = 'justtubeplus-settings.json';
     document.body.append(a);
     a.click();
     a.remove();
@@ -263,13 +214,13 @@
       const settings = data?.settings ?? data;
       if (!settings || typeof settings !== 'object' || Array.isArray(settings)) throw new Error('not settings');
       await replaceAll(settings);
-      say(`Imported from ${file.name}.`);
+      say(t('Imported from $1.', file.name));
     } catch {
-      say("That file isn't a JustTube settings file.", true);
+      say(t("That file isn't a JustTubePlus settings file."), true);
     }
   });
 
   $('reset').addEventListener('click', () => {
-    if (confirm('Put every JustTube setting back to its default?')) reset();
+    if (confirm(t('Put every JustTubePlus setting back to its default?'))) reset();
   });
 })();

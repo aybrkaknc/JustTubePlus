@@ -13,6 +13,7 @@
   'use strict';
 
   const kit = globalThis.JustTubeKit;
+  const { t } = globalThis.JustTubeI18n;
   // How much of the video's place may still show when it floats.
   const SHOWING = 0.35;
 
@@ -103,10 +104,10 @@
     const bar = document.createElement('div');
     bar.className = 'jt-float-bar';
     bar.append(
-      button('Back to the video', 'M12 19V5M5.5 11.5 12 5l6.5 6.5', () => {
+      button(t('Back to the video'), 'M12 19V5M5.5 11.5 12 5l6.5 6.5', () => {
         window.scrollTo({ top: 0, behavior: kit.reducedMotion.matches ? 'auto' : 'smooth' });
       }),
-      button('Close', 'M6 6l12 12M18 6 6 18', () => {
+      button(t('Close'), 'M6 6l12 12M18 6 6 18', () => {
         dismissed = true;
         setFloat(flexy, false);
       }),

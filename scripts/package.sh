@@ -10,7 +10,7 @@ mkdir -p "$root/dist"
 
 build() {
   local browser="$1" drop="$2"
-  local out="$root/dist/justtube-$version-$browser.zip"
+  local out="$root/dist/justtubeplus-$version-$browser.zip"
   local tmp
   tmp="$(mktemp -d)"
   cp -R "$root/extension/." "$tmp/"

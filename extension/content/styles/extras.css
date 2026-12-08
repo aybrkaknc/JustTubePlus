@@ -1,0 +1,61 @@
+/* Settings added by JustTubePlus: live chat, small player, shelves, dark shade. */
+
+:root[data-jt="on"][data-jt-hide-live-chat="on"] :is(ytd-live-chat-frame, #chat-container, .jt-chat-tab) {
+  display: none !important;
+}
+
+/* Small player while scrolling: size, and its corner until you drag it. */
+:root[data-jt="on"][data-jt-float-size="small"] ytd-watch-flexy[data-jt-float] #player-container {
+  width: min(300px, 32vw) !important;
+}
+
+:root[data-jt="on"][data-jt-float-size="large"] ytd-watch-flexy[data-jt-float] #player-container {
+  width: min(560px, 52vw) !important;
+}
+
+:root[data-jt="on"]:is([data-jt-float-corner="bottom-left"], [data-jt-float-corner="top-left"]) ytd-watch-flexy[data-jt-float]:not([style*="--jt-float-right"]) #player-container {
+  right: auto !important;
+  left: 24px !important;
+}
+
+:root[data-jt="on"]:is([data-jt-float-corner="top-right"], [data-jt-float-corner="top-left"]) ytd-watch-flexy[data-jt-float]:not([style*="--jt-float-right"]) #player-container {
+  top: calc(var(--ytd-masthead-height, 56px) + 16px) !important;
+  bottom: auto !important;
+}
+
+/* Shorts and posts per row on Home and Subscriptions. */
+:root[data-jt="on"][data-jt-shorts-columns="4"] { --jt-shorts-columns: 4; }
+:root[data-jt="on"][data-jt-shorts-columns="6"] { --jt-shorts-columns: 6; }
+:root[data-jt="on"][data-jt-shorts-columns="8"] { --jt-shorts-columns: 8; }
+:root[data-jt="on"][data-jt-posts-columns="2"] { --jt-posts-columns: 2; }
+:root[data-jt="on"][data-jt-posts-columns="3"] { --jt-posts-columns: 3; }
+:root[data-jt="on"][data-jt-posts-columns="4"] { --jt-posts-columns: 4; }
+
+:root[data-jt="on"]:not([data-jt-shorts-columns="auto"]) ytd-rich-shelf-renderer[is-shorts] {
+  --ytd-rich-grid-slim-items-per-row: var(--jt-shorts-columns) !important;
+}
+
+:root[data-jt="on"]:not([data-jt-posts-columns="auto"]) ytd-rich-shelf-renderer:has(ytd-rich-item-renderer[is-post]) {
+  --ytd-rich-grid-posts-per-row: var(--jt-posts-columns) !important;
+  --ytd-rich-grid-items-per-row: var(--jt-posts-columns) !important;
+}
+
+/* Darker or greyer dark mode. */
+:root[data-jt="on"][dark][data-jt-theme-shade="black"] {
+  --jt-bg: #000000;
+  --jt-surface: #121214;
+  --jt-surface-hover: #1c1c1f;
+  --jt-sidebar: #0a0a0b;
+  --jt-banner-shade: #000000;
+}
+
+:root[data-jt="on"][dark][data-jt-theme-shade="grey"] {
+  --jt-bg: #1f1f23;
+  --jt-surface: #2a2a2f;
+  --jt-surface-hover: #34343a;
+  --jt-surface-active: #3d3d44;
+  --jt-sidebar: #25252a;
+  --jt-hairline: #34343a;
+  --jt-hairline-strong: #46464e;
+  --jt-banner-shade: #17171a;
+}

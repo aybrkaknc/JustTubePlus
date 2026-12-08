@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "JustTube - Minimal Interface for YouTube",
-  "short_name": "JustTube",
+  "name": "JustTubePlus - Minimal Interface for YouTube",
+  "short_name": "JustTubePlus",
   "version": "1.2.0",
-  "description": "Minimal, distraction-free YouTube: hide Shorts, recommendations and clutter, bring back dislikes, and pick your video quality.",
-  "homepage_url": "https://github.com/AxonViper/JustTube",
+  "default_locale": "en",
+  "description": "__MSG_ext_description__",
+  "homepage_url": "https://github.com/aybrkaknc/JustTubePlus",
   "icons": {
     "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
@@ -35,23 +36,29 @@
         "content/styles/layout.css",
         "content/styles/declutter.css",
         "content/styles/watch.css",
-        "content/styles/focus.css"
+        "content/styles/focus.css",
+        "content/styles/tools.css",
+        "content/styles/extras.css"
       ],
       "js": [
         "shared/settings.js",
         "shared/fonts.js",
+        "shared/i18n.js",
         "content/kit.js",
         "content/feed-filter.js",
         "content/enhance.js",
         "content/motion.js",
         "content/header-button.js",
         "content/subscribe.js",
+        "content/tools.js",
         "content/watch.js",
         "content/float.js",
         "content/auto-open.js",
         "content/mixes.js",
         "content/ad-music.js",
         "content/focus.js",
+        "content/playback.js",
+        "content/extras.js",
         "content/content.js"
       ],
       "run_at": "document_start"
@@ -61,7 +68,9 @@
         "https://www.youtube.com/*"
       ],
       "js": [
+        "content/codecs.js",
         "content/quality.js",
+        "content/player-api.js",
         "content/speed.js",
         "content/ads.js",
         "content/poster.js",
@@ -72,6 +81,18 @@
       "world": "MAIN"
     }
   ],
+  "commands": {
+    "speed-up": { "suggested_key": { "default": "Alt+Shift+Period" }, "description": "__MSG_cmd_speed_up__" },
+    "speed-down": { "suggested_key": { "default": "Alt+Shift+Comma" }, "description": "__MSG_cmd_speed_down__" },
+    "screenshot": { "suggested_key": { "default": "Alt+Shift+S" }, "description": "__MSG_cmd_screenshot__" },
+    "abloop": { "suggested_key": { "default": "Alt+Shift+A" }, "description": "__MSG_cmd_abloop__" },
+    "flip": { "description": "__MSG_cmd_flip__" },
+    "dim": { "description": "__MSG_cmd_dim__" },
+    "wide": { "description": "__MSG_cmd_wide__" },
+    "pip": { "description": "__MSG_cmd_pip__" },
+    "popup": { "description": "__MSG_cmd_popup__" },
+    "reverse": { "description": "__MSG_cmd_reverse__" }
+  },
   "web_accessible_resources": [
     {
       "resources": [
@@ -84,7 +105,7 @@
     }
   ],
   "action": {
-    "default_title": "JustTube",
+    "default_title": "JustTubePlus",
     "default_popup": "popup/popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",
@@ -98,7 +119,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "justtube@axonviper.github.io",
+      "id": "justtubeplus@aybrkaknc.github.io",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [

@@ -24,6 +24,7 @@
   'use strict';
 
   const kit = globalThis.JustTubeKit;
+  const { t } = globalThis.JustTubeI18n;
   const html = document.documentElement;
   let settings = { enabled: false };
 
@@ -79,7 +80,7 @@
       a.setAttribute('role', 'menuitem');
       if (href.startsWith('https://studio.')) a.target = '_blank';
       const text = document.createElement('span');
-      text.textContent = label;
+      text.textContent = t(label);
       a.append(icon(iconName), text);
       el.append(a);
     }
@@ -162,7 +163,7 @@
     button.className = 'jt-menu-group';
     button.dataset.jtGroup = kind;
     const text = document.createElement('span');
-    text.textContent = MENU_GROUPS[kind].label;
+    text.textContent = t(MENU_GROUPS[kind].label);
     const chevron = icon('chevron');
     chevron.classList.add('jt-menu-chevron');
     button.append(icon(MENU_GROUPS[kind].icon), text, chevron);
@@ -313,8 +314,8 @@
     if (!actions) {
       actions = document.createElement('div');
       actions.className = 'jt-account-actions';
-      const channel = makeIconButton('yourChannel', 'View your channel', '/');
-      const switcher = makeIconButton('switchAccount', 'Switch account');
+      const channel = makeIconButton('yourChannel', t('View your channel'), '/');
+      const switcher = makeIconButton('switchAccount', t('Switch account'));
       switcher.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -556,7 +557,7 @@
         }
         span.dataset.videoId = id;
         span.textContent = formatCount(votes.dislikes);
-        span.title = 'Estimated by Return YouTube Dislike';
+        span.title = t('Estimated by Return YouTube Dislike');
       }
       syncRatio(live, id, votes);
     });
@@ -677,9 +678,9 @@
     const a = document.createElement('a');
     a.className = 'jt-guide-entry jt-subs-entry';
     a.href = '/feed/subscriptions';
-    a.setAttribute('aria-label', 'Subscriptions');
+    a.setAttribute('aria-label', t('Subscriptions'));
     const label = document.createElement('span');
-    label.textContent = 'Subscriptions';
+    label.textContent = t('Subscriptions');
     a.append(subscriptionsIcon(), label);
     a.addEventListener('click', (e) => {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -724,7 +725,7 @@
     const toggle = document.querySelector('.jt-channels-toggle');
     if (toggle) {
       toggle.setAttribute('aria-expanded', String(!collapsed));
-      toggle.setAttribute('aria-label', collapsed ? 'Show channels' : 'Hide channels');
+      toggle.setAttribute('aria-label', collapsed ? t('Show channels') : t('Hide channels'));
     }
   }
 
@@ -736,9 +737,9 @@
     a.className = 'jt-channels-link';
     a.href = '/feed/channels';
     const label = document.createElement('span');
-    label.textContent = 'Channels';
+    label.textContent = t('Channels');
     // No "›" here: the fold arrow is the only arrow.
-    a.setAttribute('aria-label', 'All channels');
+    a.setAttribute('aria-label', t('All channels'));
     a.append(label);
     const toggle = document.createElement('button');
     toggle.type = 'button';
@@ -757,9 +758,9 @@
     const a = document.createElement('a');
     a.className = 'jt-guide-entry jt-channels-rail-entry';
     a.href = '/feed/channels';
-    a.setAttribute('aria-label', 'Channels');
+    a.setAttribute('aria-label', t('Channels'));
     const label = document.createElement('span');
-    label.textContent = 'Channels';
+    label.textContent = t('Channels');
     a.append(icon('channels'), label);
     return a;
   }
@@ -851,10 +852,10 @@
     const svg = kit.svg(ICONS.downloads, { size: 48 });
     const title = document.createElement('p');
     title.className = 'jt-empty-title';
-    title.textContent = 'No downloads available';
+    title.textContent = t('No downloads available');
     const text = document.createElement('p');
     text.className = 'jt-empty-text';
-    text.textContent = 'Videos you download will show up here.';
+    text.textContent = t('Videos you download will show up here.');
     el.append(svg, title, text);
     return el;
   }
@@ -1098,7 +1099,7 @@
       text.append(kit.el('div', 'jt-latest-title', title), meta);
       const body = kit.el('div', 'jt-latest-body');
       body.append(thumb, text);
-      link.append(kit.el('div', 'jt-latest-label', 'Latest Video'), body);
+      link.append(kit.el('div', 'jt-latest-label', t('Latest Video')), body);
       section.append(link);
     }
   }
