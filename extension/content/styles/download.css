@@ -43,6 +43,17 @@
   margin-left: auto;
 }
 
+/* ---------- Playlists ---------- */
+
+:root[data-jt="on"] .jt-download-list {
+  justify-content: center;
+  margin-left: 8px;
+}
+
+:root[data-jt="on"] ytd-playlist-panel-renderer .jt-download-panel {
+  margin: 8px 12px 12px;
+}
+
 /* ---------- Setup steps ---------- */
 
 .jt-download-step {

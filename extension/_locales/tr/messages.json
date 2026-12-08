@@ -38,6 +38,9 @@
   "1_sec_5b7206f3": {
     "message": "$1 sn"
   },
+  "1_videos_will_be_downloaded_continue_d08827cc": {
+    "message": "$1 video indirilecek. Devam edilsin mi?"
+  },
   "1_2_3_left_c8471db1": {
     "message": "%$1 · $2 · $3 kaldı"
   },
@@ -314,8 +317,14 @@
   "download_6964bb19": {
     "message": "İndir"
   },
+  "download_all_1b02b3e": {
+    "message": "Tümünü indir"
+  },
   "download_button_95d26243": {
     "message": "İndir düğmesi"
+  },
+  "download_clip_1_s_ad35da6": {
+    "message": "Klibi indir ($1 sn)"
   },
   "download_failed_1_b0b5d0df": {
     "message": "İndirilemedi. $1"
@@ -385,6 +394,9 @@
   },
   "fit_10_mb_1e1eb644": {
     "message": "10 MB sığdır"
+  },
+  "fitting_into_10_mb_1_f77d189e": {
+    "message": "10 MB'a sığdırılıyor… %$1"
   },
   "flip_3b036886": {
     "message": "Çevir"
@@ -809,6 +821,9 @@
   "preferences_b6e5d7dd": {
     "message": "Tercihler"
   },
+  "preparing_the_clip_765e33d4": {
+    "message": "Klip hazırlanıyor…"
+  },
   "profile_photos_97266953": {
     "message": "Profil fotoğrafları"
   },
@@ -890,6 +905,12 @@
   "save_clip_1_s_cd1bb677": {
     "message": "Klibi kaydet ($1 sn)"
   },
+  "saved_1_videos_to_downloads_813185c7": {
+    "message": "$1 video İndirilenler klasörüne kaydedildi."
+  },
+  "saved_1_videos_2_failed_1c5fa93a": {
+    "message": "$1 video kaydedildi, $2 tanesi inmedi."
+  },
   "saved_to_downloads_1_mb_d52aabc1": {
     "message": "İndirilenler klasörüne kaydedildi ($1 MB)."
   },
@@ -898,6 +919,9 @@
   },
   "saved_videos_ad178c6c": {
     "message": "Kayıtlı videolar"
+  },
+  "saved_with_yt_dlp_without_playing_it_fc5c253f": {
+    "message": "Oynatmadan, yt-dlp ile kaydedilir."
   },
   "saved_ae0ab8fe": {
     "message": "Kaydedildi."
@@ -1127,6 +1151,9 @@
   "the_whole_comments_section_980c7376": {
     "message": "Yorum bölümünün tamamı."
   },
+  "the_whole_playlist_will_be_downloaded_co_1207b345": {
+    "message": "Listenin tamamı indirilecek. Devam edilsin mi?"
+  },
   "theatre_25e3c5ec": {
     "message": "Sinema"
   },
@@ -1195,6 +1222,9 @@
   },
   "video_5b67c80c": {
     "message": "Video"
+  },
+  "video_1_of_2_3_20a2b267": {
+    "message": "Video $1 / $2 · %$3"
   },
   "video_mp4_fa612612": {
     "message": "Video (MP4)"

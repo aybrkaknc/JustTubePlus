@@ -38,6 +38,9 @@
   "1_sec_5b7206f3": {
     "message": "$1 sec"
   },
+  "1_videos_will_be_downloaded_continue_d08827cc": {
+    "message": "$1 videos will be downloaded. Continue?"
+  },
   "1_2_3_left_c8471db1": {
     "message": "$1% · $2 · $3 left"
   },
@@ -314,8 +317,14 @@
   "download_6964bb19": {
     "message": "Download"
   },
+  "download_all_1b02b3e": {
+    "message": "Download all"
+  },
   "download_button_95d26243": {
     "message": "Download button"
+  },
+  "download_clip_1_s_ad35da6": {
+    "message": "Download clip ($1 s)"
   },
   "download_failed_1_b0b5d0df": {
     "message": "Download failed. $1"
@@ -385,6 +394,9 @@
   },
   "fit_10_mb_1e1eb644": {
     "message": "Fit 10 MB"
+  },
+  "fitting_into_10_mb_1_f77d189e": {
+    "message": "Fitting into 10 MB… $1%"
   },
   "flip_3b036886": {
     "message": "Flip"
@@ -809,6 +821,9 @@
   "preferences_b6e5d7dd": {
     "message": "Preferences"
   },
+  "preparing_the_clip_765e33d4": {
+    "message": "Preparing the clip…"
+  },
   "profile_photos_97266953": {
     "message": "Profile photos"
   },
@@ -890,6 +905,12 @@
   "save_clip_1_s_cd1bb677": {
     "message": "Save clip ($1 s)"
   },
+  "saved_1_videos_to_downloads_813185c7": {
+    "message": "Saved $1 videos to Downloads."
+  },
+  "saved_1_videos_2_failed_1c5fa93a": {
+    "message": "Saved $1 videos, $2 failed."
+  },
   "saved_to_downloads_1_mb_d52aabc1": {
     "message": "Saved to Downloads ($1 MB)."
   },
@@ -898,6 +919,9 @@
   },
   "saved_videos_ad178c6c": {
     "message": "Saved videos"
+  },
+  "saved_with_yt_dlp_without_playing_it_fc5c253f": {
+    "message": "Saved with yt-dlp, without playing it."
   },
   "saved_ae0ab8fe": {
     "message": "Saved."
@@ -1127,6 +1151,9 @@
   "the_whole_comments_section_980c7376": {
     "message": "The whole comments section."
   },
+  "the_whole_playlist_will_be_downloaded_co_1207b345": {
+    "message": "The whole playlist will be downloaded. Continue?"
+  },
   "theatre_25e3c5ec": {
     "message": "Theatre"
   },
@@ -1195,6 +1222,9 @@
   },
   "video_5b67c80c": {
     "message": "Video"
+  },
+  "video_1_of_2_3_20a2b267": {
+    "message": "Video $1 of $2 · $3%"
   },
   "video_mp4_fa612612": {
     "message": "Video (MP4)"

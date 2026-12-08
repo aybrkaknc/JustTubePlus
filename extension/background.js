@@ -90,7 +90,8 @@ api.commands?.onCommand.addListener(async (command) => {
 const HELPER = 'com.justtubeplus.helper';
 const AT_ONCE = 2;
 const KEPT = 100;
-const jobs = new Map(); // video ID → what the pages show, and the helper's port
+const jobs = new Map(); // key → what the pages show, and the helper's port
+const LIST_ID = /^(PL|OL|UU)[\w-]{10,64}$/;
 const pages = new Set();
 const { t } = globalThis.JustTubeI18n;
 
@@ -114,7 +115,7 @@ function editList(edit) {
 }
 
 function remember(job) {
-  const { type, percent, speed, eta, ...entry } = publicJob(job);
+  const { type, percent, speed, eta, stage, ...entry } = publicJob(job);
   editList((list) => [entry, ...list.filter((other) => other.id !== job.id)]);
 }
 
@@ -147,7 +148,7 @@ function notify(job) {
       type: 'basic',
       iconUrl: api.runtime.getURL('icons/icon-128.png'),
       title: done ? t('Download finished') : t('Download failed. $1', '').trim(),
-      message: (done ? job.file : [job.title, why].filter(Boolean).join('\n')) || job.id,
+      message: (done ? (job.list ? [job.title, t('Videos: $1', job.count)].join('\n') : job.file) : [job.title, why].filter(Boolean).join('\n')) || job.id,
     })
     ?.catch?.(() => {});
 }
@@ -176,7 +177,7 @@ function update(job, patch) {
 function run(job) {
   update(job, { state: 'running', percent: 0 });
   job.port = ask(
-    { cmd: 'download', id: job.id, kind: job.kind, quality: job.quality, subs: job.subs },
+    { cmd: 'download', id: job.video, list: job.list, ...job.clip, kind: job.kind, quality: job.quality, subs: job.subs },
     ({ type, ...data }) => {
       if (type === 'progress') update(job, data);
       else if (type === 'done') update(job, { ...data, state: 'done', port: null });
@@ -199,9 +200,14 @@ function next() {
   }
 }
 
-function startDownload({ id, title, kind, quality, subs }) {
-  if (typeof id !== 'string' || !VIDEO_ID.test(id) || active(jobs.get(id))) return;
-  const job = { id, title: String(title ?? '').slice(0, 200), kind, quality, subs, state: 'queued', percent: 0, at: Date.now() };
+/** A video, a part of one (`clip`) or a playlist (`list`). */
+function startDownload({ video, list, clip, title, kind, quality, subs }) {
+  if (list ? !LIST_ID.test(list) : typeof video !== 'string' || !VIDEO_ID.test(video)) return;
+  const range = clip ? { start: Number(clip.start), end: Number(clip.end), fit: !!clip.fit } : undefined;
+  // downloadKey() in content/download.js makes the same.
+  const id = list ? `list:${list}` : range ? `${video}@${range.start}-${range.end}${range.fit ? '-fit' : ''}-${kind}` : video;
+  if (active(jobs.get(id))) return;
+  const job = { id, video: list ? undefined : video, list, clip: range, title: String(title ?? '').slice(0, 200), kind, quality, subs, state: 'queued', percent: 0, at: Date.now() };
   jobs.delete(id); // To the back of the line.
   jobs.set(id, job);
   tell(publicJob(job));

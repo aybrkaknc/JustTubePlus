@@ -43,7 +43,13 @@
   function stateText(entry) {
     const job = live.get(entry.id);
     if (entry.state === 'queued') return t('Waiting in line…');
-    if (entry.state === 'running') return job?.speed ? t('$1% · $2 · $3 left', Math.round(job.percent), job.speed, job.eta) : t('Starting…');
+    if (entry.state === 'running') {
+      if (job?.stage === 'compress') return t('Fitting into 10 MB… $1%', Math.round(job.percent));
+      if (job?.total) return t('Video $1 of $2 · $3%', job.index, job.total, Math.round(job.percent));
+      if (job?.speed) return t('$1% · $2 · $3 left', Math.round(job.percent), job.speed, job.eta);
+      return entry.clip ? t('Preparing the clip…') : t('Starting…');
+    }
+    if (entry.state === 'done' && entry.list) return entry.failed ? t('Saved $1 videos, $2 failed.', entry.count, entry.failed) : t('Saved $1 videos to Downloads.', entry.count);
     if (entry.state === 'done') return entry.already ? t('Already downloaded: $1', entry.file) : t('Saved to Downloads: $1', entry.file);
     if (entry.code === 'stopped') return t('Stopped: the browser was closed.');
     return t('Download failed. $1', entry.detail ?? '');

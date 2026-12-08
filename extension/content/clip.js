@@ -6,6 +6,9 @@
  * file goes to Downloads. Nothing is sent anywhere and nothing else needs to
  * be installed.
  *
+ * With the download helper set up (download.js), yt-dlp saves the part instead:
+ * no waiting for it to play, and no length limit except to fit 10 MB.
+ *
  * The recording stops if an ad starts, the video is skipped, or you leave the
  * page. While it runs, <html data-jt-recording> tells playback.js not to
  * block it.
@@ -33,6 +36,7 @@
   let queued = false;
   let panel = null; // The open panel's parts, or null.
   let recording = null; // { stop(error) } while recording.
+  let quick = false; // The helper saves the part, instead of recording it.
   let start = 0;
   let end = 30;
   let format = 'video';
@@ -108,7 +112,10 @@
     return { wrap, input };
   }
 
-  /** Keeps the range inside the video and at most MAX_SECONDS long. */
+  // Recording is in real time, and 10 MB only holds so much.
+  const limit = () => (quick && !(fit && format === 'video') ? Infinity : MAX_SECONDS);
+
+  /** Keeps the range inside the video and at most limit() long. */
   function setRange(from, to, moved) {
     const v = video();
     if (!v) return;
@@ -117,10 +124,10 @@
     end = Math.min(Math.max(to ?? end, 1), length);
     if (moved === 'start') {
       if (end <= start) end = Math.min(start + 1, length);
-      if (end - start > MAX_SECONDS) end = start + MAX_SECONDS;
+      if (end - start > limit()) end = start + limit();
     } else {
       if (start >= end) start = Math.max(end - 1, 0);
-      if (end - start > MAX_SECONDS) start = end - MAX_SECONDS;
+      if (end - start > limit()) start = end - limit();
     }
     render();
   }
@@ -145,7 +152,7 @@
     panel.track.style.setProperty('--to', `${(end / length) * 100}%`);
     panel.startField.value = clock(start);
     panel.endField.value = clock(end);
-    panel.save.textContent = t('Save clip ($1 s)', Math.round(end - start));
+    panel.save.textContent = quick ? t('Download clip ($1 s)', Math.round(end - start)) : t('Save clip ($1 s)', Math.round(end - start));
   }
 
   function say(text, error = false) {
@@ -184,14 +191,20 @@
     const lengths = kit.el('div', 'jt-clip-seg');
     for (const n of [15, 30, 60]) lengths.append(button(t('$1 sec', n), '', () => setRange(start, start + n, 'start')));
 
-    const save = button('', 'jt-clip-save', record);
-    const cancel = button(t('Cancel'), 'jt-clip-pill', () => recording?.stop(t('Cancelled.')));
+    const save = button('', 'jt-clip-save', () => (quick ? saveWithHelper() : record()));
+    const cancel = button(t('Cancel'), 'jt-clip-pill', () => (quick ? globalThis.JustTubeDownload.cancel(panel.job) : recording?.stop(t('Cancelled.'))));
     cancel.hidden = true;
     const actions = kit.el('div', 'jt-clip-row');
     actions.append(
       lengths,
-      choice([['video', t('Video')], ['audio', t('Audio only')]], format, (value) => (format = value)),
-      choice([[false, t('Full quality')], [true, t('Fit 10 MB')]], fit, (value) => (fit = value)),
+      choice([['video', t('Video')], ['audio', t('Audio only')]], format, (value) => {
+        format = value;
+        setRange(null, null, 'start');
+      }),
+      choice([[false, t('Full quality')], [true, t('Fit 10 MB')]], fit, (value) => {
+        fit = value;
+        setRange(null, null, 'start');
+      }),
       cancel,
       save,
     );
@@ -207,6 +220,46 @@
     start = Math.max(0, Math.min(v.currentTime, v.duration - 1));
     setRange(start, start + 30, 'start');
     say(t('Up to 3 minutes. Saving plays that part once.'));
+
+    quick = false;
+    const mine = panel;
+    if (!settings.downloadButton) return;
+    globalThis.JustTubeDownload?.ready().then((ready) => {
+      if (panel !== mine || recording || !ready) return;
+      quick = true;
+      say(t('Saved with yt-dlp, without playing it.'));
+      render();
+    });
+  }
+
+  // ---- Saving with the helper ----
+
+  function saveWithHelper() {
+    const id = kit.watchVideoId();
+    if (!id) return;
+    const title = document.querySelector('ytd-watch-flexy ytd-watch-metadata h1')?.textContent.trim();
+    const round = (n) => Math.round(n * 10) / 10;
+    panel.job = globalThis.JustTubeDownload.clip({ video: id, title, start: round(start), end: round(end), fit: fit && format === 'video', kind: format });
+    say(t('Preparing the clip…'));
+    panel.save.disabled = true;
+    panel.cancel.hidden = false;
+  }
+
+  /** Shows how the helper is getting on with this panel's clip. */
+  function showJob() {
+    if (!quick || !panel?.job) return;
+    const job = globalThis.JustTubeDownload.job(panel.job);
+    const going = job?.state === 'queued' || job?.state === 'running';
+    panel.save.disabled = going;
+    panel.cancel.hidden = !going;
+    panel.progress.hidden = !(going && job.stage === 'compress');
+    panel.progress.style.setProperty('--done', `${job?.percent ?? 0}%`);
+    if (!job) say(t('Cancelled.'));
+    else if (job.state === 'queued') say(t('Waiting in line…'));
+    else if (going) say(job.stage === 'compress' ? t('Fitting into 10 MB… $1%', Math.round(job.percent)) : t('Preparing the clip…'));
+    else if (job.state === 'done') say(job.already ? t('Already downloaded: $1', job.file) : t('Saved to Downloads: $1', job.file));
+    else say(t('Download failed. $1', job.detail ?? ''), true);
+    if (!going) panel.job = null;
   }
 
   function closePanel() {
@@ -432,6 +485,7 @@
 
   function attach() {
     if (observer) return;
+    globalThis.JustTubeDownload?.onChange(showJob);
     observer = new MutationObserver(schedule);
     kit.whenElement('ytd-app').then((app) => observer.observe(app, { childList: true, subtree: true }));
     document.addEventListener('loadedmetadata', schedule, true);

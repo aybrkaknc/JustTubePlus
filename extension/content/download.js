@@ -1,6 +1,7 @@
 /*
  * Downloads: a button beside Clip that saves the video with yt-dlp, through a
- * helper program on your computer (extension/helper). While the helper is
+ * helper program on your computer (extension/helper), and "Download all" on a
+ * playlist. clip.js uses the helper too (globalThis.JustTubeDownload). While the helper is
  * missing, the panel offers two ways to set it up: a file to open, or commands
  * to paste into PowerShell. background.js holds the downloads.
  *
@@ -16,12 +17,16 @@
   const ACTIONS = 'ytd-watch-metadata #actions ytd-menu-renderer';
   const ARROW = 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14';
   const CHOICE = 'downloadChoice';
-  const HELPER_VERSION = 2; // helper/host.ps1's.
+  const LIST_ID = /^(PL|OL|UU)[\w-]{10,64}$/; // Mixes and your own private lists can't.
+  const ASK_ABOVE = 10; // A longer playlist is asked about first.
+  const HELPER_VERSION = 3; // helper/host.ps1's.
 
   let settings = { enabled: false };
   let observer = null;
   let queued = false;
-  let panel = null; // { root, body, id } while open.
+  let panel = null; // { root, body, id, list } while open. id: the job's.
+  const listeners = new Set(); // Told when a job changes.
+  let waiting = []; // Waiting to hear whether the helper is there.
   let port = null;
   let tools = null; // The helper's answer: { type: 'check' | 'missing' | … }.
   const jobs = new Map(); // video ID → job from background.js
@@ -49,6 +54,7 @@
     if (message.type === 'job') {
       if (message.state === 'cancelled') jobs.delete(message.id);
       else jobs.set(message.id, message);
+      listeners.forEach((fn) => fn());
     } else if (message.type === 'setupFile') {
       saveFile(message.text);
       return;
@@ -57,6 +63,11 @@
     } else {
       tools = message;
       if (message.type === 'missing' && !command) send({ cmd: 'setupCommand' });
+      if (message.type !== 'installing') {
+        const ready = message.type === 'check' && message.helper >= HELPER_VERSION && !!message.version && message.ffmpeg;
+        waiting.forEach((resolve) => resolve(ready));
+        waiting = [];
+      }
     }
     render();
   }
@@ -116,8 +127,27 @@
     render();
   }
 
+  function start() {
+    const { id, list } = panel;
+    const title = list?.title ?? document.querySelector('ytd-watch-flexy ytd-watch-metadata h1')?.textContent.trim();
+    send({ cmd: 'download', title, ...(list ? { list: list.id } : { video: id }), ...choice });
+  }
+
+  /** Asks before a long playlist. */
+  function confirmStart() {
+    const { list } = panel;
+    if (!list || (list.count && list.count <= ASK_ABOVE)) return start();
+    const text = list.count ? t('$1 videos will be downloaded. Continue?', list.count) : t('The whole playlist will be downloaded. Continue?');
+    const no = button(t('Cancel'), 'jt-clip-pill jt-download-end', render);
+    const yes = button(t('Download'), 'jt-clip-save', () => {
+      start();
+      render();
+    });
+    panel.body.replaceChildren(row(note(text), no, yes));
+  }
+
   /** The choices, then Download. */
-  function choices(id) {
+  function choices() {
     const subs = document.createElement('input');
     subs.type = 'checkbox';
     subs.checked = choice.subs;
@@ -126,9 +156,8 @@
     subsLabel.append(subs, kit.el('span', '', t('Also download subtitles')));
     const picks = [segments([['video', t('Video (MP4)')], ['audio', t('Audio only (MP3)')]], 'kind')];
     if (choice.kind === 'video') picks.push(segments([['best', t('Best')], ['1080', '1080p'], ['720', '720p'], ['480', '480p']], 'quality'));
-    const title = document.querySelector('ytd-watch-flexy ytd-watch-metadata h1')?.textContent.trim();
-    const start = button(t('Download'), 'jt-clip-save', () => send({ cmd: 'download', id, title, ...choice }));
-    return [row(...picks), row(subsLabel, start)];
+    const go = button(panel.list ? t('Download all') : t('Download'), 'jt-clip-save', confirmStart);
+    return [row(...picks), row(subsLabel, go)];
   }
 
   function progress(job) {
@@ -138,7 +167,13 @@
     }
     const bar = kit.el('div', 'jt-clip-progress');
     bar.style.setProperty('--done', `${job.percent}%`);
-    const text = job.subtitles ? t('Getting subtitles…') : job.speed ? t('$1% · $2 · $3 left', Math.round(job.percent), job.speed, job.eta) : t('Starting…');
+    const text = job.subtitles
+      ? t('Getting subtitles…')
+      : job.total
+        ? t('Video $1 of $2 · $3%', job.index, job.total, Math.round(job.percent))
+        : job.speed
+          ? t('$1% · $2 · $3 left', Math.round(job.percent), job.speed, job.eta)
+          : t('Starting…');
     const cancel = button(t('Cancel'), 'jt-clip-pill jt-download-end', () => send({ cmd: 'cancel', id: job.id }));
     return [bar, row(note(text), cancel)];
   }
@@ -225,9 +260,10 @@
     if (!tools.version || !tools.ffmpeg) {
       return [note(t('The helper is missing yt-dlp or ffmpeg.')), row(button(t('Install'), 'jt-clip-save jt-download-start', install))];
     }
-    const parts = choices(id);
+    const parts = choices();
     if (job?.state === 'done') {
-      parts.push(note(job.already ? t('Already downloaded: $1', job.file) : t('Saved to Downloads: $1', job.file)));
+      if (job.list) parts.push(note(job.failed ? t('Saved $1 videos, $2 failed.', job.count, job.failed) : t('Saved $1 videos to Downloads.', job.count)));
+      else parts.push(note(job.already ? t('Already downloaded: $1', job.file) : t('Saved to Downloads: $1', job.file)));
       if (job.subtitles === false) parts.push(note(t('No Turkish or English subtitles.')));
     } else if (job?.state === 'error') {
       parts.push(note(t('Download failed. $1', job.detail ?? ''), true), row(button(t('Update the tools'), 'jt-clip-pill', install)));
@@ -242,21 +278,26 @@
     panel.body.replaceChildren(...content(panel.id));
   }
 
-  function openPanel() {
-    const metadata = document.querySelector('ytd-watch-flexy ytd-watch-metadata');
-    const id = kit.watchVideoId();
-    if (!metadata || !id) return;
+  /** `list`: { id, title, count } for a playlist; else the video being watched. */
+  function openPanel(place, list) {
+    const id = list ? `list:${list.id}` : kit.watchVideoId();
+    if (!id) return;
     document.dispatchEvent(new CustomEvent('justtube:panel', { detail: 'download' }));
     const root = kit.el('div', 'jt-clip-panel jt-download-panel');
     const head = kit.el('div', 'jt-clip-head');
     const close = button('✕', 'jt-clip-pill', closePanel);
     close.setAttribute('aria-label', t('Close'));
-    head.append(kit.el('span', '', t('Download')), close);
+    head.append(kit.el('span', '', list ? list.title || t('Download all') : t('Download')), close);
     const body = kit.el('div');
     root.append(head, body);
-    panel = { root, body, id };
-    metadata.before(root);
+    panel = { root, body, id, list };
+    place(root);
     check();
+  }
+
+  function openForVideo() {
+    const metadata = document.querySelector('ytd-watch-flexy ytd-watch-metadata');
+    if (metadata) openPanel((root) => metadata.before(root));
   }
 
   function closePanel() {
@@ -266,8 +307,40 @@
 
   // ---- The button, and YouTube's menu rows ----
 
+  const shown = (selector) => [...document.querySelectorAll(selector)].find((el) => el.getBoundingClientRect().width);
+
+  /** "Download all" on a playlist's page, and on the list beside a video. */
+  function syncList() {
+    const id = new URLSearchParams(location.search).get('list') ?? '';
+    const onPage = location.pathname === '/playlist';
+    let anchor = null;
+    if (on() && LIST_ID.test(id)) {
+      if (onPage) anchor = shown('ytd-browse yt-page-header-view-model yt-flexible-actions-view-model');
+      else if (location.pathname === '/watch') anchor = document.querySelector('ytd-watch-flexy ytd-playlist-panel-renderer #playlist-actions');
+    }
+    let own = document.querySelector('.jt-download-list');
+    if (own && own.parentElement !== anchor) {
+      own.remove();
+      own = null;
+    }
+    if (!anchor || own) return;
+    own = button(t('Download all'), 'jt-clip-pill jt-download-list', () => {
+      if (panel?.root.isConnected) return closePanel();
+      const box = own.closest('ytd-playlist-panel-renderer');
+      // innerText: the panel also holds a hidden second copy.
+      const counted = box
+        ? box.querySelector('.index-message-wrapper')?.innerText.match(/[/]\s*([\d.,]+)/)
+        : document.querySelector('ytd-browse yt-page-header-view-model yt-content-metadata-view-model')?.innerText.match(/([\d.,]+)\s*videos?\b/i);
+      const title = box ? box.querySelector('#header-description')?.innerText.split('\n')[0] : shown('ytd-browse yt-page-header-view-model h1')?.innerText;
+      const list = { id, title: title?.trim(), count: counted ? Number(counted[1].replace(/[.,]/g, '')) : 0 };
+      openPanel((root) => (box ? box.querySelector('#header-contents').after(root) : own.parentElement.after(root)), list);
+    });
+    anchor.append(own);
+  }
+
   function sync() {
     queued = false;
+    syncList();
     const menu = location.pathname === '/watch' ? document.querySelector(ACTIONS) : null;
     let own = document.querySelector('.jt-download-button');
     if (!on() || !menu || live()) {
@@ -275,7 +348,7 @@
       return;
     }
     if (!own) {
-      own = button('', 'jt-download-button', () => (panel?.root.isConnected ? closePanel() : openPanel()));
+      own = button('', 'jt-download-button', () => (panel?.root.isConnected ? closePanel() : openForVideo()));
       own.append(kit.svg([ARROW], { size: 24, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } }));
     }
     own.title = t('Download');
@@ -322,10 +395,24 @@
     document.addEventListener('yt-navigate-finish', schedule);
   }
 
-  // For the button on thumbnails (marks.js).
+  // For the button on thumbnails (marks.js) and quick clips (clip.js).
   globalThis.JustTubeDownload = Object.freeze({
-    start: (id, title) => send({ cmd: 'download', id, title, ...choice }),
+    start: (video, title) => send({ cmd: 'download', video, title, ...choice }),
     state: (id) => jobs.get(id)?.state ?? null,
+    job: (id) => jobs.get(id) ?? null,
+    cancel: (id) => send({ cmd: 'cancel', id }),
+    onChange: (fn) => listeners.add(fn),
+    /** Is the helper there and up to date? */
+    ready: () =>
+      new Promise((resolve) => {
+        waiting.push(resolve);
+        send({ cmd: 'check' });
+      }),
+    /** Saves a part of a video. Returns the job's ID, as background.js makes it. */
+    clip({ video, title, start, end, fit, kind }) {
+      send({ cmd: 'download', video, title, kind, quality: 'best', subs: false, clip: { start, end, fit } });
+      return `${video}@${start}-${end}${fit ? '-fit' : ''}-${kind}`;
+    },
   });
 
   kit.onSettings((next) => {
