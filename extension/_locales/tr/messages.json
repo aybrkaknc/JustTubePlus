@@ -50,6 +50,9 @@
   "a_different_quality_while_in_full_screen_52f8c197": {
     "message": "Tam ekranda farklı kalite."
   },
+  "a_video_you_left_part_way_starts_where_y_7e3276df": {
+    "message": "Yarım bıraktığın video kaldığın yerden başlar."
+  },
   "a_b_loop_d93c4657": {
     "message": "A-B döngü"
   },
@@ -173,6 +176,9 @@
   "clean_up_21754877": {
     "message": "Temizlik"
   },
+  "clear_4a57fc2": {
+    "message": "Temizle"
+  },
   "clear_search_5a13e946": {
     "message": "Aramayı temizle"
   },
@@ -209,6 +215,9 @@
   "corners_fonts_and_text_sizes_on_youtube_92993fb": {
     "message": "YouTube'da köşeler, yazı tipleri ve yazı boyutları."
   },
+  "couldn_t_change_watch_later_b373f9f0": {
+    "message": "Daha sonra izle listesi değiştirilemedi"
+  },
   "couldn_t_subscribe_to_1_116b083": {
     "message": "$1 kanalına abone olunamadı"
   },
@@ -230,11 +239,17 @@
   "dark_mode_shade_174cb3f1": {
     "message": "Koyu tema tonu"
   },
+  "darkens_videos_you_watched_at_least_half_5e4131c8": {
+    "message": "En az yarısını izlediğin videoları karartır ve nereden devam edeceğini gösterir."
+  },
   "default_19dc307e": {
     "message": "Varsayılan"
   },
   "default_is_youtube_s_default_font_6fcbea95": {
     "message": "Varsayılan, YouTube'un kendi yazı tipidir."
+  },
+  "delete_your_whole_watch_history_this_can_f9be4ab9": {
+    "message": "Tüm izleme geçmişin silinsin mi? Bu geri alınamaz."
   },
   "description_66de7a09": {
     "message": "Açıklama"
@@ -374,6 +389,9 @@
   "hide_video_suggestions_to_only_be_visibl_ce0bc26f": {
     "message": "Video önerileri yalnızca üzerine gelince görünür, video ortalanır, simgeler ayar menüsüne taşınır."
   },
+  "hide_watched_videos_14942ee5": {
+    "message": "İzlenen videoları gizle"
+  },
   "hides_the_key_in_the_search_box_and_the__7204458b": {
     "message": "Arama kutusundaki / tuşunu ve Diğer videolar sekmesindeki T tuşunu gizler. Tuşlar çalışmaya devam eder."
   },
@@ -458,6 +476,9 @@
   "keep_as_shorts_35a48fdb": {
     "message": "Shorts olarak kalsın"
   },
+  "kept_in_this_browser_only_and_never_sent_39ad72f4": {
+    "message": "Yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez."
+  },
   "keyboard_shortcuts_31eaddb7": {
     "message": "Klavye kısayolları"
   },
@@ -499,6 +520,15 @@
   },
   "makes_quiet_videos_louder_starts_after_y_1ca6f2f8": {
     "message": "Kısık videoların sesini yükseltir. Sayfaya ilk tıklamandan sonra başlar."
+  },
+  "mark_as_not_watched_1aa09bd3": {
+    "message": "İzlendi işaretini kaldır"
+  },
+  "mark_as_watched_58d547ca": {
+    "message": "İzlendi olarak işaretle"
+  },
+  "mark_watched_videos_9763e52a": {
+    "message": "İzlenen videoları işaretle"
   },
   "medium_9be5f96": {
     "message": "Orta"
@@ -665,6 +695,9 @@
   "reload_this_page_to_open_its_settings_b4652427": {
     "message": "Ayarları açmak için sayfayı yenile."
   },
+  "remove_from_watch_later_5222f9de": {
+    "message": "Daha sonra izle listesinden çıkar"
+  },
   "removes_live_chat_and_its_button_f7063a3f": {
     "message": "Canlı sohbeti ve düğmesini kaldırır."
   },
@@ -686,6 +719,15 @@
   "reset_to_defaults_4ac0e87d": {
     "message": "Varsayılana sıfırla"
   },
+  "resume_at_1_3b817d2a": {
+    "message": "$1'den devam"
+  },
+  "resume_videos_e059998a": {
+    "message": "Kaldığın yerden devam et"
+  },
+  "resumed_at_1_9f623cca": {
+    "message": "$1 noktasından devam ediliyor"
+  },
   "reverse_51fadaa5": {
     "message": "Tersten"
   },
@@ -703,6 +745,9 @@
   },
   "saved_to_downloads_1_mb_d52aabc1": {
     "message": "İndirilenler klasörüne kaydedildi ($1 MB)."
+  },
+  "saved_videos_ad178c6c": {
+    "message": "Kayıtlı videolar"
   },
   "saved_ae0ab8fe": {
     "message": "Kaydedildi."
@@ -821,6 +866,9 @@
   "start_ae8097f": {
     "message": "Başlangıç"
   },
+  "start_over_24299867": {
+    "message": "Baştan başla"
+  },
   "starting_a_video_pauses_the_ones_in_othe_a663fbdb": {
     "message": "Bir video başlayınca diğer sekmelerdekiler duraklar."
   },
@@ -853,6 +901,9 @@
   },
   "switch_account_234242a6": {
     "message": "Hesap değiştir"
+  },
+  "takes_them_out_of_home_and_the_videos_be_19b9d3d3": {
+    "message": "Ana sayfadan ve videonun yanındaki önerilerden kaldırır."
   },
   "text_size_2c041143": {
     "message": "Yazı boyutu"
@@ -898,6 +949,9 @@
   },
   "thumbnail_brightness_e58c162a": {
     "message": "Küçük resim parlaklığı"
+  },
+  "thumbnail_buttons_c01b3b26": {
+    "message": "Küçük resim düğmeleri"
   },
   "top_bar_e5e63711": {
     "message": "Üst çubuk"
@@ -974,6 +1028,9 @@
   "videos_you_download_will_show_up_here_e7c7ace0": {
     "message": "İndirdiğin videolar burada görünür."
   },
+  "videos_1_24233340": {
+    "message": "Video sayısı: $1"
+  },
   "view_your_channel_458dad90": {
     "message": "Kanalını görüntüle"
   },
@@ -989,8 +1046,17 @@
   "waiting_music_during_ads_456cc6ee": {
     "message": "Reklamda bekleme müziği"
   },
+  "watch_history_d72a0aa0": {
+    "message": "İzleme geçmişi"
+  },
   "watch_later_48d1eaa2": {
     "message": "Daha sonra izle"
+  },
+  "watched_93db9e49": {
+    "message": "İzlendi"
+  },
+  "watched_and_watch_later_when_you_point_a_b30e4c66": {
+    "message": "Küçük resmin üzerine gelince İzlendi ve Daha sonra izle düğmeleri."
   },
   "welcome_to_justtubeplus_bdad2274": {
     "message": "JustTubePlus'a hoş geldin"

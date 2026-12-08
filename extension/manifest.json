@@ -39,7 +39,8 @@
         "content/styles/focus.css",
         "content/styles/tools.css",
         "content/styles/extras.css",
-        "content/styles/clip.css"
+        "content/styles/clip.css",
+        "content/styles/watched.css"
       ],
       "js": [
         "shared/settings.js",
@@ -61,6 +62,8 @@
         "content/playback.js",
         "content/extras.js",
         "content/clip.js",
+        "content/history.js",
+        "content/marks.js",
         "content/content.js"
       ],
       "run_at": "document_start"

@@ -50,6 +50,9 @@
   "a_different_quality_while_in_full_screen_52f8c197": {
     "message": "A different quality while in full screen."
   },
+  "a_video_you_left_part_way_starts_where_y_7e3276df": {
+    "message": "A video you left part-way starts where you left it."
+  },
   "a_b_loop_d93c4657": {
     "message": "A-B loop"
   },
@@ -173,6 +176,9 @@
   "clean_up_21754877": {
     "message": "Clean up"
   },
+  "clear_4a57fc2": {
+    "message": "Clear"
+  },
   "clear_search_5a13e946": {
     "message": "Clear search"
   },
@@ -209,6 +215,9 @@
   "corners_fonts_and_text_sizes_on_youtube_92993fb": {
     "message": "Corners, fonts and text sizes on YouTube."
   },
+  "couldn_t_change_watch_later_b373f9f0": {
+    "message": "Couldn't change Watch later"
+  },
   "couldn_t_subscribe_to_1_116b083": {
     "message": "Couldn't subscribe to $1"
   },
@@ -230,11 +239,17 @@
   "dark_mode_shade_174cb3f1": {
     "message": "Dark mode shade"
   },
+  "darkens_videos_you_watched_at_least_half_5e4131c8": {
+    "message": "Darkens videos you watched at least half of, and shows where you will resume."
+  },
   "default_19dc307e": {
     "message": "Default"
   },
   "default_is_youtube_s_default_font_6fcbea95": {
     "message": "Default is YouTube's default font."
+  },
+  "delete_your_whole_watch_history_this_can_f9be4ab9": {
+    "message": "Delete your whole watch history? This cannot be undone."
   },
   "description_66de7a09": {
     "message": "Description"
@@ -374,6 +389,9 @@
   "hide_video_suggestions_to_only_be_visibl_ce0bc26f": {
     "message": "Hide video suggestions to only be visible on hover, centralise the video, and hide icons in the settings menu."
   },
+  "hide_watched_videos_14942ee5": {
+    "message": "Hide watched videos"
+  },
   "hides_the_key_in_the_search_box_and_the__7204458b": {
     "message": "Hides the / key in the search box and the T key on the More videos tab. The keys still work."
   },
@@ -458,6 +476,9 @@
   "keep_as_shorts_35a48fdb": {
     "message": "Keep as Shorts"
   },
+  "kept_in_this_browser_only_and_never_sent_39ad72f4": {
+    "message": "Kept in this browser only, and never sent anywhere."
+  },
   "keyboard_shortcuts_31eaddb7": {
     "message": "Keyboard shortcuts"
   },
@@ -499,6 +520,15 @@
   },
   "makes_quiet_videos_louder_starts_after_y_1ca6f2f8": {
     "message": "Makes quiet videos louder. Starts after your first click on the page."
+  },
+  "mark_as_not_watched_1aa09bd3": {
+    "message": "Mark as not watched"
+  },
+  "mark_as_watched_58d547ca": {
+    "message": "Mark as watched"
+  },
+  "mark_watched_videos_9763e52a": {
+    "message": "Mark watched videos"
   },
   "medium_9be5f96": {
     "message": "Medium"
@@ -665,6 +695,9 @@
   "reload_this_page_to_open_its_settings_b4652427": {
     "message": "Reload this page to open its settings."
   },
+  "remove_from_watch_later_5222f9de": {
+    "message": "Remove from Watch later"
+  },
   "removes_live_chat_and_its_button_f7063a3f": {
     "message": "Removes live chat and its button."
   },
@@ -686,6 +719,15 @@
   "reset_to_defaults_4ac0e87d": {
     "message": "Reset to defaults"
   },
+  "resume_at_1_3b817d2a": {
+    "message": "Resume at $1"
+  },
+  "resume_videos_e059998a": {
+    "message": "Resume videos"
+  },
+  "resumed_at_1_9f623cca": {
+    "message": "Resumed at $1"
+  },
   "reverse_51fadaa5": {
     "message": "Reverse"
   },
@@ -703,6 +745,9 @@
   },
   "saved_to_downloads_1_mb_d52aabc1": {
     "message": "Saved to Downloads ($1 MB)."
+  },
+  "saved_videos_ad178c6c": {
+    "message": "Saved videos"
   },
   "saved_ae0ab8fe": {
     "message": "Saved."
@@ -821,6 +866,9 @@
   "start_ae8097f": {
     "message": "Start"
   },
+  "start_over_24299867": {
+    "message": "Start over"
+  },
   "starting_a_video_pauses_the_ones_in_othe_a663fbdb": {
     "message": "Starting a video pauses the ones in other tabs."
   },
@@ -853,6 +901,9 @@
   },
   "switch_account_234242a6": {
     "message": "Switch account"
+  },
+  "takes_them_out_of_home_and_the_videos_be_19b9d3d3": {
+    "message": "Takes them out of Home and the videos beside a video."
   },
   "text_size_2c041143": {
     "message": "Text size"
@@ -898,6 +949,9 @@
   },
   "thumbnail_brightness_e58c162a": {
     "message": "Thumbnail brightness"
+  },
+  "thumbnail_buttons_c01b3b26": {
+    "message": "Thumbnail buttons"
   },
   "top_bar_e5e63711": {
     "message": "Top bar"
@@ -974,6 +1028,9 @@
   "videos_you_download_will_show_up_here_e7c7ace0": {
     "message": "Videos you download will show up here."
   },
+  "videos_1_24233340": {
+    "message": "Videos: $1"
+  },
   "view_your_channel_458dad90": {
     "message": "View your channel"
   },
@@ -989,8 +1046,17 @@
   "waiting_music_during_ads_456cc6ee": {
     "message": "Waiting music during ads"
   },
+  "watch_history_d72a0aa0": {
+    "message": "Watch history"
+  },
   "watch_later_48d1eaa2": {
     "message": "Watch later"
+  },
+  "watched_93db9e49": {
+    "message": "Watched"
+  },
+  "watched_and_watch_later_when_you_point_a_b30e4c66": {
+    "message": "Watched and Watch later when you point at a thumbnail."
   },
   "welcome_to_justtubeplus_bdad2274": {
     "message": "Welcome to JustTubePlus"

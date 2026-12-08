@@ -13,7 +13,8 @@ Your settings, in your browser's extension storage. If you use browser sync,
 your browser may sync them between your devices. Your custom CSS stays in this
 browser. Screenshots are saved to your computer and copied to your clipboard.
 Clips are recorded on your computer, saved to your Downloads and not sent
-anywhere.
+anywhere. Your watch history (video IDs and how far you got) stays in this
+browser; clear it on the settings page.
 
 ## What it sends
 
@@ -44,7 +45,8 @@ Ayarlarını tarayıcının eklenti deposunda saklar. Tarayıcı eşitlemesi aç
 tarayıcın bunları cihazların arasında eşitleyebilir. Özel CSS yalnızca bu
 tarayıcıda kalır. Ekran görüntüleri bilgisayarına kaydedilir ve panoya
 kopyalanır. Klipler bilgisayarında kaydedilir, İndirilenler klasörüne iner ve
-hiçbir yere gönderilmez.
+hiçbir yere gönderilmez. İzleme geçmişin (video kimlikleri ve kaldığın yer)
+bu tarayıcıda kalır; ayarlar sayfasından silebilirsin.
 
 ## Neleri gönderir
 

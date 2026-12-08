@@ -24,6 +24,11 @@
     iconOnlyMiniGuide: { type: 'bool', default: true },
     // Videos per row on Home and Subscriptions ('auto' = YouTube decides).
     columns: { type: 'enum', values: ['auto', '3', '4', '5'], default: '4' },
+    // Watch history (this browser only): marks on thumbnails and resuming.
+    markWatched: { type: 'bool', default: true },
+    resumeVideos: { type: 'bool', default: true },
+    thumbButtons: { type: 'bool', default: true }, // Watched and Watch later on thumbnails.
+    hideWatched: { type: 'bool', default: false }, // Out of Home and beside a video.
     homeRedirect: { type: 'bool', default: false }, // Home opens Subscriptions.
     shortsColumns: { type: 'enum', values: ['auto', '4', '6', '8'], default: 'auto' },
     postsColumns: { type: 'enum', values: ['auto', '2', '3', '4'], default: 'auto' },

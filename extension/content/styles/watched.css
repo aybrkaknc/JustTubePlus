@@ -1,0 +1,160 @@
+/*
+ * Thumbnails: watched marks, the buttons over them, the resume notice, and
+ * YouTube's preview buttons made small and put in one row.
+ */
+
+/* ---------- Preview: sound and captions ---------- */
+
+:root[data-jt="on"] ytd-video-preview .ytInlinePlayerControlsTopRightControls {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 4px;
+  width: auto !important;
+  height: auto !important;
+}
+
+:root[data-jt="on"] ytd-video-preview .ytInlinePlayerControlsTopRightControlsCircleButton {
+  width: 28px !important;
+  height: 28px !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  background: rgb(0 0 0 / 0.72) !important;
+}
+
+:root[data-jt="on"] ytd-video-preview .ytInlinePlayerControlsTopRightControls :is(.ytInlinePlayerControlsButtonIcon, .ytmMuteButtonHost, .ytmMuteButtonButton, .ytmClosedCaptioningButtonHost, .ytmClosedCaptioningButtonButton) {
+  inset: 0 !important;
+  display: grid !important;
+  place-items: center;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  /* YouTube centres its bigger button with a shift. */
+  transform: none !important;
+}
+
+:root[data-jt="on"] ytd-video-preview .ytInlinePlayerControlsTopRightControls :is(.ytIconWrapperHost, .ytSpecIconShapeHost, .ytSpecIconShapeHost > div, .ytmMuteButtonButton > span, svg) {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: #fff;
+}
+
+/* ---------- Watched marks ---------- */
+
+:root[data-jt="on"] :is(ytd-thumbnail, yt-thumbnail-view-model):has(> .jt-mark) {
+  position: relative;
+}
+
+.jt-mark {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--jt-r-md, 12px);
+  pointer-events: none;
+}
+
+.jt-mark-label {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 0.8);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.jt-mark-watched {
+  background: rgb(0 0 0 / 0.65);
+  transition: opacity 150ms ease;
+}
+
+.jt-mark-watched .jt-mark-label {
+  top: 50%;
+  bottom: auto;
+  left: 50%;
+  translate: -50% -50%;
+  background: none;
+  font-size: 15px;
+}
+
+:root[data-jt="on"] :is(ytd-rich-item-renderer, yt-lockup-view-model, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer):hover .jt-mark-watched {
+  opacity: 0;
+}
+
+.jt-mark-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: #ff0033;
+}
+
+:root[data-jt="on"] [data-jt-seen] {
+  display: none !important;
+}
+
+/* ---------- Buttons over a thumbnail ---------- */
+
+.jt-thumb-bar {
+  position: fixed;
+  z-index: 2100;
+  display: flex;
+  gap: 4px;
+}
+
+.jt-thumb-button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.72);
+  color: #fff;
+  cursor: pointer;
+}
+
+.jt-thumb-button:hover {
+  background: #000;
+}
+
+.jt-thumb-button[aria-pressed="true"] {
+  background: #ff0033;
+}
+
+.jt-thumb-button[hidden] {
+  display: none;
+}
+
+/* ---------- Resume notice ---------- */
+
+.html5-video-player .jt-resume {
+  position: absolute;
+  z-index: 69;
+  bottom: 72px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  border-radius: var(--jt-r-pill, 999px);
+  background: rgb(24 24 27 / 0.96);
+  color: #fff;
+  font-size: 13px;
+}
+
+.jt-resume button {
+  padding: 5px 12px;
+  border: 0;
+  border-radius: var(--jt-r-pill, 999px);
+  background: #ff0033;
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}

@@ -5,6 +5,7 @@
  * Runs in the page (manifest "world": "MAIN") to use the player's own volume
  * and speed. Settings: <html data-jt-volume="…" data-jt-wheel="on|off">.
  * The speed shortcuts arrive as `justtube:speed` events ("up" / "down").
+ * `justtube:ask-video` puts the playing video's ID on the player.
  */
 (() => {
   'use strict';
@@ -19,6 +20,13 @@
     const p = document.getElementById('movie_player');
     return p && typeof p.setVolume === 'function' ? p : null;
   }
+
+  // ---- Which video the player holds (history.js asks) ----
+
+  document.addEventListener('justtube:ask-video', () => {
+    const p = player();
+    p?.setAttribute('data-jt-video', p.getVideoData?.()?.video_id ?? '');
+  });
 
   // ---- Starting volume ----
 

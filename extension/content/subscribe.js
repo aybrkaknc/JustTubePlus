@@ -71,7 +71,10 @@
     return parts.join(' ');
   }
 
-  async function setSubscribed(channelId, subscribe) {
+  const signedIn = () => !!(cookie('SAPISID') || cookie('__Secure-3PAPISID'));
+
+  /** One of YouTube's own requests (youtubei/v1/…), signed in as the page is. */
+  async function post(path, body) {
     const cfg = innertube();
     const auth = await authorization();
     if (!auth) throw new Error('not signed in');
@@ -84,13 +87,20 @@
       'X-Youtube-Client-Version': cfg.clientVersion,
     };
     if (cfg.pageId) headers['X-Goog-PageId'] = cfg.pageId;
-    const response = await fetch(`${location.origin}/youtubei/v1/subscription/${subscribe ? 'subscribe' : 'unsubscribe'}?prettyPrint=false`, {
+    const response = await fetch(`${location.origin}/youtubei/v1/${path}?prettyPrint=false`, {
       method: 'POST',
       credentials: 'same-origin',
       headers,
-      body: JSON.stringify({ context: { client: { clientName: 'WEB', clientVersion: cfg.clientVersion, hl: cfg.hl, gl: cfg.gl } }, channelIds: [channelId] }),
+      body: JSON.stringify({ context: { client: { clientName: 'WEB', clientVersion: cfg.clientVersion, hl: cfg.hl, gl: cfg.gl } }, ...body }),
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
+
+  globalThis.JustTubeApi = Object.freeze({ signedIn, post });
+
+  async function setSubscribed(channelId, subscribe) {
+    await post(`subscription/${subscribe ? 'subscribe' : 'unsubscribe'}`, { channelIds: [channelId] });
     known.set(channelId, subscribe);
   }
 

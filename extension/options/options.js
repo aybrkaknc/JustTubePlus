@@ -173,11 +173,25 @@
   $('edit-shortcuts').addEventListener('click', () => api.tabs.create({ url: 'chrome://extensions/shortcuts' }).catch(() => {}));
   $('run-setup').addEventListener('click', () => api.tabs.create({ url: api.runtime.getURL('welcome/welcome.html') }));
 
+  // ---- Watch history ----
+
+  const readHistory = async () => (await api.storage.local.get('history')).history ?? {};
+  async function showHistoryCount() {
+    const el = $('history-count');
+    el.textContent = t('Videos: $1', Object.keys(await readHistory()).length);
+    texts.set(el, el.textContent);
+  }
+  showHistoryCount();
+  api.storage.onChanged.addListener((changes, area) => area === 'local' && changes.history && showHistoryCount());
+  $('clear-history').addEventListener('click', () => {
+    if (confirm(t('Delete your whole watch history? This cannot be undone.'))) api.storage.local.remove('history');
+  });
+
   // ---- Backup & reset ----
 
   $('export').addEventListener('click', async () => {
     const settings = await load();
-    const file = { app: 'JustTubePlus', version: api.runtime.getManifest().version, settings };
+    const file = { app: 'JustTubePlus', version: api.runtime.getManifest().version, settings, history: await readHistory() };
     const blob = new Blob([`${JSON.stringify(file, null, 2)}\n`], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -214,6 +228,11 @@
       const settings = data?.settings ?? data;
       if (!settings || typeof settings !== 'object' || Array.isArray(settings)) throw new Error('not settings');
       await replaceAll(settings);
+      // Watch history from the file is added to what's here.
+      if (data.history && typeof data.history === 'object' && !Array.isArray(data.history)) {
+        const entries = Object.entries(data.history).filter(([, v]) => Array.isArray(v) && v.length === 4 && v.every(Number.isFinite));
+        await api.storage.local.set({ history: { ...(await readHistory()), ...Object.fromEntries(entries) } });
+      }
       say(t('Imported from $1.', file.name));
     } catch {
       say(t("That file isn't a JustTubePlus settings file."), true);
