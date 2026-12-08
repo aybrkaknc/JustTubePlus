@@ -287,6 +287,9 @@
   "full_quality_d085cb95": {
     "message": "Tam kalite"
   },
+  "full_video_titles_b6f1dea6": {
+    "message": "Tam video başlıkları"
+  },
   "getting_ready_85086a16": {
     "message": "Hazırlanıyor…"
   },
@@ -766,6 +769,9 @@
   },
   "shown_73e4b8b6": {
     "message": "Görünür"
+  },
+  "shows_every_video_title_in_full_instead__f309e008": {
+    "message": "Video başlıklarını kesmeden, tamamıyla gösterir."
   },
   "skip_c197c7e2": {
     "message": "Geç"

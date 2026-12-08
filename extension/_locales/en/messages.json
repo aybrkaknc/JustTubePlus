@@ -287,6 +287,9 @@
   "full_quality_d085cb95": {
     "message": "Full quality"
   },
+  "full_video_titles_b6f1dea6": {
+    "message": "Full video titles"
+  },
   "getting_ready_85086a16": {
     "message": "Getting ready…"
   },
@@ -766,6 +769,9 @@
   },
   "shown_73e4b8b6": {
     "message": "Shown"
+  },
+  "shows_every_video_title_in_full_instead__f309e008": {
+    "message": "Shows every video title in full instead of cutting it off."
   },
   "skip_c197c7e2": {
     "message": "Skip"

@@ -28,6 +28,7 @@
     shortsColumns: { type: 'enum', values: ['auto', '4', '6', '8'], default: 'auto' },
     postsColumns: { type: 'enum', values: ['auto', '2', '3', '4'], default: 'auto' },
     // Appearance
+    fullTitles: { type: 'bool', default: false }, // Video titles are never cut off.
     themeShade: { type: 'enum', values: ['default', 'black', 'grey'], default: 'default' },
     // How round corners are: thumbnails, the player, buttons, menus.
     corners: { type: 'enum', values: ['square', 'small', 'medium', 'large'], default: 'medium' },

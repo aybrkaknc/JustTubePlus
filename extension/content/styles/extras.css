@@ -59,3 +59,26 @@
   --jt-hairline-strong: #46464e;
   --jt-banner-shade: #17171a;
 }
+
+/* Full titles: no title is cut after one or two lines. */
+:root[data-jt="on"][data-jt-full-titles="on"] :is(
+  .ytLockupMetadataViewModelTitle,
+  .yt-lockup-metadata-view-model__title,
+  .shortsLockupViewModelHostMetadataTitle,
+  #video-title,
+  .ytp-videowall-still-info-title,
+  .ytp-modern-videowall-still-info-title
+):not(#jt):not(jt-w jt-w),
+:root[data-jt="on"][data-jt-full-titles="on"] :is(
+  .ytLockupMetadataViewModelTitle,
+  .yt-lockup-metadata-view-model__title,
+  .shortsLockupViewModelHostMetadataTitle
+):not(#jt) > span {
+  display: block !important;
+  max-height: none !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+}

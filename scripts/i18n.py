@@ -87,6 +87,8 @@ TR = {
     'End': 'Bitiş',
     'Fit 10 MB': '10 MB sığdır',
     'Full quality': 'Tam kalite',
+    'Full video titles': 'Tam video başlıkları',
+    'Shows every video title in full instead of cutting it off.': 'Video başlıklarını kesmeden, tamamıyla gösterir.',
     'Getting ready…': 'Hazırlanıyor…',
     'Now': 'Şimdi',
     'Recording… $1 / $2 s. Keep this tab open.': 'Kaydediliyor… $1 / $2 sn. Sekmeyi kapatma.',

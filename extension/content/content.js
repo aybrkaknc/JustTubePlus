@@ -129,6 +129,7 @@
     shortsColumns: 'data-jt-shorts-columns',
     postsColumns: 'data-jt-posts-columns',
     themeShade: 'data-jt-theme-shade',
+    fullTitles: 'data-jt-full-titles',
   };
 
   /** The value each of content.js's attributes should have. */
