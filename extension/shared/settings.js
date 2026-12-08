@@ -56,6 +56,7 @@
     pauseOthers: { type: 'bool', default: false }, // One video at a time, across tabs.
     wheelControl: { type: 'bool', default: false }, // Wheel: volume; Ctrl+wheel: speed.
     playerTools: { type: 'bool', default: true }, // Tool tiles in the ⚙ menu.
+    clipButton: { type: 'bool', default: true }, // Clip beside Like: save a part.
     flatPlayer: { type: 'bool', default: true },
     // YouTube's preview when you point at a video.
     hoverPreview: { type: 'bool', default: true },

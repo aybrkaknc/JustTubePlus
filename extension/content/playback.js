@@ -26,6 +26,7 @@
     const mode = settings.blockAutoplay;
     const id = kit.watchVideoId();
     if (!settings.enabled || mode === 'off' || !id || allowed === id) return false;
+    if (document.documentElement.hasAttribute('data-jt-recording')) return false; // A clip (clip.js).
     if (video.closest('.ad-showing')) return false;
     const byYou = performance.now() - gestureAt < GESTURE_MS;
     if (byYou || (mode === 'background' && !document.hidden)) {

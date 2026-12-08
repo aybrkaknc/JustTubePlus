@@ -12,6 +12,8 @@ It has no servers, no accounts, no analytics and no ads.
 Your settings, in your browser's extension storage. If you use browser sync,
 your browser may sync them between your devices. Your custom CSS stays in this
 browser. Screenshots are saved to your computer and copied to your clipboard.
+Clips are recorded on your computer, saved to your Downloads and not sent
+anywhere.
 
 ## What it sends
 
@@ -41,7 +43,8 @@ eklentisidir. Sunucusu, hesabı, analizi ve reklamı yoktur.
 Ayarlarını tarayıcının eklenti deposunda saklar. Tarayıcı eşitlemesi açıksa
 tarayıcın bunları cihazların arasında eşitleyebilir. Özel CSS yalnızca bu
 tarayıcıda kalır. Ekran görüntüleri bilgisayarına kaydedilir ve panoya
-kopyalanır.
+kopyalanır. Klipler bilgisayarında kaydedilir, İndirilenler klasörüne iner ve
+hiçbir yere gönderilmez.
 
 ## Neleri gönderir
 

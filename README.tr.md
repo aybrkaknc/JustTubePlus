@@ -24,6 +24,7 @@ JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklenti
 **Oynatıcı araçları** (oynatıcının ⚙ menüsünde)
 - Ekran görüntüsü, A-B döngü, çevirme, karartma, geniş oynatıcı, resim içinde resim, açılır pencere
 - Ses artırıcı ve görüntü filtreleri, oynatma listesini tersten oynatma
+- Klip: videonun en fazla 3 dakikasını MP4 olarak veya yalnız sesini kaydetme. Kayıt tarayıcında yapılır, bu yüzden klip süresi kadar sürer. Kaydettiğin içeriği kopyalama hakkın olduğundan emin ol.
 - Klavye kısayolları
 
 Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.

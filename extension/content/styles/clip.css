@@ -1,0 +1,175 @@
+/* Clip: the button beside Like and the panel under the video (clip.js). */
+
+:root[data-jt="on"] .jt-clip-button,
+:root[data-jt="on"] .jt-clip-pill,
+:root[data-jt="on"] .jt-clip-save,
+:root[data-jt="on"] .jt-clip-seg button {
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-clip-button,
+:root[data-jt="on"] .jt-clip-pill,
+:root[data-jt="on"] .jt-clip-save {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: var(--jt-r-pill);
+  background: var(--jt-surface);
+  color: var(--jt-text);
+}
+
+:root[data-jt="on"] .jt-clip-button {
+  margin-left: 8px;
+}
+
+:root[data-jt="on"] .jt-clip-button:hover,
+:root[data-jt="on"] .jt-clip-pill:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-clip-panel {
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 16px;
+  border: var(--jt-line) solid var(--jt-hairline);
+  border-radius: var(--jt-r-md);
+  color: var(--jt-text);
+  font-size: 14px;
+}
+
+.jt-clip-head,
+.jt-clip-row,
+.jt-clip-time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.jt-clip-head {
+  justify-content: space-between;
+  font-weight: 500;
+}
+
+.jt-clip-row {
+  margin-top: 12px;
+}
+
+.jt-clip-row > .jt-clip-time + .jt-clip-time {
+  margin-left: auto;
+}
+
+:root[data-jt="on"] .jt-clip-time input {
+  box-sizing: border-box;
+  width: 84px;
+  height: 36px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-bg);
+  color: var(--jt-text);
+  font: inherit;
+  text-align: center;
+}
+
+/* Two sliders on one track: only their knobs take the pointer. */
+:root[data-jt="on"] .jt-clip-track {
+  position: relative;
+  height: 28px;
+  margin-top: 12px;
+}
+
+:root[data-jt="on"] .jt-clip-track::before {
+  content: "";
+  position: absolute;
+  inset: 11px 0;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--jt-surface-active) var(--from),
+    var(--jt-accent) var(--from) var(--to),
+    var(--jt-surface-active) var(--to)
+  );
+}
+
+.jt-clip-track input {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+}
+
+.jt-clip-track input::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 28px;
+  border: 0;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+
+:root[data-jt="on"] .jt-clip-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-clip-seg button {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: calc(var(--jt-r-sm) - 2px);
+  background: transparent;
+  color: var(--jt-text-2);
+}
+
+:root[data-jt="on"] .jt-clip-seg button[aria-pressed="true"] {
+  background: var(--jt-bg);
+  color: var(--jt-text);
+}
+
+:root[data-jt="on"] .jt-clip-save {
+  margin-left: auto;
+  background: var(--jt-accent);
+  color: #fff;
+}
+
+:root[data-jt="on"] .jt-clip-panel :disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+:root[data-jt="on"] .jt-clip-progress {
+  height: 6px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: linear-gradient(to right, var(--jt-accent) var(--done, 0%), var(--jt-surface-active) var(--done, 0%));
+}
+
+:root[data-jt="on"] .jt-clip-status {
+  margin-top: 8px;
+  color: var(--jt-text-2);
+  font-size: 13px;
+}
+
+:root[data-jt="on"] .jt-clip-status.error {
+  color: var(--jt-accent);
+}
+
+.jt-clip-panel [hidden] {
+  display: none !important;
+}

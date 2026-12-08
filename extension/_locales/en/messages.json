@@ -35,6 +35,9 @@
   "1_hidden_af0e887a": {
     "message": "$1 hidden"
   },
+  "1_sec_5b7206f3": {
+    "message": "$1 sec"
+  },
   "a_youtube_watch_page_click_a_part_to_hid_39f40521": {
     "message": "A YouTube watch page: click a part to hide it"
   },
@@ -95,6 +98,9 @@
   "appearance_31018b9f": {
     "message": "Appearance"
   },
+  "audio_only_dcb8af75": {
+    "message": "Audio only"
+  },
   "auto_126befb6": {
     "message": "Auto"
   },
@@ -140,6 +146,12 @@
   "buttons_14251c6": {
     "message": "Buttons"
   },
+  "cancel_35afca3b": {
+    "message": "Cancel"
+  },
+  "cancelled_27c010d6": {
+    "message": "Cancelled."
+  },
   "channel_655d8a44": {
     "message": "Channel"
   },
@@ -166,6 +178,12 @@
   },
   "click_a_part_of_the_page_to_hide_it_6eede85e": {
     "message": "Click a part of the page to hide it."
+  },
+  "clip_d33ddb1b": {
+    "message": "Clip"
+  },
+  "clip_button_3bc19955": {
+    "message": "Clip button"
   },
   "close_cd86acc3": {
     "message": "Close"
@@ -224,6 +242,9 @@
   "enable_return_youtube_dislikes_9580198f": {
     "message": "Enable Return YouTube Dislikes."
   },
+  "end_cf93764a": {
+    "message": "End"
+  },
   "end_cards_716026ed": {
     "message": "End cards"
   },
@@ -254,11 +275,20 @@
   "extra_tools_around_the_video_8dd4fd17": {
     "message": "Extra tools around the video."
   },
+  "fit_10_mb_1e1eb644": {
+    "message": "Fit 10 MB"
+  },
   "flip_3b036886": {
     "message": "Flip"
   },
   "font_a77a5eb0": {
     "message": "Font"
+  },
+  "full_quality_d085cb95": {
+    "message": "Full quality"
+  },
+  "getting_ready_85086a16": {
+    "message": "Getting ready…"
   },
   "github_b22dd5f2": {
     "message": "GitHub"
@@ -506,6 +536,9 @@
   "not_affiliated_with_youtube_or_google_f9b8d9aa": {
     "message": "Not affiliated with YouTube or Google."
   },
+  "now_8b3dc597": {
+    "message": "Now"
+  },
   "off_dc6b4aa": {
     "message": "Off"
   },
@@ -605,6 +638,9 @@
   "quality_in_playlists_5b06a1e6": {
     "message": "Quality in playlists"
   },
+  "recording_1_2_s_keep_this_tab_open_93fb7459": {
+    "message": "Recording… $1 / $2 s. Keep this tab open."
+  },
   "redo_7412e5e9": {
     "message": "Redo"
   },
@@ -647,8 +683,17 @@
   "save_4d2d5d68": {
     "message": "Save"
   },
+  "save_clip_1_s_cd1bb677": {
+    "message": "Save clip ($1 s)"
+  },
+  "saved_to_downloads_1_mb_d52aabc1": {
+    "message": "Saved to Downloads ($1 MB)."
+  },
   "saved_ae0ab8fe": {
     "message": "Saved."
+  },
+  "saves_a_part_of_the_video_up_to_3_minute_c7be5d2b": {
+    "message": "Saves a part of the video, up to 3 minutes, to your Downloads."
   },
   "saves_your_settings_to_a_small_file_574d2b16": {
     "message": "Saves your settings to a small file."
@@ -752,6 +797,9 @@
   "standard_video_formats_e4303207": {
     "message": "Standard video formats"
   },
+  "start_ae8097f": {
+    "message": "Start"
+  },
   "starting_a_video_pauses_the_ones_in_othe_a663fbdb": {
     "message": "Starting a video pauses the ones in other tabs."
   },
@@ -760,6 +808,15 @@
   },
   "step_1_of_2_5e67c907": {
     "message": "Step $1 of $2"
+  },
+  "stopped_an_ad_started_160d850d": {
+    "message": "Stopped: an ad started."
+  },
+  "stopped_the_video_changed_34867f5a": {
+    "message": "Stopped: the video changed."
+  },
+  "stopped_the_video_was_skipped_14ca5335": {
+    "message": "Stopped: the video was skipped."
   },
   "subscribe_6ab0a3": {
     "message": "Subscribe"
@@ -815,6 +872,9 @@
   "this_quality_will_be_chosen_for_every_vi_e55cdb87": {
     "message": "This quality will be chosen for every video: choose Best for highest available quality, Auto is YouTube's default."
   },
+  "this_video_can_t_be_recorded_33f1ce22": {
+    "message": "This video can't be recorded."
+  },
   "thumbnail_brightness_e58c162a": {
     "message": "Thumbnail brightness"
   },
@@ -851,8 +911,14 @@
   "up_next_the_end_screen_wall_the_full_scr_2505bb59": {
     "message": "Up next, the end-screen wall, the full-screen grid and the strip on a paused video. Home becomes a search page."
   },
+  "up_to_3_minutes_saving_plays_that_part_o_76dd7029": {
+    "message": "Up to 3 minutes. Saving plays that part once."
+  },
   "upload_video_d08b36ef": {
     "message": "Upload video"
+  },
+  "video_5b67c80c": {
+    "message": "Video"
   },
   "video_and_channel_boxes_over_the_last_se_e1f969d9": {
     "message": "Video and channel boxes over the last seconds, and info cards."
@@ -889,6 +955,9 @@
   },
   "volume_boost_7de726f4": {
     "message": "Volume boost"
+  },
+  "wait_for_the_ad_to_end_6ee85173": {
+    "message": "Wait for the ad to end."
   },
   "waiting_music_during_ads_456cc6ee": {
     "message": "Waiting music during ads"

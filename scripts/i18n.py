@@ -29,7 +29,7 @@ MANIFEST = {
 }
 
 # Names and samples that stay the same in Turkish.
-SAME = {'Aa', 'GitHub', 'Inter', 'JustTubePlus', 'PiP', 'Shorts', 'Some text', '1440p'}
+SAME = {'Aa', 'Video', 'GitHub', 'Inter', 'JustTubePlus', 'PiP', 'Shorts', 'Some text', '1440p'}
 
 TR = {
     '$1 hidden': '$1 gizli',
@@ -78,6 +78,29 @@ TR = {
     'Click a part of the page to hide it, or use the buttons. Click it again to bring it back.': 'Gizlemek için sayfanın bir parçasına tıkla ya da düğmeleri kullan. Geri getirmek için tekrar tıkla.',
     'Click a part of the page to hide it.': 'Gizlemek için sayfanın bir parçasına tıkla.',
     'Close': 'Kapat',
+    '$1 sec': '$1 sn',
+    'Audio only': 'Yalnız ses',
+    'Cancel': 'Vazgeç',
+    'Cancelled.': 'Vazgeçildi.',
+    'Clip': 'Klip',
+    'Clip button': 'Klip düğmesi',
+    'End': 'Bitiş',
+    'Fit 10 MB': '10 MB sığdır',
+    'Full quality': 'Tam kalite',
+    'Getting ready…': 'Hazırlanıyor…',
+    'Now': 'Şimdi',
+    'Recording… $1 / $2 s. Keep this tab open.': 'Kaydediliyor… $1 / $2 sn. Sekmeyi kapatma.',
+    'Save clip ($1 s)': 'Klibi kaydet ($1 sn)',
+    'Saved to Downloads ($1 MB).': 'İndirilenler klasörüne kaydedildi ($1 MB).',
+    'Saves a part of the video, up to 3 minutes, to your Downloads.': 'Videonun en fazla 3 dakikalık bir parçasını İndirilenler klasörüne kaydeder.',
+    'Start': 'Başlangıç',
+    'Stopped: an ad started.': 'Durdu: reklam başladı.',
+    'Stopped: the video changed.': 'Durdu: video değişti.',
+    'Stopped: the video was skipped.': 'Durdu: video sarıldı.',
+    "This video can't be recorded.": 'Bu video kaydedilemiyor.',
+    'Up to 3 minutes. Saving plays that part once.': 'En fazla 3 dakika. Kaydederken o bölüm bir kez oynar.',
+    'Video': 'Video',
+    'Wait for the ad to end.': 'Reklamın bitmesini bekle.',
     'Comments': 'Yorumlar',
     'Comments start sorted by Newest instead of Top.': 'Yorumlar En iyi yerine En yeni sıralamasıyla açılır.',
     'Contrast': 'Kontrast',
