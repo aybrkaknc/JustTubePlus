@@ -1,13 +1,15 @@
 # JustTubePlus download helper: a native messaging host.
 #
 # The browser starts it with one request on stdin and reads replies on stdout,
-# each a 4-byte length and then JSON. Requests: check, setup, download. Closing
-# stdin cancels the download.
+# each a 4-byte length and then JSON. Requests: check, setup, download, reveal.
+# Closing stdin cancels the download.
 #
 # Nothing from the request goes into a command line except a checked video ID
 # and values from fixed lists.
 
 $ErrorActionPreference = 'Stop'
+$HelperVersion = 2 # content/download.js asks for an update when it's older.
+$Saved = "$env:LOCALAPPDATA\JustTubePlus\downloads.log" # What reveal may show.
 $utf8 = New-Object Text.UTF8Encoding($false)
 $stdin = [Console]::OpenStandardInput()
 $stdout = [Console]::OpenStandardOutput()
@@ -94,7 +96,7 @@ function Get-Tools {
         $version = $process.StandardOutput.ReadToEnd().Trim()
         $process.WaitForExit()
     }
-    return @{ type = 'check'; version = $version; ffmpeg = [bool](Find-Tool 'ffmpeg'); deno = [bool](Find-Tool 'deno') }
+    return @{ type = 'check'; helper = $HelperVersion; version = $version; ffmpeg = [bool](Find-Tool 'ffmpeg'); deno = [bool](Find-Tool 'deno') }
 }
 
 function Install-Tools {
@@ -177,7 +179,23 @@ function Save-Video($request) {
         $subtitles = [bool]($base -and (Test-Path -LiteralPath (Join-Path $folder "$base.tr.srt")) -or ($base -and (Test-Path -LiteralPath (Join-Path $folder "$base.en.srt"))))
     }
     $name = if ($state.file) { [IO.Path]::GetFileName($state.file) } else { '' }
+    if ($state.file) {
+        $null = New-Item -ItemType Directory -Force (Split-Path $Saved)
+        [IO.File]::AppendAllText($Saved, "$($state.file)`r`n", $utf8)
+    }
     Send-Message @{ type = 'done'; file = $name; already = $state.already; subtitles = $subtitles }
+}
+
+# Shows a file this helper downloaded, and nothing else, in its folder.
+function Show-Download($request) {
+    if (-not (Test-Path -LiteralPath $Saved)) { return }
+    $path = [IO.File]::ReadAllLines($Saved, $utf8) | Where-Object { [IO.Path]::GetFileName($_) -ceq "$($request.file)" } | Select-Object -Last 1
+    if ($path -and (Test-Path -LiteralPath $path -PathType Leaf)) {
+        Start-Process explorer.exe "/select,`"$path`""
+        Send-Message @{ type = 'shown' }
+    } else {
+        Send-Message @{ type = 'error'; code = 'gone' }
+    }
 }
 
 try {
@@ -191,6 +209,7 @@ try {
         'check' { Send-Message (Get-Tools) }
         'setup' { Install-Tools; Send-Message (Get-Tools) }
         'download' { Save-Video $request }
+        'reveal' { Show-Download $request }
         default { throw 'unknown request' }
     }
 } catch {

@@ -1494,3 +1494,60 @@ label.field:hover {
   color: var(--text-2);
   font-size: 12px;
 }
+
+/* ---------- Downloads ---------- */
+
+.field:has(.download-list) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.field:has(.download-list) .row-text {
+  flex: 1;
+}
+
+.download-list {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.download-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: var(--line) solid var(--hairline-strong);
+}
+
+.download-list li > div {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.download-list strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.download-list span {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.download-list span.error {
+  color: #ff0033;
+}
+
+.download-list i {
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #ff0033 var(--done), var(--surface-hover) var(--done));
+}

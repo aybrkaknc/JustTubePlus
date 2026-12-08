@@ -16,6 +16,7 @@
   const ACTIONS = 'ytd-watch-metadata #actions ytd-menu-renderer';
   const ARROW = 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14';
   const CHOICE = 'downloadChoice';
+  const HELPER_VERSION = 2; // helper/host.ps1's.
 
   let settings = { enabled: false };
   let observer = null;
@@ -125,11 +126,16 @@
     subsLabel.append(subs, kit.el('span', '', t('Also download subtitles')));
     const picks = [segments([['video', t('Video (MP4)')], ['audio', t('Audio only (MP3)')]], 'kind')];
     if (choice.kind === 'video') picks.push(segments([['best', t('Best')], ['1080', '1080p'], ['720', '720p'], ['480', '480p']], 'quality'));
-    const start = button(t('Download'), 'jt-clip-save', () => send({ cmd: 'download', id, ...choice }));
+    const title = document.querySelector('ytd-watch-flexy ytd-watch-metadata h1')?.textContent.trim();
+    const start = button(t('Download'), 'jt-clip-save', () => send({ cmd: 'download', id, title, ...choice }));
     return [row(...picks), row(subsLabel, start)];
   }
 
   function progress(job) {
+    if (job.state === 'queued') {
+      const leave = button(t('Cancel'), 'jt-clip-pill jt-download-end', () => send({ cmd: 'cancel', id: job.id }));
+      return [row(note(t('Waiting in line…')), leave)];
+    }
     const bar = kit.el('div', 'jt-clip-progress');
     bar.style.setProperty('--done', `${job.percent}%`);
     const text = job.subtitles ? t('Getting subtitles…') : job.speed ? t('$1% · $2 · $3 left', Math.round(job.percent), job.speed, job.eta) : t('Starting…');
@@ -198,7 +204,7 @@
       tabs.append(b);
     }
     return [
-      note(t('One-time setup, for Windows.')),
+      note(tools?.type === 'check' ? t('The helper needs an update. Set it up once more.') : t('One-time setup, for Windows.')),
       row(tabs),
       ...(way === 'file' ? fileSteps() : commandSteps()),
       row(button(t('Check setup'), 'jt-clip-save', check)),
@@ -207,11 +213,15 @@
 
   function content(id) {
     const job = jobs.get(id);
-    if (job?.state === 'running') return progress(job);
+    if (job?.state === 'running' || job?.state === 'queued') return progress(job);
     if (!tools) return [note(t('Checking…'))];
     if (tools.type === 'missing' || job?.code === 'missing') return missing();
     if (tools.type === 'installing') return [note(t('Installing… this can take a few minutes.'))];
     if (tools.type === 'error') return [note(t("The helper didn't answer."), true), row(button(t('Check again'), 'jt-clip-pill', check))];
+    if ((tools.helper ?? 1) < HELPER_VERSION) {
+      if (!command) send({ cmd: 'setupCommand' });
+      return missing();
+    }
     if (!tools.version || !tools.ffmpeg) {
       return [note(t('The helper is missing yt-dlp or ffmpeg.')), row(button(t('Install'), 'jt-clip-save jt-download-start', install))];
     }
@@ -311,6 +321,12 @@
     document.addEventListener('yt-navigate-start', closePanel);
     document.addEventListener('yt-navigate-finish', schedule);
   }
+
+  // For the button on thumbnails (marks.js).
+  globalThis.JustTubeDownload = Object.freeze({
+    start: (id, title) => send({ cmd: 'download', id, title, ...choice }),
+    state: (id) => jobs.get(id)?.state ?? null,
+  });
 
   kit.onSettings((next) => {
     settings = next;

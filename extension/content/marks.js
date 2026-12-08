@@ -26,6 +26,7 @@
     clock: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
     sound: 'M11 5 6.5 9H3v6h3.5L11 19zM15.5 9.5l5 5M20.5 9.5l-5 5',
     captions: 'M3.5 6.5h17v11h-17zM10.5 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3',
+    download: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14',
   };
   // The preview's own buttons.
   const PREVIEW = 'ytd-video-preview .ytInlinePlayerControlsTopRightControls';
@@ -120,6 +121,12 @@
 
   /** Our sound and subtitles buttons look like the preview's, or faded. */
   function mirror() {
+    const save = bar.querySelector('[data-name="download"]');
+    const id = thumb && idOf(thumb);
+    save.hidden = !settings.thumbDownload || !settings.downloadButton;
+    const state = id && globalThis.JustTubeDownload.state(id);
+    const going = state === 'queued' || state === 'running';
+    label(save, going ? t('Downloading…') : state === 'done' ? t('Download finished') : t('Download'), going || state === 'done');
     for (const b of bar.querySelectorAll('[data-proxy]')) {
       const name = b.dataset.name;
       const real = previewButton(name);
@@ -224,6 +231,12 @@
           refresh();
         }),
         button('clock', toggleLater),
+        button('download', (id) => {
+          const card = thumb.closest('ytd-rich-item-renderer, yt-lockup-view-model, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer');
+          const title = card?.querySelector('#video-title, .ytLockupMetadataViewModelTitle, .yt-lockup-metadata-view-model__title')?.textContent.trim();
+          globalThis.JustTubeDownload.start(id, title);
+          setTimeout(() => thumb && mirror(), 100);
+        }),
         proxy('sound'),
         proxy('captions'),
       );

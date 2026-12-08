@@ -63,6 +63,10 @@
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5M3.5 3.5v5h5M12 7.5V12l3 2"/></svg>
           <span>Watch history</span>
         </a>
+        <a class="nav-item" href="#downloads" data-section="downloads">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
+          <span>Downloads</span>
+        </a>
         <a class="nav-item" href="#cleanup" data-section="cleanup">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.3-6 9-6c1.4 0 2.6.4 3.7.9M21 12s-3.3 6-9 6c-1.4 0-2.6-.4-3.7-.9" /><path d="M9.9 14.1a3 3 0 0 1 4.2-4.2" /><path d="m4 20 16-16" /></svg>
           <span>Clean up</span>
@@ -803,6 +807,36 @@
           </div>
         </section>
 
+        <section class="section needs-enabled" id="downloads">
+          <header class="section-head">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
+            </span>
+            <div>
+              <h2 class="section-title">Downloads</h2>
+              <p class="section-desc">Videos saved with the Download button.</p>
+            </div>
+          </header>
+
+          <div class="card">
+            <label class="field" data-keywords="download thumbnail button hover">
+              <span class="row-text">
+                <span class="row-label">Download on thumbnails</span>
+                <span class="row-desc">A Download button when you point at a thumbnail, with your last choice of format and quality.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="thumbDownload" />
+            </label>
+            <div class="field" data-keywords="download list clear folder queue">
+              <div class="row-text">
+                <span class="row-label">Download list</span>
+                <span class="row-desc" id="no-downloads">Nothing downloaded yet.</span>
+              </div>
+              <button type="button" class="text-button" id="clear-downloads">Clear list</button>
+              <ul class="download-list" id="download-list"></ul>
+            </div>
+          </div>
+        </section>
+
         <!-- ================= Clean up ================= -->
         <section class="section needs-enabled" id="cleanup">
           <header class="section-head">
@@ -984,6 +1018,7 @@
     <script src="../ui/controls.js"></script>
     <script src="../ui/focus-map.js"></script>
     <script src="typography.js"></script>
+    <script src="downloads.js"></script>
     <script src="options.js"></script>
   </body>
 </html>

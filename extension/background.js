@@ -10,6 +10,9 @@
  */
 'use strict';
 
+// Firefox loads it from the manifest; Chrome's service worker asks for it.
+if (!globalThis.JustTubeI18n) importScripts('shared/i18n.js');
+
 const api = globalThis.browser ?? globalThis.chrome;
 const DISLIKE_API = 'https://returnyoutubedislikeapi.com/votes?videoId=';
 const VIDEO_ID = /^[\w-]{6,20}$/;
@@ -82,15 +85,41 @@ api.commands?.onCommand.addListener(async (command) => {
 // ---- Downloads (content/download.js and the helper program) ----
 
 // Downloads are held here, so they go on when their page is left or closed.
+// Two run at once and the rest wait. They're listed in storage.local
+// ("downloads") for the settings page.
 const HELPER = 'com.justtubeplus.helper';
-const jobs = new Map(); // video ID → what the page shows, and the helper's port
+const AT_ONCE = 2;
+const KEPT = 100;
+const jobs = new Map(); // video ID → what the pages show, and the helper's port
 const pages = new Set();
+const { t } = globalThis.JustTubeI18n;
 
-const publicJob = ({ port, ...job }) => ({ type: 'job', ...job });
+const publicJob = ({ port, subs, ...job }) => ({ type: 'job', ...job });
+const active = (job) => job?.state === 'queued' || job?.state === 'running';
 
 function tell(message) {
   for (const page of pages) page.postMessage(message);
 }
+
+// The saved list changes one step at a time.
+let saving = Promise.resolve();
+
+function editList(edit) {
+  saving = saving
+    .then(async () => {
+      const { downloads = [] } = await api.storage.local.get('downloads');
+      await api.storage.local.set({ downloads: edit(downloads).slice(0, KEPT) });
+    })
+    .catch((err) => console.warn('[JustTube] downloads list', err));
+}
+
+function remember(job) {
+  const { type, percent, speed, eta, ...entry } = publicJob(job);
+  editList((list) => [entry, ...list.filter((other) => other.id !== job.id)]);
+}
+
+// The browser closed in the middle of these.
+editList((list) => list.map((entry) => (active(entry) && !jobs.has(entry.id) ? { ...entry, state: 'error', code: 'stopped' } : entry)));
 
 /** One request to the helper. `onEnd` gets 'missing' if it isn't installed. */
 function ask(request, onMessage, onEnd) {
@@ -110,27 +139,74 @@ function ask(request, onMessage, onEnd) {
   return port;
 }
 
-function startDownload({ id, kind, quality, subs }) {
-  if (jobs.get(id)?.port) return;
-  const job = { id, state: 'running', percent: 0 };
-  jobs.set(id, job);
-  const update = (patch) => {
-    if (jobs.get(id) !== job) return; // Cancelled.
-    Object.assign(job, patch);
-    tell(publicJob(job));
-  };
-  update({});
+function notify(job) {
+  const done = job.state === 'done';
+  const why = job.code === 'missing' || job.code === 'tools' ? t('Open the video and press Download to set up.') : (job.detail ?? '');
+  api.notifications
+    ?.create(done ? `jt-file:${job.file}` : `jt-error:${job.id}`, {
+      type: 'basic',
+      iconUrl: api.runtime.getURL('icons/icon-128.png'),
+      title: done ? t('Download finished') : t('Download failed. $1', '').trim(),
+      message: (done ? job.file : [job.title, why].filter(Boolean).join('\n')) || job.id,
+    })
+    ?.catch?.(() => {});
+}
+
+const reveal = (file) => ask({ cmd: 'reveal', file }, () => {}, () => {});
+
+// Clicking "finished" shows the file in its folder.
+api.notifications?.onClicked.addListener((id) => {
+  if (id.startsWith('jt-file:')) reveal(id.slice('jt-file:'.length));
+  api.notifications.clear(id);
+});
+
+function update(job, patch) {
+  if (jobs.get(job.id) !== job) return; // Cancelled.
+  const was = job.state;
+  Object.assign(job, patch);
+  tell(publicJob(job));
+  if (job.state === was) return;
+  remember(job);
+  if (!active(job)) {
+    notify(job);
+    next();
+  }
+}
+
+function run(job) {
+  update(job, { state: 'running', percent: 0 });
   job.port = ask(
-    { cmd: 'download', id, kind, quality, subs },
+    { cmd: 'download', id: job.id, kind: job.kind, quality: job.quality, subs: job.subs },
     ({ type, ...data }) => {
-      if (type === 'progress') update(data);
-      else if (type === 'done') update({ ...data, state: 'done', port: null });
-      else if (type === 'error') update({ ...data, state: 'error', port: null });
+      if (type === 'progress') update(job, data);
+      else if (type === 'done') update(job, { ...data, state: 'done', port: null });
+      else if (type === 'error') update(job, { ...data, state: 'error', port: null });
     },
     (why) => {
-      if (job.state === 'running') update({ state: 'error', code: why === 'missing' ? 'missing' : 'helper', port: null });
+      if (job.state === 'running') update(job, { state: 'error', code: why === 'missing' ? 'missing' : 'helper', port: null });
     },
   );
+}
+
+/** Starts what's waiting, as far as there's room. */
+function next() {
+  let room = AT_ONCE - [...jobs.values()].filter((job) => job.state === 'running').length;
+  for (const job of jobs.values()) {
+    if (room <= 0) break;
+    if (job.state !== 'queued') continue;
+    room -= 1;
+    run(job);
+  }
+}
+
+function startDownload({ id, title, kind, quality, subs }) {
+  if (typeof id !== 'string' || !VIDEO_ID.test(id) || active(jobs.get(id))) return;
+  const job = { id, title: String(title ?? '').slice(0, 200), kind, quality, subs, state: 'queued', percent: 0, at: Date.now() };
+  jobs.delete(id); // To the back of the line.
+  jobs.set(id, job);
+  tell(publicJob(job));
+  remember(job);
+  next();
 }
 
 function cancelDownload(id) {
@@ -139,6 +215,14 @@ function cancelDownload(id) {
   jobs.delete(id);
   job.port?.disconnect(); // The helper stops when its input closes.
   tell({ type: 'job', id, state: 'cancelled' });
+  editList((list) => list.filter((entry) => entry.id !== id));
+  next();
+}
+
+/** Takes the finished ones off the list. The files stay. */
+function clearDownloads() {
+  for (const [id, job] of jobs) if (!active(job)) jobs.delete(id);
+  editList((list) => list.filter(active));
 }
 
 /** The PowerShell that installs the helper and the tools, for this extension. */
@@ -170,6 +254,8 @@ api.runtime.onConnect.addListener((page) => {
   page.onMessage.addListener((msg) => {
     if (msg?.cmd === 'download') startDownload(msg);
     else if (msg?.cmd === 'cancel') cancelDownload(msg.id);
+    else if (msg?.cmd === 'reveal') reveal(String(msg.file ?? ''));
+    else if (msg?.cmd === 'clear') clearDownloads();
     else if (msg?.cmd === 'check' || msg?.cmd === 'setup') {
       let answered = false;
       ask(

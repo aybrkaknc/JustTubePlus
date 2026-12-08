@@ -71,6 +71,7 @@
     playerTools: { type: 'bool', default: true }, // Tool tiles in the ⚙ menu.
     clipButton: { type: 'bool', default: true }, // Clip beside Like: save a part.
     downloadButton: { type: 'bool', default: true }, // Download with yt-dlp, instead of YouTube's.
+    thumbDownload: { type: 'bool', default: false }, // A Download button on thumbnails.
     flatPlayer: { type: 'bool', default: true },
     // YouTube's preview when you point at a video.
     hoverPreview: { type: 'bool', default: true },

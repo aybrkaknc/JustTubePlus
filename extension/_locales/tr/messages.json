@@ -44,6 +44,9 @@
   "12k_views_3_days_ago_92d8462d": {
     "message": "12 B görüntüleme · 3 gün önce"
   },
+  "a_download_button_when_you_point_at_a_th_1f3cfd17": {
+    "message": "Küçük resmin üzerine gelince İndir düğmesi; son seçtiğin tür ve kaliteyle indirir."
+  },
   "a_youtube_watch_page_click_a_part_to_hid_39f40521": {
     "message": "Bir YouTube izleme sayfası: gizlemek için bir parçaya tıkla"
   },
@@ -212,6 +215,9 @@
   "clear_4a57fc2": {
     "message": "Temizle"
   },
+  "clear_list_9bdec7d2": {
+    "message": "Listeyi temizle"
+  },
   "clear_search_5a13e946": {
     "message": "Aramayı temizle"
   },
@@ -314,6 +320,15 @@
   "download_failed_1_b0b5d0df": {
     "message": "İndirilemedi. $1"
   },
+  "download_finished_a97467b5": {
+    "message": "İndirme bitti"
+  },
+  "download_list_5546f183": {
+    "message": "İndirme listesi"
+  },
+  "download_on_thumbnails_21d24fb": {
+    "message": "Küçük resimlerde İndir"
+  },
   "download_only_what_you_have_the_right_to_b00b39ec": {
     "message": "Yalnızca indirme hakkın olan içeriği indir."
   },
@@ -322,6 +337,9 @@
   },
   "download_the_setup_file_386fdbb3": {
     "message": "Kurulum dosyasını indir"
+  },
+  "downloading_619b86b3": {
+    "message": "İndiriliyor…"
   },
   "downloads_539307de": {
     "message": "İndirilenler"
@@ -686,6 +704,9 @@
   "not_installed_538c8aac": {
     "message": "Yüklü değil"
   },
+  "nothing_downloaded_yet_b5edd701": {
+    "message": "Henüz bir şey indirilmedi."
+  },
   "now_8b3dc597": {
     "message": "Şimdi"
   },
@@ -727,6 +748,9 @@
   },
   "open_the_description_3512128c": {
     "message": "Açıklamayı aç"
+  },
+  "open_the_video_and_press_download_to_set_1ae76693": {
+    "message": "Kurmak için videoyu açıp İndir'e bas."
   },
   "opens_the_video_tab_under_channel_pages__76a96d3e": {
     "message": "Kanal sayfaları Videolar sekmesinde açılır."
@@ -953,6 +977,9 @@
   "show_dislikes_35079788": {
     "message": "Beğenmeme sayısını göster"
   },
+  "show_in_folder_63890d31": {
+    "message": "Klasörde göster"
+  },
   "show_installed_fonts_cb9f1098": {
     "message": "Kurulu yazı tiplerini göster"
   },
@@ -1025,6 +1052,9 @@
   "stopped_an_ad_started_160d850d": {
     "message": "Durdu: reklam başladı."
   },
+  "stopped_the_browser_was_closed_9fb25d1c": {
+    "message": "Durdu: tarayıcı kapatıldı."
+  },
   "stopped_the_video_changed_34867f5a": {
     "message": "Durdu: video değişti."
   },
@@ -1072,6 +1102,9 @@
   },
   "the_helper_is_missing_yt_dlp_or_ffmpeg_b0ee6da4": {
     "message": "Yardımcıda yt-dlp veya ffmpeg eksik."
+  },
+  "the_helper_needs_an_update_set_it_up_onc_daaae7a5": {
+    "message": "Yardımcının güncellenmesi gerekiyor. Kurulumu bir kez daha yap."
   },
   "the_round_pictures_beside_comments_and_r_8398272c": {
     "message": "Yorum ve yanıtların yanındaki yuvarlak resimler."
@@ -1184,6 +1217,9 @@
   "videos_per_row_b7c19f6e": {
     "message": "Satır başına video"
   },
+  "videos_saved_with_the_download_button_debf289": {
+    "message": "İndir düğmesiyle kaydedilen videolar."
+  },
   "videos_wait_until_you_press_play_34c4d012": {
     "message": "Videolar sen oynat deyene kadar bekler."
   },
@@ -1207,6 +1243,9 @@
   },
   "wait_for_the_ad_to_end_6ee85173": {
     "message": "Reklamın bitmesini bekle."
+  },
+  "waiting_in_line_5186b2c3": {
+    "message": "Sırada bekliyor…"
   },
   "waiting_music_during_ads_456cc6ee": {
     "message": "Reklamda bekleme müziği"
