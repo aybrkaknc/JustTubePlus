@@ -1,43 +1,12 @@
 /*
- * Thumbnails: watched marks, the buttons over them, the resume notice, and
- * YouTube's preview buttons made small and put in one row.
+ * Thumbnails: watched marks, the buttons over them, and the resume notice.
  */
 
 /* ---------- Preview: sound and captions ---------- */
+/* Ours stand in for them (marks.js). Hidden, not removed: ours click them. */
 
-:root[data-jt="on"] ytd-video-preview .ytInlinePlayerControlsTopRightControls {
-  display: flex !important;
-  flex-direction: row !important;
-  gap: 4px;
-  width: auto !important;
-  height: auto !important;
-}
-
-:root[data-jt="on"] ytd-video-preview .ytInlinePlayerControlsTopRightControlsCircleButton {
-  width: 28px !important;
-  height: 28px !important;
-  margin: 0 !important;
-  border-radius: 50% !important;
-  background: rgb(0 0 0 / 0.72) !important;
-}
-
-:root[data-jt="on"] ytd-video-preview .ytInlinePlayerControlsTopRightControls :is(.ytInlinePlayerControlsButtonIcon, .ytmMuteButtonHost, .ytmMuteButtonButton, .ytmClosedCaptioningButtonHost, .ytmClosedCaptioningButtonButton) {
-  inset: 0 !important;
-  display: grid !important;
-  place-items: center;
-  width: 28px !important;
-  height: 28px !important;
-  min-width: 0 !important;
-  padding: 0 !important;
-  /* YouTube centres its bigger button with a shift. */
-  transform: none !important;
-}
-
-:root[data-jt="on"] ytd-video-preview .ytInlinePlayerControlsTopRightControls :is(.ytIconWrapperHost, .ytSpecIconShapeHost, .ytSpecIconShapeHost > div, .ytmMuteButtonButton > span, svg) {
-  display: block !important;
-  width: 18px !important;
-  height: 18px !important;
-  color: #fff;
+:root[data-jt="on"][data-jt-thumb-bar] ytd-video-preview .ytInlinePlayerControlsTopRightControls {
+  visibility: hidden !important;
 }
 
 /* ---------- Watched marks ---------- */
@@ -104,6 +73,7 @@
   z-index: 2100;
   display: flex;
   gap: 4px;
+  pointer-events: none; /* marks.js matches clicks by position. */
 }
 
 .jt-thumb-button {
@@ -119,8 +89,14 @@
   cursor: pointer;
 }
 
-.jt-thumb-button:hover {
+.jt-thumb-button.jt-hover:not(:disabled),
+.jt-thumb-button:focus-visible {
   background: #000;
+}
+
+.jt-thumb-button:disabled {
+  background: rgb(0 0 0 / 0.55);
+  color: rgb(255 255 255 / 0.5);
 }
 
 .jt-thumb-button[aria-pressed="true"] {

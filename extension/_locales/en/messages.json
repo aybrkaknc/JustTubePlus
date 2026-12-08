@@ -38,6 +38,9 @@
   "1_sec_5b7206f3": {
     "message": "$1 sec"
   },
+  "12k_views_3_days_ago_92d8462d": {
+    "message": "12K views · 3 days ago"
+  },
   "a_youtube_watch_page_click_a_part_to_hid_39f40521": {
     "message": "A YouTube watch page: click a part to hide it"
   },
@@ -49,6 +52,9 @@
   },
   "a_different_quality_while_in_full_screen_52f8c197": {
     "message": "A different quality while in full screen."
+  },
+  "a_sunny_walk_along_the_bosphorus_ee667803": {
+    "message": "A sunny walk along the Bosphorus"
   },
   "a_video_you_left_part_way_starts_where_y_7e3276df": {
     "message": "A video you left part-way starts where you left it."
@@ -140,6 +146,9 @@
   "blur_d2dcfbb8": {
     "message": "Blur"
   },
+  "bold_45768d96": {
+    "message": "Bold"
+  },
   "bottom_center_8fb68b3": {
     "message": "Bottom center"
   },
@@ -163,6 +172,9 @@
   },
   "channel_655d8a44": {
     "message": "Channel"
+  },
+  "channel_names_da22f5bc": {
+    "message": "Channel names"
   },
   "channels_c9409495": {
     "message": "Channels"
@@ -199,6 +211,9 @@
   },
   "close_cd86acc3": {
     "message": "Close"
+  },
+  "comment_what_a_lovely_video_b4f86f0e": {
+    "message": "Comment: What a lovely video!"
   },
   "comments_52582af7": {
     "message": "Comments"
@@ -245,14 +260,14 @@
   "default_19dc307e": {
     "message": "Default"
   },
-  "default_is_youtube_s_default_font_6fcbea95": {
-    "message": "Default is YouTube's default font."
-  },
   "delete_your_whole_watch_history_this_can_f9be4ab9": {
     "message": "Delete your whole watch history? This cannot be undone."
   },
   "description_66de7a09": {
     "message": "Description"
+  },
+  "description_i_look_like_this_c4f14065": {
+    "message": "Description: ğ ü ş ı ö ç İ look like this."
   },
   "don_t_play_the_next_video_f592dc48": {
     "message": "Don't play the next video"
@@ -305,14 +320,20 @@
   "flip_3b036886": {
     "message": "Flip"
   },
-  "font_a77a5eb0": {
-    "message": "Font"
+  "fonts_68a32cf9": {
+    "message": "Fonts"
+  },
+  "fonts_on_this_computer_1_5b69bc12": {
+    "message": "Fonts on this computer: $1"
   },
   "full_quality_d085cb95": {
     "message": "Full quality"
   },
   "full_video_titles_b6f1dea6": {
     "message": "Full video titles"
+  },
+  "general_font_c967831c": {
+    "message": "General font"
   },
   "getting_ready_85086a16": {
     "message": "Getting ready…"
@@ -340,6 +361,9 @@
   },
   "h_264_at_30_fps_or_less_which_is_easier__6aaa7fa0": {
     "message": "H.264 at 30 fps or less, which is easier on old computers. Reload the page after changing this."
+  },
+  "has_turkish_letters_92de647a": {
+    "message": "Has Turkish letters"
   },
   "hidden_3c2dfe59": {
     "message": "Hidden"
@@ -446,9 +470,6 @@
   "in_post_shelves_fca34936": {
     "message": "In post shelves."
   },
-  "inter_d91f6e09": {
-    "message": "Inter"
-  },
   "invert_79fa82c1": {
     "message": "Invert"
   },
@@ -494,6 +515,9 @@
   "layout_f788421f": {
     "message": "Layout"
   },
+  "light_8ad2f8cf": {
+    "message": "Light"
+  },
   "lights_off_fe3cae1": {
     "message": "Lights off"
   },
@@ -536,6 +560,9 @@
   "membership_promos_members_only_videos_an_a1c32055": {
     "message": "Membership promos, members-only videos and Join buttons."
   },
+  "menus_buttons_and_everything_else_28f5d4ff": {
+    "message": "Menus, buttons and everything else."
+  },
   "merch_tickets_63307a07": {
     "message": "Merch & tickets"
   },
@@ -547,6 +574,9 @@
   },
   "miniplayer_a89a1cd3": {
     "message": "Miniplayer"
+  },
+  "missing_turkish_letters_20de2776": {
+    "message": "Missing Turkish letters"
   },
   "more_settings_are_in_all_settings_8f2834f8": {
     "message": "More settings are in All settings."
@@ -580,6 +610,9 @@
   },
   "not_affiliated_with_youtube_or_google_f9b8d9aa": {
     "message": "Not affiliated with YouTube or Google."
+  },
+  "not_installed_538c8aac": {
+    "message": "Not installed"
   },
   "now_8b3dc597": {
     "message": "Now"
@@ -619,6 +652,9 @@
   },
   "pip_9a473ee6": {
     "message": "PiP"
+  },
+  "pick_a_font_from_your_computer_for_each__a2830b16": {
+    "message": "Pick a font from your computer for each part. The list isn't sent anywhere."
   },
   "picture_sound_f9009964": {
     "message": "Picture & sound"
@@ -689,6 +725,9 @@
   "redo_7412e5e9": {
     "message": "Redo"
   },
+  "regular_e750f2b7": {
+    "message": "Regular"
+  },
   "reload_1a43a2ac": {
     "message": "Reload"
   },
@@ -733,6 +772,9 @@
   },
   "same_as_above_e51ae1d0": {
     "message": "Same as above"
+  },
+  "same_as_general_4a813911": {
+    "message": "Same as general"
   },
   "saturation_e29ab1a9": {
     "message": "Saturation"
@@ -821,6 +863,9 @@
   "show_dislikes_35079788": {
     "message": "Show dislikes"
   },
+  "show_installed_fonts_cb9f1098": {
+    "message": "Show installed fonts"
+  },
   "show_live_chat_f98b3974": {
     "message": "Show live chat"
   },
@@ -829,6 +874,9 @@
   },
   "shows_every_video_title_in_full_instead__f309e008": {
     "message": "Shows every video title in full instead of cutting it off."
+  },
+  "size_a6478e7c": {
+    "message": "Size"
   },
   "skip_c197c7e2": {
     "message": "Skip"
@@ -853,6 +901,9 @@
   },
   "sort_comments_by_newest_5d408b68": {
     "message": "Sort comments by newest"
+  },
+  "sound_b3ca9a34": {
+    "message": "Sound"
   },
   "sound_and_speed_52867af2": {
     "message": "Sound and speed"
@@ -899,6 +950,9 @@
   "subscriptions_aa1d9745": {
     "message": "Subscriptions"
   },
+  "subtitles_44d6b09e": {
+    "message": "Subtitles"
+  },
   "switch_account_234242a6": {
     "message": "Switch account"
   },
@@ -911,6 +965,9 @@
   "that_file_isn_t_a_justtubeplus_settings__7be56dc5": {
     "message": "That file isn't a JustTubePlus settings file."
   },
+  "the_browser_didn_t_allow_reading_the_fon_33028ac8": {
+    "message": "The browser didn't allow reading the fonts."
+  },
   "the_channel_name_picture_and_subscribe_b_3418a8c9": {
     "message": "The channel name, picture and Subscribe button under the video."
   },
@@ -922,9 +979,6 @@
   },
   "the_size_of_the_thumbnails_and_titles_in_65452e96": {
     "message": "The size of the thumbnails and titles in Up next and the More videos panel."
-  },
-  "the_size_of_video_titles_under_thumbnail_a6afcfb3": {
-    "message": "The size of video titles under thumbnails."
   },
   "the_video_player_and_the_page_around_it_6659a2b3": {
     "message": "The video player and the page around it."
@@ -940,6 +994,9 @@
   },
   "theatre_25e3c5ec": {
     "message": "Theatre"
+  },
+  "this_browser_can_t_list_your_fonts_type__6ebf84e4": {
+    "message": "This browser can't list your fonts. Type a font's name."
   },
   "this_quality_will_be_chosen_for_every_vi_e55cdb87": {
     "message": "This quality will be chosen for every video: choose Best for highest available quality, Auto is YouTube's default."
@@ -1013,11 +1070,8 @@
   "video_quality_d0231605": {
     "message": "Video quality"
   },
-  "video_title_size_45991297": {
-    "message": "Video title size"
-  },
-  "video_title_that_goes_on_to_a_second_lin_eb187d14": {
-    "message": "Video title that goes on to a second line"
+  "video_titles_26533213": {
+    "message": "Video titles"
   },
   "videos_per_row_b7c19f6e": {
     "message": "Videos per row"
@@ -1033,6 +1087,9 @@
   },
   "view_your_channel_458dad90": {
     "message": "View your channel"
+  },
+  "views_and_dates_658e3b51": {
+    "message": "Views and dates"
   },
   "views_date_and_the_text_under_the_video_60480786": {
     "message": "Views, date and the text under the video."
@@ -1058,6 +1115,9 @@
   "watched_and_watch_later_when_you_point_a_b30e4c66": {
     "message": "Watched and Watch later when you point at a thumbnail."
   },
+  "weight_993014d9": {
+    "message": "Weight"
+  },
   "welcome_to_justtubeplus_bdad2274": {
     "message": "Welcome to JustTubePlus"
   },
@@ -1082,9 +1142,6 @@
   "you_re_ready_1992e35b": {
     "message": "You're ready"
   },
-  "youtube_s_fb0760d8": {
-    "message": "YouTube's"
-  },
   "your_own_styles_for_youtube_kept_in_this_ba9c64b5": {
     "message": "Your own styles for YouTube. Kept in this browser only."
   },
@@ -1096,5 +1153,8 @@
   },
   "hidden_click_to_show_51a5fde5": {
     "message": "hidden, click to show"
+  },
+  "a_r_zt_rk_effbb9fe": {
+    "message": "Çağrı Öztürk"
   }
 }

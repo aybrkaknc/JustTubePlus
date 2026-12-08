@@ -753,47 +753,6 @@ label.field:hover {
 
 .pv-corners[data-value="square"] b { border-radius: 0; }
 
-/* Video title size: a thumbnail with its title beside it. */
-.pv-title {
-  --size: 11px;
-  grid-template-columns: 44px minmax(0, 1fr);
-  align-items: start;
-  gap: 6px;
-}
-
-.pv-title[data-value="small"] { --size: 9.5px; }
-.pv-title[data-value="large"] { --size: 12.5px; }
-
-.pv-title i::after {
-  display: none;
-}
-
-.pv-title span {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  color: var(--text-2);
-  font-size: var(--size);
-  line-height: 1.35;
-}
-
-/* Font: "Aa" in it. */
-.pv-font {
-  place-items: center;
-}
-
-.pv-font span {
-  color: var(--text-2);
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.pv-font[data-value="youtube"] span {
-  font-family: Roboto, Arial, sans-serif;
-}
-
 /* Text size: "Aa" and two lines, scaled. */
 .pv-text {
   --scale: 1;
@@ -1372,4 +1331,166 @@ label.field:hover {
   padding-right: 8px;
   background-image: none;
   cursor: text;
+}
+
+/* ---------- Fonts ---------- */
+
+.field.font-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.font-field .row-text {
+  flex: 1 1 100%;
+}
+
+.font-field .select:not(.font-select) {
+  min-width: 96px;
+}
+
+.font-select,
+.font-input {
+  width: 220px;
+}
+
+.font-input {
+  height: 32px;
+  padding: 0 12px;
+  border: var(--line) solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+}
+
+.font-state {
+  min-width: 56px;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.tr-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid #5c5c5c;
+  border-radius: 6px;
+  /* Half black over the list's grey, so it looks the same on a light page. */
+  background: linear-gradient(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.5)), #3a3a3d;
+  color: #f1f1f1;
+  font: 500 11px/1 system-ui, sans-serif;
+}
+
+.tr-badge .yes {
+  color: #4ade80;
+}
+
+.tr-badge .no {
+  color: #ff5c5c;
+}
+
+/* A dropdown that can hold the mark beside each name (Chrome, Edge). Elsewhere
+   the option shows its text. */
+@supports (appearance: base-select) {
+  .font-select,
+  .font-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .font-select {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 0 10px;
+    background-image: none;
+  }
+
+  .font-select::picker-icon {
+    color: var(--text-2);
+    font-size: 10px;
+  }
+
+  .font-select > button {
+    display: contents;
+  }
+
+  .font-select selectedcontent {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .font-select::picker(select) {
+    max-height: 320px;
+    min-width: anchor-size(width);
+    padding: 4px;
+    border: 1px solid #5c5c5c;
+    border-radius: var(--r-sm);
+    background: #3a3a3d;
+    color: #f1f1f1;
+  }
+
+  .font-select option {
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: none;
+    color: #f1f1f1;
+    font-size: 13px;
+  }
+
+  .font-select option::checkmark {
+    display: none;
+  }
+
+  .font-select option:hover,
+  .font-select option:focus-visible,
+  .font-select option:checked {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+
+.font-sample {
+  display: flex;
+  flex-basis: 100%;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.font-sample > i {
+  flex: none;
+  width: 160px;
+  height: 90px;
+  border-radius: var(--r-sm);
+  background: var(--surface-hover);
+}
+
+.font-sample p {
+  margin: 0 0 3px;
+  font-size: 13px;
+}
+
+.font-sample .sample-title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.font-sample .sample-small {
+  color: var(--text-2);
+  font-size: 12px;
 }

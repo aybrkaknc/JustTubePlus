@@ -14,7 +14,9 @@ your browser may sync them between your devices. Your custom CSS stays in this
 browser. Screenshots are saved to your computer and copied to your clipboard.
 Clips are recorded on your computer, saved to your Downloads and not sent
 anywhere. Your watch history (video IDs and how far you got) stays in this
-browser; clear it on the settings page.
+browser; clear it on the settings page. The list of fonts on your computer is
+read on the settings page, only if you allow it, and isn't sent or saved; only
+the names of the fonts you choose are kept with your settings.
 
 ## What it sends
 
@@ -46,7 +48,9 @@ tarayıcın bunları cihazların arasında eşitleyebilir. Özel CSS yalnızca b
 tarayıcıda kalır. Ekran görüntüleri bilgisayarına kaydedilir ve panoya
 kopyalanır. Klipler bilgisayarında kaydedilir, İndirilenler klasörüne iner ve
 hiçbir yere gönderilmez. İzleme geçmişin (video kimlikleri ve kaldığın yer)
-bu tarayıcıda kalır; ayarlar sayfasından silebilirsin.
+bu tarayıcıda kalır; ayarlar sayfasından silebilirsin. Bilgisayarındaki yazı
+tipi listesi yalnızca izin verirsen ayar sayfasında okunur, gönderilmez ve
+saklanmaz; yalnızca seçtiğin yazı tiplerinin adları ayarlarınla birlikte durur.
 
 ## Neleri gönderir
 

@@ -37,10 +37,17 @@
     themeShade: { type: 'enum', values: ['default', 'black', 'grey'], default: 'default' },
     // How round corners are: thumbnails, the player, buttons, menus.
     corners: { type: 'enum', values: ['square', 'small', 'medium', 'large'], default: 'medium' },
-    // Size of video titles under thumbnails on Home, Subscriptions and search.
-    titleSize: { type: 'enum', values: ['small', 'medium', 'large'], default: 'medium' },
-    // Inter (JustTube's) or YouTube's own fonts.
-    font: { type: 'enum', values: ['inter', 'youtube'], default: 'inter' },
+    // 'inter' (JustTube's), 'youtube' (YouTube's own) or a font on the computer.
+    font: { type: 'font', default: 'inter' },
+    // The same for parts of YouTube ('' = the one above), with their size in
+    // percent and weight (content/typography.js).
+    ...Object.fromEntries(
+      ['Titles', 'Channels', 'Meta', 'Description', 'Comments'].flatMap((area) => [
+        [`font${area}`, { type: 'font', default: '' }],
+        [`font${area}Size`, { type: 'enum', values: ['90', '100', '110', '120', '130'], default: '100' }],
+        [`font${area}Weight`, { type: 'enum', values: ['default', '300', '400', '500', '700'], default: 'default' }],
+      ]),
+    ),
     // All of YouTube's text, in percent.
     textSize: { type: 'enum', values: ['90', '100', '110', '120'], default: '100' },
     // Player
@@ -180,7 +187,11 @@
       if (spec.type === 'bool' && typeof v === 'boolean') out[key] = v;
       else if (spec.type === 'enum' && spec.values.includes(v)) out[key] = v;
       else if (spec.type === 'number' && Number.isFinite(v)) out[key] = Math.min(spec.max, Math.max(spec.min, Math.round(v)));
+      // A font's name ends up in a stylesheet.
+      else if (spec.type === 'font' && typeof v === 'string') out[key] = v.replace(/["\\;{}<>\n\r]/g, '').trim().slice(0, 100) || spec.default;
     }
+    // Video title size was small, medium or large.
+    if (raw.fontTitlesSize === undefined) out.fontTitlesSize = { small: '90', large: '110' }[raw.titleSize] ?? out.fontTitlesSize;
     // Dim thumbnails was a switch (on = 70%).
     if (!Number.isFinite(raw.dimLevel) && raw.dimThumbnails === true) out.dimLevel = 70;
     return out;

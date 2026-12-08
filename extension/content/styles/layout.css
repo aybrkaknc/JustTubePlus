@@ -3572,27 +3572,3 @@
     transition: none;
   }
 }
-
-/* ---------- Title size setting (data-jt-title-size) ---------- */
-/* Video titles under thumbnails on Home, Subscriptions, channels and search.
-   Still two lines at most. Medium is YouTube's size. */
-:root[data-jt="on"][data-jt-title-size="small"] {
-  --jt-title-size: 1.4rem;
-  --jt-title-line: 2rem;
-}
-
-:root[data-jt="on"][data-jt-title-size="large"] {
-  --jt-title-size: 1.8rem;
-  --jt-title-line: 2.6rem;
-}
-
-:root[data-jt="on"]:not([data-jt-title-size="medium"]) ytd-rich-item-renderer .ytLockupMetadataViewModelTitle,
-:root[data-jt="on"]:not([data-jt-title-size="medium"]) ytd-rich-item-renderer .yt-lockup-metadata-view-model__title,
-:root[data-jt="on"]:not([data-jt-title-size="medium"]) ytd-rich-item-renderer #video-title,
-:root[data-jt="on"]:not([data-jt-title-size="medium"]) ytd-search .ytLockupMetadataViewModelTitle,
-:root[data-jt="on"]:not([data-jt-title-size="medium"]) ytd-search .yt-lockup-metadata-view-model__title,
-:root[data-jt="on"]:not([data-jt-title-size="medium"]) ytd-search ytd-video-renderer #video-title {
-  font-size: var(--jt-title-size, 1.6rem) !important;
-  line-height: var(--jt-title-line, 2.2rem) !important;
-  max-height: calc(var(--jt-title-line, 2.2rem) * 2) !important;
-}

@@ -5,8 +5,12 @@
  *   Not on the History page.
  * - "Hide watched videos" takes them out of Home and the videos beside a
  *   video.
- * - Pointing at a thumbnail shows Watched and Watch later buttons. They float
- *   over the page, because YouTube's preview covers the thumbnail itself.
+ * - Pointing at a thumbnail shows Watched, Watch later, sound and subtitles
+ *   buttons. They float over the page, because YouTube's preview covers the
+ *   thumbnail itself. Sound and subtitles stand in for the preview's own, which
+ *   only exist while it plays: faded until then, so nothing moves or blinks.
+ *   The mouse passes through the bar, because YouTube stops the preview when
+ *   the pointer leaves it; clicks are matched to the buttons by position.
  */
 (() => {
   'use strict';
@@ -20,7 +24,12 @@
   const ICONS = {
     check: 'M4.5 12.5 9.5 17.5 19.5 7',
     clock: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
+    sound: 'M11 5 6.5 9H3v6h3.5L11 19zM15.5 9.5l5 5M20.5 9.5l-5 5',
+    captions: 'M3.5 6.5h17v11h-17zM10.5 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3',
   };
+  // The preview's own buttons.
+  const PREVIEW = 'ytd-video-preview .ytInlinePlayerControlsTopRightControls';
+  const PROXIES = { sound: '.ytmMuteButtonButton', captions: '.ytmClosedCaptioningButtonButton' };
 
   let settings = { enabled: false };
   let observer = null;
@@ -98,11 +107,52 @@
   let thumb = null; // The thumbnail they're for.
   let timer = 0;
 
+  const icon = (name) => kit.svg([ICONS[name]], { size: 16, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } });
+
+  /** The preview's button, if the preview is playing over this thumbnail. */
+  function previewButton(name) {
+    const controls = document.querySelector(PREVIEW);
+    const c = controls?.getBoundingClientRect();
+    const r = thumb?.getBoundingClientRect();
+    if (!c?.width || !r || c.left >= r.right || c.right <= r.left || c.top >= r.bottom || c.bottom <= r.top) return null;
+    return controls.querySelector(PROXIES[name]);
+  }
+
+  /** Our sound and subtitles buttons look like the preview's, or faded. */
+  function mirror() {
+    for (const b of bar.querySelectorAll('[data-proxy]')) {
+      const name = b.dataset.name;
+      const real = previewButton(name);
+      b.hidden = !settings.hoverPreview;
+      b.disabled = !real;
+      label(b, real?.getAttribute('aria-label') || (name === 'sound' ? t('Sound') : t('Subtitles')), real?.getAttribute('aria-pressed') === 'true');
+      const drawn = real?.querySelector('svg');
+      const signature = drawn?.innerHTML ?? '';
+      if (b.dataset.signature === signature) continue;
+      b.dataset.signature = signature;
+      const copy = drawn?.cloneNode(true);
+      copy?.removeAttribute('style');
+      copy?.setAttribute('width', '18');
+      copy?.setAttribute('height', '18');
+      copy?.setAttribute('fill', 'currentColor');
+      b.replaceChildren(copy ?? icon(name));
+    }
+  }
+
+  function proxy(name) {
+    const b = button(name, () => {
+      previewButton(name)?.click();
+      setTimeout(() => thumb && mirror(), 100);
+    });
+    b.dataset.proxy = '';
+    return b;
+  }
+
   function button(name, onClick) {
     const b = kit.el('button', 'jt-thumb-button');
     b.type = 'button';
     b.dataset.name = name;
-    b.append(kit.svg([ICONS[name]], { size: 16, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } }));
+    b.append(icon(name));
     b.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -144,19 +194,20 @@
     watchLater.hidden = !globalThis.JustTubeApi.signedIn();
   }
 
-  /** Top right of the thumbnail, left of the preview's sound and captions. */
+  /** Top right of the thumbnail. */
   function place() {
     if (!thumb?.isConnected) return hide();
+    mirror();
     const r = thumb.getBoundingClientRect();
-    const controls = document.querySelector('ytd-video-preview .ytInlinePlayerControlsTopRightControls')?.getBoundingClientRect();
-    const beside = controls?.width && controls.left < r.right && controls.right > r.left && controls.top < r.bottom && controls.top >= r.top - 8;
-    bar.style.left = `${(beside ? controls.left - 4 : r.right - 8) - bar.offsetWidth}px`;
-    bar.style.top = `${beside ? controls.top : r.top + 8}px`;
+    bar.style.left = `${r.right - 8 - bar.offsetWidth}px`;
+    bar.style.top = `${r.top + 8}px`;
   }
 
   function hide() {
     clearInterval(timer);
     bar?.remove();
+    // The preview's own buttons are hidden only while ours are up.
+    document.documentElement.removeAttribute('data-jt-thumb-bar');
     thumb = null;
   }
 
@@ -173,10 +224,13 @@
           refresh();
         }),
         button('clock', toggleLater),
+        proxy('sound'),
+        proxy('captions'),
       );
       return box;
     })();
     document.body.append(bar);
+    document.documentElement.toggleAttribute('data-jt-thumb-bar', !!settings.hoverPreview);
     refresh();
     place();
     // The preview's controls appear a moment later.
@@ -185,8 +239,30 @@
 
   const wanted = () => settings.enabled && settings.thumbButtons;
 
+  /** Our button at a point, if any. */
+  function buttonAt(x, y) {
+    if (!thumb || !bar) return null;
+    return (
+      [...bar.children].find((b) => {
+        const r = b.getBoundingClientRect();
+        return r.width && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      }) ?? null
+    );
+  }
+
+  // Not the page's: they'd open the video under the button.
+  function onPress(e) {
+    const b = e.isTrusted && e.button === 0 && buttonAt(e.clientX, e.clientY);
+    if (!b) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.type === 'click' && !b.disabled) b.click();
+  }
+
   function onPointerMove(e) {
     if (!wanted() || !(e.target instanceof Element)) return;
+    const pointed = buttonAt(e.clientX, e.clientY);
+    for (const b of bar?.children ?? []) b.classList.toggle('jt-hover', b === pointed);
     const over = e.target.closest(THUMB);
     if (over) return show(over);
     if (!thumb || bar?.contains(e.target)) return;
@@ -203,6 +279,7 @@
     });
     kit.whenElement('ytd-app').then((app) => observer.observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] }));
     document.addEventListener('pointermove', onPointerMove, { passive: true, capture: true });
+    for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) window.addEventListener(type, onPress, true);
     window.addEventListener('scroll', hide, { passive: true });
     document.addEventListener('yt-navigate-start', hide);
     document.addEventListener('yt-navigate-finish', schedule);

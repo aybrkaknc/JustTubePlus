@@ -407,8 +407,14 @@
     }
     if (!own) {
       own = button('', 'jt-clip-button', () => (panel?.root.isConnected ? closePanel() : openPanel()));
-      own.append(kit.svg([SCISSORS], { size: 20, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } }), kit.el('span', '', t('Clip')));
+      own.append(kit.svg([SCISSORS], { size: 24, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } }));
     }
+    own.title = t('Clip');
+    own.setAttribute('aria-label', t('Clip'));
+    // The ⋮ button's own classes, so shape, size and colour follow YouTube's.
+    const more = menu.querySelector(':scope > #button-shape button');
+    const classes = `jt-clip-button ${more?.className ?? ''}`.trim();
+    if (own.className !== classes) own.className = classes;
     // A direct child of the menu, so watch.js doesn't move it into ⋮.
     const after = menu.querySelector(':scope > #top-level-buttons-computed');
     if (own.parentElement !== menu || (after && own.previousElementSibling !== after)) {

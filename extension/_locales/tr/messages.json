@@ -38,6 +38,9 @@
   "1_sec_5b7206f3": {
     "message": "$1 sn"
   },
+  "12k_views_3_days_ago_92d8462d": {
+    "message": "12 B görüntüleme · 3 gün önce"
+  },
   "a_youtube_watch_page_click_a_part_to_hid_39f40521": {
     "message": "Bir YouTube izleme sayfası: gizlemek için bir parçaya tıkla"
   },
@@ -49,6 +52,9 @@
   },
   "a_different_quality_while_in_full_screen_52f8c197": {
     "message": "Tam ekranda farklı kalite."
+  },
+  "a_sunny_walk_along_the_bosphorus_ee667803": {
+    "message": "Işığın şöleni: Boğaz kıyısında güneşli bir yürüyüş"
   },
   "a_video_you_left_part_way_starts_where_y_7e3276df": {
     "message": "Yarım bıraktığın video kaldığın yerden başlar."
@@ -140,6 +146,9 @@
   "blur_d2dcfbb8": {
     "message": "Bulanıklık"
   },
+  "bold_45768d96": {
+    "message": "Kalın"
+  },
   "bottom_center_8fb68b3": {
     "message": "Alt orta"
   },
@@ -163,6 +172,9 @@
   },
   "channel_655d8a44": {
     "message": "Kanal"
+  },
+  "channel_names_da22f5bc": {
+    "message": "Kanal adları"
   },
   "channels_c9409495": {
     "message": "Kanallar"
@@ -199,6 +211,9 @@
   },
   "close_cd86acc3": {
     "message": "Kapat"
+  },
+  "comment_what_a_lovely_video_b4f86f0e": {
+    "message": "Yorum: Ne güzel bir video, eline sağlık!"
   },
   "comments_52582af7": {
     "message": "Yorumlar"
@@ -245,14 +260,14 @@
   "default_19dc307e": {
     "message": "Varsayılan"
   },
-  "default_is_youtube_s_default_font_6fcbea95": {
-    "message": "Varsayılan, YouTube'un kendi yazı tipidir."
-  },
   "delete_your_whole_watch_history_this_can_f9be4ab9": {
     "message": "Tüm izleme geçmişin silinsin mi? Bu geri alınamaz."
   },
   "description_66de7a09": {
     "message": "Açıklama"
+  },
+  "description_i_look_like_this_c4f14065": {
+    "message": "Açıklama: ğ ü ş ı ö ç İ harfleri böyle görünür."
   },
   "don_t_play_the_next_video_f592dc48": {
     "message": "Sıradaki videoyu oynatma"
@@ -305,14 +320,20 @@
   "flip_3b036886": {
     "message": "Çevir"
   },
-  "font_a77a5eb0": {
-    "message": "Yazı tipi"
+  "fonts_68a32cf9": {
+    "message": "Yazı tipleri"
+  },
+  "fonts_on_this_computer_1_5b69bc12": {
+    "message": "Bu bilgisayardaki yazı tipi sayısı: $1"
   },
   "full_quality_d085cb95": {
     "message": "Tam kalite"
   },
   "full_video_titles_b6f1dea6": {
     "message": "Tam video başlıkları"
+  },
+  "general_font_c967831c": {
+    "message": "Genel yazı tipi"
   },
   "getting_ready_85086a16": {
     "message": "Hazırlanıyor…"
@@ -340,6 +361,9 @@
   },
   "h_264_at_30_fps_or_less_which_is_easier__6aaa7fa0": {
     "message": "En fazla 30 fps H.264; eski bilgisayarları daha az yorar. Değiştirdikten sonra sayfayı yenile."
+  },
+  "has_turkish_letters_92de647a": {
+    "message": "Türkçe karakter var"
   },
   "hidden_3c2dfe59": {
     "message": "Gizli"
@@ -446,9 +470,6 @@
   "in_post_shelves_fca34936": {
     "message": "Gönderi raflarında."
   },
-  "inter_d91f6e09": {
-    "message": "Inter"
-  },
   "invert_79fa82c1": {
     "message": "Ters renk"
   },
@@ -494,6 +515,9 @@
   "layout_f788421f": {
     "message": "Düzen"
   },
+  "light_8ad2f8cf": {
+    "message": "İnce"
+  },
   "lights_off_fe3cae1": {
     "message": "Karart"
   },
@@ -536,6 +560,9 @@
   "membership_promos_members_only_videos_an_a1c32055": {
     "message": "Üyelik tanıtımları, üyelere özel videolar ve Katıl düğmeleri."
   },
+  "menus_buttons_and_everything_else_28f5d4ff": {
+    "message": "Menüler, düğmeler ve diğer her şey."
+  },
   "merch_tickets_63307a07": {
     "message": "Ürünler ve biletler"
   },
@@ -547,6 +574,9 @@
   },
   "miniplayer_a89a1cd3": {
     "message": "Mini oynatıcı"
+  },
+  "missing_turkish_letters_20de2776": {
+    "message": "Türkçe karakter yok"
   },
   "more_settings_are_in_all_settings_8f2834f8": {
     "message": "Diğer ayarlar Tüm ayarlar sayfasında."
@@ -580,6 +610,9 @@
   },
   "not_affiliated_with_youtube_or_google_f9b8d9aa": {
     "message": "YouTube veya Google ile bağlantılı değildir."
+  },
+  "not_installed_538c8aac": {
+    "message": "Yüklü değil"
   },
   "now_8b3dc597": {
     "message": "Şimdi"
@@ -619,6 +652,9 @@
   },
   "pip_9a473ee6": {
     "message": "PiP"
+  },
+  "pick_a_font_from_your_computer_for_each__a2830b16": {
+    "message": "Her bölüm için bilgisayarındaki bir yazı tipini seç. Liste hiçbir yere gönderilmez."
   },
   "picture_sound_f9009964": {
     "message": "Görüntü ve ses"
@@ -689,6 +725,9 @@
   "redo_7412e5e9": {
     "message": "Yinele"
   },
+  "regular_e750f2b7": {
+    "message": "Normal"
+  },
   "reload_1a43a2ac": {
     "message": "Yenile"
   },
@@ -733,6 +772,9 @@
   },
   "same_as_above_e51ae1d0": {
     "message": "Genel ayarla aynı"
+  },
+  "same_as_general_4a813911": {
+    "message": "Genel ile aynı"
   },
   "saturation_e29ab1a9": {
     "message": "Doygunluk"
@@ -821,6 +863,9 @@
   "show_dislikes_35079788": {
     "message": "Beğenmeme sayısını göster"
   },
+  "show_installed_fonts_cb9f1098": {
+    "message": "Kurulu yazı tiplerini göster"
+  },
   "show_live_chat_f98b3974": {
     "message": "Canlı sohbeti göster"
   },
@@ -829,6 +874,9 @@
   },
   "shows_every_video_title_in_full_instead__f309e008": {
     "message": "Video başlıklarını kesmeden, tamamıyla gösterir."
+  },
+  "size_a6478e7c": {
+    "message": "Boyut"
   },
   "skip_c197c7e2": {
     "message": "Geç"
@@ -853,6 +901,9 @@
   },
   "sort_comments_by_newest_5d408b68": {
     "message": "Yorumları en yeniye göre sırala"
+  },
+  "sound_b3ca9a34": {
+    "message": "Ses"
   },
   "sound_and_speed_52867af2": {
     "message": "Ses ve hız"
@@ -899,6 +950,9 @@
   "subscriptions_aa1d9745": {
     "message": "Abonelikler"
   },
+  "subtitles_44d6b09e": {
+    "message": "Altyazı"
+  },
   "switch_account_234242a6": {
     "message": "Hesap değiştir"
   },
@@ -911,6 +965,9 @@
   "that_file_isn_t_a_justtubeplus_settings__7be56dc5": {
     "message": "Bu dosya bir JustTubePlus ayar dosyası değil."
   },
+  "the_browser_didn_t_allow_reading_the_fon_33028ac8": {
+    "message": "Tarayıcı yazı tiplerinin okunmasına izin vermedi."
+  },
   "the_channel_name_picture_and_subscribe_b_3418a8c9": {
     "message": "Videonun altındaki kanal adı, resmi ve Abone ol düğmesi."
   },
@@ -922,9 +979,6 @@
   },
   "the_size_of_the_thumbnails_and_titles_in_65452e96": {
     "message": "Sıradaki ve Diğer videolar panelindeki küçük resim ve başlık boyutu."
-  },
-  "the_size_of_video_titles_under_thumbnail_a6afcfb3": {
-    "message": "Küçük resimlerin altındaki video başlıklarının boyutu."
   },
   "the_video_player_and_the_page_around_it_6659a2b3": {
     "message": "Video oynatıcı ve çevresindeki sayfa."
@@ -940,6 +994,9 @@
   },
   "theatre_25e3c5ec": {
     "message": "Sinema"
+  },
+  "this_browser_can_t_list_your_fonts_type__6ebf84e4": {
+    "message": "Bu tarayıcı yazı tiplerini listeleyemiyor. Yazı tipinin adını yaz."
   },
   "this_quality_will_be_chosen_for_every_vi_e55cdb87": {
     "message": "Her video bu kalitede açılır: en yüksek için En iyi'yi seç; Otomatik YouTube'un varsayılanıdır."
@@ -1013,11 +1070,8 @@
   "video_quality_d0231605": {
     "message": "Video kalitesi"
   },
-  "video_title_size_45991297": {
-    "message": "Video başlığı boyutu"
-  },
-  "video_title_that_goes_on_to_a_second_lin_eb187d14": {
-    "message": "İkinci satıra taşan bir video başlığı"
+  "video_titles_26533213": {
+    "message": "Video başlıkları"
   },
   "videos_per_row_b7c19f6e": {
     "message": "Satır başına video"
@@ -1033,6 +1087,9 @@
   },
   "view_your_channel_458dad90": {
     "message": "Kanalını görüntüle"
+  },
+  "views_and_dates_658e3b51": {
+    "message": "İzlenme ve tarih"
   },
   "views_date_and_the_text_under_the_video_60480786": {
     "message": "İzlenme, tarih ve videonun altındaki metin."
@@ -1058,6 +1115,9 @@
   "watched_and_watch_later_when_you_point_a_b30e4c66": {
     "message": "Küçük resmin üzerine gelince İzlendi ve Daha sonra izle düğmeleri."
   },
+  "weight_993014d9": {
+    "message": "Kalınlık"
+  },
   "welcome_to_justtubeplus_bdad2274": {
     "message": "JustTubePlus'a hoş geldin"
   },
@@ -1082,9 +1142,6 @@
   "you_re_ready_1992e35b": {
     "message": "Hazırsın"
   },
-  "youtube_s_fb0760d8": {
-    "message": "YouTube'unki"
-  },
   "your_own_styles_for_youtube_kept_in_this_ba9c64b5": {
     "message": "YouTube için kendi stillerin. Yalnızca bu tarayıcıda saklanır."
   },
@@ -1096,5 +1153,8 @@
   },
   "hidden_click_to_show_51a5fde5": {
     "message": "gizli, göstermek için tıkla"
+  },
+  "a_r_zt_rk_effbb9fe": {
+    "message": "Çağrı Öztürk"
   }
 }

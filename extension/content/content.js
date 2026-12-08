@@ -84,8 +84,6 @@
     iconOnlyMiniGuide: 'data-jt-icon-guide',
     columns: 'data-jt-columns',
     corners: 'data-jt-corners',
-    titleSize: 'data-jt-title-size',
-    font: 'data-jt-font',
     textSize: 'data-jt-text-size',
     quietPlayer: 'data-jt-quiet-player',
     simpleWatch: 'data-jt-simple-watch',
@@ -146,6 +144,7 @@
       attrs['data-jt-hide-up-next'] = 'on';
     }
     attrs['data-jt-dim-thumbs'] = s.dimLevel < 100 ? 'on' : 'off';
+    attrs['data-jt-font'] = s.font === 'inter' || s.font === 'youtube' ? s.font : 'custom';
     return attrs;
   }
 

@@ -27,6 +27,7 @@ JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklenti
 - Ses artırıcı ve görüntü filtreleri, oynatma listesini tersten oynatma
 - Tarayıcında tutulan izleme geçmişi: İzlendi işareti, kaldığın yerden devam, küçük resimlerde İzlendi ve Daha sonra izle düğmeleri
 - Klip: videonun en fazla 3 dakikasını MP4 olarak veya yalnız sesini kaydetme. Kayıt tarayıcında yapılır, bu yüzden klip süresi kadar sürer. Kaydettiğin içeriği kopyalama hakkın olduğundan emin ol.
+- Yazı tipleri: başlık, kanal adı, izlenme, açıklama ve yorumlar için bilgisayarındaki fontlar, boyut ve kalınlık; Türkçe karakter desteği simgeyle gösterilir
 - Klavye kısayolları
 
 Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.

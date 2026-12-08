@@ -26,6 +26,7 @@ JustTubePlus is a browser extension based on [JustTube](https://github.com/TheCa
 - Screenshot, A-B loop, flip, lights off, wide player, picture in picture, pop-up window
 - Volume boost and picture filters, reverse playlist
 - Watch history kept in your browser: watched marks, resume where you left off, Watched and Watch later buttons on thumbnails
+- Fonts: your own computer's fonts, size and weight for titles, channel names, views, descriptions and comments, with a mark for Turkish letters
 - Clips: save up to 3 minutes of a video as MP4, or only its audio. Recorded in your browser, so saving takes as long as the clip. Make sure you may copy what you record.
 - Keyboard shortcuts
 

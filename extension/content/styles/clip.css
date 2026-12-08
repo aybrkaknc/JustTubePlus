@@ -1,6 +1,5 @@
 /* Clip: the button beside Like and the panel under the video (clip.js). */
 
-:root[data-jt="on"] .jt-clip-button,
 :root[data-jt="on"] .jt-clip-pill,
 :root[data-jt="on"] .jt-clip-save,
 :root[data-jt="on"] .jt-clip-seg button {
@@ -12,7 +11,6 @@
   cursor: pointer;
 }
 
-:root[data-jt="on"] .jt-clip-button,
 :root[data-jt="on"] .jt-clip-pill,
 :root[data-jt="on"] .jt-clip-save {
   display: inline-flex;
@@ -26,11 +24,28 @@
   color: var(--jt-text);
 }
 
-:root[data-jt="on"] .jt-clip-button {
-  margin-left: 8px;
+/* Icon only. YouTube's classes (clip.js) style it; :where() keeps this plain
+   look weaker than them, for when there's no ⋮ button to copy from. */
+:where(:root[data-jt="on"] .jt-clip-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-surface);
+  color: var(--jt-text);
+  cursor: pointer;
 }
 
-:root[data-jt="on"] .jt-clip-button:hover,
+:root[data-jt="on"] .jt-clip-button {
+  flex: none;
+  margin-left: 8px;
+  padding: 0; /* YouTube pads for its icon wrapper; ours is a bare svg. */
+}
+
 :root[data-jt="on"] .jt-clip-pill:hover {
   background: var(--jt-surface-hover);
 }

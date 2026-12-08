@@ -45,6 +45,7 @@
       "js": [
         "shared/settings.js",
         "shared/fonts.js",
+        "shared/typography.js",
         "shared/i18n.js",
         "content/kit.js",
         "content/feed-filter.js",
@@ -64,6 +65,7 @@
         "content/clip.js",
         "content/history.js",
         "content/marks.js",
+        "content/typography.js",
         "content/content.js"
       ],
       "run_at": "document_start"
