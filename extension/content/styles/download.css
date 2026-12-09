@@ -1,26 +1,4 @@
-/* Download: the button beside Clip and its panel (download.js). The panel uses
-   clip.css's looks. */
-
-/* The same as the Clip button. */
-:where(:root[data-jt="on"] .jt-download-button) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--jt-r-sm);
-  background: var(--jt-surface);
-  color: var(--jt-text);
-  cursor: pointer;
-}
-
-:root[data-jt="on"] .jt-download-button {
-  flex: none;
-  margin-left: 8px;
-  padding: 0;
-}
+/* Download: its panel (download.js). The button and the panel use clip.css's looks. */
 
 :root[data-jt="on"] .jt-download-subs {
   display: inline-flex;

@@ -89,6 +89,9 @@
   "a_font_from_your_computer_for_each_part_3a5ef0bc": {
     "message": "A font from your computer for each part."
   },
+  "a_menu_beside_subscribe_with_block_chann_aba6b6f": {
+    "message": "A menu beside Subscribe with Block channel."
+  },
   "a_scissors_button_save_part_of_a_video_a_ce5d217f": {
     "message": "A scissors button: save part of a video as a file."
   },
@@ -172,6 +175,9 @@
   },
   "appearance_31018b9f": {
     "message": "Appearance"
+  },
+  "arrow_on_subscribe_37ef5917": {
+    "message": "Arrow on Subscribe"
   },
   "ask_7cfd61b2": {
     "message": "Ask"
@@ -289,6 +295,9 @@
   },
   "chapter_list_c58f6922": {
     "message": "Chapter list"
+  },
+  "chapters_transcript_music_and_details_76cfdad3": {
+    "message": "Chapters, transcript, music and details."
   },
   "check_again_5162fccf": {
     "message": "Check again"
@@ -422,6 +431,9 @@
   "description_66de7a09": {
     "message": "Description"
   },
+  "description_extras_86a5949c": {
+    "message": "Description extras"
+  },
   "description_i_look_like_this_c4f14065": {
     "message": "Description: ğ ü ş ı ö ç İ look like this."
   },
@@ -538,6 +550,9 @@
   },
   "flip_3b036886": {
     "message": "Flip"
+  },
+  "folded_10358abb": {
+    "message": "Folded"
   },
   "fonts_68a32cf9": {
     "message": "Fonts"
@@ -836,6 +851,9 @@
   "missing_turkish_letters_20de2776": {
     "message": "Missing Turkish letters"
   },
+  "more_4f34d900": {
+    "message": "More"
+  },
   "more_settings_are_in_all_settings_8f2834f8": {
     "message": "More settings are in All settings."
   },
@@ -871,6 +889,15 @@
   },
   "no_join_buttons_or_members_only_videos_ece7dac2": {
     "message": "No Join buttons or members-only videos."
+  },
+  "no_report_button_beside_like_6dc80e59": {
+    "message": "No Report button beside Like."
+  },
+  "no_share_button_beside_like_5144ecdc": {
+    "message": "No Share button beside Like."
+  },
+  "no_thanks_button_beside_like_3f20e166": {
+    "message": "No Thanks button beside Like."
   },
   "no_turkish_or_english_subtitles_abc64a4": {
     "message": "No Turkish or English subtitles."
@@ -1082,6 +1109,15 @@
   "remove_21a5901d": {
     "message": "Remove"
   },
+  "remove_report_259e859": {
+    "message": "Remove Report"
+  },
+  "remove_share_76de1bde": {
+    "message": "Remove Share"
+  },
+  "remove_thanks_a770981e": {
+    "message": "Remove Thanks"
+  },
   "remove_from_watch_later_5222f9de": {
     "message": "Remove from Watch later"
   },
@@ -1090,6 +1126,9 @@
   },
   "replace_not_interested_4018d812": {
     "message": "Replace “Not interested”"
+  },
+  "report_4681fa0b": {
+    "message": "Report"
   },
   "report_a_bug_a39905da": {
     "message": "Report a bug"
@@ -1135,6 +1174,9 @@
   },
   "save_clip_1_s_cd1bb677": {
     "message": "Save clip ($1 s)"
+  },
+  "save_in_the_player_bar_bc1a4874": {
+    "message": "Save in the player bar"
   },
   "saved_1_videos_to_downloads_813185c7": {
     "message": "Saved $1 videos to Downloads."
@@ -1216,6 +1258,9 @@
   },
   "setup_steps_6002b549": {
     "message": "Setup steps"
+  },
+  "share_4f856dd8": {
+    "message": "Share"
   },
   "shortcuts_f09038a0": {
     "message": "Shortcuts"
@@ -1370,8 +1415,14 @@
   "text_size_2c041143": {
     "message": "Text size"
   },
+  "thanks_5024ed0": {
+    "message": "Thanks"
+  },
   "that_file_isn_t_a_justtubeplus_settings__7be56dc5": {
     "message": "That file isn't a JustTubePlus settings file."
+  },
+  "the_save_button_moves_into_the_player_s__36f8d001": {
+    "message": "The Save button moves into the player's bottom bar."
   },
   "the_browser_didn_t_allow_reading_the_fon_33028ac8": {
     "message": "The browser didn't allow reading the fonts."

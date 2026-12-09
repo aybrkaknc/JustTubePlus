@@ -28,6 +28,8 @@
   // Icon-only buttons are matched by their label: "Save to playlist",
   // "Oynatma listesine kaydet".
   const SAVE_LABEL = /^save\b|kaydet/i;
+  const SHARE_LABEL = /^(share|payla[sş])/i; // Its own icon beside Like (actions.js).
+  const MOVED_ROW = /^(thanks|te[sş]ekk[uü]r|report|bildir)/i; // Too.
   // Up next is a slide-out panel. syncPanelMode sets data-jt-panel for
   // watch.css. (A :has() in the CSS did this before, but it made the whole
   // watch page slow.)
@@ -133,8 +135,11 @@
         if (!row.classList.contains('jt-proxy-item') && /^(ask|sor)$/i.test((row.textContent || '').trim())) row.hidden = true;
       }
     }
+    for (const row of list.children) {
+      if (!row.classList.contains('jt-proxy-item') && MOVED_ROW.test((row.textContent || '').trim())) row.hidden = true;
+    }
     if (list.querySelector(':scope > .jt-proxy-item')) return;
-    const tucked = [...document.querySelectorAll(`${ACTIONS} [data-jt-tucked]`)].filter((el) => labelOf(el) && !(settings.hideAi && isAi(el)));
+    const tucked = [...document.querySelectorAll(`${ACTIONS} [data-jt-tucked]`)].filter((el) => labelOf(el) && !SHARE_LABEL.test(labelOf(el)) && !(settings.hideAi && isAi(el)));
     if (!tucked.length) return;
     list.prepend(...tucked.map((el) => makeProxy(el, list)));
     kit.refitMenu(list);

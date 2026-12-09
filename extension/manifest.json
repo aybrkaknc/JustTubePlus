@@ -48,7 +48,9 @@
         "content/styles/download.css",
         "content/styles/blocklist.css",
         "content/styles/sponsor.css",
-        "content/styles/comments.css"
+        "content/styles/comments.css",
+        "content/styles/actions.css",
+        "content/styles/description.css"
       ],
       "js": [
         "shared/settings.js",
@@ -76,6 +78,8 @@
         "content/marks.js",
         "content/sponsor.js",
         "content/comments.js",
+        "content/actions.js",
+        "content/fold.js",
         "shared/blocklist.js",
         "content/blocklist.js",
         "content/reset.js",

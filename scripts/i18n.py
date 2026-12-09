@@ -32,6 +32,23 @@ MANIFEST = {
 SAME = {'Aa', 'Video', 'GitHub', 'Inter', 'JustTubePlus', 'PiP', 'Shorts', 'Some text', '1440p', 'SponsorBlock'}
 
 TR = {
+    'Description extras': 'Açıklamadaki ekstralar',
+    'Chapters, transcript, music and details.': 'Bölümler, transkript, müzik ve ayrıntılar.',
+    'Folded': 'Daraltılmış',
+    'Save in the player bar': 'Kaydet’i oynatıcı çubuğunda göster',
+    "The Save button moves into the player's bottom bar.": 'Kaydet düğmesi oynatıcının alt çubuğuna taşınır.',
+    'Remove Share': 'Paylaş’ı kaldır',
+    'No Share button beside Like.': 'Beğeninin yanında Paylaş düğmesi olmaz.',
+    'Remove Thanks': 'Teşekkürler’i kaldır',
+    'No Thanks button beside Like.': 'Beğeninin yanında Teşekkürler düğmesi olmaz.',
+    'Remove Report': 'Bildir’i kaldır',
+    'No Report button beside Like.': 'Beğeninin yanında Bildir düğmesi olmaz.',
+    'Arrow on Subscribe': 'Abone ol okunu göster',
+    'A menu beside Subscribe with Block channel.': 'Abone ol yanında Kanalı engelle menüsü.',
+    'Share': 'Paylaş',
+    'Thanks': 'Teşekkürler',
+    'Report': 'Bildir',
+    'More': 'Daha fazla',
     'Sort by': 'Sıralama ölçütü',
     'Filter': 'Süz',
     'Chapter list': 'Bölüm listesi',

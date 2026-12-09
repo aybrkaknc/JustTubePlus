@@ -129,6 +129,7 @@
     themeShade: 'data-jt-theme-shade',
     fullTitles: 'data-jt-full-titles',
     chapterList: 'data-jt-chapter-list',
+    descExtras: 'data-jt-desc-extras',
     downloadButton: 'data-jt-download-button',
   };
 

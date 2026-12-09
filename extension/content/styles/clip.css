@@ -1,4 +1,4 @@
-/* Clip: the button beside Like and the panel under the video (clip.js). */
+/* Clip: the button in the player's bar and the panel over the video (clip.js). */
 
 :root[data-jt="on"] .jt-clip-pill,
 :root[data-jt="on"] .jt-clip-save,
@@ -24,26 +24,31 @@
   color: var(--jt-text);
 }
 
-/* Icon only. YouTube's classes (clip.js) style it; :where() keeps this plain
-   look weaker than them, for when there's no ⋮ button to copy from. */
-:where(:root[data-jt="on"] .jt-clip-button) {
+/* Icon only, in the player's bottom bar (kit.js placeInBar). It is a ytp-button,
+   so YouTube sizes it like the others. */
+.ytp-right-controls .jt-clip-button,
+.ytp-right-controls .jt-download-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--jt-r-sm);
-  background: var(--jt-surface);
-  color: var(--jt-text);
-  cursor: pointer;
+  color: #fff;
 }
 
-:root[data-jt="on"] .jt-clip-button {
-  flex: none;
-  margin-left: 8px;
-  padding: 0; /* YouTube pads for its icon wrapper; ours is a bare svg. */
+.ytp-right-controls .jt-clip-button svg,
+.ytp-right-controls .jt-download-button svg {
+  width: 24px;
+  height: 24px;
+  opacity: 0.9;
+}
+
+.ytp-right-controls .jt-clip-button:hover svg,
+.ytp-right-controls .jt-download-button:hover svg {
+  opacity: 1;
+}
+
+.ad-showing .jt-clip-button,
+.ad-showing .jt-download-button {
+  display: none;
 }
 
 :root[data-jt="on"] .jt-clip-pill:hover {
@@ -187,4 +192,21 @@
 
 .jt-clip-panel [hidden] {
   display: none !important;
+}
+
+/* Opened over the video, above the bar (kit.js placeOverVideo). Dark whatever
+   the page's theme, like the other panels in the player. */
+.html5-video-player .jt-clip-panel.jt-over-video {
+  position: absolute;
+  z-index: 73;
+  right: 12px;
+  bottom: 64px;
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100% - 84px);
+  margin: 0;
+  overflow-y: auto;
+  border-color: transparent;
+  background: rgb(24 24 27 / 0.96);
+  color: #ececee;
+  cursor: default;
 }

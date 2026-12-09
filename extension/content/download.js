@@ -1,5 +1,5 @@
 /*
- * Downloads: a button beside Clip that saves the video with yt-dlp, through a
+ * Downloads: a button in the player's bottom bar, beside Clip, that saves the video with yt-dlp, through a
  * helper program on your computer (extension/helper), and "Download all" on a
  * playlist. clip.js uses the helper too (globalThis.JustTubeDownload). While the helper is
  * missing, the panel offers two ways to set it up: a file to open, or commands
@@ -14,7 +14,6 @@
   const { api } = globalThis.JustTube;
   const kit = globalThis.JustTubeKit;
   const { t } = globalThis.JustTubeI18n;
-  const ACTIONS = 'ytd-watch-metadata #actions ytd-menu-renderer';
   const ARROW = 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14';
   const CHOICE = 'downloadChoice';
   const LIST_ID = /^(PL|OL|UU)[\w-]{10,64}$/; // Mixes and your own private lists can't.
@@ -296,8 +295,7 @@
   }
 
   function openForVideo() {
-    const metadata = document.querySelector('ytd-watch-flexy ytd-watch-metadata');
-    if (metadata) openPanel((root) => metadata.before(root));
+    openPanel((root) => kit.placeOverVideo(root));
   }
 
   function closePanel() {
@@ -341,28 +339,19 @@
   function sync() {
     queued = false;
     syncList();
-    const menu = location.pathname === '/watch' ? document.querySelector(ACTIONS) : null;
+    const bar = location.pathname === '/watch' ? document.querySelector('#movie_player .ytp-right-controls') : null;
     let own = document.querySelector('.jt-download-button');
-    if (!on() || !menu || live()) {
+    if (!on() || !bar || live()) {
       own?.remove();
       return;
     }
     if (!own) {
-      own = button('', 'jt-download-button', () => (panel?.root.isConnected ? closePanel() : openForVideo()));
+      own = button('', 'jt-download-button ytp-button', () => (panel?.root.isConnected ? closePanel() : openForVideo()));
       own.append(kit.svg([ARROW], { size: 24, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } }));
     }
     own.title = t('Download');
     own.setAttribute('aria-label', t('Download'));
-    // The ⋮ button's own classes, like Clip's.
-    const more = menu.querySelector(':scope > #button-shape button');
-    const classes = `jt-download-button ${more?.className ?? ''}`.trim();
-    if (own.className !== classes) own.className = classes;
-    // After Clip, or where it would be.
-    const after = menu.querySelector(':scope > .jt-clip-button') ?? menu.querySelector(':scope > #top-level-buttons-computed');
-    if (own.parentElement !== menu || (after && own.previousElementSibling !== after)) {
-      if (after) after.after(own);
-      else menu.prepend(own);
-    }
+    kit.placeInBar(own, document.querySelector('.jt-save-button'));
   }
 
   function schedule() {

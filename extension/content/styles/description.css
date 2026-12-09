@@ -1,0 +1,135 @@
+/* Description: one tidy box. A line of facts, the text, then each extra (chapters,
+   transcript, music, channel) as a row with a thin line above it. Replaces the
+   columns of watch.css. */
+
+:root[data-jt="on"] ytd-watch-metadata #description #description-inner {
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 14px 16px !important;
+}
+
+/* The line of facts: views first, in the text colour. */
+:root[data-jt="on"] ytd-watch-metadata #description #info-container {
+  font-size: 13px;
+  color: var(--jt-text-2, var(--yt-spec-text-secondary));
+}
+
+:root[data-jt="on"] ytd-watch-metadata #description #info-container :is(#view-count, .bold, b, strong) {
+  color: var(--jt-text, var(--yt-spec-text-primary));
+  font-weight: 500;
+}
+
+/* Folded: two lines and "More". Open: the text can scroll, so the extras stay in reach. */
+:root[data-jt="on"] ytd-watch-metadata #description #snippet,
+:root[data-jt="on"] ytd-watch-metadata #description #expanded {
+  line-height: 1.55;
+  color: var(--jt-text-2, var(--yt-spec-text-secondary));
+}
+
+:root[data-jt="on"] ytd-watch-metadata #description #expanded yt-attributed-string {
+  display: block;
+  max-height: 22em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+:root[data-jt="on"] ytd-watch-metadata #description :is(#expand, #collapse) {
+  margin-top: 8px;
+  color: var(--jt-text, var(--yt-spec-text-primary));
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* The extras: one column, a row each, a thin line between. */
+:root[data-jt="on"][data-jt-simple-watch="on"] ytd-watch-metadata ytd-structured-description-content-renderer:not(#jt-w) > #items {
+  display: block;
+  margin-top: 14px;
+}
+
+:root[data-jt="on"][data-jt-simple-watch="on"] ytd-watch-metadata ytd-structured-description-content-renderer:not(#jt-w) > #items > :not(#jt-w):not([hidden]) {
+  width: auto;
+  margin: 0 !important;
+  padding: 12px 0 !important;
+  border: 0 !important;
+  border-top: var(--jt-line, 1px) solid var(--jt-hairline, rgb(255 255 255 / 0.12)) !important;
+}
+
+/* The channel row at the bottom keeps its own look; only its spacing follows the rest. */
+:root[data-jt="on"] ytd-watch-metadata ytd-video-description-infocards-section-renderer {
+  width: auto;
+}
+
+/* Every extra's heading is the same size. */
+:root[data-jt="on"][data-jt-simple-watch] ytd-watch-metadata ytd-structured-description-content-renderer:not(#jt-w) :is(ytd-rich-list-header-renderer, ytd-video-description-transcript-section-renderer, ytd-video-description-infocards-section-renderer, ytd-video-description-music-section-renderer, ytd-horizontal-card-list-renderer) :is(#title, h3#title, yt-formatted-string#title):not(#jt-w):not(#jt-x) {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+/* ---------- Folded extras (fold.js) ---------- */
+
+:root[data-jt="on"] ytd-watch-metadata ytd-structured-description-content-renderer:not(#jt-w) > #items > [data-jt-fold]:not(#jt-w):not(#jt-x) {
+  padding: 0 !important;
+}
+
+:root[data-jt="on"] ytd-watch-metadata [data-jt-fold][data-jt-open] {
+  padding-bottom: 12px !important;
+}
+
+.jt-fold-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--jt-text, var(--yt-spec-text-primary));
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jt-fold-icon,
+.jt-fold-arrow {
+  flex: none;
+  color: var(--jt-text-2, var(--yt-spec-text-secondary));
+}
+
+.jt-fold-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jt-fold-count {
+  color: var(--jt-text-2, var(--yt-spec-text-secondary));
+  font-size: 13px;
+}
+
+.jt-fold-arrow {
+  transition: rotate 150ms ease;
+}
+
+.jt-fold-head[aria-expanded="true"] .jt-fold-arrow {
+  rotate: 90deg;
+}
+
+/* Closed: only the row. Open: the row, then the content without its own title. */
+[data-jt-fold]:not([data-jt-open]) > :not(.jt-fold-head) {
+  display: none !important;
+}
+
+[data-jt-fold][data-jt-open] #title:not(#jt-w):not(#jt-x) {
+  display: none !important;
+}
+
+/* Hide the extras: only the text and the channel stay in the description. */
+:root[data-jt="on"][data-jt-desc-extras="hide"] ytd-watch-metadata ytd-structured-description-content-renderer:not(#jt-w) > #items > :not(ytd-video-description-header-renderer, ytd-expandable-video-description-body-renderer, ytd-video-description-infocards-section-renderer):not(#jt-w):not(#jt-x) {
+  display: none !important;
+}

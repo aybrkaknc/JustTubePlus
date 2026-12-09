@@ -123,6 +123,8 @@
     commentAutoOpen: { type: 'bool', default: false },
     // YouTube's chapter list: in the description and in the panel at the side.
     chapterList: { type: 'bool', default: true },
+    // Description extras (chapters, transcript, music, details): all shown, closed rows, or gone.
+    descExtras: { type: 'enum', values: ['show', 'fold', 'hide'], default: 'fold' },
     // Profile menu
     moveCreate: { type: 'bool', default: true },
     // Subscribe/Unsubscribe in a video's ⋮ menu, with undo (Ctrl/⌘+Z).
@@ -172,6 +174,12 @@
     hideVideoInfo: { type: 'bool', default: false },
     // …or parts of it.
     hideVideoButtons: { type: 'bool', default: false },
+    // Share, Thanks and Report beside Like; each can be taken away.
+    hideShare: { type: 'bool', default: false },
+    hideThanks: { type: 'bool', default: false },
+    hideReport: { type: 'bool', default: false },
+    saveInBar: { type: 'bool', default: true }, // Save in the player's bottom bar.
+    channelMenuArrow: { type: 'bool', default: true }, // An arrow on Subscribe with Block channel.
     hideVideoChannel: { type: 'bool', default: false },
     hideVideoDescription: { type: 'bool', default: false },
     // The top bar hides and comes back when you point at the top edge.

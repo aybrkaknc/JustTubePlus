@@ -217,6 +217,29 @@
     }, 100);
   }
 
+  // ---- Buttons and panels in the player ----
+
+  /** Puts `own` in the player's bottom bar, before `before` (when it is there) or the subtitles button. */
+  function placeInBar(own, before) {
+    const bar = document.querySelector('#movie_player .ytp-right-controls-left') ?? document.querySelector('#movie_player .ytp-right-controls');
+    if (!bar) return false;
+    const anchor = before?.parentElement === bar ? before : bar.querySelector(':scope > .ytp-subtitles-button');
+    if (own.parentElement !== bar || own.nextElementSibling !== anchor) bar.insertBefore(own, anchor);
+    return true;
+  }
+
+  /** Opens `root` over the video; the player doesn't also react to it (pause, seek, shortcuts). */
+  function placeOverVideo(root) {
+    const player = document.getElementById('movie_player');
+    if (!player) return false;
+    root.classList.add('jt-over-video');
+    for (const type of ['click', 'dblclick', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'keydown', 'keyup', 'keypress', 'contextmenu', 'wheel']) {
+      root.addEventListener(type, (e) => e.stopPropagation());
+    }
+    player.append(root);
+    return true;
+  }
+
   globalThis.JustTubeKit = Object.freeze({
     SVG_NS,
     onSettings,
@@ -240,5 +263,7 @@
     openMenuList,
     refitMenu,
     closeMenu,
+    placeInBar,
+    placeOverVideo,
   });
 })();

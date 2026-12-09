@@ -191,6 +191,7 @@
 
   function sync() {
     queued = false;
+    syncArrow();
     const active = settings.enabled && !empty();
     const seen = new Set();
     if (active) {
@@ -391,6 +392,89 @@
     lastClickAt = Math.round(performance.now());
     for (const delay of [0, 60, 200, 500]) setTimeout(syncMenu, delay);
   }
+
+  // ---- The arrow on Subscribe ----
+
+  let arrowPopup = null;
+
+  function closeArrow() {
+    arrowPopup?.remove();
+    arrowPopup = null;
+    document.querySelector('.jt-sub-arrow')?.setAttribute('aria-expanded', 'false');
+  }
+
+  /** The channel of the video being watched: { path, name }. */
+  function ownerChannel() {
+    const a = document.querySelector('ytd-watch-metadata #owner ytd-channel-name a[href]');
+    const path = a ? kit.channelPath(a.getAttribute('href')) : null;
+    return path ? { path, name: (a.textContent || '').trim() || path } : null;
+  }
+
+  function openArrow(button) {
+    if (arrowPopup) return closeArrow();
+    const popup = kit.el('div', 'jt-sub-popup');
+    popup.setAttribute('role', 'menu');
+    // More rows (such as "Add to group") can go here.
+    const rows = [
+      [
+        t('Block channel'),
+        ICONS.block,
+        () => {
+          const channel = ownerChannel();
+          if (channel) blockChannel(channel);
+        },
+      ],
+    ];
+    for (const [label, icon, run] of rows) {
+      const row = kit.el('button');
+      row.type = 'button';
+      row.setAttribute('role', 'menuitem');
+      row.append(kit.svg(icon, { size: 18, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } }), kit.el('span', '', label));
+      row.addEventListener('click', () => {
+        closeArrow();
+        run();
+      });
+      popup.append(row);
+    }
+    const r = button.getBoundingClientRect();
+    popup.style.left = `${Math.max(8, r.left)}px`;
+    popup.style.top = `${r.bottom + 4}px`;
+    document.body.append(popup);
+    arrowPopup = popup;
+    button.setAttribute('aria-expanded', 'true');
+  }
+
+  function syncArrow() {
+    const anchor = settings.enabled && settings.channelMenuArrow && location.pathname === '/watch' ? document.querySelector('ytd-watch-metadata #owner #subscribe-button') : null;
+    let own = document.querySelector('.jt-sub-arrow');
+    if (!anchor || !ownerChannel()) {
+      own?.remove();
+      closeArrow();
+      return;
+    }
+    if (!own) {
+      own = kit.el('button', 'jt-sub-arrow');
+      own.type = 'button';
+      own.title = t('More');
+      own.setAttribute('aria-label', t('More'));
+      own.setAttribute('aria-haspopup', 'menu');
+      own.setAttribute('aria-expanded', 'false');
+      own.append(kit.svg(['M6 9l6 6 6-6'], { size: 18, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } }));
+      own.addEventListener('click', () => openArrow(own));
+    }
+    // Inside the Subscribe button, in its colour (red, or grey once subscribed).
+    if (own.parentElement !== anchor) anchor.append(own);
+    const main = [...anchor.querySelectorAll('button')].find((b) => b !== own && b.offsetWidth > 0);
+    if (main) {
+      const look = getComputedStyle(main);
+      own.style.setProperty('--jt-arrow-bg', look.backgroundColor);
+      own.style.setProperty('--jt-arrow-fg', look.color);
+    }
+  }
+
+  document.addEventListener('pointerdown', (e) => arrowPopup && !e.composedPath().includes(arrowPopup) && !e.composedPath().includes(document.querySelector('.jt-sub-arrow')) && closeArrow(), true);
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && closeArrow(), true);
+  document.addEventListener('yt-navigate-start', closeArrow);
 
   function attach() {
     if (observer) return;

@@ -564,7 +564,7 @@
   }
 
   /**
-   * A thin bar under Like and Dislike showing how much of the vote is likes.
+   * A thin bar inside the Like and Dislike pill showing how much of the vote is likes.
    */
   function syncRatio(dislikeButton, id, { likes, dislikes }) {
     const group = dislikeButton.closest('segmented-like-dislike-button-view-model');

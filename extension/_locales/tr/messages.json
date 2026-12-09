@@ -89,6 +89,9 @@
   "a_font_from_your_computer_for_each_part_3a5ef0bc": {
     "message": "Her bölüm için bilgisayarındaki bir yazı tipi."
   },
+  "a_menu_beside_subscribe_with_block_chann_aba6b6f": {
+    "message": "Abone ol yanında Kanalı engelle menüsü."
+  },
   "a_scissors_button_save_part_of_a_video_a_ce5d217f": {
     "message": "Makas düğmesi: videonun bir parçasını dosya kaydeder."
   },
@@ -172,6 +175,9 @@
   },
   "appearance_31018b9f": {
     "message": "Görünüm"
+  },
+  "arrow_on_subscribe_37ef5917": {
+    "message": "Abone ol okunu göster"
   },
   "ask_7cfd61b2": {
     "message": "Sor"
@@ -289,6 +295,9 @@
   },
   "chapter_list_c58f6922": {
     "message": "Bölüm listesi"
+  },
+  "chapters_transcript_music_and_details_76cfdad3": {
+    "message": "Bölümler, transkript, müzik ve ayrıntılar."
   },
   "check_again_5162fccf": {
     "message": "Yeniden denetle"
@@ -422,6 +431,9 @@
   "description_66de7a09": {
     "message": "Açıklama"
   },
+  "description_extras_86a5949c": {
+    "message": "Açıklamadaki ekstralar"
+  },
   "description_i_look_like_this_c4f14065": {
     "message": "Açıklama: ğ ü ş ı ö ç İ harfleri böyle görünür."
   },
@@ -538,6 +550,9 @@
   },
   "flip_3b036886": {
     "message": "Çevir"
+  },
+  "folded_10358abb": {
+    "message": "Daraltılmış"
   },
   "fonts_68a32cf9": {
     "message": "Yazı tipleri"
@@ -836,6 +851,9 @@
   "missing_turkish_letters_20de2776": {
     "message": "Türkçe karakter yok"
   },
+  "more_4f34d900": {
+    "message": "Daha fazla"
+  },
   "more_settings_are_in_all_settings_8f2834f8": {
     "message": "Diğer ayarlar Tüm ayarlar sayfasında."
   },
@@ -871,6 +889,15 @@
   },
   "no_join_buttons_or_members_only_videos_ece7dac2": {
     "message": "Katıl düğmeleri ve üyelere özel videolar görünmez."
+  },
+  "no_report_button_beside_like_6dc80e59": {
+    "message": "Beğeninin yanında Bildir düğmesi olmaz."
+  },
+  "no_share_button_beside_like_5144ecdc": {
+    "message": "Beğeninin yanında Paylaş düğmesi olmaz."
+  },
+  "no_thanks_button_beside_like_3f20e166": {
+    "message": "Beğeninin yanında Teşekkürler düğmesi olmaz."
   },
   "no_turkish_or_english_subtitles_abc64a4": {
     "message": "Türkçe veya İngilizce altyazı yok."
@@ -1082,6 +1109,15 @@
   "remove_21a5901d": {
     "message": "Kaldır"
   },
+  "remove_report_259e859": {
+    "message": "Bildir’i kaldır"
+  },
+  "remove_share_76de1bde": {
+    "message": "Paylaş’ı kaldır"
+  },
+  "remove_thanks_a770981e": {
+    "message": "Teşekkürler’i kaldır"
+  },
   "remove_from_watch_later_5222f9de": {
     "message": "Daha sonra izle listesinden çıkar"
   },
@@ -1090,6 +1126,9 @@
   },
   "replace_not_interested_4018d812": {
     "message": "“İlgilenmiyorum” yerine geç"
+  },
+  "report_4681fa0b": {
+    "message": "Bildir"
   },
   "report_a_bug_a39905da": {
     "message": "Hata bildir"
@@ -1135,6 +1174,9 @@
   },
   "save_clip_1_s_cd1bb677": {
     "message": "Klibi kaydet ($1 sn)"
+  },
+  "save_in_the_player_bar_bc1a4874": {
+    "message": "Kaydet’i oynatıcı çubuğunda göster"
   },
   "saved_1_videos_to_downloads_813185c7": {
     "message": "$1 video İndirilenler klasörüne kaydedildi."
@@ -1216,6 +1258,9 @@
   },
   "setup_steps_6002b549": {
     "message": "Kurulum adımları"
+  },
+  "share_4f856dd8": {
+    "message": "Paylaş"
   },
   "shortcuts_f09038a0": {
     "message": "Kısayollar"
@@ -1370,8 +1415,14 @@
   "text_size_2c041143": {
     "message": "Yazı boyutu"
   },
+  "thanks_5024ed0": {
+    "message": "Teşekkürler"
+  },
   "that_file_isn_t_a_justtubeplus_settings__7be56dc5": {
     "message": "Bu dosya bir JustTubePlus ayar dosyası değil."
+  },
+  "the_save_button_moves_into_the_player_s__36f8d001": {
+    "message": "Kaydet düğmesi oynatıcının alt çubuğuna taşınır."
   },
   "the_browser_didn_t_allow_reading_the_fon_33028ac8": {
     "message": "Tarayıcı yazı tiplerinin okunmasına izin vermedi."

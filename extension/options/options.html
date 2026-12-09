@@ -595,12 +595,56 @@
               <input type="checkbox" class="switch" data-setting="chapterList" />
             </label>
 
+            <label class="field" data-keywords="description extras fold collapse hide remove chapters transcript music details rows">
+              <span class="row-text">
+                <span class="row-label">Description extras</span>
+                <span class="row-desc">Chapters, transcript, music and details.</span>
+              </span>
+              <select class="select" data-setting="descExtras">
+                <option value="show">Shown</option>
+                <option value="fold">Folded</option>
+                <option value="hide">Hidden</option>
+              </select>
+            </label>
+
             <label class="field" data-keywords="clip cut record save download part video audio">
               <span class="row-text">
                 <span class="row-label">Clip button</span>
                 <span class="row-desc">A scissors button: save part of a video as a file.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="clipButton" />
+            </label>
+
+            <label class="field" data-keywords="save playlist watch later bookmark bar player">
+              <span class="row-text">
+                <span class="row-label">Save in the player bar</span>
+                <span class="row-desc">The Save button moves into the player's bottom bar.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="saveInBar" />
+            </label>
+
+            <label class="field" data-keywords="share button hide remove">
+              <span class="row-text">
+                <span class="row-label">Remove Share</span>
+                <span class="row-desc">No Share button beside Like.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hideShare" />
+            </label>
+
+            <label class="field" data-keywords="thanks super button hide remove tip">
+              <span class="row-text">
+                <span class="row-label">Remove Thanks</span>
+                <span class="row-desc">No Thanks button beside Like.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hideThanks" />
+            </label>
+
+            <label class="field" data-keywords="report flag button hide remove">
+              <span class="row-text">
+                <span class="row-label">Remove Report</span>
+                <span class="row-desc">No Report button beside Like.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hideReport" />
             </label>
             <label class="field" data-keywords="download yt-dlp save video audio mp3 mp4 subtitles">
               <span class="row-text">
@@ -1005,6 +1049,13 @@
                 <span class="row-desc">⋮ menu gets Hide video and Block channel instead.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="replaceFeedback" />
+            </label>
+            <label class="field" data-keywords="subscribe arrow block channel menu">
+              <span class="row-text">
+                <span class="row-label">Arrow on Subscribe</span>
+                <span class="row-desc">A menu beside Subscribe with Block channel.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="channelMenuArrow" />
             </label>
             <div class="field block-field" data-keywords="hidden videos not interested">
               <div class="row-text">

@@ -1,7 +1,7 @@
 /*
  * Clips: saves a part of the video as a file, recorded in the browser.
  *
- * A Clip button beside Like opens a panel under the video. Saving plays the
+ * A Clip button in the player's bottom bar opens a panel over the video. Saving plays the
  * chosen part once at normal speed while MediaRecorder records it, then the
  * file goes to Downloads. Nothing is sent anywhere and nothing else needs to
  * be installed.
@@ -22,7 +22,6 @@
   const MAX_SECONDS = 180;
   const FIT_BYTES = 10e6;
   const AUDIO_BITS = 128000;
-  const ACTIONS = 'ytd-watch-metadata #actions ytd-menu-renderer';
   const SCISSORS = 'M6 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8.2 7.3 20 17M8.2 16.7 20 7';
 
   // The first type the browser can record is used.
@@ -162,9 +161,8 @@
   }
 
   function openPanel() {
-    const metadata = document.querySelector('ytd-watch-flexy ytd-watch-metadata');
     const v = video();
-    if (!metadata || !v || !canClip()) return;
+    if (!v || !canClip()) return;
     document.dispatchEvent(new CustomEvent('justtube:panel', { detail: 'clip' }));
     const root = kit.el('div', 'jt-clip-panel');
     const head = kit.el('div', 'jt-clip-head');
@@ -216,7 +214,7 @@
 
     root.append(head, track, times, actions, progress, status);
     panel = { root, track, from, to, startField: startTime.input, endField: endTime.input, save, cancel, progress, status };
-    metadata.before(root);
+    if (!kit.placeOverVideo(root)) return;
     start = Math.max(0, Math.min(v.currentTime, v.duration - 1));
     setRange(start, start + 30, 'start');
     say(t('Up to 3 minutes. Saving plays that part once.'));
@@ -452,29 +450,19 @@
 
   function sync() {
     queued = false;
-    const menu = location.pathname === '/watch' ? document.querySelector(ACTIONS) : null;
     let own = document.querySelector('.jt-clip-button');
-    const wanted = on() && menu && canClip();
+    const wanted = on() && location.pathname === '/watch' && canClip() && document.querySelector('#movie_player .ytp-right-controls');
     if (!wanted) {
       own?.remove();
       return;
     }
     if (!own) {
-      own = button('', 'jt-clip-button', () => (panel?.root.isConnected ? closePanel() : openPanel()));
+      own = button('', 'jt-clip-button ytp-button', () => (panel?.root.isConnected ? closePanel() : openPanel()));
       own.append(kit.svg([SCISSORS], { size: 24, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } }));
     }
     own.title = t('Clip');
     own.setAttribute('aria-label', t('Clip'));
-    // The ⋮ button's own classes, so shape, size and colour follow YouTube's.
-    const more = menu.querySelector(':scope > #button-shape button');
-    const classes = `jt-clip-button ${more?.className ?? ''}`.trim();
-    if (own.className !== classes) own.className = classes;
-    // A direct child of the menu, so watch.js doesn't move it into ⋮.
-    const after = menu.querySelector(':scope > #top-level-buttons-computed');
-    if (own.parentElement !== menu || (after && own.previousElementSibling !== after)) {
-      if (after) after.after(own);
-      else menu.prepend(own);
-    }
+    kit.placeInBar(own, document.querySelector('.jt-download-button, .jt-save-button')); // Clip, Download, Save.
   }
 
   function schedule() {
@@ -491,7 +479,7 @@
     document.addEventListener('loadedmetadata', schedule, true);
     document.addEventListener('durationchange', schedule, true);
     document.addEventListener('yt-navigate-start', closePanel);
-    // Only one panel under the video.
+    // Only one panel over the video.
     document.addEventListener('justtube:panel', (e) => e.detail !== 'clip' && closePanel());
     document.addEventListener('yt-navigate-finish', schedule);
   }

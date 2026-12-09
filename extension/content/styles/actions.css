@@ -1,0 +1,165 @@
+/* Share, Thanks and Report beside Like, Save in the player's bar (actions.js),
+   and the arrow on Subscribe (blocklist.js). */
+
+.jt-act-group {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start; /* Level with Like, not centred in the taller row. */
+  gap: 8px;
+  height: 40px;
+  margin-left: 8px;
+}
+
+.jt-act-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jt-act-radius, 10px);
+  background: var(--jt-act-bg, rgb(255 255 255 / 0.1));
+  color: var(--jt-text, var(--yt-spec-text-primary));
+  cursor: pointer;
+}
+
+.jt-act-button:hover {
+  background-image: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.1));
+}
+
+.jt-act-button[hidden] {
+  display: none;
+}
+
+.jt-act-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* The ⋮ button is gone from sight, still there for actions.js to press. */
+:root[data-jt="on"] ytd-watch-metadata #actions ytd-menu-renderer:has(> .jt-act-group) > :is(#button-shape, yt-icon-button#button) {
+  position: absolute !important;
+  width: 40px;
+  height: 40px;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ⋮ opened for a click we pass on: nobody sees it. */
+:root[data-jt-silent] :is(tp-yt-iron-dropdown, ytd-menu-popup-renderer, ytd-popup-container > tp-yt-paper-dialog) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Save in the player's bar. */
+.ytp-right-controls .jt-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.ytp-right-controls .jt-save-button svg {
+  width: 24px;
+  height: 24px;
+  opacity: 0.9;
+}
+
+.ytp-right-controls .jt-save-button:hover svg {
+  opacity: 1;
+}
+
+.ad-showing .jt-save-button {
+  display: none;
+}
+
+/* YouTube's own Save: gone from under the video, but still there to be pressed. */
+:root[data-jt="on"] ytd-menu-renderer [data-jt-save-moved] {
+  display: none !important;
+}
+
+/* While pressed, it sits (unseen) where our button is, so its menu opens there. */
+:root[data-jt="on"] ytd-menu-renderer [data-jt-save-moved][data-jt-save-anchor] {
+  display: flex !important;
+  position: fixed !important;
+  z-index: 2147483000;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* The arrow inside the Subscribe button and its menu. */
+:root[data-jt="on"] ytd-watch-metadata #owner #subscribe-button:has(> .jt-sub-arrow) {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+/* Subscribe and the arrow are one button: the same corners as the others. */
+:root[data-jt="on"] ytd-watch-metadata #owner #subscribe-button:has(> .jt-sub-arrow) button:not(.jt-sub-arrow) {
+  border-radius: var(--jt-r-sm, 10px) 0 0 var(--jt-r-sm, 10px) !important;
+}
+
+.jt-sub-arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 0 var(--jt-r-sm, 10px) var(--jt-r-sm, 10px) 0;
+  background: var(--jt-arrow-bg, var(--jt-surface, rgb(255 255 255 / 0.1)));
+  color: var(--jt-arrow-fg, var(--jt-text, var(--yt-spec-text-primary)));
+  cursor: pointer;
+}
+
+.jt-sub-arrow:hover,
+.jt-sub-arrow[aria-expanded="true"] {
+  background-image: linear-gradient(rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.12));
+}
+
+.jt-sub-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.jt-sub-popup {
+  position: fixed;
+  z-index: 2147483000;
+  min-width: 200px;
+  padding: 6px 0;
+  border: var(--jt-line, 1px) solid var(--jt-hairline-strong, #3f3f3f);
+  border-radius: var(--jt-r-lg, 12px);
+  background: var(--jt-bg, #212121);
+  color: var(--jt-text, #fff);
+}
+
+.jt-sub-popup button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jt-sub-popup button:hover {
+  background: var(--jt-surface-hover, rgb(255 255 255 / 0.1));
+}
+
+.jt-sub-popup button svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
