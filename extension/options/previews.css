@@ -1,0 +1,15 @@
+/* Setting previews (previews.js). */
+
+.preview.pv-art {
+  display: block;
+  padding: 0;
+}
+
+.pv-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* options.css styles every svg as a line icon. */
+  fill: none;
+  stroke: none;
+}

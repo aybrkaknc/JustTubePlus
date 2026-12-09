@@ -7,6 +7,7 @@
     <link rel="icon" href="../icons/icon-32.png" />
     <link rel="stylesheet" href="../ui/ui.css" />
     <link rel="stylesheet" href="../options/options.css" />
+    <link rel="stylesheet" href="../options/previews.css" />
     <link rel="stylesheet" href="welcome.css" />
   </head>
   <body>
@@ -23,7 +24,7 @@
             <div class="field" data-keywords="autoplay block pause start background tab">
               <div class="row-text">
                 <span class="row-label" id="blockAutoplay-label">Block autoplay</span>
-                <span class="row-desc">Videos wait until you press play.</span>
+                <span class="row-desc">Videos open paused.</span>
               </div>
               <div class="segmented" data-setting="blockAutoplay" aria-labelledby="blockAutoplay-label">
                 <button data-value="off">Off</button>
@@ -34,28 +35,28 @@
             <label class="field" data-keywords="autoplay next up next autonav">
               <span class="row-text">
                 <span class="row-label">Don't play the next video</span>
-                <span class="row-desc">Turns off Autoplay when a video starts.</span>
+                <span class="row-desc">The next video doesn't start by itself.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="noAutonav" />
             </label>
             <label class="field" data-keywords="pause other tabs background">
               <span class="row-text">
                 <span class="row-label">One video at a time</span>
-                <span class="row-desc">Starting a video pauses the ones in other tabs.</span>
+                <span class="row-desc">Playing here pauses your other tabs.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="pauseOthers" />
             </label>
             <label class="field" data-keywords="watched seen history dim thumbnail progress">
               <span class="row-text">
                 <span class="row-label">Mark watched videos</span>
-                <span class="row-desc">Darkens videos you watched at least half of, and shows where you will resume.</span>
+                <span class="row-desc">Half-watched videos go dark and say Watched.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="markWatched" />
             </label>
             <label class="field" data-keywords="resume continue position history">
               <span class="row-text">
                 <span class="row-label">Resume videos</span>
-                <span class="row-desc">A video you left part-way starts where you left it.</span>
+                <span class="row-desc">Videos continue where you stopped.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="resumeVideos" />
             </label>
@@ -82,7 +83,7 @@
             <div class="field" data-keywords="volume boost louder amplify">
               <div class="row-text">
                 <span class="row-label" id="boostLevel-label">Volume boost</span>
-                <span class="row-desc">Makes quiet videos louder. Starts after your first click on the page.</span>
+                <span class="row-desc">Louder than 100%. Starts after your first click.</span>
               </div>
               <div class="segmented" data-setting="boostLevel" aria-labelledby="boostLevel-label">
                 <button data-value="100">Off</button>
@@ -94,7 +95,7 @@
             <label class="field" data-keywords="mouse wheel scroll volume speed ctrl">
               <span class="row-text">
                 <span class="row-label">Mouse wheel over the video</span>
-                <span class="row-desc">Scrolling over the video changes the volume, no key needed. With Ctrl held, it changes the speed.</span>
+                <span class="row-desc">Scroll on the video for volume; with Ctrl, speed.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="wheelControl" />
             </label>
@@ -107,21 +108,21 @@
             <label class="field" data-keywords="clip cut record save download part video audio">
               <span class="row-text">
                 <span class="row-label">Clip button</span>
-                <span class="row-desc">Saves a part of the video, up to 3 minutes, to your Downloads.</span>
+                <span class="row-desc">A scissors button: save part of a video as a file.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="clipButton" />
             </label>
             <label class="field" data-keywords="tools screenshot loop flip filter brightness contrast popup pip wide">
               <span class="row-text">
                 <span class="row-label">Player tools</span>
-                <span class="row-desc">Screenshot, A-B loop, flip, lights off, wide, pop-up and picture adjustments in the player's ⚙ menu.</span>
+                <span class="row-desc">Screenshot, loop, flip and more in the player's ⚙ menu.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="playerTools" />
             </label>
             <label class="field" data-keywords="mini floating small player size resolution pixels">
               <span class="row-text">
                 <span class="row-label">Small player size</span>
-                <span class="row-desc">The size of the small player.</span>
+                <span class="row-desc">How big the corner video is.</span>
               </span>
               <select class="select" data-setting="floatSize">
                 <option value="small">Small</option>
@@ -165,21 +166,21 @@
             <label class="field" data-keywords="ads adblock block advertisement ublock">
               <span class="row-text">
                 <span class="row-label">Block ads</span>
-                <span class="row-desc">Uses uBlock Origin's YouTube rules. Reload the page after changing this.</span>
+                <span class="row-desc">No ads before or during videos. Reload after changing.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="blockAds" />
             </label>
             <label class="field" data-keywords="home subscriptions redirect">
               <span class="row-text">
                 <span class="row-label">Home opens Subscriptions</span>
-                <span class="row-desc">Going to Home shows your subscriptions instead.</span>
+                <span class="row-desc">Home takes you to Subscriptions.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="homeRedirect" />
             </label>
             <label class="field" data-keywords="live chat hide stream">
               <span class="row-text">
                 <span class="row-label">Hide live chat</span>
-                <span class="row-desc">Removes live chat and its button.</span>
+                <span class="row-desc">No chat beside live streams.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hideLiveChat" />
             </label>
@@ -219,5 +220,6 @@
     <script src="../shared/fonts.js"></script>
     <script src="../ui/controls.js"></script>
     <script src="welcome.js"></script>
+    <script src="../options/previews.js"></script>
   </body>
 </html>

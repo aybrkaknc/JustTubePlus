@@ -7,6 +7,7 @@
     <link rel="icon" href="../icons/icon-32.png" />
     <link rel="stylesheet" href="../ui/ui.css" />
     <link rel="stylesheet" href="options.css" />
+    <link rel="stylesheet" href="previews.css" />
   </head>
   <body>
     <header class="topbar">
@@ -118,7 +119,7 @@
               </div>
               <div class="row-text">
                 <span class="row-label" id="columns-label">Videos per row</span>
-                <span class="row-desc">Choose the number of columns on the Home, Subscriptions and Search page.</span>
+                <span class="row-desc">Videos side by side on Home, Subscriptions and search.</span>
               </div>
               <div class="segmented" data-setting="columns" aria-labelledby="columns-label">
                 <button data-value="auto">Auto</button>
@@ -134,7 +135,7 @@
               </span>
               <span class="row-text">
                 <span class="row-label">Search results grid layout</span>
-                <span class="row-desc">Replaces YouTube's default list layout in search feed to a grid.</span>
+                <span class="row-desc">Search results become cards instead of a list.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="searchGrid" />
             </label>
@@ -146,7 +147,7 @@
               </span>
               <span class="row-text">
                 <span class="row-label" id="dim-label">Thumbnail brightness</span>
-                <span class="row-desc">Adjust thumbnail brightness.</span>
+                <span class="row-desc">Thumbnails are dimmed until you point at them.</span>
               </span>
               <div class="range-row">
                 <input type="range" class="range" id="dim-level" min="0" max="100" step="5" data-setting="dimLevel" aria-labelledby="dim-label" />
@@ -161,7 +162,7 @@
               </span>
               <span class="row-text">
                 <span class="row-label">Search-only Home</span>
-                <span class="row-desc">Only a search box on the Home page.</span>
+                <span class="row-desc">Home shows just a search box, no videos.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="searchHome" data-implied-by="hideSuggested" data-implied-title="On while suggested videos are hidden" />
             </label>
@@ -169,7 +170,7 @@
             <label class="field" data-keywords="channel tab">
               <span class="row-text">
                 <span class="row-label">Channels open on Videos</span>
-                <span class="row-desc">Opens the Video tab under Channel pages by default.</span>
+                <span class="row-desc">Channel pages open on their Videos tab.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="channelVideos" />
             </label>
@@ -177,14 +178,14 @@
             <label class="field" data-keywords="home subscriptions redirect">
               <span class="row-text">
                 <span class="row-label">Home opens Subscriptions</span>
-                <span class="row-desc">Going to Home shows your subscriptions instead.</span>
+                <span class="row-desc">Home takes you to Subscriptions.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="homeRedirect" />
             </label>
             <div class="field" data-keywords="shorts columns row grid">
               <div class="row-text">
                 <span class="row-label" id="shortsColumns-label">Shorts per row</span>
-                <span class="row-desc">In Shorts shelves, when Shorts are kept.</span>
+                <span class="row-desc">Shorts side by side in a Shorts shelf.</span>
               </div>
               <div class="segmented" data-setting="shortsColumns" aria-labelledby="shortsColumns-label">
                 <button data-value="auto">Auto</button>
@@ -196,7 +197,7 @@
             <div class="field" data-keywords="posts columns row grid">
               <div class="row-text">
                 <span class="row-label" id="postsColumns-label">Posts per row</span>
-                <span class="row-desc">In post shelves.</span>
+                <span class="row-desc">Posts side by side in a post shelf.</span>
               </div>
               <div class="segmented" data-setting="postsColumns" aria-labelledby="postsColumns-label">
                 <button data-value="auto">Auto</button>
@@ -228,7 +229,7 @@
               </div>
               <div class="row-text">
                 <span class="row-label" id="corners-label">Corner roundness</span>
-                <span class="row-desc">Adjust corner radius of thumbnail, video player, buttons and menus.</span>
+                <span class="row-desc">How round thumbnails, buttons and menus are.</span>
               </div>
               <div class="segmented" data-setting="corners" aria-labelledby="corners-label">
                 <button data-value="square">Square</button>
@@ -241,7 +242,7 @@
             <label class="field" data-keywords="full title long cut off truncated ellipsis video name">
               <span class="row-text">
                 <span class="row-label">Full video titles</span>
-                <span class="row-desc">Shows every video title in full instead of cutting it off.</span>
+                <span class="row-desc">Long titles are no longer cut off with “…”.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="fullTitles" />
             </label>
@@ -249,7 +250,7 @@
             <div class="field font-field" data-keywords="font typeface typography installed list preview">
               <div class="row-text">
                 <span class="row-label">Fonts</span>
-                <span class="row-desc" id="list-fonts-status">Pick a font from your computer for each part. The list isn't sent anywhere.</span>
+                <span class="row-desc" id="list-fonts-status">A font from your computer for each part.</span>
               </div>
               <button type="button" class="text-button" id="list-fonts">Show installed fonts</button>
               <datalist id="font-names"><option value="Inter"></option><option value="YouTube's"></option></datalist>
@@ -378,7 +379,7 @@
               </div>
               <div class="row-text">
                 <span class="row-label" id="text-size-label">Text size</span>
-                <span class="row-desc">Makes all of YouTube's text smaller or bigger.</span>
+                <span class="row-desc">All text on YouTube, smaller or bigger.</span>
               </div>
               <div class="segmented" data-setting="textSize" aria-labelledby="text-size-label">
                 <button data-value="90">90%</button>
@@ -390,7 +391,7 @@
             <div class="field" data-keywords="theme dark black grey amoled">
               <div class="row-text">
                 <span class="row-label" id="themeShade-label">Dark mode shade</span>
-                <span class="row-desc">How dark the dark theme is.</span>
+                <span class="row-desc">Dark background: default, pure black or grey.</span>
               </div>
               <div class="segmented" data-setting="themeShade" aria-labelledby="themeShade-label">
                 <button data-value="default">Default</button>
@@ -401,7 +402,7 @@
             <div class="field" data-keywords="custom css style own theme">
               <div class="row-text">
                 <span class="row-label" id="css-label">Custom CSS</span>
-                <span class="row-desc" id="css-status">Your own styles for YouTube. Kept in this browser only.</span>
+                <span class="row-desc" id="css-status">Your own styles. Kept in this browser.</span>
               </div>
               <textarea id="custom-css" class="code-input" rows="5" spellcheck="false" aria-labelledby="css-label"></textarea>
               <button type="button" class="text-button" id="save-css">Save</button>
@@ -428,7 +429,7 @@
               </span>
               <span class="row-text">
                 <span class="row-label">Video quality</span>
-                <span class="row-desc">This quality will be chosen for every video: choose Best for highest available quality, Auto is YouTube's default.</span>
+                <span class="row-desc">Every video starts at this quality.</span>
               </span>
               <select class="select" data-setting="quality">
                 <option value="auto">Auto</option>
@@ -449,7 +450,7 @@
               </span>
               <span class="row-text">
                 <span class="row-label">Autoplay on hover</span>
-                <span class="row-desc">Plays a preview of a video when you hover over it.</span>
+                <span class="row-desc">Videos play when you point at them.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hoverPreview" />
             </label>
@@ -457,7 +458,7 @@
             <label class="field" data-keywords="ads adblock block advertisement ublock">
               <span class="row-text">
                 <span class="row-label">Block ads</span>
-                <span class="row-desc">Uses uBlock Origin's YouTube rules. Reload the page after changing this.</span>
+                <span class="row-desc">No ads before or during videos. Reload after changing.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="blockAds" />
             </label>
@@ -470,7 +471,7 @@
               </span>
               <span class="row-text">
                 <span class="row-label">Mute and dim ads</span>
-                <span class="row-desc">Ads are muted and dimmed until you skip them.</span>
+                <span class="row-desc">Ads that get through are silent and dark.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="adSkip" />
             </label>
@@ -482,7 +483,7 @@
               </span>
               <span class="row-text">
                 <span class="row-label">Waiting music during ads</span>
-                <span class="row-desc">Play elevator music while you're waiting for an ad.</span>
+                <span class="row-desc">Elevator music while an ad is muted.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="adMusic" />
             </label>
@@ -496,7 +497,7 @@
               </span>
               <span class="row-text">
                 <span class="row-label">Minimal Video Player</span>
-                <span class="row-desc">Hide video suggestions to only be visible on hover, centralise the video, and hide icons in the settings menu.</span>
+                <span class="row-desc">Centred video; suggestions appear at the edge.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="simpleWatch" />
             </label>
@@ -523,7 +524,7 @@
             <label class="field" data-keywords="dislikes count ratio return youtube dislike privacy">
               <span class="row-text">
                 <span class="row-label">Show dislikes</span>
-                <span class="row-desc">Enable Return YouTube Dislikes.</span>
+                <span class="row-desc">Dislike counts under videos, from Return YouTube Dislike.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="showDislikes" />
             </label>
@@ -531,7 +532,7 @@
             <label class="field" data-keywords="hover sidebar more videos panel edge point open click monitor second screen">
               <span class="row-text">
                 <span class="row-label">Hover to open sidebar</span>
-                <span class="row-desc">Hover over the left and right side of your screen to reveal the sidebar/panel. Not recommended for multiple monitor setups.</span>
+                <span class="row-desc">Menus slide in when you point at the screen edges.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hoverSidebars" />
             </label>
@@ -539,7 +540,7 @@
             <div class="field" data-keywords="more videos panel up next size thumbnails titles small medium large bigger smaller">
               <div class="row-text">
                 <span class="row-label" id="panel-size-label">More videos size</span>
-                <span class="row-desc">The size of the thumbnails and titles in Up next and the More videos panel.</span>
+                <span class="row-desc">Size of the videos listed beside the player.</span>
               </div>
               <div class="segmented" data-setting="panelSize" aria-labelledby="panel-size-label">
                 <button data-value="small">Small</button>
@@ -551,7 +552,7 @@
             <label class="field" data-keywords="small floating mini player corner scroll comments picture">
               <span class="row-text">
                 <span class="row-label">Small player when scrolling</span>
-                <span class="row-desc">Show a Picture-in-picture of the video when the main video player is not visible.</span>
+                <span class="row-desc">The video follows in a corner as you scroll down.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="floatPlayer" />
             </label>
@@ -559,7 +560,7 @@
             <label class="field" data-keywords="live chat stream premiere replay open closed show hide">
               <span class="row-text">
                 <span class="row-label">Show live chat</span>
-                <span class="row-desc">Open live chat automatically.</span>
+                <span class="row-desc">Streams open with the chat showing.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="liveChat" />
             </label>
@@ -567,7 +568,7 @@
             <label class="field" data-keywords="description open expanded more show full">
               <span class="row-text">
                 <span class="row-label">Open the description</span>
-                <span class="row-desc">Every video's description starts fully open.</span>
+                <span class="row-desc">Descriptions start fully open.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="openDescription" />
             </label>
@@ -575,7 +576,7 @@
             <label class="field" data-keywords="comments sort newest new recent order top">
               <span class="row-text">
                 <span class="row-label">Sort comments by newest</span>
-                <span class="row-desc">Comments start sorted by Newest instead of Top.</span>
+                <span class="row-desc">Comments are sorted newest first.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="newestComments" />
             </label>
@@ -583,28 +584,28 @@
             <label class="field" data-keywords="clip cut record save download part video audio">
               <span class="row-text">
                 <span class="row-label">Clip button</span>
-                <span class="row-desc">Saves a part of the video, up to 3 minutes, to your Downloads.</span>
+                <span class="row-desc">A scissors button: save part of a video as a file.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="clipButton" />
             </label>
             <label class="field" data-keywords="download yt-dlp save video audio mp3 mp4 subtitles">
               <span class="row-text">
                 <span class="row-label">Download button</span>
-                <span class="row-desc">Saves videos with yt-dlp, instead of YouTube's Download. Needs a helper program (Windows).</span>
+                <span class="row-desc">Download videos to your computer. Needs a helper (Windows).</span>
               </span>
               <input type="checkbox" class="switch" data-setting="downloadButton" />
             </label>
             <label class="field" data-keywords="tools screenshot loop flip filter brightness contrast popup pip wide">
               <span class="row-text">
                 <span class="row-label">Player tools</span>
-                <span class="row-desc">Screenshot, A-B loop, flip, lights off, wide, pop-up and picture adjustments in the player's ⚙ menu.</span>
+                <span class="row-desc">Screenshot, loop, flip and more in the player's ⚙ menu.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="playerTools" />
             </label>
             <label class="field" data-keywords="mini floating small player size resolution pixels">
               <span class="row-text">
                 <span class="row-label">Small player size</span>
-                <span class="row-desc">The size of the small player.</span>
+                <span class="row-desc">How big the corner video is.</span>
               </span>
               <select class="select" data-setting="floatSize">
                 <option value="small">Small</option>
@@ -642,7 +643,7 @@
             <label class="field" data-keywords="live chat hide stream">
               <span class="row-text">
                 <span class="row-label">Hide live chat</span>
-                <span class="row-desc">Removes live chat and its button.</span>
+                <span class="row-desc">No chat beside live streams.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hideLiveChat" />
             </label>
@@ -664,7 +665,7 @@
             <div class="field" data-keywords="autoplay block pause start background tab">
               <div class="row-text">
                 <span class="row-label" id="blockAutoplay-label">Block autoplay</span>
-                <span class="row-desc">Videos wait until you press play.</span>
+                <span class="row-desc">Videos open paused.</span>
               </div>
               <div class="segmented" data-setting="blockAutoplay" aria-labelledby="blockAutoplay-label">
                 <button data-value="off">Off</button>
@@ -675,14 +676,14 @@
             <label class="field" data-keywords="autoplay next up next autonav">
               <span class="row-text">
                 <span class="row-label">Don't play the next video</span>
-                <span class="row-desc">Turns off Autoplay when a video starts.</span>
+                <span class="row-desc">The next video doesn't start by itself.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="noAutonav" />
             </label>
             <label class="field" data-keywords="pause other tabs background">
               <span class="row-text">
                 <span class="row-label">One video at a time</span>
-                <span class="row-desc">Starting a video pauses the ones in other tabs.</span>
+                <span class="row-desc">Playing here pauses your other tabs.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="pauseOthers" />
             </label>
@@ -703,7 +704,7 @@
             <div class="field" data-keywords="volume boost louder amplify">
               <div class="row-text">
                 <span class="row-label" id="boostLevel-label">Volume boost</span>
-                <span class="row-desc">Makes quiet videos louder. Starts after your first click on the page.</span>
+                <span class="row-desc">Louder than 100%. Starts after your first click.</span>
               </div>
               <div class="segmented" data-setting="boostLevel" aria-labelledby="boostLevel-label">
                 <button data-value="100">Off</button>
@@ -715,14 +716,14 @@
             <label class="field" data-keywords="mouse wheel scroll volume speed ctrl">
               <span class="row-text">
                 <span class="row-label">Mouse wheel over the video</span>
-                <span class="row-desc">Scrolling over the video changes the volume, no key needed. With Ctrl held, it changes the speed.</span>
+                <span class="row-desc">Scroll on the video for volume; with Ctrl, speed.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="wheelControl" />
             </label>
             <label class="field" data-keywords="quality fullscreen resolution">
               <span class="row-text">
                 <span class="row-label">Quality in full screen</span>
-                <span class="row-desc">A different quality while in full screen.</span>
+                <span class="row-desc">Another quality in full screen.</span>
               </span>
               <select class="select" data-setting="qualityFullscreen">
                 <option value="auto">Same as above</option>
@@ -738,7 +739,7 @@
             <label class="field" data-keywords="quality playlist resolution">
               <span class="row-text">
                 <span class="row-label">Quality in playlists</span>
-                <span class="row-desc">A different quality for videos in a playlist.</span>
+                <span class="row-desc">Another quality inside playlists.</span>
               </span>
               <select class="select" data-setting="qualityPlaylist">
                 <option value="auto">Same as above</option>
@@ -754,7 +755,7 @@
             <label class="field" data-keywords="codec vp9 av1 h264 60fps frame rate battery">
               <span class="row-text">
                 <span class="row-label">Standard video formats</span>
-                <span class="row-desc">H.264 at 30 fps or less, which is easier on old computers. Reload the page after changing this.</span>
+                <span class="row-desc">Lighter video for old computers. Reload after changing.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="standardCodecs" />
             </label>
@@ -776,28 +777,28 @@
             <label class="field" data-keywords="watched seen history dim thumbnail progress">
               <span class="row-text">
                 <span class="row-label">Mark watched videos</span>
-                <span class="row-desc">Darkens videos you watched at least half of, and shows where you will resume.</span>
+                <span class="row-desc">Half-watched videos go dark and say Watched.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="markWatched" />
             </label>
             <label class="field" data-keywords="resume continue position history">
               <span class="row-text">
                 <span class="row-label">Resume videos</span>
-                <span class="row-desc">A video you left part-way starts where you left it.</span>
+                <span class="row-desc">Videos continue where you stopped.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="resumeVideos" />
             </label>
             <label class="field" data-keywords="watch later watched button thumbnail hover">
               <span class="row-text">
                 <span class="row-label">Thumbnail buttons</span>
-                <span class="row-desc">Watched and Watch later when you point at a thumbnail.</span>
+                <span class="row-desc">Watched and Watch later buttons on thumbnails.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="thumbButtons" />
             </label>
             <label class="field" data-keywords="hide watched seen feed home suggestions">
               <span class="row-text">
                 <span class="row-label">Hide watched videos</span>
-                <span class="row-desc">Takes them out of Home and the videos beside a video.</span>
+                <span class="row-desc">Watched videos leave Home and suggestions.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hideWatched" />
             </label>
@@ -826,7 +827,7 @@
             <label class="field" data-keywords="download thumbnail button hover">
               <span class="row-text">
                 <span class="row-label">Download on thumbnails</span>
-                <span class="row-desc">A Download button when you point at a thumbnail, with your last choice of format and quality.</span>
+                <span class="row-desc">A Download button on thumbnails.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="thumbDownload" />
             </label>
@@ -885,21 +886,21 @@
             <label class="field" data-keywords="tags keywords deep filter">
               <span class="row-text">
                 <span class="row-label">Also search tags</span>
-                <span class="row-desc">Muted words are looked for in each video’s tags.</span>
+                <span class="row-desc">Muted words also hide videos by their tags.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="searchTags" />
             </label>
             <label class="field" data-keywords="description deep filter">
               <span class="row-text">
                 <span class="row-label">Also search descriptions</span>
-                <span class="row-desc">May hide much more, because of links and sponsor texts.</span>
+                <span class="row-desc">Also by description. Can hide a lot more.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="searchDescription" />
             </label>
             <label class="field" data-keywords="not interested recommend channel menu feedback">
               <span class="row-text">
                 <span class="row-label">Replace “Not interested”</span>
-                <span class="row-desc">The ⋮ menu shows Hide video and Block channel instead. YouTube still gets the feedback.</span>
+                <span class="row-desc">⋮ menu gets Hide video and Block channel instead.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="replaceFeedback" />
             </label>
@@ -933,7 +934,7 @@
               </div>
               <div class="row-text">
                 <span class="row-label" id="shorts-label">Shorts</span>
-                <span class="row-desc">Play as videos: Shorts open in the normal video player. Hide: Shorts are hidden everywhere. Keep as Shorts: Shorts open in YouTube's Shorts player.</span>
+                <span class="row-desc">Play them like videos, hide them, or leave them.</span>
               </div>
               <div class="segmented" data-setting="shorts" aria-labelledby="shorts-label">
                 <button data-value="player">Play as videos</button>
@@ -953,7 +954,7 @@
             <div class="field field-wide" data-keywords="views minimum low view count">
               <div class="row-text">
                 <span class="row-label" id="minviews-label">Hide low-view videos</span>
-                <span class="row-desc">Hide random videos that are low in views. Search and Subscriptions aren't affected.</span>
+                <span class="row-desc">Hides little-watched videos on Home and suggestions.</span>
               </div>
               <div class="segmented" data-setting="minViews" aria-labelledby="minviews-label">
                 <button data-value="off">Off</button>
@@ -966,7 +967,7 @@
             <label class="field" data-keywords="join members">
               <span class="row-text">
                 <span class="row-label">Hide memberships</span>
-                <span class="row-desc">Membership promos, members-only videos and Join buttons.</span>
+                <span class="row-desc">No Join buttons or members-only videos.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hideMemberships" />
             </label>
@@ -974,7 +975,7 @@
             <label class="field" data-keywords="topic chips filters home all music gaming categories">
               <span class="row-text">
                 <span class="row-label">Hide topic filters on Home</span>
-                <span class="row-desc">Hides the row of topic filters (All, Music, Gaming and others) at the top of Home.</span>
+                <span class="row-desc">No topic row (All, Music, Gaming) on Home.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hideFeedChips" />
             </label>
@@ -982,7 +983,7 @@
             <label class="field" data-keywords="explore sidebar more from youtube trending music gaming news sports podcasts footer report history">
               <span class="row-text">
                 <span class="row-label">Hide Explore in the sidebar</span>
-                <span class="row-desc">Hides the Explore and More from YouTube sections, Report history and the footer links in the left sidebar.</span>
+                <span class="row-desc">A shorter left menu without Explore and footer links.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="quietSidebar" />
             </label>
@@ -990,7 +991,7 @@
             <label class="field" data-keywords="keyboard shortcut hint slash key search box">
               <span class="row-text">
                 <span class="row-label">Hide keyboard shortcut hints</span>
-                <span class="row-desc">Hides the / key in the search box and the T key on the More videos tab. The keys still work.</span>
+                <span class="row-desc">Hides the little / and T key labels. Keys still work.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hideKeyHints" />
             </label>
@@ -998,7 +999,7 @@
             <label class="field" data-keywords="ai ask gemini summary summaries quiz chat artificial intelligence">
               <span class="row-text">
                 <span class="row-label">Hide YouTube's AI features</span>
-                <span class="row-desc">Hides the AI features in YouTube: Ask button, AI summaries, AI quizzes.</span>
+                <span class="row-desc">No Ask button, AI summaries or quizzes.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hideAi" />
             </label>
@@ -1007,7 +1008,7 @@
             <label class="field" data-keywords="reset recommendations algorithm history delete home">
               <span class="row-text">
                 <span class="row-label">Reset recommendations button</span>
-                <span class="row-desc">On Home, left of the topic filters. Deleting history always asks twice.</span>
+                <span class="row-desc">A Home button to delete your history. Asks twice.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="resetButton" />
             </label>
@@ -1105,5 +1106,6 @@
     <script src="downloads.js"></script>
     <script src="blocked.js"></script>
     <script src="options.js"></script>
+    <script src="previews.js"></script>
   </body>
 </html>
