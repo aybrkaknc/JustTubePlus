@@ -1551,3 +1551,68 @@ label.field:hover {
   border-radius: 2px;
   background: linear-gradient(to right, #ff0033 var(--done), var(--surface-hover) var(--done));
 }
+
+/* Blocked: a list under its title, with a box to add to it. */
+.field.block-field {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+}
+
+.field.block-field > * {
+  grid-area: auto;
+}
+
+.block-add {
+  display: flex;
+  gap: 8px;
+}
+
+.block-input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  border: var(--line) solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.block-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: var(--line) solid var(--hairline);
+}
+
+.block-text {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.block-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.block-empty {
+  margin: 0;
+}
+
+.block-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Red = blocked. */
+.block-chips .fmap-chip[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+}

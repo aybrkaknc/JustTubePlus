@@ -26,6 +26,7 @@ JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklenti
 - Ekran görüntüsü, A-B döngü, çevirme, karartma, geniş oynatıcı, resim içinde resim, açılır pencere
 - Ses artırıcı ve görüntü filtreleri, oynatma listesini tersten oynatma
 - Tarayıcında tutulan izleme geçmişi: İzlendi işareti, kaldığın yerden devam, küçük resimlerde İzlendi ve Daha sonra izle düğmeleri
+- Engel listesi: sessize alınan kelimeler, engellenen kanal ve kategoriler, gizlenen videolar ve Önerileri sıfırla düğmesi
 - Klip: videonun en fazla 3 dakikasını MP4 olarak veya yalnız sesini kaydetme. Kayıt tarayıcında yapılır, bu yüzden klip süresi kadar sürer. Kaydettiğin içeriği kopyalama hakkın olduğundan emin ol.
 - YouTube'un İndir'i yerine yt-dlp ile indirme: MP4 veya MP3, kalite, Türkçe ve İngilizce altyazı. Yalnız Windows; yardımcının kurulum dosyasını veya PowerShell komutlarını panel verir. Oynatma listesinin tamamı da inebilir; yardımcı kuruluysa klipler de aynı yolla kaydedilir. Yalnızca indirme hakkın olan içeriği indir.
 - Yazı tipleri: başlık, kanal adı, izlenme, açıklama ve yorumlar için bilgisayarındaki fontlar, boyut ve kalınlık; Türkçe karakter desteği simgeyle gösterilir

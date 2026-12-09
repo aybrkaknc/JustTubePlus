@@ -28,6 +28,7 @@ JustTubePlus is a browser extension based on [JustTube](https://github.com/TheCa
 - Watch history kept in your browser: watched marks, resume where you left off, Watched and Watch later buttons on thumbnails
 - Download with yt-dlp instead of YouTube's Download: MP4 or MP3, quality, Turkish and English subtitles. Windows only; the panel gives you a setup file or PowerShell commands for the helper. Whole playlists too, and clips are saved the same way once the helper is set up. Download only what you have the right to.
 - Fonts: your own computer's fonts, size and weight for titles, channel names, views, descriptions and comments, with a mark for Turkish letters
+- Block list: muted words, blocked channels and categories, hidden videos, and a Reset recommendations button
 - Clips: save up to 3 minutes of a video as MP4, or only its audio. Recorded in your browser, so saving takes as long as the clip. Make sure you may copy what you record.
 - Keyboard shortcuts
 

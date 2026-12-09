@@ -191,7 +191,7 @@
 
   $('export').addEventListener('click', async () => {
     const settings = await load();
-    const file = { app: 'JustTubePlus', version: api.runtime.getManifest().version, settings, history: await readHistory() };
+    const file = { app: 'JustTubePlus', version: api.runtime.getManifest().version, settings, history: await readHistory(), blocked: await globalThis.JustTubeBlocklist.load() };
     const blob = new Blob([`${JSON.stringify(file, null, 2)}\n`], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -228,6 +228,10 @@
       const settings = data?.settings ?? data;
       if (!settings || typeof settings !== 'object' || Array.isArray(settings)) throw new Error('not settings');
       await replaceAll(settings);
+      // The block list from the file replaces this one.
+      if (data.blocked && typeof data.blocked === 'object') {
+        await globalThis.JustTubeBlocklist.edit((d) => Object.assign(d, globalThis.JustTubeBlocklist.normalize(data.blocked)));
+      }
       // Watch history from the file is added to what's here.
       if (data.history && typeof data.history === 'object' && !Array.isArray(data.history)) {
         const entries = Object.entries(data.history).filter(([, v]) => Array.isArray(v) && v.length === 4 && v.every(Number.isFinite));

@@ -27,6 +27,11 @@ list of downloads stays in this browser; clear it on the settings page.
 
 ## What it sends
 
+- **Block list details:** with blocked categories, or muted words searched in
+  tags or descriptions, YouTube is asked about each video on screen, without
+  cookies. The block list itself stays in your browser.
+- **Reset recommendations:** only when you confirm it twice, YouTube is asked to
+  delete your history, and this cannot be undone.
 - **Dislike counts:** the ID of the video you're watching is sent to the Return
   YouTube Dislike API (`returnyoutubedislikeapi.com`). Nothing else is sent,
   and no cookies. Turn off "Show dislikes" to send nothing.
@@ -68,6 +73,11 @@ veya çerezlerin olmadan YouTube'dan alıp İndirilenler klasörüne kaydeder.
 
 ## Neleri gönderir
 
+- **Engel listesi ayrıntıları:** kategori engeli varsa veya sessize alınan
+  kelimeler etiket ya da açıklamada aranıyorsa, ekrandaki her video için
+  YouTube'a çerezsiz sorulur. Engel listesi tarayıcında kalır.
+- **Önerileri sıfırla:** yalnızca iki kez onayladığında YouTube'dan geçmişini
+  silmesi istenir; bu geri alınamaz.
 - **Beğenmeme sayısı:** izlediğin videonun kimliği Return YouTube Dislike
   API'sine (`returnyoutubedislikeapi.com`) gönderilir. Başka veri ve çerez
   gönderilmez. "Beğenmeme sayısını göster" kapalıyken hiçbir şey gönderilmez.

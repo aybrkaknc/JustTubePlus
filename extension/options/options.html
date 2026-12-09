@@ -67,6 +67,10 @@
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
           <span>Downloads</span>
         </a>
+        <a class="nav-item" href="#blocked" data-section="blocked">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM6 6l12 12"/></svg>
+          <span>Blocked</span>
+        </a>
         <a class="nav-item" href="#cleanup" data-section="cleanup">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.3-6 9-6c1.4 0 2.6.4 3.7.9M21 12s-3.3 6-9 6c-1.4 0-2.6-.4-3.7-.9" /><path d="M9.9 14.1a3 3 0 0 1 4.2-4.2" /><path d="m4 20 16-16" /></svg>
           <span>Clean up</span>
@@ -837,6 +841,78 @@
           </div>
         </section>
 
+        <section class="section needs-enabled" id="blocked">
+          <header class="section-head">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM6 6l12 12"/></svg>
+            </span>
+            <div>
+              <h2 class="section-title">Blocked</h2>
+              <p class="section-desc">Hidden on Home, in search, beside a video and on end screens.</p>
+            </div>
+          </header>
+
+          <div class="card">
+            <div class="field block-field" data-keywords="mute muted words keywords filter block">
+              <div class="row-text">
+                <span class="row-label">Muted words</span>
+                <span class="row-desc">Whole words, in any letter case.</span>
+              </div>
+              <form class="block-add" id="add-word">
+                <input type="text" class="block-input" id="word-input" placeholder="Type a word or phrase" aria-label="Type a word or phrase" autocomplete="off" />
+                <button type="submit" class="text-button">Add</button>
+              </form>
+              <div id="muted-words" class="block-list"></div>
+            </div>
+            <div class="field block-field" data-keywords="block channel hide creator">
+              <div class="row-text">
+                <span class="row-label">Blocked channels</span>
+                <span class="row-desc">Adding one here doesn’t unsubscribe you.</span>
+              </div>
+              <form class="block-add" id="add-channel">
+                <input type="text" class="block-input" id="channel-input" placeholder="@handle or channel address" aria-label="@handle or channel address" autocomplete="off" />
+                <button type="submit" class="text-button">Block</button>
+              </form>
+              <div id="blocked-channels" class="block-list"></div>
+            </div>
+            <div class="field block-field" data-keywords="category topic gaming news music block">
+              <div class="row-text">
+                <span class="row-label">Blocked categories</span>
+                <span class="row-desc">Red ones are hidden. YouTube is asked about each video on screen.</span>
+              </div>
+              <div id="blocked-categories" class="block-chips"></div>
+            </div>
+            <label class="field" data-keywords="tags keywords deep filter">
+              <span class="row-text">
+                <span class="row-label">Also search tags</span>
+                <span class="row-desc">Muted words are looked for in each video’s tags.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="searchTags" />
+            </label>
+            <label class="field" data-keywords="description deep filter">
+              <span class="row-text">
+                <span class="row-label">Also search descriptions</span>
+                <span class="row-desc">May hide much more, because of links and sponsor texts.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="searchDescription" />
+            </label>
+            <label class="field" data-keywords="not interested recommend channel menu feedback">
+              <span class="row-text">
+                <span class="row-label">Replace “Not interested”</span>
+                <span class="row-desc">The ⋮ menu shows Hide video and Block channel instead. YouTube still gets the feedback.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="replaceFeedback" />
+            </label>
+            <div class="field block-field" data-keywords="hidden videos not interested">
+              <div class="row-text">
+                <span class="row-label">Hidden videos</span>
+                <span class="row-desc">Videos you hid one by one.</span>
+              </div>
+              <div id="hidden-videos" class="block-list"></div>
+            </div>
+          </div>
+        </section>
+
         <!-- ================= Clean up ================= -->
         <section class="section needs-enabled" id="cleanup">
           <header class="section-head">
@@ -928,6 +1004,13 @@
             </label>
 
 
+            <label class="field" data-keywords="reset recommendations algorithm history delete home">
+              <span class="row-text">
+                <span class="row-label">Reset recommendations button</span>
+                <span class="row-desc">On Home, left of the topic filters. Deleting history always asks twice.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="resetButton" />
+            </label>
           </div>
         </section>
 
@@ -1015,10 +1098,12 @@
     <script src="../shared/i18n.js"></script>
     <script src="../shared/fonts.js"></script>
     <script src="../shared/typography.js"></script>
+    <script src="../shared/blocklist.js"></script>
     <script src="../ui/controls.js"></script>
     <script src="../ui/focus-map.js"></script>
     <script src="typography.js"></script>
     <script src="downloads.js"></script>
+    <script src="blocked.js"></script>
     <script src="options.js"></script>
   </body>
 </html>

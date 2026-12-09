@@ -44,7 +44,8 @@
         "content/styles/extras.css",
         "content/styles/clip.css",
         "content/styles/watched.css",
-        "content/styles/download.css"
+        "content/styles/download.css",
+        "content/styles/blocklist.css"
       ],
       "js": [
         "shared/settings.js",
@@ -70,6 +71,9 @@
         "content/clip.js",
         "content/history.js",
         "content/marks.js",
+        "shared/blocklist.js",
+        "content/blocklist.js",
+        "content/reset.js",
         "content/typography.js",
         "content/content.js"
       ],

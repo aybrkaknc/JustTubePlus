@@ -1,0 +1,125 @@
+/* Block list (blocklist.js) and Reset recommendations (reset.js). */
+
+:root[data-jt="on"] [data-jt-blocked] {
+  display: none !important;
+}
+
+/* Rows in a card's ⋮ menu, like YouTube's. */
+:root[data-jt="on"] .jt-block-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: calc(100% - 16px);
+  min-height: 40px;
+  margin: 0 8px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  background: transparent;
+  color: var(--jt-text);
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 2rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-block-item:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--jt-text) 10%, transparent);
+}
+
+:root[data-jt="on"] .jt-block-item svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Dialog ---------- */
+
+.jt-dialog {
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid var(--jt-hairline-strong, #3a3a40);
+  border-radius: var(--jt-r-lg, 16px);
+  background: var(--jt-bg, #0f0f10);
+  color: var(--jt-text, #ececee);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.jt-dialog::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.jt-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.jt-dialog p {
+  margin: 0 0 12px;
+}
+
+.jt-dialog a {
+  color: var(--jt-link, #3ea6ff);
+}
+
+.jt-dialog-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.jt-dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.jt-dialog button,
+.jt-reset-button {
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--jt-r-sm, 8px);
+  background: var(--jt-surface, #1c1c1f);
+  color: var(--jt-text, #ececee);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.jt-dialog button.jt-dialog-danger {
+  background: #ff0033;
+  color: #fff;
+}
+
+.jt-dialog button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.jt-reset-button {
+  flex: none;
+  align-self: center;
+  margin-right: 12px;
+}
+
+ytd-rich-grid-renderer > .jt-reset-button {
+  align-self: flex-start;
+  margin: 12px 0 0 var(--jt-page-gutter, 24px);
+}

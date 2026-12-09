@@ -24,6 +24,11 @@
     iconOnlyMiniGuide: { type: 'bool', default: true },
     // Videos per row on Home and Subscriptions ('auto' = YouTube decides).
     columns: { type: 'enum', values: ['auto', '3', '4', '5'], default: '4' },
+    // Block list (storage.local "blocked", shared/blocklist.js).
+    searchTags: { type: 'bool', default: true }, // Muted words in tags too.
+    searchDescription: { type: 'bool', default: false },
+    replaceFeedback: { type: 'bool', default: true }, // Ours instead of "Not interested".
+    resetButton: { type: 'bool', default: true }, // Reset recommendations on Home.
     // Watch history (this browser only): marks on thumbnails and resuming.
     markWatched: { type: 'bool', default: true },
     resumeVideos: { type: 'bool', default: true },

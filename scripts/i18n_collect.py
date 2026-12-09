@@ -55,6 +55,8 @@ def strings():
     source = (EXT / 'content/tools.js').read_text(encoding='utf-8')
     found += re.findall(r"\['\w+', '([^']+)'", block(source, 'const FILTERS', '];'))
     found += ['Volume boost', 'Undo', 'Redo']
+    source = (EXT / 'shared/blocklist.js').read_text(encoding='utf-8')
+    found += re.findall(r"'([^']+)'", block(source, 'const CATEGORIES', '];'))
     # Only text with words in it.
     return sorted({s for s in found if re.search(r'[A-Za-z]{2}', s)})
 
