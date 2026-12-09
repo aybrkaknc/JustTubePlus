@@ -1,9 +1,102 @@
-/* The setup steps. Cards and rows come from options.css. */
+/* The setup wizard: a full page. Cards and rows come from options.css. */
 
-.wizard {
-  max-width: 640px;
+.wizard-page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.wz-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-bottom: var(--line) solid var(--hairline);
+}
+
+.wz-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.wz-skip[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+.wz-progress {
+  margin-left: auto;
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.wz-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 620px) minmax(240px, 1fr);
+  gap: 40px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 48px 24px;
+  padding: 32px 24px 24px;
+}
+
+.wz-rail {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+  display: grid;
+  gap: 2px;
+}
+
+.wz-rail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wz-rail-item:hover {
+  background: var(--surface);
+}
+
+.wz-rail-item[data-current] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.wz-rail-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: var(--line) solid var(--hairline-strong);
+  border-radius: 50%;
+  font-size: 11px;
+}
+
+.wz-rail-item[data-current] .wz-rail-mark {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.wz-rail-item[data-done] .wz-rail-mark {
+  border-color: transparent;
+  color: var(--accent);
 }
 
 .step[hidden] {
@@ -11,18 +104,195 @@
 }
 
 .step .card {
+  margin-top: 20px;
+}
+
+.step .section-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+/* ---------- Packages ---------- */
+
+.wz-packs {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.wz-pack {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: var(--line) solid var(--hairline);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wz-pack:hover {
+  background: var(--surface);
+}
+
+.wz-pack[aria-checked="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+
+.wz-pack-name {
+  font-weight: 500;
+}
+
+.wz-pack-desc {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+/* ---------- The help panel ---------- */
+
+.wz-help {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+  box-sizing: border-box;
+  padding: 18px 20px;
+  border: var(--line) solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.wz-help-kind {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.wz-help-title {
+  margin: 4px 0 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.wz-help-text,
+.wz-help-option {
+  margin: 0 0 8px;
+}
+
+.wz-help-option {
+  color: var(--text-2);
+}
+
+.wz-help-option b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.wz-help-muted {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.wz-help-gap {
   margin-top: 16px;
 }
 
-.wizard-buttons {
-  display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  gap: 8px;
-  margin-top: 24px;
+/* ---------- Other parts ---------- */
+
+.wz-note {
+  margin: 16px 0 0;
+  color: var(--text-2);
+  font-size: 13px;
 }
 
-.wizard-buttons [hidden] {
+.wz-helper-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+#helper-status[data-state="ready"] {
+  color: var(--text);
+}
+
+#helper-steps {
+  padding: 0 16px 14px;
+}
+
+#helper-steps ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+#helper-steps[hidden] {
   display: none;
+}
+
+.wz-sum-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-top: var(--line) solid var(--hairline);
+}
+
+.wz-sum-row:first-child {
+  border-top: 0;
+}
+
+.wz-sum-row span:last-child {
+  color: var(--text-2);
+}
+
+.done-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.done-links a {
+  text-decoration: none;
+}
+
+/* ---------- The bar at the bottom ---------- */
+
+.wz-bar {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 120px 1fr 120px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  border-top: var(--line) solid var(--hairline);
+  background: var(--bg);
+}
+
+.wz-bar [hidden] {
+  visibility: hidden;
+  display: block;
+}
+
+.wz-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.wz-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--hairline-strong);
+}
+
+.wz-dots i[data-on] {
+  background: var(--accent);
 }
 
 .primary {
@@ -35,11 +305,18 @@
   background: var(--accent);
 }
 
-.done-links {
-  display: flex;
-  gap: 8px;
-}
+/* A narrow window: the list of steps goes (the dots stay) and the help moves below. */
+@media (max-width: 1000px) {
+  .wz-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
 
-.done-links a {
-  text-decoration: none;
+  .wz-rail {
+    display: none;
+  }
+
+  .wz-help {
+    position: static;
+  }
 }

@@ -44,21 +44,27 @@
 
     <div class="shell">
       <nav class="nav" aria-label="Sections">
-        <a class="nav-item" href="#layout" data-section="layout">
+        <div class="nav-group">Pages</div>
+        <a class="nav-item" href="#home" data-section="home">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></svg>
-          <span>Layout</span>
+          <span>Home and feeds</span>
+        </a>
+        <a class="nav-item" href="#watch" data-section="watch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" /><path d="M10 9.2v5.6l4.8-2.8z" /></svg>
+          <span>Video page</span>
         </a>
         <a class="nav-item" href="#appearance" data-section="appearance">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10a6 6 0 0 1 6-6h10" /><path d="M4 20h4M20 4v4" /></svg>
           <span>Appearance</span>
         </a>
+        <div class="nav-group">Playback</div>
         <a class="nav-item" href="#player" data-section="player">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" /><path d="M10 9.2v5.6l4.8-2.8z" /></svg>
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 4.5v15l7-5V9.5zM15 7v10M19 7v10"/></svg>
           <span>Player</span>
         </a>
-        <a class="nav-item" href="#playback" data-section="playback">
-          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 4.5v15l7-5V9.5zM15 7v10M19 7v10"/></svg>
-          <span>Playback</span>
+        <a class="nav-item" href="#ads" data-section="ads">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5 19 6.5v5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5v-5zM9 12l2.2 2.2L15.5 10"/></svg>
+          <span>Ads and sponsors</span>
         </a>
         <a class="nav-item" href="#history" data-section="history">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5M3.5 3.5v5h5M12 7.5V12l3 2"/></svg>
@@ -68,10 +74,7 @@
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
           <span>Downloads</span>
         </a>
-        <a class="nav-item" href="#community" data-section="community">
-          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5 19 6.5v5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5v-5zM9 12l2.2 2.2L15.5 10"/></svg>
-          <span>Community</span>
-        </a>
+        <div class="nav-group">Filters</div>
         <a class="nav-item" href="#blocked" data-section="blocked">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM6 6l12 12"/></svg>
           <span>Blocked</span>
@@ -80,6 +83,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.3-6 9-6c1.4 0 2.6.4 3.7.9M21 12s-3.3 6-9 6c-1.4 0-2.6-.4-3.7-.9" /><path d="M9.9 14.1a3 3 0 0 1 4.2-4.2" /><path d="m4 20 16-16" /></svg>
           <span>Clean up</span>
         </a>
+        <div class="nav-group">Other</div>
         <a class="nav-item" href="#shortcuts" data-section="shortcuts">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>
           <span>Shortcuts</span>
@@ -104,20 +108,20 @@
       <main class="content">
         <p class="empty" id="no-results" hidden>No settings match “<span id="no-results-query"></span>”.</p>
 
-        <!-- ================= Layout ================= -->
-        <section class="section needs-enabled" id="layout">
+                <section class="section needs-enabled" id="home">
           <header class="section-head">
             <span class="section-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" /><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" /><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" /></svg>
             </span>
             <div>
-              <h2 class="section-title">Layout</h2>
-              <p class="section-desc">How feeds, search and channels are laid out.</p>
+              <h2 class="section-title">Home and feeds</h2>
+              <p class="section-desc">Videos on Home, search and channel pages.</p>
             </div>
           </header>
 
           <div class="card">
-            <div class="field" data-keywords="columns grid row home subscriptions">
+            <h3 class="card-title">Layout</h3>
+<div class="field" data-keywords="columns grid row home subscriptions">
               <div class="preview pv-columns" data-reflect="columns" aria-hidden="true">
                 <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
               </div>
@@ -132,8 +136,7 @@
                 <button data-value="5">5</button>
               </div>
             </div>
-
-            <label class="field" data-keywords="list results">
+<label class="field" data-keywords="list results">
               <span class="preview pv-search" data-reflect="searchGrid" aria-hidden="true">
                 <i></i><i></i><i></i><i></i><i></i><i></i>
               </span>
@@ -143,8 +146,31 @@
               </span>
               <input type="checkbox" class="switch" data-setting="searchGrid" />
             </label>
-
-            <div class="field" data-keywords="dim darker brightness thumbnails">
+<div class="field" data-keywords="shorts columns row grid">
+              <div class="row-text">
+                <span class="row-label" id="shortsColumns-label">Shorts per row</span>
+                <span class="row-desc">Shorts side by side in a Shorts shelf.</span>
+              </div>
+              <div class="segmented" data-setting="shortsColumns" aria-labelledby="shortsColumns-label">
+                <button data-value="auto">Auto</button>
+                <button data-value="4">4</button>
+                <button data-value="6">6</button>
+                <button data-value="8">8</button>
+              </div>
+            </div>
+<div class="field" data-keywords="posts columns row grid">
+              <div class="row-text">
+                <span class="row-label" id="postsColumns-label">Posts per row</span>
+                <span class="row-desc">Posts side by side in a post shelf.</span>
+              </div>
+              <div class="segmented" data-setting="postsColumns" aria-labelledby="postsColumns-label">
+                <button data-value="auto">Auto</button>
+                <button data-value="2">2</button>
+                <button data-value="3">3</button>
+                <button data-value="4">4</button>
+              </div>
+            </div>
+<div class="field" data-keywords="dim darker brightness thumbnails">
               <span class="preview pv-dim" data-reflect="dimLevel" aria-hidden="true">
                 <i></i><i></i><i></i><i></i><i></i><i></i>
                 <svg class="pv-pointer" viewBox="0 0 12 16"><path d="M1 1v12l3.2-3 2.3 5 2-.9-2.3-4.9H11z" /></svg>
@@ -158,8 +184,11 @@
                 <output for="dim-level" class="range-value"></output>
               </div>
             </div>
+          </div>
 
-            <label class="field" data-keywords="search only home page feed empty logo">
+          <div class="card">
+            <h3 class="card-title">Home</h3>
+<label class="field" data-keywords="search only home page feed empty logo">
               <span class="preview pv-home" data-reflect="searchHome" aria-hidden="true">
                 <span class="pv-feed"><i></i><i></i><i></i><i></i><i></i><i></i></span>
                 <span class="pv-hero"><b></b><span class="pv-pill"></span></span>
@@ -170,51 +199,234 @@
               </span>
               <input type="checkbox" class="switch" data-setting="searchHome" data-implied-by="hideSuggested" data-implied-title="On while suggested videos are hidden" />
             </label>
-
-            <label class="field" data-keywords="channel tab">
-              <span class="row-text">
-                <span class="row-label">Channels open on Videos</span>
-                <span class="row-desc">Channel pages open on their Videos tab.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="channelVideos" />
-            </label>
-
-            <label class="field" data-keywords="home subscriptions redirect">
+<label class="field" data-keywords="home subscriptions redirect">
               <span class="row-text">
                 <span class="row-label">Home opens Subscriptions</span>
                 <span class="row-desc">Home takes you to Subscriptions.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="homeRedirect" />
             </label>
-            <div class="field" data-keywords="shorts columns row grid">
-              <div class="row-text">
-                <span class="row-label" id="shortsColumns-label">Shorts per row</span>
-                <span class="row-desc">Shorts side by side in a Shorts shelf.</span>
-              </div>
-              <div class="segmented" data-setting="shortsColumns" aria-labelledby="shortsColumns-label">
-                <button data-value="auto">Auto</button>
-                <button data-value="4">4</button>
-                <button data-value="6">6</button>
-                <button data-value="8">8</button>
-              </div>
-            </div>
-            <div class="field" data-keywords="posts columns row grid">
-              <div class="row-text">
-                <span class="row-label" id="postsColumns-label">Posts per row</span>
-                <span class="row-desc">Posts side by side in a post shelf.</span>
-              </div>
-              <div class="segmented" data-setting="postsColumns" aria-labelledby="postsColumns-label">
-                <button data-value="auto">Auto</button>
-                <button data-value="2">2</button>
-                <button data-value="3">3</button>
-                <button data-value="4">4</button>
-              </div>
-            </div>
+<label class="field" data-keywords="channel tab">
+              <span class="row-text">
+                <span class="row-label">Channels open on Videos</span>
+                <span class="row-desc">Channel pages open on their Videos tab.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="channelVideos" />
+            </label>
+<label class="field" data-keywords="topic chips filters home all music gaming categories">
+              <span class="row-text">
+                <span class="row-label">Hide topic filters on Home</span>
+                <span class="row-desc">No topic row (All, Music, Gaming) on Home.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hideFeedChips" />
+            </label>
+<label class="field" data-keywords="reset recommendations algorithm history delete home">
+              <span class="row-text">
+                <span class="row-label">Reset recommendations button</span>
+                <span class="row-desc">A Home button to delete your history. Asks twice.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="resetButton" />
+            </label>
           </div>
+
+          <div class="card">
+            <h3 class="card-title">Feed filters</h3>
+<div class="field" data-keywords="shorts vertical">
+              <div class="preview pv-shorts" data-reflect="shorts" aria-hidden="true">
+                <span class="pv-row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="pv-tall"><i></i><i></i><i></i><i></i></span>
+              </div>
+              <div class="row-text">
+                <span class="row-label" id="shorts-label">Shorts</span>
+                <span class="row-desc">Play them like videos, hide them, or leave them.</span>
+              </div>
+              <div class="segmented" data-setting="shorts" aria-labelledby="shorts-label">
+                <button data-value="player">Play as videos</button>
+                <button data-value="hide">Hide</button>
+                <button data-value="youtube">Keep as Shorts</button>
+              </div>
+            </div>
+<div class="field field-wide" data-keywords="views minimum low view count">
+              <div class="row-text">
+                <span class="row-label" id="minviews-label">Hide low-view videos</span>
+                <span class="row-desc">Hides little-watched videos on Home and suggestions.</span>
+              </div>
+              <div class="segmented" data-setting="minViews" aria-labelledby="minviews-label">
+                <button data-value="off">Off</button>
+                <button data-value="1000">1K</button>
+                <button data-value="10000">10K</button>
+                <button data-value="100000">100K</button>
+              </div>
+            </div>
+<label class="field" data-keywords="join members">
+              <span class="row-text">
+                <span class="row-label">Hide memberships</span>
+                <span class="row-desc">No Join buttons or members-only videos.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hideMemberships" />
+            </label>
+<label class="field" data-keywords="hide watched seen feed home suggestions">
+              <span class="row-text">
+                <span class="row-label">Hide watched videos</span>
+                <span class="row-desc">Watched videos leave Home and suggestions.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hideWatched" />
+            </label>
+<label class="field" data-keywords="autoplay hover preview inline playback feeds thumbnail">
+              <span class="row-text">
+                <span class="row-label">Autoplay on hover</span>
+                <span class="row-desc">Videos play when you point at them.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hoverPreview" />
+            </label>
+          </div>
+
         </section>
 
-        <!-- ================= Player ================= -->
-        <!-- ================= Appearance ================= -->
+        <section class="section needs-enabled" id="watch">
+          <header class="section-head">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" /><path d="M10 9.2v5.6l4.8-2.8z" /></svg>
+            </span>
+            <div>
+              <h2 class="section-title">Video page</h2>
+              <p class="section-desc">Everything under and beside the video.</p>
+            </div>
+          </header>
+
+          <div class="card">
+            <h3 class="card-title">Page layout</h3>
+<label class="field" data-keywords="minimal simple watch page up next suggestions more videos centre center theatre autoplay share download">
+              <span class="preview pv-watch" data-reflect="simpleWatch" aria-hidden="true">
+                <span class="pv-video"></span>
+                <span class="pv-under"><i></i><i></i><i></i><i></i></span>
+                <span class="pv-related"><i></i><i></i><i></i><i></i></span>
+                <span class="pv-tab"></span>
+              </span>
+              <span class="row-text">
+                <span class="row-label">Minimal Video Player</span>
+                <span class="row-desc">Centred video; suggestions appear at the edge.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="simpleWatch" />
+            </label>
+<label class="field" data-keywords="hover sidebar more videos panel edge point open click monitor second screen">
+              <span class="row-text">
+                <span class="row-label">Hover to open sidebar</span>
+                <span class="row-desc">Menus slide in when you point at the screen edges.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hoverSidebars" />
+            </label>
+<div class="field" data-keywords="more videos panel up next size thumbnails titles small medium large bigger smaller">
+              <div class="row-text">
+                <span class="row-label" id="panel-size-label">More videos size</span>
+                <span class="row-desc">Size of the videos listed beside the player.</span>
+              </div>
+              <div class="segmented" data-setting="panelSize" aria-labelledby="panel-size-label">
+                <button data-value="small">Small</button>
+                <button data-value="medium">Medium</button>
+                <button data-value="large">Large</button>
+              </div>
+            </div>
+<label class="field" data-keywords="live chat stream premiere replay open closed show hide">
+              <span class="row-text">
+                <span class="row-label">Show live chat</span>
+                <span class="row-desc">Streams open with the chat showing.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="liveChat" />
+            </label>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Channel and buttons</h3>
+<label class="field" data-keywords="dislikes count ratio return youtube dislike privacy">
+              <span class="row-text">
+                <span class="row-label">Show dislikes</span>
+                <span class="row-desc">Dislike counts under videos, from Return YouTube Dislike.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="showDislikes" />
+            </label>
+<label class="field" data-keywords="subscribe arrow block channel menu">
+              <span class="row-text">
+                <span class="row-label">Arrow on Subscribe</span>
+                <span class="row-desc">A menu beside Subscribe with Block channel.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="channelMenuArrow" />
+            </label>
+<label class="field" data-keywords="share button hide remove">
+              <span class="row-text">
+                <span class="row-label">Remove Share</span>
+                <span class="row-desc">No Share button beside Like.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hideShare" />
+            </label>
+<label class="field" data-keywords="thanks super button hide remove tip">
+              <span class="row-text">
+                <span class="row-label">Remove Thanks</span>
+                <span class="row-desc">No Thanks button beside Like.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hideThanks" />
+            </label>
+<label class="field" data-keywords="report flag button hide remove">
+              <span class="row-text">
+                <span class="row-label">Remove Report</span>
+                <span class="row-desc">No Report button beside Like.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="hideReport" />
+            </label>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Description and comments</h3>
+<label class="field" data-keywords="description open expanded more show full">
+              <span class="row-text">
+                <span class="row-label">Open the description</span>
+                <span class="row-desc">Descriptions start fully open.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="openDescription" />
+            </label>
+<label class="field" data-keywords="description extras fold collapse hide remove chapters transcript music details rows">
+              <span class="row-text">
+                <span class="row-label">Description extras</span>
+                <span class="row-desc">Chapters, transcript, music and details.</span>
+              </span>
+              <select class="select" data-setting="descExtras">
+                <option value="show">Shown</option>
+                <option value="fold">Folded</option>
+                <option value="hide">Hidden</option>
+              </select>
+            </label>
+<label class="field" data-keywords="chapters list sections description panel key moments">
+              <span class="row-text">
+                <span class="row-label">Chapter list</span>
+                <span class="row-desc">Show the chapters in the description and beside the video.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="chapterList" />
+            </label>
+<label class="field" data-keywords="comments sort newest new recent order top">
+              <span class="row-text">
+                <span class="row-label">Sort comments by newest</span>
+                <span class="row-desc">Comments are sorted newest first.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="newestComments" />
+            </label>
+<label class="field" data-keywords="comments search find filter timestamp questions pinned owner">
+              <span class="row-text">
+                <span class="row-label">Comment search and filters</span>
+                <span class="row-desc">A search box and filter buttons above the comments.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="commentTools" />
+            </label>
+<label class="field" data-keywords="comments long read more expand open">
+              <span class="row-text">
+                <span class="row-label">Open long comments</span>
+                <span class="row-desc">Long comments show in full.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="commentAutoOpen" />
+            </label>
+          </div>
+
+        </section>
+
         <section class="section needs-enabled" id="appearance">
           <header class="section-head">
             <span class="section-icon" aria-hidden="true">
@@ -222,12 +434,13 @@
             </span>
             <div>
               <h2 class="section-title">Appearance</h2>
-              <p class="section-desc">Corners, fonts and text sizes on YouTube.</p>
+              <p class="section-desc">How YouTube looks: corners, text and colours.</p>
             </div>
           </header>
 
           <div class="card">
-            <div class="field" data-keywords="corners rounded round square radius thumbnails buttons player sharp">
+            <h3 class="card-title">Shape and colour</h3>
+<div class="field" data-keywords="corners rounded round square radius thumbnails buttons player sharp">
               <div class="preview pv-corners" data-reflect="corners" aria-hidden="true">
                 <i></i><i></i><b></b>
               </div>
@@ -242,16 +455,44 @@
                 <button data-value="large">Large</button>
               </div>
             </div>
-
-            <label class="field" data-keywords="full title long cut off truncated ellipsis video name">
+<div class="field" data-keywords="theme dark black grey amoled">
+              <div class="row-text">
+                <span class="row-label" id="themeShade-label">Dark mode shade</span>
+                <span class="row-desc">Dark background: default, pure black or grey.</span>
+              </div>
+              <div class="segmented" data-setting="themeShade" aria-labelledby="themeShade-label">
+                <button data-value="default">Default</button>
+                <button data-value="black">Black</button>
+                <button data-value="grey">Grey</button>
+              </div>
+            </div>
+<label class="field" data-keywords="full title long cut off truncated ellipsis video name">
               <span class="row-text">
                 <span class="row-label">Full video titles</span>
                 <span class="row-desc">Long titles are no longer cut off with “…”.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="fullTitles" />
             </label>
+<div class="field" data-keywords="text size font zoom smaller bigger larger readable">
+              <div class="preview pv-text" data-reflect="textSize" aria-hidden="true">
+                <span>Aa</span><i></i><i></i>
+              </div>
+              <div class="row-text">
+                <span class="row-label" id="text-size-label">Text size</span>
+                <span class="row-desc">All text on YouTube, smaller or bigger.</span>
+              </div>
+              <div class="segmented" data-setting="textSize" aria-labelledby="text-size-label">
+                <button data-value="90">90%</button>
+                <button data-value="100">100%</button>
+                <button data-value="110">110%</button>
+                <button data-value="120">120%</button>
+              </div>
+            </div>
+          </div>
 
-            <div class="field font-field" data-keywords="font typeface typography installed list preview">
+          <div class="card">
+            <h3 class="card-title">Fonts</h3>
+<div class="field font-field" data-keywords="font typeface typography installed list preview">
               <div class="row-text">
                 <span class="row-label">Fonts</span>
                 <span class="row-desc" id="list-fonts-status">A font from your computer for each part.</span>
@@ -269,14 +510,14 @@
                 </div>
               </div>
             </div>
-            <div class="field font-field" data-keywords="font typeface typography general font">
+<div class="field font-field" data-keywords="font typeface typography general font">
               <div class="row-text">
                 <span class="row-label">General font</span>
                 <span class="row-desc">Menus, buttons and everything else.</span>
               </div>
               <select class="select font-select" data-setting="font" data-font="font" aria-label="General font"><button><selectedcontent></selectedcontent></button></select>
             </div>
-            <div class="field font-field" data-keywords="font typeface typography video titles">
+<div class="field font-field" data-keywords="font typeface typography video titles">
               <div class="row-text">
                 <span class="row-label">Video titles</span>
               </div>
@@ -296,7 +537,7 @@
                 <option value="700">Bold</option>
               </select>
             </div>
-            <div class="field font-field" data-keywords="font typeface typography channel names">
+<div class="field font-field" data-keywords="font typeface typography channel names">
               <div class="row-text">
                 <span class="row-label">Channel names</span>
               </div>
@@ -316,7 +557,7 @@
                 <option value="700">Bold</option>
               </select>
             </div>
-            <div class="field font-field" data-keywords="font typeface typography views and dates">
+<div class="field font-field" data-keywords="font typeface typography views and dates">
               <div class="row-text">
                 <span class="row-label">Views and dates</span>
               </div>
@@ -336,7 +577,7 @@
                 <option value="700">Bold</option>
               </select>
             </div>
-            <div class="field font-field" data-keywords="font typeface typography description">
+<div class="field font-field" data-keywords="font typeface typography description">
               <div class="row-text">
                 <span class="row-label">Description</span>
               </div>
@@ -356,7 +597,7 @@
                 <option value="700">Bold</option>
               </select>
             </div>
-            <div class="field font-field" data-keywords="font typeface typography comments">
+<div class="field font-field" data-keywords="font typeface typography comments">
               <div class="row-text">
                 <span class="row-label">Comments</span>
               </div>
@@ -376,34 +617,10 @@
                 <option value="700">Bold</option>
               </select>
             </div>
+          </div>
 
-            <div class="field" data-keywords="text size font zoom smaller bigger larger readable">
-              <div class="preview pv-text" data-reflect="textSize" aria-hidden="true">
-                <span>Aa</span><i></i><i></i>
-              </div>
-              <div class="row-text">
-                <span class="row-label" id="text-size-label">Text size</span>
-                <span class="row-desc">All text on YouTube, smaller or bigger.</span>
-              </div>
-              <div class="segmented" data-setting="textSize" aria-labelledby="text-size-label">
-                <button data-value="90">90%</button>
-                <button data-value="100">100%</button>
-                <button data-value="110">110%</button>
-                <button data-value="120">120%</button>
-              </div>
-            </div>
-            <div class="field" data-keywords="theme dark black grey amoled">
-              <div class="row-text">
-                <span class="row-label" id="themeShade-label">Dark mode shade</span>
-                <span class="row-desc">Dark background: default, pure black or grey.</span>
-              </div>
-              <div class="segmented" data-setting="themeShade" aria-labelledby="themeShade-label">
-                <button data-value="default">Default</button>
-                <button data-value="black">Black</button>
-                <button data-value="grey">Grey</button>
-              </div>
-            </div>
-            <div class="field" data-keywords="custom css style own theme">
+          <div class="card">
+<div class="field" data-keywords="custom css style own theme">
               <div class="row-text">
                 <span class="row-label" id="css-label">Custom CSS</span>
                 <span class="row-desc" id="css-status">Your own styles. Kept in this browser.</span>
@@ -412,21 +629,23 @@
               <button type="button" class="text-button" id="save-css">Save</button>
             </div>
           </div>
+
         </section>
 
         <section class="section needs-enabled" id="player">
           <header class="section-head">
             <span class="section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3" /><path d="M10 9.2v5.6l4.8-2.8z" /></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 4.5v15l7-5V9.5zM15 7v10M19 7v10"/></svg>
             </span>
             <div>
               <h2 class="section-title">Player</h2>
-              <p class="section-desc">The video player and the page around it.</p>
+              <p class="section-desc">Quality, sound, autoplay and the player’s buttons.</p>
             </div>
           </header>
 
           <div class="card">
-            <label class="field" data-keywords="quality resolution 4k 2160p 1440p 1080p 720p 480p 360p hd best auto">
+            <h3 class="card-title">Quality and speed</h3>
+<label class="field" data-keywords="quality resolution 4k 2160p 1440p 1080p 720p 480p 360p hd best auto">
               <span class="preview pv-quality" data-reflect="quality" aria-hidden="true">
                 <img class="pv-scene" src="images/quality.webp" alt="" />
                 <b class="pv-badge"></b>
@@ -446,53 +665,39 @@
                 <option value="360">360p</option>
               </select>
             </label>
-
-            <label class="field" data-keywords="autoplay hover preview inline playback feeds thumbnail">
+<label class="field" data-keywords="quality fullscreen resolution">
               <span class="row-text">
-                <span class="row-label">Autoplay on hover</span>
-                <span class="row-desc">Videos play when you point at them.</span>
+                <span class="row-label">Quality in full screen</span>
+                <span class="row-desc">Another quality in full screen.</span>
               </span>
-              <input type="checkbox" class="switch" data-setting="hoverPreview" />
+              <select class="select" data-setting="qualityFullscreen">
+                <option value="auto">Same as above</option>
+                <option value="best">Best</option>
+                <option value="2160">4K</option>
+                <option value="1440">1440p</option>
+                <option value="1080">1080p</option>
+                <option value="720">720p</option>
+                <option value="480">480p</option>
+                <option value="360">360p</option>
+              </select>
             </label>
-
-            <label class="field" data-keywords="ads adblock block advertisement ublock">
+<label class="field" data-keywords="quality playlist resolution">
               <span class="row-text">
-                <span class="row-label">Block ads</span>
-                <span class="row-desc">No ads before or during videos. Reload after changing.</span>
+                <span class="row-label">Quality in playlists</span>
+                <span class="row-desc">Another quality inside playlists.</span>
               </span>
-              <input type="checkbox" class="switch" data-setting="blockAds" />
+              <select class="select" data-setting="qualityPlaylist">
+                <option value="auto">Same as above</option>
+                <option value="best">Best</option>
+                <option value="2160">4K</option>
+                <option value="1440">1440p</option>
+                <option value="1080">1080p</option>
+                <option value="720">720p</option>
+                <option value="480">480p</option>
+                <option value="360">360p</option>
+              </select>
             </label>
-            <label class="field" data-keywords="ads adverts advertisement skip mute dim quiet sponsored">
-              <span class="row-text">
-                <span class="row-label">Mute and dim ads</span>
-                <span class="row-desc">Ads that get through are silent and dark.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="adSkip" />
-            </label>
-
-            <label class="field" data-keywords="music elevator lift waiting ads adverts sound">
-              <span class="row-text">
-                <span class="row-label">Waiting music during ads</span>
-                <span class="row-desc">Elevator music while an ad is muted.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="adMusic" />
-            </label>
-
-            <label class="field" data-keywords="minimal simple watch page up next suggestions more videos centre center theatre autoplay share download">
-              <span class="preview pv-watch" data-reflect="simpleWatch" aria-hidden="true">
-                <span class="pv-video"></span>
-                <span class="pv-under"><i></i><i></i><i></i><i></i></span>
-                <span class="pv-related"><i></i><i></i><i></i><i></i></span>
-                <span class="pv-tab"></span>
-              </span>
-              <span class="row-text">
-                <span class="row-label">Minimal Video Player</span>
-                <span class="row-desc">Centred video; suggestions appear at the edge.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="simpleWatch" />
-            </label>
-
-            <label class="field" data-keywords="speed playback rate faster slower 1.5x 2x 0.75x">
+<label class="field" data-keywords="speed playback rate faster slower 1.5x 2x 0.75x">
               <span class="row-text">
                 <span class="row-label">Playback speed</span>
                 <span class="row-desc">Every video starts at this speed.</span>
@@ -510,157 +715,116 @@
                 <option value="3">3×</option>
               </select>
             </label>
-
-            <label class="field" data-keywords="dislikes count ratio return youtube dislike privacy">
+<label class="field" data-keywords="codec vp9 av1 h264 60fps frame rate battery">
               <span class="row-text">
-                <span class="row-label">Show dislikes</span>
-                <span class="row-desc">Dislike counts under videos, from Return YouTube Dislike.</span>
+                <span class="row-label">Standard video formats</span>
+                <span class="row-desc">Lighter video for old computers. Reload after changing.</span>
               </span>
-              <input type="checkbox" class="switch" data-setting="showDislikes" />
+              <input type="checkbox" class="switch" data-setting="standardCodecs" />
             </label>
+          </div>
 
-            <label class="field" data-keywords="hover sidebar more videos panel edge point open click monitor second screen">
+          <div class="card">
+            <h3 class="card-title">Sound</h3>
+<label class="field" data-keywords="volume sound default loud quiet">
               <span class="row-text">
-                <span class="row-label">Hover to open sidebar</span>
-                <span class="row-desc">Menus slide in when you point at the screen edges.</span>
+                <span class="row-label">Starting volume</span>
+                <span class="row-desc">Every video starts at this volume.</span>
               </span>
-              <input type="checkbox" class="switch" data-setting="hoverSidebars" />
-            </label>
-
-            <div class="field" data-keywords="more videos panel up next size thumbnails titles small medium large bigger smaller">
-              <div class="row-text">
-                <span class="row-label" id="panel-size-label">More videos size</span>
-                <span class="row-desc">Size of the videos listed beside the player.</span>
-              </div>
-              <div class="segmented" data-setting="panelSize" aria-labelledby="panel-size-label">
-                <button data-value="small">Small</button>
-                <button data-value="medium">Medium</button>
-                <button data-value="large">Large</button>
-              </div>
-            </div>
-
-            <label class="field" data-keywords="small floating mini player corner scroll comments picture">
-              <span class="row-text">
-                <span class="row-label">Small player when scrolling</span>
-                <span class="row-desc">The video follows in a corner as you scroll down.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="floatPlayer" />
-            </label>
-
-            <label class="field" data-keywords="live chat stream premiere replay open closed show hide">
-              <span class="row-text">
-                <span class="row-label">Show live chat</span>
-                <span class="row-desc">Streams open with the chat showing.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="liveChat" />
-            </label>
-
-            <label class="field" data-keywords="description open expanded more show full">
-              <span class="row-text">
-                <span class="row-label">Open the description</span>
-                <span class="row-desc">Descriptions start fully open.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="openDescription" />
-            </label>
-
-            <label class="field" data-keywords="comments sort newest new recent order top">
-              <span class="row-text">
-                <span class="row-label">Sort comments by newest</span>
-                <span class="row-desc">Comments are sorted newest first.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="newestComments" />
-            </label>
-
-            <label class="field" data-keywords="comments search find filter timestamp questions pinned owner">
-              <span class="row-text">
-                <span class="row-label">Comment search and filters</span>
-                <span class="row-desc">A search box and filter buttons above the comments.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="commentTools" />
-            </label>
-
-            <label class="field" data-keywords="comments long read more expand open">
-              <span class="row-text">
-                <span class="row-label">Open long comments</span>
-                <span class="row-desc">Long comments show in full.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="commentAutoOpen" />
-            </label>
-
-            <label class="field" data-keywords="chapters list sections description panel key moments">
-              <span class="row-text">
-                <span class="row-label">Chapter list</span>
-                <span class="row-desc">Show the chapters in the description and beside the video.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="chapterList" />
-            </label>
-
-            <label class="field" data-keywords="description extras fold collapse hide remove chapters transcript music details rows">
-              <span class="row-text">
-                <span class="row-label">Description extras</span>
-                <span class="row-desc">Chapters, transcript, music and details.</span>
-              </span>
-              <select class="select" data-setting="descExtras">
-                <option value="show">Shown</option>
-                <option value="fold">Folded</option>
-                <option value="hide">Hidden</option>
+              <select class="select" data-setting="defaultVolume">
+                <option value="auto">Auto</option>
+                <option value="10">10%</option>
+                <option value="25">25%</option>
+                <option value="50">50%</option>
+                <option value="75">75%</option>
+                <option value="100">100%</option>
               </select>
             </label>
+<div class="field" data-keywords="volume boost louder amplify">
+              <div class="row-text">
+                <span class="row-label" id="boostLevel-label">Volume boost</span>
+                <span class="row-desc">Louder than 100%. Starts after your first click.</span>
+              </div>
+              <div class="segmented" data-setting="boostLevel" aria-labelledby="boostLevel-label">
+                <button data-value="100">Off</button>
+                <button data-value="150">150%</button>
+                <button data-value="200">200%</button>
+                <button data-value="300">300%</button>
+              </div>
+            </div>
+<label class="field" data-keywords="mouse wheel scroll volume speed ctrl">
+              <span class="row-text">
+                <span class="row-label">Mouse wheel over the video</span>
+                <span class="row-desc">Scroll on the video for volume; with Ctrl, speed.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="wheelControl" />
+            </label>
+          </div>
 
-            <label class="field" data-keywords="clip cut record save download part video audio">
+          <div class="card">
+            <h3 class="card-title">Autoplay</h3>
+<div class="field" data-keywords="autoplay block pause start background tab">
+              <div class="row-text">
+                <span class="row-label" id="blockAutoplay-label">Block autoplay</span>
+                <span class="row-desc">Videos open paused.</span>
+              </div>
+              <div class="segmented" data-setting="blockAutoplay" aria-labelledby="blockAutoplay-label">
+                <button data-value="off">Off</button>
+                <button data-value="background">Background tabs</button>
+                <button data-value="always">Always</button>
+              </div>
+            </div>
+<label class="field" data-keywords="autoplay next up next autonav">
+              <span class="row-text">
+                <span class="row-label">Don't play the next video</span>
+                <span class="row-desc">The next video doesn't start by itself.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="noAutonav" />
+            </label>
+<label class="field" data-keywords="pause other tabs background">
+              <span class="row-text">
+                <span class="row-label">One video at a time</span>
+                <span class="row-desc">Playing here pauses your other tabs.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="pauseOthers" />
+            </label>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Buttons in the player</h3>
+<label class="field" data-keywords="clip cut record save download part video audio">
               <span class="row-text">
                 <span class="row-label">Clip button</span>
                 <span class="row-desc">A scissors button: save part of a video as a file.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="clipButton" />
             </label>
-
-            <label class="field" data-keywords="save playlist watch later bookmark bar player">
+<label class="field" data-keywords="save playlist watch later bookmark bar player">
               <span class="row-text">
                 <span class="row-label">Save in the player bar</span>
                 <span class="row-desc">The Save button moves into the player's bottom bar.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="saveInBar" />
             </label>
-
-            <label class="field" data-keywords="share button hide remove">
-              <span class="row-text">
-                <span class="row-label">Remove Share</span>
-                <span class="row-desc">No Share button beside Like.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="hideShare" />
-            </label>
-
-            <label class="field" data-keywords="thanks super button hide remove tip">
-              <span class="row-text">
-                <span class="row-label">Remove Thanks</span>
-                <span class="row-desc">No Thanks button beside Like.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="hideThanks" />
-            </label>
-
-            <label class="field" data-keywords="report flag button hide remove">
-              <span class="row-text">
-                <span class="row-label">Remove Report</span>
-                <span class="row-desc">No Report button beside Like.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="hideReport" />
-            </label>
-            <label class="field" data-keywords="download yt-dlp save video audio mp3 mp4 subtitles">
-              <span class="row-text">
-                <span class="row-label">Download button</span>
-                <span class="row-desc">Download videos to your computer. Needs a helper (Windows).</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="downloadButton" />
-            </label>
-            <label class="field" data-keywords="tools screenshot loop flip filter brightness contrast popup pip wide">
+<label class="field" data-keywords="tools screenshot loop flip filter brightness contrast popup pip wide">
               <span class="row-text">
                 <span class="row-label">Player tools</span>
                 <span class="row-desc">Screenshot, loop, flip and more in the player's ⚙ menu.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="playerTools" />
             </label>
-            <label class="field" data-keywords="mini floating small player size resolution pixels">
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Small player</h3>
+<label class="field" data-keywords="small floating mini player corner scroll comments picture">
+              <span class="row-text">
+                <span class="row-label">Small player when scrolling</span>
+                <span class="row-desc">The video follows in a corner as you scroll down.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="floatPlayer" />
+            </label>
+<label class="field" data-keywords="mini floating small player size resolution pixels">
               <span class="row-text">
                 <span class="row-label">Small player size</span>
                 <span class="row-desc">How big the corner video is.</span>
@@ -677,14 +841,14 @@
                 <option value="custom">Custom</option>
               </select>
             </label>
-            <label class="field" data-keywords="mini floating small player width pixels custom resolution" data-show-when="floatSize=custom">
+<label class="field" data-keywords="mini floating small player width pixels custom resolution" data-show-when="floatSize=custom">
               <span class="row-text">
                 <span class="row-label">Small player width</span>
                 <span class="row-desc">In pixels, 200 to 1280. The height follows at 16:9.</span>
               </span>
               <input type="number" class="select number-input" data-setting="floatWidth" min="200" max="1280" step="10" />
             </label>
-            <label class="field" data-keywords="mini floating small player position corner">
+<label class="field" data-keywords="mini floating small player position corner">
               <span class="row-text">
                 <span class="row-label">Small player corner</span>
                 <span class="row-desc">Where it starts. Drag it to move it.</span>
@@ -698,129 +862,126 @@
                 <option value="top-center">Top center</option>
               </select>
             </label>
-            <label class="field" data-keywords="live chat hide stream">
-              <span class="row-text">
-                <span class="row-label">Hide live chat</span>
-                <span class="row-desc">No chat beside live streams.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="hideLiveChat" />
-            </label>
           </div>
+
         </section>
 
-        <section class="section needs-enabled" id="playback">
+        <section class="section needs-enabled" id="ads">
           <header class="section-head">
             <span class="section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 4.5v15l7-5V9.5zM15 7v10M19 7v10"/></svg>
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5 19 6.5v5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5v-5zM9 12l2.2 2.2L15.5 10"/></svg>
             </span>
             <div>
-              <h2 class="section-title">Playback</h2>
-              <p class="section-desc">What plays, how loud, how fast and in what quality.</p>
+              <h2 class="section-title">Ads and sponsors</h2>
+              <p class="section-desc">Block ads and skip the parts viewers marked.</p>
             </div>
           </header>
 
           <div class="card">
-            <div class="field" data-keywords="autoplay block pause start background tab">
-              <div class="row-text">
-                <span class="row-label" id="blockAutoplay-label">Block autoplay</span>
-                <span class="row-desc">Videos open paused.</span>
-              </div>
-              <div class="segmented" data-setting="blockAutoplay" aria-labelledby="blockAutoplay-label">
-                <button data-value="off">Off</button>
-                <button data-value="background">Background tabs</button>
-                <button data-value="always">Always</button>
-              </div>
-            </div>
-            <label class="field" data-keywords="autoplay next up next autonav">
+            <h3 class="card-title">Ads</h3>
+<label class="field" data-keywords="ads adblock block advertisement ublock">
               <span class="row-text">
-                <span class="row-label">Don't play the next video</span>
-                <span class="row-desc">The next video doesn't start by itself.</span>
+                <span class="row-label">Block ads</span>
+                <span class="row-desc">No ads before or during videos. Reload after changing.</span>
               </span>
-              <input type="checkbox" class="switch" data-setting="noAutonav" />
+              <input type="checkbox" class="switch" data-setting="blockAds" />
             </label>
-            <label class="field" data-keywords="pause other tabs background">
+<label class="field" data-keywords="ads adverts advertisement skip mute dim quiet sponsored">
               <span class="row-text">
-                <span class="row-label">One video at a time</span>
-                <span class="row-desc">Playing here pauses your other tabs.</span>
+                <span class="row-label">Mute and dim ads</span>
+                <span class="row-desc">Ads that get through are silent and dark.</span>
               </span>
-              <input type="checkbox" class="switch" data-setting="pauseOthers" />
+              <input type="checkbox" class="switch" data-setting="adSkip" />
             </label>
-            <label class="field" data-keywords="volume sound default loud quiet">
+<label class="field" data-keywords="music elevator lift waiting ads adverts sound">
               <span class="row-text">
-                <span class="row-label">Starting volume</span>
-                <span class="row-desc">Every video starts at this volume.</span>
+                <span class="row-label">Waiting music during ads</span>
+                <span class="row-desc">Elevator music while an ad is muted.</span>
               </span>
-              <select class="select" data-setting="defaultVolume">
-                <option value="auto">Auto</option>
-                <option value="10">10%</option>
-                <option value="25">25%</option>
-                <option value="50">50%</option>
-                <option value="75">75%</option>
-                <option value="100">100%</option>
-              </select>
-            </label>
-            <div class="field" data-keywords="volume boost louder amplify">
-              <div class="row-text">
-                <span class="row-label" id="boostLevel-label">Volume boost</span>
-                <span class="row-desc">Louder than 100%. Starts after your first click.</span>
-              </div>
-              <div class="segmented" data-setting="boostLevel" aria-labelledby="boostLevel-label">
-                <button data-value="100">Off</button>
-                <button data-value="150">150%</button>
-                <button data-value="200">200%</button>
-                <button data-value="300">300%</button>
-              </div>
-            </div>
-            <label class="field" data-keywords="mouse wheel scroll volume speed ctrl">
-              <span class="row-text">
-                <span class="row-label">Mouse wheel over the video</span>
-                <span class="row-desc">Scroll on the video for volume; with Ctrl, speed.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="wheelControl" />
-            </label>
-            <label class="field" data-keywords="quality fullscreen resolution">
-              <span class="row-text">
-                <span class="row-label">Quality in full screen</span>
-                <span class="row-desc">Another quality in full screen.</span>
-              </span>
-              <select class="select" data-setting="qualityFullscreen">
-                <option value="auto">Same as above</option>
-                <option value="best">Best</option>
-                <option value="2160">4K</option>
-                <option value="1440">1440p</option>
-                <option value="1080">1080p</option>
-                <option value="720">720p</option>
-                <option value="480">480p</option>
-                <option value="360">360p</option>
-              </select>
-            </label>
-            <label class="field" data-keywords="quality playlist resolution">
-              <span class="row-text">
-                <span class="row-label">Quality in playlists</span>
-                <span class="row-desc">Another quality inside playlists.</span>
-              </span>
-              <select class="select" data-setting="qualityPlaylist">
-                <option value="auto">Same as above</option>
-                <option value="best">Best</option>
-                <option value="2160">4K</option>
-                <option value="1440">1440p</option>
-                <option value="1080">1080p</option>
-                <option value="720">720p</option>
-                <option value="480">480p</option>
-                <option value="360">360p</option>
-              </select>
-            </label>
-            <label class="field" data-keywords="codec vp9 av1 h264 60fps frame rate battery">
-              <span class="row-text">
-                <span class="row-label">Standard video formats</span>
-                <span class="row-desc">Lighter video for old computers. Reload after changing.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="standardCodecs" />
+              <input type="checkbox" class="switch" data-setting="adMusic" />
             </label>
           </div>
+
+          <div class="card">
+            <h3 class="card-title">SponsorBlock</h3>
+<label class="field" data-keywords="sponsorblock sponsor skip segments community">
+              <span class="row-text">
+                <span class="row-label">SponsorBlock</span>
+                <span class="row-desc">Looks up marked parts at sponsor.ajay.app. It can't tell which video.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="sponsorBlock" />
+            </label>
+<label class="field" data-keywords="sponsorblock skip segment sponsor">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#00d400"></span>Sponsor</span>
+                <span class="row-desc">Paid promotion.</span>
+              </span>
+              <select class="select" data-setting="sbSponsor">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+<label class="field" data-keywords="sponsorblock skip segment intro">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#00ffff"></span>Intro</span>
+                <span class="row-desc">Opening animation or recap.</span>
+              </span>
+              <select class="select" data-setting="sbIntro">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+<label class="field" data-keywords="sponsorblock skip segment self-promotion">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#ffff00"></span>Self-promotion</span>
+                <span class="row-desc">The creator’s own products.</span>
+              </span>
+              <select class="select" data-setting="sbSelfpromo">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+<label class="field" data-keywords="sponsorblock skip segment subscribe reminder">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#cc00ff"></span>Subscribe reminder</span>
+                <span class="row-desc">Asks to like, subscribe or follow.</span>
+              </span>
+              <select class="select" data-setting="sbInteraction">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+<label class="field" data-keywords="sponsorblock skip segment outro">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#0202ed"></span>Outro</span>
+                <span class="row-desc">Ending credits and cards.</span>
+              </span>
+              <select class="select" data-setting="sbOutro">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+<div class="field" data-keywords="sponsorblock time saved skipped">
+              <div class="row-text">
+                <span class="row-label">Time skipped</span>
+                <span class="row-desc" id="sb-saved"></span>
+              </div>
+            </div>
+          </div>
+
         </section>
 
-        <section class="section needs-enabled" id="history">
+<section class="section needs-enabled" id="history">
           <header class="section-head">
             <span class="section-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5M3.5 3.5v5h5M12 7.5V12l3 2"/></svg>
@@ -877,19 +1038,26 @@
             </span>
             <div>
               <h2 class="section-title">Downloads</h2>
-              <p class="section-desc">Videos saved with the Download button.</p>
+              <p class="section-desc">Save videos with yt-dlp.</p>
             </div>
           </header>
 
           <div class="card">
-            <label class="field" data-keywords="download thumbnail button hover">
+<label class="field" data-keywords="download yt-dlp save video audio mp3 mp4 subtitles">
+              <span class="row-text">
+                <span class="row-label">Download button</span>
+                <span class="row-desc">Download videos to your computer. Needs a helper (Windows).</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="downloadButton" />
+            </label>
+<label class="field" data-keywords="download thumbnail button hover">
               <span class="row-text">
                 <span class="row-label">Download on thumbnails</span>
                 <span class="row-desc">A Download button on thumbnails.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="thumbDownload" />
             </label>
-            <div class="field" data-keywords="download list clear folder queue">
+<div class="field" data-keywords="download list clear folder queue">
               <div class="row-text">
                 <span class="row-label">Download list</span>
                 <span class="row-desc" id="no-downloads">Nothing downloaded yet.</span>
@@ -898,94 +1066,7 @@
               <ul class="download-list" id="download-list"></ul>
             </div>
           </div>
-        </section>
 
-        <section class="section needs-enabled" id="community">
-          <header class="section-head">
-            <span class="section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5 19 6.5v5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5v-5zM9 12l2.2 2.2L15.5 10"/></svg>
-            </span>
-            <div>
-              <h2 class="section-title">Community</h2>
-              <p class="section-desc">Parts of videos that viewers marked.</p>
-            </div>
-          </header>
-
-          <div class="card">
-            <label class="field" data-keywords="sponsorblock sponsor skip segments community">
-              <span class="row-text">
-                <span class="row-label">SponsorBlock</span>
-                <span class="row-desc">Looks up marked parts at sponsor.ajay.app. It can't tell which video.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="sponsorBlock" />
-            </label>
-            <label class="field" data-keywords="sponsorblock skip segment sponsor">
-              <span class="row-text">
-                <span class="row-label"><span class="sb-dot" style="background:#00d400"></span>Sponsor</span>
-                <span class="row-desc">Paid promotion.</span>
-              </span>
-              <select class="select" data-setting="sbSponsor">
-                <option value="skip">Skip</option>
-                <option value="ask">Ask</option>
-                <option value="mark">Mark only</option>
-                <option value="off">Off</option>
-              </select>
-            </label>
-            <label class="field" data-keywords="sponsorblock skip segment intro">
-              <span class="row-text">
-                <span class="row-label"><span class="sb-dot" style="background:#00ffff"></span>Intro</span>
-                <span class="row-desc">Opening animation or recap.</span>
-              </span>
-              <select class="select" data-setting="sbIntro">
-                <option value="skip">Skip</option>
-                <option value="ask">Ask</option>
-                <option value="mark">Mark only</option>
-                <option value="off">Off</option>
-              </select>
-            </label>
-            <label class="field" data-keywords="sponsorblock skip segment self-promotion">
-              <span class="row-text">
-                <span class="row-label"><span class="sb-dot" style="background:#ffff00"></span>Self-promotion</span>
-                <span class="row-desc">The creator’s own products.</span>
-              </span>
-              <select class="select" data-setting="sbSelfpromo">
-                <option value="skip">Skip</option>
-                <option value="ask">Ask</option>
-                <option value="mark">Mark only</option>
-                <option value="off">Off</option>
-              </select>
-            </label>
-            <label class="field" data-keywords="sponsorblock skip segment subscribe reminder">
-              <span class="row-text">
-                <span class="row-label"><span class="sb-dot" style="background:#cc00ff"></span>Subscribe reminder</span>
-                <span class="row-desc">Asks to like, subscribe or follow.</span>
-              </span>
-              <select class="select" data-setting="sbInteraction">
-                <option value="skip">Skip</option>
-                <option value="ask">Ask</option>
-                <option value="mark">Mark only</option>
-                <option value="off">Off</option>
-              </select>
-            </label>
-            <label class="field" data-keywords="sponsorblock skip segment outro">
-              <span class="row-text">
-                <span class="row-label"><span class="sb-dot" style="background:#0202ed"></span>Outro</span>
-                <span class="row-desc">Ending credits and cards.</span>
-              </span>
-              <select class="select" data-setting="sbOutro">
-                <option value="skip">Skip</option>
-                <option value="ask">Ask</option>
-                <option value="mark">Mark only</option>
-                <option value="off">Off</option>
-              </select>
-            </label>
-            <div class="field" data-keywords="sponsorblock time saved skipped">
-              <div class="row-text">
-                <span class="row-label">Time skipped</span>
-                <span class="row-desc" id="sb-saved"></span>
-              </div>
-            </div>
-          </div>
         </section>
 
         <section class="section needs-enabled" id="blocked">
@@ -1000,7 +1081,8 @@
           </header>
 
           <div class="card">
-            <div class="field block-field" data-keywords="mute muted words keywords filter block">
+            <h3 class="card-title">Lists</h3>
+<div class="field block-field" data-keywords="mute muted words keywords filter block">
               <div class="row-text">
                 <span class="row-label">Muted words</span>
                 <span class="row-desc">Whole words, in any letter case.</span>
@@ -1011,7 +1093,7 @@
               </form>
               <div id="muted-words" class="block-list"></div>
             </div>
-            <div class="field block-field" data-keywords="block channel hide creator">
+<div class="field block-field" data-keywords="block channel hide creator">
               <div class="row-text">
                 <span class="row-label">Blocked channels</span>
                 <span class="row-desc">Adding one here doesn’t unsubscribe you.</span>
@@ -1022,42 +1104,14 @@
               </form>
               <div id="blocked-channels" class="block-list"></div>
             </div>
-            <div class="field block-field" data-keywords="category topic gaming news music block">
+<div class="field block-field" data-keywords="category topic gaming news music block">
               <div class="row-text">
                 <span class="row-label">Blocked categories</span>
                 <span class="row-desc">Red ones are hidden. YouTube is asked about each video on screen.</span>
               </div>
               <div id="blocked-categories" class="block-chips"></div>
             </div>
-            <label class="field" data-keywords="tags keywords deep filter">
-              <span class="row-text">
-                <span class="row-label">Also search tags</span>
-                <span class="row-desc">Muted words also hide videos by their tags.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="searchTags" />
-            </label>
-            <label class="field" data-keywords="description deep filter">
-              <span class="row-text">
-                <span class="row-label">Also search descriptions</span>
-                <span class="row-desc">Also by description. Can hide a lot more.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="searchDescription" />
-            </label>
-            <label class="field" data-keywords="not interested recommend channel menu feedback">
-              <span class="row-text">
-                <span class="row-label">Replace “Not interested”</span>
-                <span class="row-desc">⋮ menu gets Hide video and Block channel instead.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="replaceFeedback" />
-            </label>
-            <label class="field" data-keywords="subscribe arrow block channel menu">
-              <span class="row-text">
-                <span class="row-label">Arrow on Subscribe</span>
-                <span class="row-desc">A menu beside Subscribe with Block channel.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="channelMenuArrow" />
-            </label>
-            <div class="field block-field" data-keywords="hidden videos not interested">
+<div class="field block-field" data-keywords="hidden videos not interested">
               <div class="row-text">
                 <span class="row-label">Hidden videos</span>
                 <span class="row-desc">Videos you hid one by one.</span>
@@ -1065,9 +1119,34 @@
               <div id="hidden-videos" class="block-list"></div>
             </div>
           </div>
+
+          <div class="card">
+            <h3 class="card-title">Rules</h3>
+<label class="field" data-keywords="tags keywords deep filter">
+              <span class="row-text">
+                <span class="row-label">Also search tags</span>
+                <span class="row-desc">Muted words also hide videos by their tags.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="searchTags" />
+            </label>
+<label class="field" data-keywords="description deep filter">
+              <span class="row-text">
+                <span class="row-label">Also search descriptions</span>
+                <span class="row-desc">Also by description. Can hide a lot more.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="searchDescription" />
+            </label>
+<label class="field" data-keywords="not interested recommend channel menu feedback">
+              <span class="row-text">
+                <span class="row-label">Replace “Not interested”</span>
+                <span class="row-desc">⋮ menu gets Hide video and Block channel instead.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="replaceFeedback" />
+            </label>
+          </div>
+
         </section>
 
-        <!-- ================= Clean up ================= -->
         <section class="section needs-enabled" id="cleanup">
           <header class="section-head">
             <span class="section-icon" aria-hidden="true">
@@ -1075,100 +1154,44 @@
             </span>
             <div>
               <h2 class="section-title">Clean up</h2>
-              <p class="section-desc">Only show what you want to see.</p>
+              <p class="section-desc">Hide parts of YouTube you don’t use.</p>
             </div>
           </header>
 
           <div class="card">
-            <div class="field" data-keywords="shorts vertical">
-              <div class="preview pv-shorts" data-reflect="shorts" aria-hidden="true">
-                <span class="pv-row"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                <span class="pv-tall"><i></i><i></i><i></i><i></i></span>
-              </div>
-              <div class="row-text">
-                <span class="row-label" id="shorts-label">Shorts</span>
-                <span class="row-desc">Play them like videos, hide them, or leave them.</span>
-              </div>
-              <div class="segmented" data-setting="shorts" aria-labelledby="shorts-label">
-                <button data-value="player">Play as videos</button>
-                <button data-value="hide">Hide</button>
-                <button data-value="youtube">Keep as Shorts</button>
-              </div>
-            </div>
-
-            <div class="field" data-keywords="hide parts top bar header suggested videos up next related end screen cards video info title channel buttons description merch tickets offers products comments profile photos avatars">
+<div class="field" data-keywords="hide parts top bar header suggested videos up next related end screen cards video info title channel buttons description merch tickets offers products comments profile photos avatars">
               <div class="row-text">
                 <span class="row-label">Hide parts of YouTube</span>
                 <span class="row-desc">Click a part of the page to hide it, or use the buttons. Click it again to bring it back.</span>
               </div>
               <div data-focus-map></div>
             </div>
-
-            <div class="field field-wide" data-keywords="views minimum low view count">
-              <div class="row-text">
-                <span class="row-label" id="minviews-label">Hide low-view videos</span>
-                <span class="row-desc">Hides little-watched videos on Home and suggestions.</span>
-              </div>
-              <div class="segmented" data-setting="minViews" aria-labelledby="minviews-label">
-                <button data-value="off">Off</button>
-                <button data-value="1000">1K</button>
-                <button data-value="10000">10K</button>
-                <button data-value="100000">100K</button>
-              </div>
-            </div>
-
-            <label class="field" data-keywords="join members">
-              <span class="row-text">
-                <span class="row-label">Hide memberships</span>
-                <span class="row-desc">No Join buttons or members-only videos.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="hideMemberships" />
-            </label>
-
-            <label class="field" data-keywords="topic chips filters home all music gaming categories">
-              <span class="row-text">
-                <span class="row-label">Hide topic filters on Home</span>
-                <span class="row-desc">No topic row (All, Music, Gaming) on Home.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="hideFeedChips" />
-            </label>
-
-            <label class="field" data-keywords="explore sidebar more from youtube trending music gaming news sports podcasts footer report history">
+<label class="field" data-keywords="explore sidebar more from youtube trending music gaming news sports podcasts footer report history">
               <span class="row-text">
                 <span class="row-label">Hide Explore in the sidebar</span>
                 <span class="row-desc">A shorter left menu without Explore and footer links.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="quietSidebar" />
             </label>
-
-            <label class="field" data-keywords="keyboard shortcut hint slash key search box">
+<label class="field" data-keywords="keyboard shortcut hint slash key search box">
               <span class="row-text">
                 <span class="row-label">Hide keyboard shortcut hints</span>
                 <span class="row-desc">Hides the little / and T key labels. Keys still work.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hideKeyHints" />
             </label>
-
-            <label class="field" data-keywords="ai ask gemini summary summaries quiz chat artificial intelligence">
+<label class="field" data-keywords="ai ask gemini summary summaries quiz chat artificial intelligence">
               <span class="row-text">
                 <span class="row-label">Hide YouTube's AI features</span>
                 <span class="row-desc">No Ask button, AI summaries or quizzes.</span>
               </span>
               <input type="checkbox" class="switch" data-setting="hideAi" />
             </label>
-
-
-            <label class="field" data-keywords="reset recommendations algorithm history delete home">
-              <span class="row-text">
-                <span class="row-label">Reset recommendations button</span>
-                <span class="row-desc">A Home button to delete your history. Asks twice.</span>
-              </span>
-              <input type="checkbox" class="switch" data-setting="resetButton" />
-            </label>
           </div>
+
         </section>
 
-        <section class="section needs-enabled" id="shortcuts">
+<section class="section needs-enabled" id="shortcuts">
           <header class="section-head">
             <span class="section-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="24" height="24"><path d="M3 6h18v12H3zM7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>
@@ -1190,8 +1213,7 @@
           </div>
         </section>
 
-        <!-- ================= Backup & reset ================= -->
-        <section class="section" id="backup">
+<section class="section" id="backup">
           <header class="section-head">
             <span class="section-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M4 14.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3.5" /><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5" /></svg>
@@ -1203,6 +1225,18 @@
           </header>
 
           <div class="card">
+            <h3 class="card-title">Setup</h3>
+            <div class="field" data-keywords="setup wizard welcome start again first run steps kurulum sihirbaz">
+              <div class="row-text">
+                <span class="row-label">Setup wizard</span>
+                <span class="row-desc">Go through the first-time setup again.</span>
+              </div>
+              <button type="button" class="text-button" id="run-setup">Start setup</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Backup and reset</h3>
             <div class="field" data-keywords="export save file download backup json">
               <div class="row-text">
                 <span class="row-label">Export settings</span>
@@ -1227,15 +1261,9 @@
               </div>
               <button type="button" class="text-button" id="reset">Reset</button>
             </div>
-            <div class="field" data-keywords="setup wizard welcome start again">
-              <div class="row-text">
-                <span class="row-label">Setup steps</span>
-                <span class="row-desc">Go through the first-time setup again.</span>
-              </div>
-              <button type="button" class="text-button" id="run-setup">Open</button>
-            </div>
           </div>
         </section>
+
 
         <footer class="page-footer muted small">
           <span id="version"></span>

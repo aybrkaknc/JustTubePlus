@@ -1,0 +1,45 @@
+/*
+ * The setup packages. Recommended is every setting the wizard asks about at its
+ * default; Plain adds clean-up on top; Custom changes nothing.
+ */
+(() => {
+  'use strict';
+
+  const { DEFAULTS, save } = globalThis.JustTube;
+
+  /** Every setting on the wizard's pages. */
+  const MANAGED = [
+    'corners', 'themeShade', 'textSize', 'fullTitles',
+    'columns', 'searchGrid', 'shorts', 'hideFeedChips', 'searchHome', 'homeRedirect', 'hideAi',
+    'simpleWatch', 'descExtras', 'commentTools', 'chapterList', 'channelMenuArrow', 'hideShare', 'hideThanks', 'hideReport',
+    'quality', 'speed', 'defaultVolume', 'blockAutoplay', 'wheelControl', 'floatPlayer',
+    'blockAds', 'adSkip', 'sponsorBlock', 'sbSponsor',
+    'clipButton', 'downloadButton', 'showDislikes',
+  ];
+
+  const PLAIN = {
+    blockAds: true,
+    adSkip: true,
+    shorts: 'hide',
+    hideFeedChips: true,
+    hideAi: true,
+    simpleWatch: true,
+    descExtras: 'hide',
+    sponsorBlock: false,
+    clipButton: false,
+    downloadButton: false,
+  };
+
+  function patchFor(pack) {
+    if (pack === 'custom') return null;
+    const base = Object.fromEntries(MANAGED.map((key) => [key, DEFAULTS[key]]));
+    return pack === 'plain' ? { ...base, ...PLAIN } : base;
+  }
+
+  globalThis.JustTubePresets = Object.freeze({
+    apply: (pack) => {
+      const patch = patchFor(pack);
+      return patch ? save(patch) : Promise.resolve();
+    },
+  });
+})();

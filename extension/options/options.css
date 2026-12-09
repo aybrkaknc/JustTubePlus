@@ -1471,3 +1471,34 @@ label.field:hover {
   margin-right: 8px;
   border-radius: 2px;
 }
+
+/* ---------- Groups ---------- */
+
+/* A label over a group of sidebar items. */
+.nav-group {
+  padding: 14px 12px 4px;
+  color: var(--text-3, var(--text-2));
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nav-group:first-child {
+  padding-top: 0;
+}
+
+/* A section is a few cards, each with its own title. */
+.section > .card + .card {
+  margin-top: 16px;
+}
+
+.card-title {
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: var(--line) solid var(--hairline);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 500;
+}

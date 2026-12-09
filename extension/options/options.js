@@ -26,17 +26,19 @@
 
   /** The section at the top of the screen. */
   function current() {
-    const line = $('search-form').getBoundingClientRect().bottom + 40;
     const visible = sections.filter((s) => !s.hidden);
     if (!visible.length) return null;
     // At the bottom of the page, the last section is picked.
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return visible.at(-1).id;
     let id = visible[0].id;
-    for (const s of visible) if (s.getBoundingClientRect().top <= line) id = s.id;
+    // A section counts once it reaches where jumping to it puts it.
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    for (const s of visible) if (s.getBoundingClientRect().top <= padding + (parseFloat(getComputedStyle(s).scrollMarginTop) || 0) + 4) id = s.id;
     return id;
   }
 
   let ticking = false;
+  let heldUntil = 0; // After a click, the item you chose stays until the page stops moving.
   addEventListener(
     'scroll',
     () => {
@@ -44,7 +46,7 @@
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        setActive(current());
+        if (performance.now() > heldUntil) setActive(current());
       });
     },
     { passive: true },
@@ -58,6 +60,7 @@
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
       target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
       setActive(a.dataset.section);
+      heldUntil = performance.now() + 900;
       history.replaceState(null, '', `#${a.dataset.section}`);
     });
   }
@@ -171,7 +174,11 @@
   });
   // Firefox has no shortcuts page to open; it's under Add-ons there.
   $('edit-shortcuts').addEventListener('click', () => api.tabs.create({ url: 'chrome://extensions/shortcuts' }).catch(() => {}));
-  $('run-setup').addEventListener('click', () => api.tabs.create({ url: api.runtime.getURL('welcome/welcome.html') }));
+  // Starts from the first page, not where it was left.
+  $('run-setup').addEventListener('click', async () => {
+    await api.storage.local.remove(['wizardStep', 'wizardPack']).catch(() => {});
+    api.tabs.create({ url: api.runtime.getURL('welcome/welcome.html') });
+  });
 
   // ---- Watch history ----
 
