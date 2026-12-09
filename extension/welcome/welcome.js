@@ -76,13 +76,15 @@
     store({ wizardPack: pack });
   }
 
+  // A ready package finishes the setup: it is applied and the last page opens.
+  // Custom goes on to the first page of choices.
   async function choosePack(next) {
-    if (next === pack && !edited) return;
     // Choosing again replaces what was chosen by hand on later pages.
     if (edited && next !== 'custom' && !confirm(t('This replaces the choices you made by hand. Continue?'))) return;
     markPack(next);
     edited = false;
     await globalThis.JustTubePresets.apply(next);
+    show(next === 'custom' ? current + 1 : steps.length - 1);
   }
 
   // A change made by hand after a package turns it into Custom.
