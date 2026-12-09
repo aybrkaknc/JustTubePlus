@@ -1,0 +1,63 @@
+/* SponsorBlock (sponsor.js): marks on the progress bar and notices over the video. */
+
+#jt-sb-bar {
+  position: absolute;
+  inset: 0;
+  z-index: 33;
+  pointer-events: none;
+}
+
+#jt-sb-bar > span {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.html5-video-player .jt-sb-toast {
+  position: absolute;
+  z-index: 72;
+  left: 12px;
+  bottom: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 8px 8px 8px 12px;
+  border-radius: var(--jt-r-pill, 12px);
+  background: rgb(0 0 0 / 0.8);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.jt-sb-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00d400;
+}
+
+.jt-sb-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jt-sb-button {
+  flex: none;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.15);
+  color: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.jt-sb-button:hover {
+  background: rgb(255 255 255 / 0.28);
+}

@@ -38,11 +38,29 @@
   "1_blocked_but_you_couldn_t_be_unsubscrib_a3c850b0": {
     "message": "$1 blocked, but you couldn't be unsubscribed"
   },
+  "1_comments_not_loaded_yet_e9f8500a": {
+    "message": "$1 comments not loaded yet."
+  },
+  "1_h_2_min_9dcea474": {
+    "message": "$1 h $2 min"
+  },
+  "1_here_8a44d1b4": {
+    "message": "$1 here"
+  },
   "1_hidden_af0e887a": {
     "message": "$1 hidden"
   },
+  "1_min_28206ee6": {
+    "message": "$1 min"
+  },
+  "1_of_2_comments_bab412ff": {
+    "message": "$1 of $2 comments"
+  },
   "1_sec_5b7206f3": {
     "message": "$1 sec"
+  },
+  "1_skipped_4823a4a": {
+    "message": "$1 skipped"
   },
   "1_videos_will_be_downloaded_continue_d08827cc": {
     "message": "$1 videos will be downloaded. Continue?"
@@ -73,6 +91,9 @@
   },
   "a_scissors_button_save_part_of_a_video_a_ce5d217f": {
     "message": "A scissors button: save part of a video as a file."
+  },
+  "a_search_box_and_filter_buttons_above_th_89b837c9": {
+    "message": "A search box and filter buttons above the comments."
   },
   "a_shorter_left_menu_without_explore_and__99633fe3": {
     "message": "A shorter left menu without Explore and footer links."
@@ -106,6 +127,9 @@
   },
   "ads_that_get_through_are_silent_and_dark_dc4bd9a5": {
     "message": "Ads that get through are silent and dark."
+  },
+  "all_75afe364": {
+    "message": "All"
   },
   "all_channels_ada7bc14": {
     "message": "All channels"
@@ -148,6 +172,12 @@
   },
   "appearance_31018b9f": {
     "message": "Appearance"
+  },
+  "ask_7cfd61b2": {
+    "message": "Ask"
+  },
+  "asks_to_like_subscribe_or_follow_5a17e9a7": {
+    "message": "Asks to like, subscribe or follow."
   },
   "audio_only_dcb8af75": {
     "message": "Audio only"
@@ -245,6 +275,9 @@
   "channel_names_da22f5bc": {
     "message": "Channel names"
   },
+  "channel_owner_7ac3945b": {
+    "message": "Channel owner"
+  },
   "channel_pages_open_on_their_videos_tab_78f222a6": {
     "message": "Channel pages open on their Videos tab."
   },
@@ -253,6 +286,9 @@
   },
   "channels_open_on_videos_387fe4bc": {
     "message": "Channels open on Videos"
+  },
+  "chapter_list_c58f6922": {
+    "message": "Chapter list"
   },
   "check_again_5162fccf": {
     "message": "Check again"
@@ -296,6 +332,9 @@
   "comedy_f3910972": {
     "message": "Comedy"
   },
+  "comment_search_and_filters_f5822b44": {
+    "message": "Comment search and filters"
+  },
   "comment_what_a_lovely_video_b4f86f0e": {
     "message": "Comment: What a lovely video!"
   },
@@ -304,6 +343,9 @@
   },
   "comments_are_sorted_newest_first_d483be3c": {
     "message": "Comments are sorted newest first."
+  },
+  "community_d559270e": {
+    "message": "Community"
   },
   "connect_the_tools_to_the_extension_b6a17998": {
     "message": "Connect the tools to the extension"
@@ -452,6 +494,9 @@
   "end_screen_c4edc3f2": {
     "message": "End screen"
   },
+  "ending_credits_and_cards_e3d96ac8": {
+    "message": "Ending credits and cards."
+  },
   "entertainment_d4589659": {
     "message": "Entertainment"
   },
@@ -481,6 +526,9 @@
   },
   "film_animation_c3f8bc37": {
     "message": "Film & Animation"
+  },
+  "filter_f4a9c097": {
+    "message": "Filter"
   },
   "fit_10_mb_1e1eb644": {
     "message": "Fit 10 MB"
@@ -656,6 +704,9 @@
   "installing_this_can_take_a_few_minutes_da088f83": {
     "message": "Installing… this can take a few minutes."
   },
+  "intro_d3f90251": {
+    "message": "Intro"
+  },
   "invert_79fa82c1": {
     "message": "Invert"
   },
@@ -719,14 +770,26 @@
   "liked_videos_8fa0d22e": {
     "message": "Liked videos"
   },
+  "load_and_search_a9b7ae08": {
+    "message": "Load and search"
+  },
+  "loading_comments_1_c6d81252": {
+    "message": "Loading comments… $1"
+  },
   "loads_settings_from_an_exported_file_rep_7a432aa5": {
     "message": "Loads settings from an exported file, replacing the ones you have."
   },
   "logo_search_and_buttons_comes_back_when__2d6f7cff": {
     "message": "Logo, search and buttons. Comes back when you point at the top edge."
   },
+  "long_comments_show_in_full_23a02f36": {
+    "message": "Long comments show in full."
+  },
   "long_titles_are_no_longer_cut_off_with_7fb34868": {
     "message": "Long titles are no longer cut off with “…”."
+  },
+  "looks_up_marked_parts_at_sponsor_ajay_ap_7dee0006": {
+    "message": "Looks up marked parts at sponsor.ajay.app. It can't tell which video."
   },
   "loop_6095fd8b": {
     "message": "Loop"
@@ -742,6 +805,9 @@
   },
   "mark_as_watched_58d547ca": {
     "message": "Mark as watched"
+  },
+  "mark_only_8b5479b2": {
+    "message": "Mark only"
   },
   "mark_watched_videos_9763e52a": {
     "message": "Mark watched videos"
@@ -818,6 +884,9 @@
   "no_chat_beside_live_streams_e088f7a1": {
     "message": "No chat beside live streams."
   },
+  "no_comments_match_ccec0acd": {
+    "message": "No comments match."
+  },
   "no_downloads_available_de9bb180": {
     "message": "No downloads available"
   },
@@ -890,11 +959,26 @@
   "open_youtube_or_look_through_all_the_set_997a77d0": {
     "message": "Open YouTube, or look through all the settings."
   },
+  "open_long_comments_61cfe0d1": {
+    "message": "Open long comments"
+  },
   "open_the_description_3512128c": {
     "message": "Open the description"
   },
   "open_the_video_and_press_download_to_set_1ae76693": {
     "message": "Open the video and press Download to set up."
+  },
+  "opening_animation_or_recap_eafef6c1": {
+    "message": "Opening animation or recap."
+  },
+  "outro_335a3648": {
+    "message": "Outro"
+  },
+  "paid_promotion_d59995cc": {
+    "message": "Paid promotion."
+  },
+  "parts_of_videos_that_viewers_marked_f351398e": {
+    "message": "Parts of videos that viewers marked."
   },
   "people_blogs_aef91369": {
     "message": "People & Blogs"
@@ -910,6 +994,9 @@
   },
   "picture_in_picture_isn_t_available_2341ac18": {
     "message": "Picture in picture isn't available"
+  },
+  "pinned_6d0ba1af": {
+    "message": "Pinned"
   },
   "play_as_videos_903fa507": {
     "message": "Play as videos"
@@ -970,6 +1057,9 @@
   },
   "quality_in_playlists_5b06a1e6": {
     "message": "Quality in playlists"
+  },
+  "questions_1ce522a2": {
+    "message": "Questions"
   },
   "recording_1_2_s_keep_this_tab_open_93fb7459": {
     "message": "Recording… $1 / $2 s. Keep this tab open."
@@ -1091,6 +1181,9 @@
   "search_c646a2c9": {
     "message": "Search"
   },
+  "search_comments_7f2b2dbd": {
+    "message": "Search comments"
+  },
   "search_results_become_cards_instead_of_a_4cd9dcbb": {
     "message": "Search results become cards instead of a list."
   },
@@ -1105,6 +1198,9 @@
   },
   "sections_cb46d1cd": {
     "message": "Sections"
+  },
+  "self_promotion_2d5f46f7": {
+    "message": "Self-promotion"
   },
   "sepia_cb4fc169": {
     "message": "Sepia"
@@ -1151,6 +1247,9 @@
   "show_live_chat_f98b3974": {
     "message": "Show live chat"
   },
+  "show_the_chapters_in_the_description_and_f1de00ea": {
+    "message": "Show the chapters in the description and beside the video."
+  },
   "shown_73e4b8b6": {
     "message": "Shown"
   },
@@ -1162,6 +1261,9 @@
   },
   "skip_c197c7e2": {
     "message": "Skip"
+  },
+  "skips_sponsors_and_other_marked_parts_lo_dd53af61": {
+    "message": "Skips sponsors and other marked parts. Looks them up at sponsor.ajay.app."
   },
   "small_4880662c": {
     "message": "Small"
@@ -1181,6 +1283,9 @@
   "some_text_ca6a1d44": {
     "message": "Some text"
   },
+  "sort_by_e64a63fe": {
+    "message": "Sort by"
+  },
   "sort_comments_by_newest_5d408b68": {
     "message": "Sort comments by newest"
   },
@@ -1189,6 +1294,12 @@
   },
   "sound_and_speed_52867af2": {
     "message": "Sound and speed"
+  },
+  "sponsor_e0476f49": {
+    "message": "Sponsor"
+  },
+  "sponsorblock_c5ae3c9e": {
+    "message": "SponsorBlock"
   },
   "sports_92ee90da": {
     "message": "Sports"
@@ -1211,8 +1322,14 @@
   "starting_15c5788d": {
     "message": "Starting…"
   },
+  "stay_46676a40": {
+    "message": "Stay"
+  },
   "step_1_of_2_5e67c907": {
     "message": "Step $1 of $2"
+  },
+  "stop_4b7f7705": {
+    "message": "Stop"
   },
   "stopped_an_ad_started_160d850d": {
     "message": "Stopped: an ad started."
@@ -1231,6 +1348,9 @@
   },
   "subscribe_6ab0a3": {
     "message": "Subscribe"
+  },
+  "subscribe_reminder_1afd2f8b": {
+    "message": "Subscribe reminder"
   },
   "subscribed_to_1_87fb8b3d": {
     "message": "Subscribed to $1"
@@ -1261,6 +1381,9 @@
   },
   "the_command_is_long_copy_takes_all_of_it_16b72a06": {
     "message": "The command is long; Copy takes all of it."
+  },
+  "the_creator_s_own_products_de7272fa": {
+    "message": "The creator’s own products."
   },
   "the_helper_didn_t_answer_6e7c0862": {
     "message": "The helper didn't answer."
@@ -1315,6 +1438,12 @@
   },
   "thumbnails_are_dimmed_until_you_point_at_93c3055c": {
     "message": "Thumbnails are dimmed until you point at them."
+  },
+  "time_skipped_10801aa0": {
+    "message": "Time skipped"
+  },
+  "timestamped_41267d02": {
+    "message": "Timestamped"
   },
   "top_bar_e5e63711": {
     "message": "Top bar"

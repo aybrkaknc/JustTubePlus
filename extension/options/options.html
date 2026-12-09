@@ -68,6 +68,10 @@
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
           <span>Downloads</span>
         </a>
+        <a class="nav-item" href="#community" data-section="community">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5 19 6.5v5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5v-5zM9 12l2.2 2.2L15.5 10"/></svg>
+          <span>Community</span>
+        </a>
         <a class="nav-item" href="#blocked" data-section="blocked">
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM6 6l12 12"/></svg>
           <span>Blocked</span>
@@ -567,6 +571,30 @@
               <input type="checkbox" class="switch" data-setting="newestComments" />
             </label>
 
+            <label class="field" data-keywords="comments search find filter timestamp questions pinned owner">
+              <span class="row-text">
+                <span class="row-label">Comment search and filters</span>
+                <span class="row-desc">A search box and filter buttons above the comments.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="commentTools" />
+            </label>
+
+            <label class="field" data-keywords="comments long read more expand open">
+              <span class="row-text">
+                <span class="row-label">Open long comments</span>
+                <span class="row-desc">Long comments show in full.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="commentAutoOpen" />
+            </label>
+
+            <label class="field" data-keywords="chapters list sections description panel key moments">
+              <span class="row-text">
+                <span class="row-label">Chapter list</span>
+                <span class="row-desc">Show the chapters in the description and beside the video.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="chapterList" />
+            </label>
+
             <label class="field" data-keywords="clip cut record save download part video audio">
               <span class="row-text">
                 <span class="row-label">Clip button</span>
@@ -824,6 +852,94 @@
               </div>
               <button type="button" class="text-button" id="clear-downloads">Clear list</button>
               <ul class="download-list" id="download-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section needs-enabled" id="community">
+          <header class="section-head">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5 19 6.5v5c0 4.3-2.9 7.8-7 9.5-4.1-1.7-7-5.2-7-9.5v-5zM9 12l2.2 2.2L15.5 10"/></svg>
+            </span>
+            <div>
+              <h2 class="section-title">Community</h2>
+              <p class="section-desc">Parts of videos that viewers marked.</p>
+            </div>
+          </header>
+
+          <div class="card">
+            <label class="field" data-keywords="sponsorblock sponsor skip segments community">
+              <span class="row-text">
+                <span class="row-label">SponsorBlock</span>
+                <span class="row-desc">Looks up marked parts at sponsor.ajay.app. It can't tell which video.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="sponsorBlock" />
+            </label>
+            <label class="field" data-keywords="sponsorblock skip segment sponsor">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#00d400"></span>Sponsor</span>
+                <span class="row-desc">Paid promotion.</span>
+              </span>
+              <select class="select" data-setting="sbSponsor">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <label class="field" data-keywords="sponsorblock skip segment intro">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#00ffff"></span>Intro</span>
+                <span class="row-desc">Opening animation or recap.</span>
+              </span>
+              <select class="select" data-setting="sbIntro">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <label class="field" data-keywords="sponsorblock skip segment self-promotion">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#ffff00"></span>Self-promotion</span>
+                <span class="row-desc">The creator’s own products.</span>
+              </span>
+              <select class="select" data-setting="sbSelfpromo">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <label class="field" data-keywords="sponsorblock skip segment subscribe reminder">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#cc00ff"></span>Subscribe reminder</span>
+                <span class="row-desc">Asks to like, subscribe or follow.</span>
+              </span>
+              <select class="select" data-setting="sbInteraction">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <label class="field" data-keywords="sponsorblock skip segment outro">
+              <span class="row-text">
+                <span class="row-label"><span class="sb-dot" style="background:#0202ed"></span>Outro</span>
+                <span class="row-desc">Ending credits and cards.</span>
+              </span>
+              <select class="select" data-setting="sbOutro">
+                <option value="skip">Skip</option>
+                <option value="ask">Ask</option>
+                <option value="mark">Mark only</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+            <div class="field" data-keywords="sponsorblock time saved skipped">
+              <div class="row-text">
+                <span class="row-label">Time skipped</span>
+                <span class="row-desc" id="sb-saved"></span>
+              </div>
             </div>
           </div>
         </section>

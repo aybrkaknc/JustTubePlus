@@ -16,6 +16,11 @@ JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklenti
 - uBlock Origin'in YouTube kurallarıyla reklam engelleme; geçen reklamlar susturulur ve karartılır
 - Koyu tema tonları ve kendi CSS'in
 
+**Topluluk ve yorumlar**
+- SponsorBlock: sponsor, giriş, kendi tanıtımı, abone ol hatırlatması ve bitiş bölümlerini atla, sor ya da yalnız işaretle (sen açana kadar kapalı)
+- Vurgulu yorum arama; zaman damgalı, soru, kanal sahibi ve sabitlenmiş yorum süzgeçleri; uzun yorumlar kendiliğinden açılır
+- Bölüm listesini gösterme veya gizleme
+
 **Oynatma**
 - Otomatik oynatmayı engelleme, sıradaki videoya geçmeme, sekmeler arasında aynı anda tek video
 - Başlangıç sesi, ses artırıcı, fare tekerleğiyle ses ve hız
@@ -69,6 +74,7 @@ Catzi'nin MIT lisansıyla yayınladığı JustTube (© 2026 Catzi) üzerine kuru
 - Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklentisi
 - Raymond Hill'in [uBlock Origin](https://github.com/gorhill/uBlock) eklentisi ve [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): reklam engelleme kodu ve kuralları
 - [Return YouTube Dislike](https://returnyoutubedislike.com/)
+- [SponsorBlock](https://sponsor.ajay.app/) bölüm verisi (CC BY-NC-SA 4.0), katkıda bulunanlara teşekkürle
 - [Inter](https://rsms.me/inter/)
 
 YouTube veya Google ile bağlantılı değildir.

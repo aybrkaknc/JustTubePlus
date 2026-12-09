@@ -1,6 +1,6 @@
 /*
  * Background script. Gets dislike counts from the Return YouTube Dislike API
- * for the content script, hands it the waiting music, opens the settings
+ * and sponsor segments from the SponsorBlock API for the content script, hands it the waiting music, opens the settings
  * page for the small menu, and marks a new install so YouTube shows where the
  * settings button is (header-button.js).
  *
@@ -24,6 +24,40 @@ async function fetchDislikes(id) {
     const data = await r.json();
     if (!data || !Number.isFinite(data.dislikes)) return null;
     return { dislikes: data.dislikes, likes: Number.isFinite(data.likes) ? data.likes : null };
+  } catch {
+    return null;
+  }
+}
+
+// SponsorBlock: only the first 4 characters of the video ID's SHA-256 go out,
+// so the server can't tell which video it is. The answer lists every video that
+// starts like that, and the matching one is kept here.
+const SEGMENT_API = 'https://sponsor.ajay.app/api/skipSegments/';
+const SEGMENT_KINDS = ['sponsor', 'selfpromo', 'interaction', 'intro', 'outro'];
+const segmentCache = new Map(); // id → { at, segments }
+const SEGMENT_KEEP = 10 * 60 * 1000;
+
+async function fetchSegments(id) {
+  const hit = segmentCache.get(id);
+  if (hit && Date.now() - hit.at < SEGMENT_KEEP) return hit.segments;
+  try {
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id));
+    const prefix = [...new Uint8Array(digest)].slice(0, 2).map((b) => b.toString(16).padStart(2, '0')).join('');
+    const query = `?categories=${encodeURIComponent(JSON.stringify(SEGMENT_KINDS))}&actionTypes=${encodeURIComponent('["skip"]')}`;
+    const r = await fetch(SEGMENT_API + prefix + query, { credentials: 'omit' });
+    let segments = [];
+    if (r.ok) {
+      const list = await r.json();
+      const mine = Array.isArray(list) ? list.find((v) => v?.videoID === id) : null;
+      segments = (mine?.segments ?? [])
+        .filter((x) => SEGMENT_KINDS.includes(x?.category) && Array.isArray(x.segment) && x.segment.length === 2 && x.segment.every(Number.isFinite) && x.segment[1] > x.segment[0])
+        .map((x) => ({ start: x.segment[0], end: x.segment[1], kind: x.category }));
+    } else if (r.status !== 404) {
+      return null; // Not cached: try again next time.
+    }
+    if (segmentCache.size > 50) segmentCache.clear();
+    segmentCache.set(id, { at: Date.now(), segments });
+    return segments;
   } catch {
     return null;
   }
@@ -64,6 +98,10 @@ api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     Promise.resolve(api.runtime.openOptionsPage())
       .catch(() => api.tabs.create({ url: api.runtime.getURL('options/options.html') }))
       .then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
+    return true;
+  }
+  if (msg?.type === 'jt:segments' && typeof msg.videoId === 'string' && VIDEO_ID.test(msg.videoId)) {
+    fetchSegments(msg.videoId).then((segments) => sendResponse({ segments }));
     return true;
   }
   if (msg?.type === 'jt:lift-music') {

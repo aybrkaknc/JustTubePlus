@@ -18,7 +18,8 @@
     "notifications"
   ],
   "host_permissions": [
-    "https://returnyoutubedislikeapi.com/*"
+    "https://returnyoutubedislikeapi.com/*",
+    "https://sponsor.ajay.app/*"
   ],
   "background": {
     "service_worker": "background.js",
@@ -45,7 +46,9 @@
         "content/styles/clip.css",
         "content/styles/watched.css",
         "content/styles/download.css",
-        "content/styles/blocklist.css"
+        "content/styles/blocklist.css",
+        "content/styles/sponsor.css",
+        "content/styles/comments.css"
       ],
       "js": [
         "shared/settings.js",
@@ -71,6 +74,8 @@
         "content/clip.js",
         "content/history.js",
         "content/marks.js",
+        "content/sponsor.js",
+        "content/comments.js",
         "shared/blocklist.js",
         "content/blocklist.js",
         "content/reset.js",

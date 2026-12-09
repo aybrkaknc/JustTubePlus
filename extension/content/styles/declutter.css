@@ -225,13 +225,6 @@
   display: none !important;
 }
 
-/* ---------- Quiet player ---------- */
-/* No buffering spinner. */
-
-:root[data-jt="on"][data-jt-quiet-player="on"] .html5-video-player .ytp-spinner {
-  display: none !important;
-}
-
 /* ---------- "Experiencing interruptions?" toast ---------- */
 /* Always hidden while JustTube is on. */
 
@@ -447,5 +440,11 @@
 :root[data-jt="on"][data-jt-hide-home-shelves="on"] ytd-browse[page-subtype="home"] ytd-chips-shelf-with-video-shelf-ghost-card-view-model:not(:has(ytd-feed-nudge-renderer, ytd-rich-shelf-renderer[is-shorts], ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2)),
 :root[data-jt="on"][data-jt-hide-home-shelves="on"] ytd-browse[page-subtype="home"] ytd-post-renderer:not(:has(ytd-feed-nudge-renderer, ytd-rich-shelf-renderer[is-shorts], ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2)),
 :root[data-jt="on"][data-jt-hide-home-shelves="on"] ytd-browse[page-subtype="home"] ytd-backstage-post-thread-renderer:not(:has(ytd-feed-nudge-renderer, ytd-rich-shelf-renderer[is-shorts], ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2)) {
+  display: none !important;
+}
+
+/* Chapter list off: the chapters in the description and the panel at the side.
+   The bar and the chapter name in the player stay. */
+:root[data-jt="on"][data-jt-chapter-list="off"] :where(ytd-engagement-panel-section-list-renderer[target-id*="macro-markers"], ytd-horizontal-card-list-renderer:has(ytd-macro-markers-list-item-renderer)):not(#jt-w) {
   display: none !important;
 }

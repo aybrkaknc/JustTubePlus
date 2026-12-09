@@ -128,6 +128,7 @@
     postsColumns: 'data-jt-posts-columns',
     themeShade: 'data-jt-theme-shade',
     fullTitles: 'data-jt-full-titles',
+    chapterList: 'data-jt-chapter-list',
     downloadButton: 'data-jt-download-button',
   };
 

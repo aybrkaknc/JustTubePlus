@@ -1,0 +1,219 @@
+/* Comments: the row above them (comments.js) and the box you write in. */
+
+ytd-comment-thread-renderer[data-jt-cm-hide] {
+  display: none !important;
+}
+
+::highlight(jt-find) {
+  background-color: #ffd54f;
+  color: #0f0f0f;
+}
+
+/* Our row replaces YouTube's count and sort button. */
+:root[data-jt="on"] ytd-comments-header-renderer:has(> #jt-cm-tools) > #title {
+  display: none !important;
+}
+
+#jt-cm-tools {
+  position: relative;
+  margin: 0 0 16px;
+  color: var(--jt-text, var(--yt-spec-text-primary));
+}
+
+:root[data-jt-hide-comments="on"] #jt-cm-tools {
+  display: none;
+}
+
+.jt-cm-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.jt-cm-field {
+  display: flex;
+  flex: 0 1 260px;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: var(--jt-line, 1px) solid var(--jt-hairline, rgb(255 255 255 / 0.15));
+  border-radius: var(--jt-r-lg, 12px);
+  color: var(--jt-text-2, var(--yt-spec-text-secondary));
+}
+
+.jt-cm-field:focus-within {
+  border-color: var(--jt-link, #3ea6ff);
+}
+
+.jt-cm-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--jt-text, var(--yt-spec-text-primary));
+  font: inherit;
+  font-size: 14px;
+}
+
+.jt-cm-count {
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.jt-cm-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: var(--jt-r-lg, 12px);
+  background: var(--jt-surface, rgb(255 255 255 / 0.1));
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.jt-cm-sort:hover,
+.jt-cm-sort[aria-expanded="true"] {
+  background: var(--jt-surface-hover, rgb(255 255 255 / 0.2));
+}
+
+.jt-cm-badge {
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--jt-text, #f1f1f1);
+  color: var(--jt-bg, #0f0f0f);
+  font-size: 12px;
+}
+
+.jt-cm-badge[hidden] {
+  display: none;
+}
+
+.jt-cm-menu {
+  position: absolute;
+  z-index: 10;
+  top: 42px;
+  min-width: 230px;
+  padding: 6px 0;
+  border: var(--jt-line, 1px) solid var(--jt-hairline-strong, #3f3f3f);
+  border-radius: var(--jt-r-lg, 12px);
+  background: var(--jt-bg, #212121);
+}
+
+.jt-cm-menu[hidden] {
+  display: none;
+}
+
+.jt-cm-menu-title {
+  padding: 6px 16px;
+  color: var(--jt-text-2, #aaa);
+  font-size: 12px;
+}
+
+.jt-cm-menu-rule {
+  margin: 6px 0;
+  border-top: var(--jt-line, 1px) solid var(--jt-hairline, #3f3f3f);
+}
+
+.jt-cm-row-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.jt-cm-row-item svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.jt-cm-row-item:hover {
+  background: var(--jt-surface-hover, rgb(255 255 255 / 0.1));
+}
+
+.jt-cm-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.jt-cm-line:not(:has(.jt-cm-status:not(:empty), .jt-cm-action:not([hidden]))) {
+  display: none;
+}
+
+.jt-cm-line {
+  margin-top: 10px;
+}
+
+.jt-cm-status {
+  color: var(--jt-text-2, var(--yt-spec-text-secondary));
+  font-size: 13px;
+}
+
+.jt-cm-action {
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--jt-r-sm, 8px);
+  background: var(--jt-surface, rgb(255 255 255 / 0.1));
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.jt-cm-action:hover {
+  background: var(--jt-surface-hover, rgb(255 255 255 / 0.2));
+}
+
+/* ---------- The box you write in ---------- */
+
+:root[data-jt="on"] ytd-comment-simplebox-renderer #placeholder-area {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: var(--jt-line, 1px) solid var(--jt-hairline, rgb(255 255 255 / 0.15)) !important;
+  border-radius: var(--jt-r-lg, 12px);
+  background: var(--jt-surface, transparent);
+}
+
+:root[data-jt="on"] ytd-comment-simplebox-renderer #placeholder-area:hover {
+  border-color: var(--jt-hairline-strong, rgb(255 255 255 / 0.3)) !important;
+}
+
+:root[data-jt="on"] ytd-commentbox #contenteditable-root {
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: var(--jt-line, 1px) solid var(--jt-hairline, rgb(255 255 255 / 0.15)) !important;
+  border-radius: var(--jt-r-lg, 12px);
+  background: var(--jt-surface, transparent);
+}
+
+:root[data-jt="on"] ytd-commentbox #contenteditable-root:focus {
+  border-color: var(--jt-link, #3ea6ff) !important;
+}
+
+/* The line YouTube draws under the box, while you write and after. */
+:root[data-jt="on"] :is(ytd-commentbox, ytd-comment-simplebox-renderer) :is(#underline, .underline, [class*="underline"], #hover, #focus) {
+  display: none !important;
+}

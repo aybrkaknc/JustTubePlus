@@ -90,6 +90,14 @@
     quietPlayer: { type: 'bool', default: true },
     // Dislike counts from Return YouTube Dislike. Off, nothing is sent there.
     showDislikes: { type: 'bool', default: true },
+    // SponsorBlock (sponsor.ajay.app): parts viewers marked. Off, nothing is
+    // sent there. Each kind: jump over it, ask, only mark the bar, or ignore.
+    sponsorBlock: { type: 'bool', default: false },
+    sbSponsor: { type: 'enum', values: ['skip', 'ask', 'mark', 'off'], default: 'skip' },
+    sbIntro: { type: 'enum', values: ['skip', 'ask', 'mark', 'off'], default: 'mark' },
+    sbSelfpromo: { type: 'enum', values: ['skip', 'ask', 'mark', 'off'], default: 'mark' },
+    sbInteraction: { type: 'enum', values: ['skip', 'ask', 'mark', 'off'], default: 'mark' },
+    sbOutro: { type: 'enum', values: ['skip', 'ask', 'mark', 'off'], default: 'mark' },
     // Minimal Video Player: Up next slides out from the right edge, Share,
     // Download… in the ⋮ menu, Autoplay, Theatre mode… in the ⚙ menu, and no
     // chips or labels over the video.
@@ -110,6 +118,11 @@
     liveChat: { type: 'bool', default: false },
     openDescription: { type: 'bool', default: false },
     newestComments: { type: 'bool', default: false },
+    // Search and filter buttons above the comments, and long comments that open.
+    commentTools: { type: 'bool', default: true },
+    commentAutoOpen: { type: 'bool', default: false },
+    // YouTube's chapter list: in the description and in the panel at the side.
+    chapterList: { type: 'bool', default: true },
     // Profile menu
     moveCreate: { type: 'bool', default: true },
     // Subscribe/Unsubscribe in a video's ⋮ menu, with undo (Ctrl/⌘+Z).

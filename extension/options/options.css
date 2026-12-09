@@ -1462,3 +1462,12 @@ label.field:hover {
   color: var(--on-accent);
   text-decoration: none;
 }
+
+/* The colour of a SponsorBlock kind, in front of its name. */
+.sb-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 2px;
+}

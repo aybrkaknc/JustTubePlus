@@ -16,6 +16,11 @@ JustTubePlus is a browser extension based on [JustTube](https://github.com/TheCa
 - Ad blocking with uBlock Origin's YouTube rules; ads that get through are muted and dimmed
 - Dark mode shades and your own CSS
 
+**Community and comments**
+- SponsorBlock: skip, ask about, or only mark sponsors, intros, self-promotion, subscribe reminders and outros (off until you turn it on)
+- Comment search with highlighting, filters for timestamped comments, questions, the channel owner and pinned ones; long comments open by themselves
+- Show or hide the chapter list
+
 **Playback**
 - Block autoplay, keep the next video from starting, one video at a time across tabs
 - Starting volume, volume boost, mouse wheel for volume and speed
@@ -69,6 +74,7 @@ It is built on JustTube, © 2026 Catzi, released under the MIT License. Catzi's 
 - [JustTube](https://github.com/TheCatzi/JustTube) by Catzi
 - [uBlock Origin](https://github.com/gorhill/uBlock) by Raymond Hill and [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): ad blocking code and rules
 - [Return YouTube Dislike](https://returnyoutubedislike.com/)
+- [SponsorBlock](https://sponsor.ajay.app/) segment data (CC BY-NC-SA 4.0), with attribution to its contributors
 - [Inter](https://rsms.me/inter/)
 
 Not affiliated with YouTube or Google.

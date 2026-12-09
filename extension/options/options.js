@@ -187,6 +187,17 @@
     if (confirm(t('Delete your whole watch history? This cannot be undone.'))) api.storage.local.remove('history');
   });
 
+  // ---- SponsorBlock: time skipped ----
+
+  async function showSaved() {
+    const el = $('sb-saved');
+    const minutes = Math.round(((await api.storage.local.get('sbSaved')).sbSaved || 0) / 60);
+    el.textContent = minutes >= 60 ? t('$1 h $2 min', Math.floor(minutes / 60), minutes % 60) : t('$1 min', minutes);
+    texts.set(el, el.textContent);
+  }
+  showSaved();
+  api.storage.onChanged.addListener((changes, area) => area === 'local' && changes.sbSaved && showSaved());
+
   // ---- Backup & reset ----
 
   $('export').addEventListener('click', async () => {

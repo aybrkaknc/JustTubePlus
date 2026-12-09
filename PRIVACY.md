@@ -35,6 +35,9 @@ list of downloads stays in this browser; clear it on the settings page.
 - **Dislike counts:** the ID of the video you're watching is sent to the Return
   YouTube Dislike API (`returnyoutubedislikeapi.com`). Nothing else is sent,
   and no cookies. Turn off "Show dislikes" to send nothing.
+- **SponsorBlock:** only if you turn it on. For each video, the first 4 characters
+  of the hash of its ID are sent to `sponsor.ajay.app`, so the server can't tell
+  which video it is. No cookies. Skipped time is counted in your browser only.
 - **YouTube:** when you use a button that does something on YouTube (such as
   Subscribe), the request goes to YouTube as if you had clicked YouTube's own
   button.
@@ -81,6 +84,9 @@ veya çerezlerin olmadan YouTube'dan alıp İndirilenler klasörüne kaydeder.
 - **Beğenmeme sayısı:** izlediğin videonun kimliği Return YouTube Dislike
   API'sine (`returnyoutubedislikeapi.com`) gönderilir. Başka veri ve çerez
   gönderilmez. "Beğenmeme sayısını göster" kapalıyken hiçbir şey gönderilmez.
+- **SponsorBlock:** yalnızca sen açarsan. Her video için kimliğinin özetinin ilk 4
+  karakteri `sponsor.ajay.app`'e gönderilir; sunucu hangi video olduğunu bilemez.
+  Çerez yoktur. Atlanan süre yalnızca tarayıcında sayılır.
 - **YouTube:** YouTube'da bir işlem yapan bir düğme kullandığında (örneğin Abone
   ol), istek YouTube'un kendi düğmesine basmışsın gibi YouTube'a gider.
 
