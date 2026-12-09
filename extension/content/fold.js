@@ -42,7 +42,12 @@
 
   function titleOf(section) {
     const heading = section.querySelector('#title, h3, #header-text, #title-text');
-    return (heading?.textContent || '').trim().replace(/\s+/g, ' ');
+    const text = (heading?.textContent || '').trim().replace(/\s+/g, ' ');
+    if (text) return text;
+    // Sections without a heading element (Video details…): their first line.
+    if (!section.offsetHeight) return '';
+    const line = (section.innerText || '').split(/\n/).map((l) => l.trim()).find(Boolean) ?? '';
+    return line.length <= 60 ? line : '';
   }
 
   function build(kind) {
@@ -50,12 +55,38 @@
     head.type = 'button';
     head.setAttribute('aria-expanded', 'false');
     head.append(kit.svg([ICONS[kind]], { size: 20, className: 'jt-fold-icon', pathAttrs: LINE }), kit.el('span', 'jt-fold-title'), kit.el('span', 'jt-fold-count'), kit.svg(['M9 6l6 6-6 6'], { size: 18, className: 'jt-fold-arrow', pathAttrs: LINE }));
-    head.addEventListener('click', () => {
-      const section = head.parentElement;
-      const open = section.toggleAttribute('data-jt-open');
-      head.setAttribute('aria-expanded', String(open));
-    });
+    head.addEventListener('click', () => toggle(head));
     return head;
+  }
+
+  const SLIDE_MS = 220;
+
+  /** Opens or closes a section: its height slides between the row and the whole. */
+  function toggle(head) {
+    const section = head.parentElement;
+    const opening = head.getAttribute('aria-expanded') !== 'true';
+    head.setAttribute('aria-expanded', String(opening));
+    // The last slide isn't over yet: let it end where it is.
+    clearTimeout(Number(section.dataset.jtSlide));
+    if (kit.reducedMotion.matches) {
+      section.toggleAttribute('data-jt-open', opening);
+      section.style.cssText = '';
+      return;
+    }
+    const from = section.offsetHeight;
+    if (opening) section.setAttribute('data-jt-open', '');
+    // The height it ends at: the row for closed, everything for open.
+    const to = opening ? section.scrollHeight : head.offsetHeight;
+    section.style.cssText = `height:${from}px;overflow:hidden`;
+    void section.offsetHeight;
+    section.style.cssText = `height:${to}px;overflow:hidden;transition:height ${SLIDE_MS}ms ease`;
+    section.dataset.jtSlide = String(
+      setTimeout(() => {
+        section.style.cssText = '';
+        section.toggleAttribute('data-jt-open', opening);
+        delete section.dataset.jtSlide;
+      }, SLIDE_MS + 30),
+    );
   }
 
   function clear() {
