@@ -1357,6 +1357,92 @@
   display: none !important;
 }
 
+/* The chosen side fills the whole pair (vote-fill.js): green for Like, red for
+   Dislike, the thumb and count in the middle. Taking the vote back loses the
+   colour first (90ms), then the shape pulls in. */
+:root[data-jt="on"] segmented-like-dislike-button-view-model [class*="SegmentedButtonsWrapper"] {
+  position: relative;
+  --jt-vote-like: #2ba640;
+  --jt-vote-dislike: #e5484d;
+}
+
+.jt-vote-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--jt-act-radius, 10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: left 380ms var(--jt-ease), width 380ms var(--jt-ease), border-radius 380ms ease, opacity 150ms ease, background-color 200ms ease;
+}
+
+[data-jt-vote] > .jt-vote-fill {
+  opacity: 1;
+}
+
+[data-jt-vote="L"] > .jt-vote-fill {
+  background: var(--jt-vote-like);
+}
+
+[data-jt-vote="D"] > .jt-vote-fill {
+  background: var(--jt-vote-dislike);
+}
+
+[data-jt-vote-closing] > .jt-vote-fill {
+  opacity: 0;
+  transition: left 380ms var(--jt-ease), width 380ms var(--jt-ease), border-radius 380ms ease, opacity 90ms linear;
+}
+
+:root[data-jt="on"] [class*="SegmentedButtonsWrapper"] :is(.ytSpecButtonShapeNextIcon, .ytSpecButtonShapeNextButtonTextContent, .jt-dislike-count) {
+  position: relative;
+  z-index: 2;
+  transition: translate 380ms var(--jt-ease), opacity 200ms ease;
+}
+
+[data-jt-vote="L"] like-button-view-model :is(.ytSpecButtonShapeNextIcon, .ytSpecButtonShapeNextButtonTextContent, .jt-dislike-count),
+[data-jt-vote="D"] dislike-button-view-model :is(.ytSpecButtonShapeNextIcon, .ytSpecButtonShapeNextButtonTextContent, .jt-dislike-count) {
+  translate: var(--jt-vote-shift) 0;
+  color: #fff;
+}
+
+[data-jt-vote="L"] dislike-button-view-model :is(.ytSpecButtonShapeNextIcon, .ytSpecButtonShapeNextButtonTextContent, .jt-dislike-count),
+[data-jt-vote="D"] like-button-view-model :is(.ytSpecButtonShapeNextIcon, .ytSpecButtonShapeNextButtonTextContent, .jt-dislike-count) {
+  opacity: 0;
+}
+
+/* The thumb wobbles when you vote. */
+@keyframes jt-thumb-up {
+  30% { transform: rotate(-28deg) scale(1.4) translateY(-2px); }
+  60% { transform: rotate(10deg) scale(0.95); }
+}
+
+@keyframes jt-thumb-down {
+  30% { transform: rotate(28deg) scale(1.4) translateY(2px); }
+  60% { transform: rotate(-10deg) scale(0.95); }
+}
+
+[data-jt-vote-pop="L"] like-button-view-model .ytSpecButtonShapeNextIcon {
+  animation: jt-thumb-up 550ms ease;
+}
+
+[data-jt-vote-pop="D"] dislike-button-view-model .ytSpecButtonShapeNextIcon {
+  animation: jt-thumb-down 550ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jt-vote-fill,
+  [class*="SegmentedButtonsWrapper"] :is(.ytSpecButtonShapeNextIcon, .ytSpecButtonShapeNextButtonTextContent, .jt-dislike-count) {
+    transition: none;
+  }
+
+  [data-jt-vote-pop] .ytSpecButtonShapeNextIcon {
+    animation: none;
+  }
+}
+
 /* ---------- Sidebar: a real panel, with animation ---------- */
 
 /* Its own background, so it looks like a sidebar and not part of the page. */
