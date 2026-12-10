@@ -1338,29 +1338,23 @@
   display: none !important;
 }
 
-/* Like/dislike bar: a 3px bar inside the bottom of the Like | Dislike pill.
-   Likes green, dislikes red. */
-:root[data-jt="on"] segmented-like-dislike-button-view-model:has(> .jt-ratio) {
-  position: relative;
+/* Like and Dislike: two rounded squares side by side with a small gap, the
+   outer corners like the other buttons, the inner ones tighter. No divider,
+   no ratio bar. */
+:root[data-jt="on"] segmented-like-dislike-button-view-model [class*="SegmentedButtonsWrapper"] {
+  gap: 2px;
 }
 
-:root[data-jt="on"] .jt-ratio {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 3px;
-  height: 3px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: #e5484d;
-  pointer-events: auto;
+:root[data-jt="on"] segmented-like-dislike-button-view-model like-button-view-model button {
+  border-radius: var(--jt-act-radius, 10px) 4px 4px var(--jt-act-radius, 10px) !important;
 }
 
-:root[data-jt="on"] .jt-ratio > div {
-  height: 100%;
-  border-radius: 2px;
-  background: #2ba640;
-  transition: width 400ms var(--jt-ease);
+:root[data-jt="on"] segmented-like-dislike-button-view-model dislike-button-view-model button {
+  border-radius: 4px var(--jt-act-radius, 10px) var(--jt-act-radius, 10px) 4px !important;
+}
+
+:root[data-jt="on"] segmented-like-dislike-button-view-model like-button-view-model button::after {
+  display: none !important;
 }
 
 /* ---------- Sidebar: a real panel, with animation ---------- */

@@ -274,6 +274,12 @@
   background: var(--jt-subscribe-hover) !important;
 }
 
+/* Subscribe and Subscribed share the corners of the action buttons (Share,
+   Download): a rounded square, not a pill. The bell stays round. */
+:root[data-jt="on"] :is(ytd-subscribe-button-renderer, yt-subscribe-button-view-model, .ytSubscribeButtonViewModelHost, #subscribe-button) :is(.ytSpecButtonShapeNextFilled, .ytSpecButtonShapeNextTonal, .yt-spec-button-shape-next--filled, .yt-spec-button-shape-next--tonal):not(.ytSpecButtonShapeNextIconButton, .yt-spec-button-shape-next--icon-button) {
+  border-radius: var(--jt-act-radius, 10px) !important;
+}
+
 :root[data-jt="on"] :is(ytd-subscribe-button-renderer, yt-subscribe-button-view-model, .ytSubscribeButtonViewModelHost, #subscribe-button) .ytSpecButtonShapeNextTonal,
 :root[data-jt="on"] :is(ytd-subscribe-button-renderer, yt-subscribe-button-view-model, .ytSubscribeButtonViewModelHost, #subscribe-button) .yt-spec-button-shape-next--tonal {
   background: var(--jt-subscribed) !important;

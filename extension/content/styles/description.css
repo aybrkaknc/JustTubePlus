@@ -33,11 +33,79 @@
   scrollbar-width: thin;
 }
 
+/* "More" / "Less": our own button (desc-toggle.js), always the same size and
+   place: top right of the box, 28 by 28, the corners of Share and Download.
+   YouTube's own #expand and #collapse stay in the page, unseen, and get
+   pressed by it. */
+:root[data-jt="on"] ytd-watch-metadata #description #description-inner {
+  position: relative;
+}
+
+:root[data-jt="on"] ytd-watch-metadata #description ytd-text-inline-expander {
+  position: static !important;
+  contain: none !important; /* contain: content would make it the box the button is placed in. */
+}
+
 :root[data-jt="on"] ytd-watch-metadata #description :is(#expand, #collapse) {
-  margin-top: 8px;
+  position: absolute !important;
+  top: 0;
+  left: 0 !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.jt-desc-toggle {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jt-act-radius, 10px);
+  background: var(--jt-subscribed, var(--jt-surface));
   color: var(--jt-text, var(--yt-spec-text-primary));
-  font-size: 14px;
-  font-weight: 500;
+  cursor: pointer;
+}
+
+.jt-desc-toggle:hover {
+  background: var(--jt-subscribed-hover, var(--jt-surface-hover));
+}
+
+.jt-desc-toggle svg {
+  transition: rotate 200ms ease;
+}
+
+.jt-desc-toggle[data-open] svg {
+  rotate: 180deg;
+}
+
+/* The first lines stop short of the button. */
+:root[data-jt="on"] ytd-watch-metadata #description :is(#info-container, #snippet, #expanded) {
+  padding-right: 40px;
+  box-sizing: border-box;
+}
+
+/* Only the button that fits the state shows: More when folded, Less when open. */
+:root[data-jt="on"] ytd-watch-metadata #description ytd-text-inline-expander[is-expanded] #expand,
+:root[data-jt="on"] ytd-watch-metadata #description ytd-text-inline-expander:not([is-expanded]) #collapse,
+:root[data-jt="on"] ytd-watch-metadata #description :is(#expand, #collapse)[hidden] {
+  display: none !important;
+}
+
+:root[data-jt="on"] ytd-watch-metadata #description #ellipsis {
+  display: none;
 }
 
 /* The extras: one column, a row each, a thin line between. */

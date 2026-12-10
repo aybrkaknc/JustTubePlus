@@ -541,8 +541,7 @@
     const other = otherDislikes(button);
     if (other) button.querySelector('.jt-dislike-count')?.remove();
     const existing = button.querySelector('.jt-dislike-count');
-    const ratio = button.closest('segmented-like-dislike-button-view-model')?.querySelector(':scope > .jt-ratio');
-    if ((other || existing?.dataset.videoId === id) && ratio?.dataset.videoId === id) return;
+    if (other || existing?.dataset.videoId === id) return;
     const ticket = ++dislikeRequest;
     fetchDislikes(id).then((votes) => {
       if (ticket !== dislikeRequest || votes === null || kit.watchVideoId() !== id || !settings.showDislikes || !settings.enabled) return;
@@ -564,29 +563,14 @@
   }
 
   /**
-   * A thin bar inside the Like and Dislike pill showing how much of the vote is likes.
+   * The share of likes, as the tooltip of the dislike count (no bar is drawn).
    */
   function syncRatio(dislikeButton, id, { likes, dislikes }) {
-    const group = dislikeButton.closest('segmented-like-dislike-button-view-model');
-    let bar = group?.querySelector(':scope > .jt-ratio');
+    const span = dislikeButton.querySelector('.jt-dislike-count');
     const total = (likes ?? 0) + dislikes;
-    if (!group || likes === null || total <= 0) {
-      bar?.remove();
-      return;
-    }
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.className = 'jt-ratio';
-      bar.setAttribute('role', 'img');
-      bar.append(document.createElement('div'));
-      group.append(bar);
-    }
-    const share = likes / total;
-    const percent = Math.round(share * 1000) / 10;
-    bar.dataset.videoId = id;
-    bar.firstChild.style.width = `${share * 100}%`;
-    bar.title = `${percent}% liked · ${likes.toLocaleString()} / ${dislikes.toLocaleString()} (Return YouTube Dislike estimate)`;
-    bar.setAttribute('aria-label', `${percent}% of votes are likes`);
+    if (!span || likes === null || total <= 0) return;
+    const percent = Math.round((likes / total) * 1000) / 10;
+    span.title = `${percent}% liked · ${likes.toLocaleString()} / ${dislikes.toLocaleString()} (Return YouTube Dislike estimate)`;
   }
 
   // ---------------------------------------------------------------------------

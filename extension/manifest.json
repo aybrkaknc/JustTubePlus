@@ -80,6 +80,7 @@
         "content/comments.js",
         "content/actions.js",
         "content/fold.js",
+        "content/desc-toggle.js",
         "shared/blocklist.js",
         "content/blocklist.js",
         "content/reset.js",
