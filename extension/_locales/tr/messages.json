@@ -188,9 +188,6 @@
   "all_open_one_long_list_d533cc2c": {
     "message": "Hepsi açık, tek uzun liste."
   },
-  "all_settings_2f72a3d1": {
-    "message": "Tüm ayarlar"
-  },
   "all_suggested_videos_b204a5fd": {
     "message": "Tüm önerilen videolar"
   },
@@ -1022,8 +1019,8 @@
   "more_4f34d900": {
     "message": "Daha fazla"
   },
-  "more_settings_are_in_all_settings_8f2834f8": {
-    "message": "Diğer ayarlar Tüm ayarlar sayfasında."
+  "more_settings_are_in_settings_c8f212eb": {
+    "message": "Diğer ayarlar Ayarlar bölümünde."
   },
   "more_videos_4ff88190": {
     "message": "Diğer videolar"
@@ -1498,6 +1495,9 @@
   },
   "set_end_319b9f9e": {
     "message": "Bitişi seç"
+  },
+  "settings_4b058728": {
+    "message": "Ayarlar"
   },
   "settings_already_sync_through_your_brows_269adad6": {
     "message": "Ayarlar zaten tarayıcı hesabınla eşitlenir. Başka tarayıcıya taşımak için dosya kullan."

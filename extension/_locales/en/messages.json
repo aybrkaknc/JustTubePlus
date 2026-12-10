@@ -188,9 +188,6 @@
   "all_open_one_long_list_d533cc2c": {
     "message": "All open, one long list."
   },
-  "all_settings_2f72a3d1": {
-    "message": "All settings"
-  },
   "all_suggested_videos_b204a5fd": {
     "message": "All suggested videos"
   },
@@ -1022,8 +1019,8 @@
   "more_4f34d900": {
     "message": "More"
   },
-  "more_settings_are_in_all_settings_8f2834f8": {
-    "message": "More settings are in All settings."
+  "more_settings_are_in_settings_c8f212eb": {
+    "message": "More settings are in Settings."
   },
   "more_videos_4ff88190": {
     "message": "More videos"
@@ -1498,6 +1495,9 @@
   },
   "set_end_319b9f9e": {
     "message": "Set end"
+  },
+  "settings_4b058728": {
+    "message": "Settings"
   },
   "settings_already_sync_through_your_brows_269adad6": {
     "message": "Settings already sync through your browser account. Use a file to move them to another browser."

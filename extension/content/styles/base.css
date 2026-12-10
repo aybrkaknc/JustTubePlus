@@ -670,10 +670,6 @@ ytd-masthead #end > .jt-settings-button svg {
   z-index: 2300;
   width: 336px; /* Then the page's own width (header-button.js). */
   box-sizing: content-box;
-  overflow: hidden;
-  border: 1px solid var(--jt-hairline, var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer)));
-  border-radius: 12px;
-  background: var(--jt-bg, var(--yt-sys-color-baseline--base-background, var(--yt-spec-base-background)));
   opacity: 0;
   visibility: hidden;
   transform: translateY(-4px);
@@ -798,6 +794,11 @@ ytd-masthead #end > .jt-settings-button svg {
 /* Shown instead of the settings page when the tab still runs JustTube from
    before an update (header-button.js). */
 .jt-settings-updated {
+  box-sizing: border-box;
+  width: 336px;
+  border: 1px solid var(--jt-hairline, var(--yt-sys-color-baseline--outline, var(--yt-spec-10-percent-layer)));
+  border-radius: 12px;
+  background: var(--jt-bg, var(--yt-sys-color-baseline--base-background, var(--yt-spec-base-background)));
   display: grid;
   justify-items: start;
   gap: 8px;

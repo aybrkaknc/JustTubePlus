@@ -61,6 +61,7 @@
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', t('JustTubePlus settings'));
     frame = document.createElement('iframe');
+    frame.addEventListener('load', sendHost);
     frame.title = t('JustTubePlus settings');
     frame.className = 'jt-settings-frame';
     panel.append(frame);
@@ -105,6 +106,11 @@
     panel.append(box);
   }
 
+  /** Tells the menu how wide the window is, so its Settings column fits. */
+  function sendHost() {
+    frame?.contentWindow?.postMessage({ justtube: 'host', width: window.innerWidth }, PANEL_ORIGIN);
+  }
+
   function open() {
     closeIntro(true);
     if (!panel) buildPanel();
@@ -112,6 +118,8 @@
       showUpdated();
     } else {
       // Loads with YouTube's light/dark mode.
+      // The same colour scheme as the page inside, or the frame gets a solid backdrop.
+      frame.style.colorScheme = theme();
       const src = `${PANEL_URL}?embedded=1&theme=${theme()}`;
       if (frame.getAttribute('src') !== src) frame.src = src;
     }
@@ -121,6 +129,7 @@
     document.addEventListener('pointerdown', onOutside, true);
     document.addEventListener('keydown', onKey, true);
     window.addEventListener('resize', place);
+    window.addEventListener('resize', sendHost);
   }
 
   function close() {
@@ -130,6 +139,7 @@
     document.removeEventListener('pointerdown', onOutside, true);
     document.removeEventListener('keydown', onKey, true);
     window.removeEventListener('resize', place);
+    window.removeEventListener('resize', sendHost);
   }
 
   function onOutside(e) {
@@ -144,7 +154,7 @@
     }
   }
 
-  // The panel page sends its size, and asks to close after "All settings".
+  // The panel page sends its size, and asks to close after Settings.
   window.addEventListener('message', (e) => {
     if (!frame || e.source !== frame.contentWindow || e.origin !== PANEL_ORIGIN) return;
     const msg = e.data;
@@ -228,7 +238,15 @@
 
   /** Removes the pop-up. `done`: never show it again. */
   function closeIntro(done) {
-    if (done) api.storage.local.remove('showIntro').catch(() => {});
+    if (done) {
+      // After an update this tab's link to the extension is gone and the call
+      // throws at once; opening the panel must still get to its Reload box.
+      try {
+        api.storage.local.remove('showIntro').catch(() => {});
+      } catch {
+        /* Nothing to remove from here. */
+      }
+    }
     if (!intro) return;
     intro.remove();
     intro = null;

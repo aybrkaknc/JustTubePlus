@@ -648,3 +648,124 @@ button.icon-link {
   height: 24px;
   padding: 0 9px;
 }
+
+/* ---------- Settings column ---------- */
+/* The settings page beside the menu, section by section (options.html?panel=1).
+   Opens like the Hide parts column: the panel grows and the column slides in.
+   Closed, it takes no room; open, it is as tall as the menu. */
+.settings-col {
+  position: relative;
+  width: 0;
+  height: 0;
+  align-self: flex-start;
+  overflow: hidden;
+  border-right: var(--line) solid transparent;
+  transition: width 280ms cubic-bezier(0.2, 0, 0, 1), border-color 280ms ease;
+}
+
+.settings-open .settings-col {
+  width: calc(var(--settings-w, 440px) + 1px); /* + the divider. */
+  height: auto;
+  min-height: 420px;
+  align-self: stretch;
+  border-right-color: var(--hairline);
+}
+
+.settings-frame {
+  position: absolute;
+  top: 0;
+  right: 0; /* Slides out from the menu's side. */
+  width: var(--settings-w, 440px);
+  height: 100%;
+  border: 0;
+  color-scheme: normal;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.settings-open .settings-frame {
+  opacity: 1;
+}
+
+.settings-chevron {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 280ms ease;
+}
+
+.settings-button[aria-expanded="true"] .settings-chevron {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-col,
+  .settings-frame,
+  .settings-chevron {
+    transition: none;
+  }
+}
+
+/* ---------- Separate cards (in YouTube's panel) ---------- */
+/* Settings, the menu and Hide parts of YouTube are three cards with a gap
+   between, each with its own border and corners; the page behind shows through
+   the gaps. Settings opens on the left, Hide parts on the right, both at once
+   if you like. */
+.embedded,
+.embedded body {
+  background: transparent;
+}
+
+.embedded .popup-col,
+.embedded .settings-col,
+.embedded .hide-parts {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.embedded .popup-col {
+  width: 338px;
+}
+
+.embedded .popup-col::after,
+.embedded .settings-col::after,
+.embedded .hide-parts::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: var(--line) solid var(--hairline);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.embedded .settings-col,
+.embedded .hide-parts {
+  border: 0;
+  margin: 0;
+  transition: width 280ms cubic-bezier(0.2, 0, 0, 1), margin 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.embedded .settings-open .settings-col {
+  width: var(--settings-w, 440px);
+  margin-right: 10px;
+}
+
+.embedded .popup-open .hide-parts {
+  width: 354px; /* 352 + the border. */
+  margin-left: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embedded .settings-col,
+  .embedded .hide-parts {
+    transition: none;
+  }
+}

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "JustTubePlus - Minimal Interface for YouTube",
   "short_name": "JustTubePlus",
-  "version": "1.3.1",
+  "version": "1.4.0",
   "default_locale": "en",
   "description": "__MSG_ext_description__",
   "homepage_url": "https://github.com/aybrkaknc/JustTubePlus",
@@ -125,7 +125,8 @@
     {
       "resources": [
         "fonts/*.woff2",
-        "popup/popup.html"
+        "popup/popup.html",
+        "options/options.html"
       ],
       "matches": [
         "https://www.youtube.com/*"

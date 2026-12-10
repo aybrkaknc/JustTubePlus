@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
+    <!-- Settings: the whole settings page as a second column, section by section
+         (options.html?panel=1). It is loaded the first time it opens. It sits left of
+         the menu, so it opens to the left; Hide parts opens to the right. -->
+    <aside class="settings-col" id="settings-col" aria-label="Settings">
+      <iframe class="settings-frame" title="Settings" data-src="../options/options.html?panel=1" inert></iframe>
+    </aside>
+
     <div class="popup-col">
     <header class="popup-header">
       <div class="brand">
@@ -135,12 +142,13 @@
       <!-- Shown the first time the menu opens after installing or updating
            (popup.js). -->
       <div class="settings-hint" id="settings-hint" role="status" hidden>
-        <span id="settings-hint-text">More settings are in All settings.</span>
+        <span id="settings-hint-text">More settings are in Settings.</span>
         <button type="button" class="settings-hint-close" id="settings-hint-close">Got it</button>
       </div>
-      <button type="button" class="settings-button" id="open-options">
+      <button type="button" class="settings-button" id="open-options" aria-expanded="false" aria-controls="settings-col">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>
-        All settings
+        Settings
+      <svg class="settings-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
       </button>
       <nav class="footer-links" aria-label="JustTubePlus links">
         <button type="button" class="icon-link" id="open-wizard" data-tip="Setup wizard" aria-label="Setup wizard">
@@ -161,6 +169,7 @@
         <div data-focus-map></div>
       </div>
     </aside>
+
 
     <script src="../shared/settings.js"></script>
     <script src="../shared/i18n.js"></script>

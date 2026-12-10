@@ -1502,3 +1502,139 @@ label.field:hover {
   font-size: 12px;
   font-weight: 500;
 }
+
+/* ---------- Inside the menu's Settings column (popup.js) ---------- */
+/* The sections are tabs in a bar of icons on the left, one section on the
+   right. The bar opens over the page while the pointer is on it, and closes
+   again as soon as you pick a section. The menu keeps the on/off switch, so
+   there is no top bar. */
+.panel .topbar,
+.panel .nav-links,
+.panel .page-footer,
+.panel .section-icon {
+  display: none;
+}
+
+.panel body {
+  min-height: 0;
+}
+
+.panel .shell {
+  display: grid;
+  grid-template-columns: 53px minmax(0, 1fr);
+}
+
+.panel .nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 2px;
+  width: 52px;
+  height: 100vh;
+  padding: 8px 7px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+  border-right: var(--line) solid var(--hairline);
+  transition: width 240ms cubic-bezier(0.2, 0, 0, 1), border-color 240ms ease;
+}
+
+.panel .nav:is(:hover, :focus-within):not(.held) {
+  width: 180px;
+  border-right-color: var(--hairline-strong);
+}
+
+/* Closed, a group is a thin line; open, its name. */
+.panel .nav-group {
+  flex: none;
+  height: 1px;
+  margin: 6px 8px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--hairline);
+  font-size: 0;
+  white-space: nowrap;
+  transition: height 200ms ease, margin 200ms ease, background-color 200ms ease;
+}
+
+.panel .nav:is(:hover, :focus-within):not(.held) .nav-group {
+  height: 12px;
+  margin: 6px 10px 0;
+  padding: 0;
+  background: none;
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.panel .nav-item {
+  flex: none;
+  gap: 14px;
+  width: 100%;
+  height: 32px;
+  padding: 0 7px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: none;
+  font-size: 13px;
+}
+
+.panel .nav-item svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.panel .nav-item span {
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.panel .nav:is(:hover, :focus-within):not(.held) .nav-item span {
+  opacity: 1;
+}
+
+.panel .nav:is(:hover, :focus-within):not(.held) .nav-item span {
+  transition-delay: 60ms;
+}
+
+.panel .nav-item:hover {
+  background: var(--surface);
+}
+
+.panel .nav-item[aria-current="true"] {
+  background: var(--hairline);
+  color: var(--text);
+}
+
+.panel .content {
+  max-width: none;
+  padding: 12px 14px 24px;
+}
+
+.panel .section {
+  display: none;
+  margin: 0;
+}
+
+.panel .section.is-active {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel .nav,
+  .panel .nav-group,
+  .panel .nav-item span {
+    transition: none;
+  }
+}
+
+/* At the end of its list the wheel stays here and does not move YouTube's page behind the panel. */
+.panel,
+.panel body {
+  overscroll-behavior: contain;
+}

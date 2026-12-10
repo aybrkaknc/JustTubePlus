@@ -12,6 +12,13 @@
   globalThis.JustTubeUI.bindControls();
   for (const el of document.querySelectorAll('[data-focus-map]')) globalThis.JustTubeFocusMap.mount(el);
 
+  // Inside the menu's Settings column (popup.js): the sections are tabs, one
+  // at a time, and the top bar is left to the menu.
+  const params = new URLSearchParams(location.search);
+  const panel = params.has('panel');
+  if (params.get('theme') === 'light' || params.get('theme') === 'dark') document.documentElement.dataset.theme = params.get('theme');
+  if (panel) document.documentElement.classList.add('panel');
+
   // ---- Side nav: jumps to a section and highlights the one in view ----
 
   const sections = [...document.querySelectorAll('.section')];
@@ -46,15 +53,29 @@
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        if (performance.now() > heldUntil) setActive(current());
+        if (!panel && performance.now() > heldUntil) setActive(current());
       });
     },
     { passive: true },
   );
 
+  /** Panel: shows one section, from the top. */
+  function showTab(id) {
+    for (const s of sections) s.classList.toggle('is-active', s.id === id);
+    setActive(id);
+    scrollTo(0, 0);
+  }
+
   for (const a of navItems) {
     a.addEventListener('click', (e) => {
       e.preventDefault();
+      if (panel) {
+        showTab(a.dataset.section);
+        // The bar closes at once; it opens again once the pointer has left it.
+        $('nav-bar')?.classList.add('held');
+        if (e.detail > 0) a.blur();
+        return;
+      }
       const target = $(a.dataset.section);
       if (!target || target.hidden) return;
       const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,7 +86,11 @@
     });
   }
 
-  setActive(location.hash.slice(1) || sections[0].id);
+  if (panel) {
+    showTab(sections[0].id);
+    $('nav-bar')?.addEventListener('mouseleave', () => $('nav-bar').classList.remove('held'));
+  }
+  else setActive(location.hash.slice(1) || sections[0].id);
 
   // ---- Search ----
 

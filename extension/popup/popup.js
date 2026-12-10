@@ -14,12 +14,32 @@
   const forcedTheme = params.get('theme');
   if (forcedTheme === 'light' || forcedTheme === 'dark') document.documentElement.dataset.theme = forcedTheme;
 
+  // The Settings column is as wide as the window allows: 440 to 553px. With
+  // Hide parts of YouTube open too, that column's width is taken off first.
+  let hostWidth = 0;
+  function fitSettings() {
+    if (!hostWidth) return;
+    const hide = document.body.classList.contains('popup-open') ? 354 + 10 : 0;
+    const room = hostWidth - 16 - 338 - 10 - hide; // The panel's margin, the menu card, the gap to Settings.
+    document.documentElement.style.setProperty('--settings-w', `${Math.max(440, Math.min(553, Math.floor(room)))}px`);
+  }
+  window.addEventListener('message', (e) => {
+    if (!embedded || e.source !== window.parent || e.origin !== 'https://www.youtube.com') return;
+    const msg = e.data;
+    if (!msg || msg.justtube !== 'host' || typeof msg.width !== 'number') return;
+    hostWidth = msg.width;
+    fitSettings();
+  });
+
   function tellPage(msg) {
     if (embedded) window.parent.postMessage({ justtube: 'panel', ...msg }, 'https://www.youtube.com');
   }
 
   if (embedded) {
     document.documentElement.classList.add('embedded');
+    // The menu does not scroll, so a wheel turn over it would move YouTube's
+    // page behind the panel. (The Settings column holds its own scroll, below.)
+    document.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
     // Reports the size every frame, so the panel grows with the side column.
     new ResizeObserver(() => {
       const r = document.body.getBoundingClientRect();
@@ -132,9 +152,32 @@
     closeMenu();
   }
 
-  document.getElementById('open-options').addEventListener('click', async () => {
+  // Settings: the settings page opens as a column beside the menu, like Hide
+  // parts of YouTube. Settings is on the left, Hide parts on the right, and
+  // both can be open.
+  const settingsButton = document.getElementById('open-options');
+  const settingsFrame = document.querySelector('.settings-frame');
+
+  function setSettings(open) {
+    settingsButton.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('settings-open', open);
+    settingsFrame.inert = !open;
+    if (open && !settingsFrame.getAttribute('src')) {
+      const dark = document.documentElement.dataset.theme;
+      settingsFrame.src = settingsFrame.dataset.src + (dark ? `&theme=${dark}` : '');
+    }
+  }
+
+  function setHideParts(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('popup-open', open);
+    inner.inert = !open;
+    fitSettings();
+  }
+
+  settingsButton.addEventListener('click', () => {
     if (!hint.hidden) closeHint();
-    await openSettings();
+    setSettings(settingsButton.getAttribute('aria-expanded') !== 'true');
   });
 
   $('open-wizard').addEventListener('click', async () => {
@@ -163,9 +206,6 @@
   });
   globalThis.JustTubeFocusMap.mount(mapRoot);
   toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('popup-open', open);
-    inner.inert = !open;
+    setHideParts(toggle.getAttribute('aria-expanded') !== 'true');
   });
 })();

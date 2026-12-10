@@ -583,7 +583,8 @@
         button.click();
       }
     }
-    const show = !!chat && chat.hasAttribute('collapsed') && !!panelMode && !upNextHidden;
+    // No tab when the channel turned chat off: YouTube has no Show chat button then.
+    const show = !!chat && !!chatButton(chat) && chat.hasAttribute('collapsed') && !!panelMode && !upNextHidden;
     if (show && !chatTab) {
       chatTab = document.createElement('button');
       chatTab.type = 'button';
