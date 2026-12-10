@@ -1,44 +1,90 @@
-# Oturum özeti
+# Session summary
 
-Son güncelleme: 2026-12-08. Son özellik commit'i: `6c1acbb`.
+Last updated: 2026-12-10. Last commit: `aa1fd4a`.
 
-## Yapılanlar
+## Done
 
-| Commit | İçerik |
+| Commit | What |
 | --- | --- |
-| `8ecf806` | İzleme geçmişi: izlendi işareti, kaldığın yerden devam |
-| `3b5b756` | Bölüm bazlı yazı tipleri, küçük resimde ses ve altyazı düğmeleri, yazısız Klip düğmesi |
-| `8969607` | İndirme, faz 1: küçük bir yardımcıyla yt-dlp üzerinden video indirme |
-| `40dc77a` | İndirme, faz 2: sıra, bildirimler, indirme listesi, küçük resim düğmesi |
-| `6c1acbb` | İndirme, faz 3: hızlı klip, 10 MB'a sığdırma, oynatma listesinin tamamı |
+| `8ecf806` | Watch history: watched marks, resume where you left off |
+| `3b5b756` | Per-part fonts, thumbnail sound and subtitle buttons, icon-only Clip button |
+| `8969607` | Downloads, phase 1: yt-dlp through a small helper |
+| `40dc77a` | Downloads, phase 2: queue, notifications, download list, thumbnail button |
+| `6c1acbb` | Downloads, phase 3: quick clips, fit to 10 MB, whole playlists |
+| `34011d7` | Block list (words, channels, categories, hidden videos) and a Reset recommendations button |
+| `3503610`, `fe4fb53` | Shorter setting descriptions; previews only for important settings, none animated |
+| `16f83fa` | SponsorBlock, comment search and filters, chapter list switch |
+| `597d13d` | Clip, Download and Save in the player bar; Share, Thanks and Report beside Like and removable; like ratio bar inside the pill; arrow on Subscribe (Block channel); tidy description with foldable extras |
+| `e7ff5e0` | Description extras: compact sliding rows, channel first, Video details folds too |
+| `bb7b2a2` | Settings page regrouped; setup wizard rewritten |
+| `cf571f6`, `d12a319` | "Complete setup" in the wizard; compact one-page popup |
+| `aa1fd4a` | Popup: the Hide parts map fits the menu height |
 
-## İndirme özelliğinin yapısı
+## Settings page
 
-- `extension/helper/host.ps1`: native messaging yardımcısı `com.justtubeplus.helper` (Windows PowerShell 5.1). Komutlar: `check`, `setup`, `download`, `reveal`.
-- `extension/helper/setup.ps1`: yardımcıyı kurar. winget ile yalnız eksik araçları (yt-dlp, ffmpeg, deno) yükler.
-- `extension/background.js`: indirme sırası (aynı anda 2), bildirimler, kurulum dosyası ve komutu.
-- `extension/content/download.js`: İndir düğmesi ve paneli, "Download all", YouTube'un kendi indirme öğelerini gizleme.
-- `extension/content/clip.js`: yardımcı hazırsa klibi yt-dlp indirir, değilse eski MediaRecorder kaydı çalışır.
+11 sections in 4 sidebar groups: Pages (Home and feeds, Video page, Appearance), Playback (Player, Ads and sponsors, Watch history, Downloads), Filters (Blocked, Clean up), Other (Shortcuts, Backup and reset). Each section is split into titled cards (`.card` + `.card-title`). A "Setup" card at the top of Backup and reset starts the wizard again.
 
-`host.ps1` içindeki `$HelperVersion` ile `download.js` içindeki `HELPER_VERSION` aynı olmalı (şu an 3).
+The sidebar highlight comes from `current()` in `options.js`: a section counts once it reaches the scroll position jumping to it uses (scroll margin plus the root's scroll padding). After a click the chosen item is held for 900 ms.
 
-## Geliştirme notları
+## Setup wizard (`extension/welcome/`)
 
-- Arayüz metinlerinin kaynağı İngilizce. Türkçe karşılıklar `scripts/i18n.py` içinde. Yeni metinden sonra `python scripts/i18n.py` çalıştır.
-- PowerShell tek elemanlı diziyi açar. Yardımcıda dizi birleştirirken `@(...)` kullan.
-- Sayfa içi gezinmede URL oynatıcıdan önce değişir. Video kimliğini oynatıcıdan sor (`justtube:ask-video`).
-- Küçük resim düğme çubuğu `pointer-events: none`; tıklamalar konuma göre eşlenir, böylece önizleme durmaz.
+- Full page, 9 steps (the Downloads step is skipped off Windows): Welcome, Look, Home, Video page, Player, Ads and sponsors, Downloads and clips, Privacy, All set.
+- `welcome.html` was generated from the rows of the settings page (preview drawings removed); the controls save through `ui/controls.js`.
+- Packages (`presets.js`): Recommended = the defaults of every setting the wizard asks about; Plain = ad blocking, Shorts / topic filters / AI hidden, extras hidden, SponsorBlock and Clip/Download off; Custom. Choosing a ready package applies it and turns the first page's Next into "Complete setup". A change made by hand turns the package into Custom.
+- Right panel (`help.js`): what the setting under the pointer does and what each choice changes.
+- `helper.js`: checks the download helper over the `jt:download` port and hands out the setup file.
+- Progress is kept in `storage.local` (`wizardStep`, `wizardPack`).
 
-## Test edilmeyenler
+## Popup (`extension/popup/`)
 
-- Gerçek Firefox.
-- Bildirimin görünümü ve tıklayınca klasörde gösterme.
-- İçinde inemeyen video olan oynatma listesi.
-- Faz 3'ten sonra eski MediaRecorder klip kaydı.
-- "With commands" yolundaki uzun komutu yapıştırarak kurulum.
-- Oturum açıkken YouTube'un kendi indirme öğelerinin gizlenmesi.
-- Kanal sayfasındaki küçük resim önizlemeleri.
+- Six quick switches (Ad blocking, SponsorBlock, Minimal video, Comment tools, Clips and downloads, Hide Shorts), Videos per row, Quality, Speed, a "This video" card, a package picker, Hide parts of YouTube, All settings, the wizard button.
+- Height stays under the browser's 600 px limit (457 px, 501 px with the video card, at most 529 px with the first-open note).
+- For "This video" the content script answers `jt:page-info`, `jt:block-channel` and `jt:hide-video` (`content/blocklist.js`).
+- The map column uses `zoom: 0.75` so it does not make the menu taller.
 
-## Bilinen küçük sorun
+## Watch page buttons
 
-Ayarlardaki "Clip button" satırı hâlâ "en fazla 3 dakika" diyor. Yardımcı kuruluyken bu doğru değil.
+- `content/actions.js`: the Share / Thanks / Report buttons press the real button, or open the ⋮ menu without showing it (`html[data-jt-silent]`) and click its row. Save moves into the player bar; YouTube's own Save button is put, unseen, under ours for the click.
+- `content/fold.js` and `styles/description.css`: description extras are shown, folded (default) or hidden.
+- `kit.js`: `placeInBar` and `placeOverVideo`; panels open inside the player and events such as `keydown` do not reach it.
+- SponsorBlock only asks `sponsor.ajay.app/api/skipSegments/<4 characters>` (`background.js`); the video ID never leaves.
+
+## How downloads are built
+
+- `extension/helper/host.ps1`: the native messaging helper `com.justtubeplus.helper` (Windows PowerShell 5.1). Commands: `check`, `setup`, `download`, `reveal`.
+- `extension/helper/setup.ps1`: installs the helper. Installs only the missing tools (yt-dlp, ffmpeg, deno) with winget.
+- `extension/background.js`: the download queue (two at a time), notifications, the setup file and command.
+- `extension/content/download.js`: the Download button and panel, "Download all", hiding YouTube's own download items.
+- `extension/content/clip.js`: with the helper ready, a clip is downloaded by yt-dlp; otherwise the old MediaRecorder recording runs.
+
+`$HelperVersion` in `host.ps1` must equal `HELPER_VERSION` in `download.js` and `welcome/helper.js` (3 now).
+
+## Development notes
+
+- UI text is written in English; the Turkish is in `scripts/i18n.py`. After new text run `PYTHONIOENCODING=utf-8 python scripts/i18n.py`; it lists missing translations. If one English text means two things (for example "Start", "More"), write a different text for each: the first translation in the dictionary wins.
+- Check: `node check.js <extension folder>` (manifest, locale files, settings schema agree).
+- PowerShell unwraps a one-item array. In the helper, use `@(...)` when joining arrays.
+- On in-page navigation the URL changes before the player does. Ask the player for the video ID (`justtube:ask-video`).
+- The thumbnail button bar has `pointer-events: none`; clicks are matched by position so the preview does not stop.
+- When editing files with Python, mind `\n` and `\b` inside strings: write a double backslash, or use the Edit tool.
+- Testing: headless Edge with a temporary profile and `--load-extension`, driven over CDP. Real YouTube videos play in headless Edge; signing in is not possible.
+
+## Not tested
+
+- Real Firefox.
+- Signed in: blocking and unsubscribing a channel, the Subscribe arrow when subscribed, the filled Save icon, the Thanks button, the Pinned comment filter, the underline of the comment box while typing.
+- SponsorBlock end to end on a real sponsored video (edge cases of the skip notice).
+- The real toolbar popup and the ⚙ panel on YouTube (the popup was tried as a tab).
+- The wizard installing the download helper for real.
+- How the notification looks and showing the file when it is clicked.
+- A playlist with a video that cannot be downloaded.
+- The old MediaRecorder clip recording after phase 3.
+- Setup by pasting the long "With commands" command.
+- Thumbnail previews on a channel page.
+- The wizard layout in a narrow window.
+
+## Known small issues
+
+- The "Clip button" row in the settings still says "up to 3 minutes". That is not true while the helper is installed.
+- The "How this content was made" part of a description was not checked on a video with an AI notice.
+- The "Hide live chat" row left the settings page; the setting itself is still in the schema.
