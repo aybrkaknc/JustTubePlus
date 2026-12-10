@@ -476,6 +476,22 @@
   document.addEventListener('keydown', (e) => e.key === 'Escape' && closeArrow(), true);
   document.addEventListener('yt-navigate-start', closeArrow);
 
+  // The popup asks which video is open, and can block its channel or hide it.
+  api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+    if (msg?.type === 'jt:page-info') {
+      const id = kit.watchVideoId();
+      sendResponse({ watch: !!id, id, title: document.querySelector('ytd-watch-metadata h1')?.textContent.trim() ?? '', channel: ownerChannel() });
+    } else if (msg?.type === 'jt:block-channel') {
+      const channel = ownerChannel();
+      if (channel) blockChannel(channel);
+      sendResponse({ ok: !!channel });
+    } else if (msg?.type === 'jt:hide-video') {
+      const id = kit.watchVideoId();
+      if (id) hideVideo(id, document.querySelector('ytd-watch-metadata h1')?.textContent.trim() ?? '');
+      sendResponse({ ok: !!id });
+    }
+  });
+
   function attach() {
     if (observer) return;
     observer = new MutationObserver(schedule);

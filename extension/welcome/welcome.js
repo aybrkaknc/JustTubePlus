@@ -17,7 +17,8 @@
   for (const step of all) if (!steps.includes(step)) step.remove();
 
   let current = 0;
-  let pack = 'recommended';
+  let pack = 'custom'; // Until one is chosen, the pages are the choices.
+  let picked = false; // A package card was chosen.
   let edited = false; // Something was changed by hand after a package.
   let help = null;
 
@@ -62,6 +63,7 @@
     $('next').hidden = last;
     $('skip').hidden = last;
     $('progress').textContent = t('Step $1 of $2', current + 1, steps.length);
+    updateNext();
     help.page(steps[current]);
     if (steps[current].dataset.step === 'ready') renderSummary();
     scrollTo({ top: 0 });
@@ -72,19 +74,26 @@
 
   function markPack(next) {
     pack = next;
+    picked = true;
     for (const button of document.querySelectorAll('.wz-pack')) button.setAttribute('aria-checked', String(button.dataset.pack === pack));
     store({ wizardPack: pack });
+    updateNext();
   }
 
-  // A ready package finishes the setup: it is applied and the last page opens.
-  // Custom goes on to the first page of choices.
+  /** On the first page, a ready package turns Next into "Complete setup". */
+  const finishing = () => current === 0 && picked && pack !== 'custom';
+
+  function updateNext() {
+    $('next').textContent = finishing() ? t('Complete setup') : t('Next');
+  }
+
+  // A ready package is applied when chosen; "Complete setup" then opens the last page.
   async function choosePack(next) {
     // Choosing again replaces what was chosen by hand on later pages.
     if (edited && next !== 'custom' && !confirm(t('This replaces the choices you made by hand. Continue?'))) return;
     markPack(next);
     edited = false;
     await globalThis.JustTubePresets.apply(next);
-    show(next === 'custom' ? current + 1 : steps.length - 1);
   }
 
   // A change made by hand after a package turns it into Custom.
@@ -141,7 +150,7 @@
   watchEdits();
 
   for (const button of document.querySelectorAll('.wz-pack')) button.addEventListener('click', () => choosePack(button.dataset.pack));
-  $('next').addEventListener('click', () => show(current + 1));
+  $('next').addEventListener('click', () => show(finishing() ? steps.length - 1 : current + 1));
   $('back').addEventListener('click', () => show(current - 1));
   $('skip').addEventListener('click', () => show(steps.length - 1));
   document.addEventListener('wizard:helper', () => steps[current]?.dataset.step === 'ready' && renderSummary());
@@ -151,12 +160,12 @@
   addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || e.target.closest?.('button, select, a, input[type="range"]')) return;
     e.preventDefault();
-    show(current + (e.shiftKey ? -1 : 1));
+    if (e.shiftKey) show(current - 1);
+    else $('next').click();
   });
 
   api.storage.local.get(['wizardStep', 'wizardPack']).then((saved) => {
-    pack = NAMES[saved.wizardPack] ? saved.wizardPack : 'recommended';
-    markPack(pack);
+    if (NAMES[saved.wizardPack]) markPack(saved.wizardPack);
     show(Number.isInteger(saved.wizardStep) ? saved.wizardStep : 0);
   }, () => show(0));
 })();

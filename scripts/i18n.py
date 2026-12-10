@@ -32,6 +32,19 @@ MANIFEST = {
 SAME = {'Aa', 'Video', 'GitHub', 'Inter', 'JustTubePlus', 'PiP', 'Shorts', 'Some text', '1440p', 'SponsorBlock'}
 
 TR = {
+    'Quality': 'Kalite',
+    'Speed': 'Hız',
+    'Ad blocking on': 'Reklam engelleme açık',
+    'Ad blocking off': 'Reklam engelleme kapalı',
+    'SponsorBlock saved $1': 'SponsorBlock $1 kazandırdı',
+    'Minimal video': 'Sade video',
+    'Comment tools': 'Yorum araçları',
+    'Clips and downloads': 'Klip ve indirme',
+    'Hide Shorts': 'Shorts’u gizle',
+    'Quick switches': 'Hızlı anahtarlar',
+    'This video': 'Bu video',
+    'This changes the settings the setup asks about. Continue?': 'Bu, kurulumun sorduğu ayarları değiştirir. Devam edilsin mi?',
+    'Complete setup': 'Kurulumu tamamla',
     'Welcome': 'Hoş geldin',
     'All set': 'Hazırsın',
     'Setup': 'Kurulum',

@@ -36,7 +36,16 @@
     return pack === 'plain' ? { ...base, ...PLAIN } : base;
   }
 
+  /** Which package the settings are: recommended, plain, or custom. */
+  function detect(settings) {
+    for (const pack of ['recommended', 'plain']) {
+      if (Object.entries(patchFor(pack)).every(([key, value]) => settings[key] === value)) return pack;
+    }
+    return 'custom';
+  }
+
   globalThis.JustTubePresets = Object.freeze({
+    detect,
     apply: (pack) => {
       const patch = patchFor(pack);
       return patch ? save(patch) : Promise.resolve();

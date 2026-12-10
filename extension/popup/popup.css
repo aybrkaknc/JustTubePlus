@@ -27,8 +27,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
-  border-bottom: var(--line) solid var(--hairline);
+  padding: 10px 14px 2px;
 }
 
 /* Rate, Ko-fi, feedback, Discord and GitHub, right of All settings. */
@@ -370,4 +369,254 @@ main .row-label {
 
 .brand .logo-plus {
   margin-left: -8px;
+}
+
+/* ---------- One page: no scrolling ---------- */
+/* The browser cuts a menu at 600px. Everything is tight so the whole menu
+   fits, also with the first-open note. */
+
+.popup-status {
+  margin: 0;
+  padding: 0 14px 8px;
+  border-bottom: var(--line) solid var(--hairline);
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+
+main {
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+main .row {
+  min-height: 30px;
+}
+
+/* ---------- Quick switches ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 8px 4px 7px;
+  border: var(--line) solid var(--hairline);
+  border-radius: 10px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.tile:hover {
+  background: var(--surface);
+}
+
+.tile-input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tile svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tile-name {
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* On or off: a dot in the corner, red when on. */
+.tile::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hairline-strong);
+}
+
+.tile:has(.tile-input:checked) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+
+.tile:has(.tile-input:checked)::after {
+  background: var(--accent);
+}
+
+.tile:has(.tile-input:focus-visible) {
+  outline: 2px solid var(--focus);
+}
+
+/* ---------- Choices ---------- */
+
+.row-columns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.row-columns .row-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-columns .segmented {
+  flex: none;
+}
+
+.row-columns .segmented button {
+  flex: none;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+/* Quality and Speed side by side, each a label with its list. */
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 32px;
+  padding: 0 4px 0 10px;
+  border: var(--line) solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+}
+
+.pair-label {
+  font-size: 12px;
+}
+
+main .pair .select {
+  width: auto;
+  min-width: 0;
+  height: 28px;
+  border: 0;
+  background-color: transparent;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+/* ---------- This video ---------- */
+
+.this-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 6px;
+  padding: 8px 10px;
+  border: var(--line) solid var(--hairline);
+  border-radius: 10px;
+}
+
+.this-video[hidden] {
+  display: none;
+}
+
+.this-video-open {
+  padding: 0;
+  border: 0;
+}
+
+.video-info {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.video-text {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.video-channel {
+  font-weight: 500;
+}
+
+.video-title {
+  color: var(--text-2);
+  font-size: 11.5px;
+}
+
+.video-title::before {
+  content: " · ";
+}
+
+.video-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.video-buttons .text-button,
+#open-youtube {
+  height: 28px;
+  padding: 0 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#open-youtube {
+  width: 100%;
+}
+
+/* ---------- The package ---------- */
+
+#pack button {
+  flex: 1;
+}
+
+/* ---------- Bottom ---------- */
+
+.hide-parts-toggle {
+  min-height: 40px;
+  margin: 0 -14px -10px;
+  padding: 0 14px;
+}
+
+.popup-footer {
+  padding: 8px 14px;
+}
+
+/* The first-open note takes room: the "Hide parts" row waits until it is gone. */
+body:has(.settings-hint:not([hidden])) .hide-parts-toggle {
+  display: none;
+}
+
+/* The setup wizard, a button like the links beside it. */
+button.icon-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }

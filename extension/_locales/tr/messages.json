@@ -146,6 +146,12 @@
   "ad_blocking_and_clean_up_no_shorts_topic_736ca0d5": {
     "message": "Reklam engelleme ve temizlik: Shorts, konu filtreleri ve yapay zekâ yok. Ekstralar kapalı."
   },
+  "ad_blocking_off_c88f950a": {
+    "message": "Reklam engelleme kapalı"
+  },
+  "ad_blocking_on_6e9dd8d0": {
+    "message": "Reklam engelleme açık"
+  },
   "ad_blocking_a_calm_video_page_and_commen_146e5c7f": {
     "message": "Reklam engelleme, sakin bir video sayfası ve yorum araçları. Çoğu kişi için uygun."
   },
@@ -413,6 +419,9 @@
   "clip_button_3bc19955": {
     "message": "Klip düğmesi"
   },
+  "clips_and_downloads_55a748bc": {
+    "message": "Klip ve indirme"
+  },
   "close_cd86acc3": {
     "message": "Kapat"
   },
@@ -425,6 +434,9 @@
   "comment_search_and_filters_f5822b44": {
     "message": "Yorum arama ve süzgeçler"
   },
+  "comment_tools_5bf4db65": {
+    "message": "Yorum araçları"
+  },
   "comment_what_a_lovely_video_b4f86f0e": {
     "message": "Yorum: Ne güzel bir video, eline sağlık!"
   },
@@ -433,6 +445,9 @@
   },
   "comments_are_sorted_newest_first_d483be3c": {
     "message": "Yorumlar en yeniden eskiye sıralanır."
+  },
+  "complete_setup_9f098553": {
+    "message": "Kurulumu tamamla"
   },
   "connect_the_tools_to_the_extension_b6a17998": {
     "message": "Araçları eklentiye bağla"
@@ -728,6 +743,9 @@
   "hide_explore_in_the_sidebar_c18fedce": {
     "message": "Kenar çubuğunda Keşfet'i gizle"
   },
+  "hide_shorts_a1f721e4": {
+    "message": "Shorts’u gizle"
+  },
   "hide_youtube_s_ai_features_19c2ef8f": {
     "message": "YouTube'un yapay zeka özelliklerini gizle"
   },
@@ -991,6 +1009,9 @@
   },
   "minimal_video_player_896b7474": {
     "message": "Sade video oynatıcı"
+  },
+  "minimal_video_e16acbd3": {
+    "message": "Sade video"
   },
   "miniplayer_a89a1cd3": {
     "message": "Mini oynatıcı"
@@ -1268,6 +1289,9 @@
   "puts_every_setting_back_the_way_justtube_14fa4952": {
     "message": "Her ayarı JustTubePlus ilk haline döndürür."
   },
+  "quality_cb7fbec6": {
+    "message": "Kalite"
+  },
   "quality_and_speed_23dd2a74": {
     "message": "Kalite ve hız"
   },
@@ -1282,6 +1306,9 @@
   },
   "questions_1ce522a2": {
     "message": "Sorular"
+  },
+  "quick_switches_a4efafc4": {
+    "message": "Hızlı anahtarlar"
   },
   "ready_bca3294": {
     "message": "Hazır"
@@ -1592,11 +1619,17 @@
   "sound_b3ca9a34": {
     "message": "Ses"
   },
+  "speed_a6b8020": {
+    "message": "Hız"
+  },
   "sponsor_e0476f49": {
     "message": "Sponsor"
   },
   "sponsorblock_c5ae3c9e": {
     "message": "SponsorBlock"
+  },
+  "sponsorblock_saved_1_37aea454": {
+    "message": "SponsorBlock $1 kazandırdı"
   },
   "sports_92ee90da": {
     "message": "Spor"
@@ -1759,6 +1792,9 @@
   },
   "this_cannot_be_undone_f97155ee": {
     "message": "Bu geri alınamaz."
+  },
+  "this_changes_the_settings_the_setup_asks_1cdec36f": {
+    "message": "Bu, kurulumun sorduğu ayarları değiştirir. Devam edilsin mi?"
   },
   "this_page_5b2b00a8": {
     "message": "Bu sayfa"

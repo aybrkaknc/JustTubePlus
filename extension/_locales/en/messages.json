@@ -146,6 +146,12 @@
   "ad_blocking_and_clean_up_no_shorts_topic_736ca0d5": {
     "message": "Ad blocking and clean-up: no Shorts, topic filters or AI features. Extras off."
   },
+  "ad_blocking_off_c88f950a": {
+    "message": "Ad blocking off"
+  },
+  "ad_blocking_on_6e9dd8d0": {
+    "message": "Ad blocking on"
+  },
   "ad_blocking_a_calm_video_page_and_commen_146e5c7f": {
     "message": "Ad blocking, a calm video page and comment tools. Right for most people."
   },
@@ -413,6 +419,9 @@
   "clip_button_3bc19955": {
     "message": "Clip button"
   },
+  "clips_and_downloads_55a748bc": {
+    "message": "Clips and downloads"
+  },
   "close_cd86acc3": {
     "message": "Close"
   },
@@ -425,6 +434,9 @@
   "comment_search_and_filters_f5822b44": {
     "message": "Comment search and filters"
   },
+  "comment_tools_5bf4db65": {
+    "message": "Comment tools"
+  },
   "comment_what_a_lovely_video_b4f86f0e": {
     "message": "Comment: What a lovely video!"
   },
@@ -433,6 +445,9 @@
   },
   "comments_are_sorted_newest_first_d483be3c": {
     "message": "Comments are sorted newest first."
+  },
+  "complete_setup_9f098553": {
+    "message": "Complete setup"
   },
   "connect_the_tools_to_the_extension_b6a17998": {
     "message": "Connect the tools to the extension"
@@ -728,6 +743,9 @@
   "hide_explore_in_the_sidebar_c18fedce": {
     "message": "Hide Explore in the sidebar"
   },
+  "hide_shorts_a1f721e4": {
+    "message": "Hide Shorts"
+  },
   "hide_youtube_s_ai_features_19c2ef8f": {
     "message": "Hide YouTube's AI features"
   },
@@ -991,6 +1009,9 @@
   },
   "minimal_video_player_896b7474": {
     "message": "Minimal Video Player"
+  },
+  "minimal_video_e16acbd3": {
+    "message": "Minimal video"
   },
   "miniplayer_a89a1cd3": {
     "message": "Miniplayer"
@@ -1268,6 +1289,9 @@
   "puts_every_setting_back_the_way_justtube_14fa4952": {
     "message": "Puts every setting back the way JustTubePlus comes."
   },
+  "quality_cb7fbec6": {
+    "message": "Quality"
+  },
   "quality_and_speed_23dd2a74": {
     "message": "Quality and speed"
   },
@@ -1282,6 +1306,9 @@
   },
   "questions_1ce522a2": {
     "message": "Questions"
+  },
+  "quick_switches_a4efafc4": {
+    "message": "Quick switches"
   },
   "ready_bca3294": {
     "message": "Ready"
@@ -1592,11 +1619,17 @@
   "sound_b3ca9a34": {
     "message": "Sound"
   },
+  "speed_a6b8020": {
+    "message": "Speed"
+  },
   "sponsor_e0476f49": {
     "message": "Sponsor"
   },
   "sponsorblock_c5ae3c9e": {
     "message": "SponsorBlock"
+  },
+  "sponsorblock_saved_1_37aea454": {
+    "message": "SponsorBlock saved $1"
   },
   "sports_92ee90da": {
     "message": "Sports"
@@ -1759,6 +1792,9 @@
   },
   "this_cannot_be_undone_f97155ee": {
     "message": "This cannot be undone."
+  },
+  "this_changes_the_settings_the_setup_asks_1cdec36f": {
+    "message": "This changes the settings the setup asks about. Continue?"
   },
   "this_page_5b2b00a8": {
     "message": "This page"

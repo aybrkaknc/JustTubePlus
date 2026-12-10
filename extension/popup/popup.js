@@ -37,10 +37,89 @@
   api.storage.local.get('showSettingsHint').then((s) => (hint.hidden = !s.showSettingsHint), () => {});
   document.getElementById('settings-hint-close').addEventListener('click', closeHint);
 
-  // Closes only once the settings tab is open: Firefox drops the request if
-  // the menu goes away first.
-  document.getElementById('open-options').addEventListener('click', async () => {
-    if (!hint.hidden) closeHint();
+  globalThis.JustTubeUI.bindControls();
+
+  const { load, save, onChange } = globalThis.JustTube;
+  const $ = (id) => document.getElementById(id);
+
+  /** Closes the menu, or YouTube's panel. */
+  const closeMenu = () => (embedded ? tellPage({ close: true }) : window.close());
+
+  // ---- The line under the logo ----
+
+  async function showStatus(settings) {
+    const parts = [settings.blockAds ? t('Ad blocking on') : t('Ad blocking off')];
+    const saved = Math.round(((await api.storage.local.get('sbSaved').catch(() => ({}))).sbSaved || 0) / 60);
+    if (settings.sponsorBlock && saved > 0) parts.push(t('SponsorBlock saved $1', saved >= 60 ? t('$1 h $2 min', Math.floor(saved / 60), saved % 60) : t('$1 min', saved)));
+    $('status').textContent = parts.join(' · ');
+  }
+
+  // ---- Switches that change more than one setting ----
+
+  const clips = document.querySelector('[data-tile="clips"]');
+  const shorts = document.querySelector('[data-tile="shorts"]');
+
+  function showTiles(settings) {
+    clips.checked = settings.clipButton || settings.downloadButton;
+    shorts.checked = settings.shorts === 'hide';
+  }
+
+  clips.addEventListener('change', () => save({ clipButton: clips.checked, downloadButton: clips.checked }));
+  shorts.addEventListener('change', () => save({ shorts: shorts.checked ? 'hide' : 'player' }));
+
+  // ---- Package ----
+
+  function showPack(settings) {
+    const now = globalThis.JustTubePresets.detect(settings);
+    for (const button of document.querySelectorAll('#pack button')) button.setAttribute('aria-pressed', String(button.dataset.pack === now));
+  }
+
+  for (const button of document.querySelectorAll('#pack button')) {
+    button.addEventListener('click', async () => {
+      if (button.dataset.pack === 'custom') return openSettings();
+      if (!confirm(t('This changes the settings the setup asks about. Continue?'))) return;
+      await globalThis.JustTubePresets.apply(button.dataset.pack);
+      api.storage.local.set({ wizardPack: button.dataset.pack }).catch(() => {});
+    });
+  }
+
+  // ---- This video ----
+
+  async function sendToPage(message) {
+    try {
+      const [tab] = await api.tabs.query({ active: true, currentWindow: true });
+      return tab?.id ? await api.tabs.sendMessage(tab.id, message) : null;
+    } catch {
+      return null; // Not a YouTube tab: nothing there to answer.
+    }
+  }
+
+  async function showVideo() {
+    const info = await sendToPage({ type: 'jt:page-info' });
+    $('not-youtube').hidden = !!info || embedded;
+    $('this-video').hidden = !info?.watch || !info.channel;
+    if (info?.watch && info.channel) {
+      $('video-channel').textContent = info.channel.name;
+      $('video-title').textContent = info.title;
+    }
+  }
+
+  $('block-channel').addEventListener('click', async () => {
+    await sendToPage({ type: 'jt:block-channel' });
+    closeMenu();
+  });
+  $('hide-video').addEventListener('click', async () => {
+    await sendToPage({ type: 'jt:hide-video' });
+    closeMenu();
+  });
+  $('open-youtube').addEventListener('click', async () => {
+    await api.tabs.create({ url: 'https://www.youtube.com/' });
+    closeMenu();
+  });
+
+  // ---- The footer ----
+
+  async function openSettings() {
     try {
       await api.runtime.sendMessage({ type: 'jt:open-options' });
     } catch {
@@ -50,11 +129,28 @@
         await api.tabs?.create({ url: api.runtime.getURL('options/options.html') });
       }
     }
-    if (embedded) tellPage({ close: true });
-    else window.close();
+    closeMenu();
+  }
+
+  document.getElementById('open-options').addEventListener('click', async () => {
+    if (!hint.hidden) closeHint();
+    await openSettings();
   });
 
-  globalThis.JustTubeUI.bindControls();
+  $('open-wizard').addEventListener('click', async () => {
+    await api.storage.local.remove(['wizardStep', 'wizardPack']).catch(() => {});
+    await api.tabs.create({ url: api.runtime.getURL('welcome/welcome.html') });
+    closeMenu();
+  });
+
+  const render = (settings) => {
+    showStatus(settings);
+    showTiles(settings);
+    showPack(settings);
+  };
+  load().then(render);
+  onChange(render);
+  showVideo();
 
   // Hide parts of YouTube: opens the map in a column beside the menu.
   const toggle = document.querySelector('.hide-parts-toggle');
