@@ -620,3 +620,31 @@ button.icon-link {
   background: transparent;
   cursor: pointer;
 }
+
+/* ---------- The map fits the menu ---------- */
+/* Open, the side column is not taller than the menu, so the menu does not
+   stretch and push its footer down. */
+.hide-parts-inner {
+  gap: 8px;
+  padding: 12px 24px;
+}
+
+.hide-parts .fmap-stage {
+  zoom: 0.75;
+}
+
+.hide-parts .fmap-caption {
+  min-height: 50px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.hide-parts .fmap-chips {
+  gap: 4px;
+}
+
+.hide-parts .fmap-chip {
+  height: 24px;
+  padding: 0 9px;
+}
