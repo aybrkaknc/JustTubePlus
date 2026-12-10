@@ -192,6 +192,7 @@
   function sync() {
     queued = false;
     syncArrow();
+    syncCollab();
     const active = settings.enabled && !empty();
     const seen = new Set();
     if (active) {
@@ -444,10 +445,67 @@
     button.setAttribute('aria-expanded', 'true');
   }
 
+  // YouTube's own language, since the menus around it are in it.
+  const blockLabel = () => (/^tr/i.test(document.documentElement.lang) ? 'Kanalı engelle' : 'Block channel');
+
+  /** A Block button on each channel in the Collaborators dialog. */
+  function syncCollab() {
+    const on = settings.enabled && settings.channelMenuArrow;
+    const links = on ? document.querySelectorAll('ytd-popup-container a[href]') : [];
+    if (!on) document.querySelectorAll('.jt-collab-block').forEach((b) => b.remove());
+    for (const a of links) {
+      const path = kit.channelPath(a.getAttribute('href'));
+      const row = path && a.closest('yt-list-item-view-model, [role="listitem"], ytd-channel-renderer');
+      if (!row || row.querySelector('.jt-collab-block')) continue;
+      const name = (a.textContent || '').trim() || (row.querySelector('[role="text"], .yt-core-attributed-string')?.textContent || '').trim() || path;
+      const label = blockLabel();
+      const btn = kit.el('button', 'jt-collab-block');
+      btn.type = 'button';
+      btn.title = label;
+      btn.setAttribute('aria-label', label);
+      btn.append(kit.svg(ICONS.block, { size: 18, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } }));
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        blockChannel({ path, name });
+      });
+      row.append(btn);
+    }
+  }
+
+  /** Adds "Block channel" to the open menu of YouTube's bell button. */
+  function addBellRow() {
+    const drop = [...document.querySelectorAll('ytd-popup-container tp-yt-iron-dropdown, ytd-popup-container yt-sheet-view-model')].find((d) => d.offsetWidth > 0 && d.offsetHeight > 0 && d.querySelector('[role="menuitem"], [role="option"], yt-list-item-view-model, tp-yt-paper-item'));
+    if (!drop || drop.querySelector('.jt-bell-row')) return;
+    const last = [...drop.querySelectorAll('[role="menuitem"], [role="option"], yt-list-item-view-model, tp-yt-paper-item')].pop();
+    const row = kit.el('button', 'jt-bell-row');
+    row.type = 'button';
+    row.setAttribute('role', 'menuitem');
+    row.append(kit.svg(ICONS.block, { size: 24, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } }), kit.el('span', '', blockLabel()));
+    row.addEventListener('click', () => {
+      const channel = ownerChannel();
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      if (channel) blockChannel(channel);
+    });
+    (last?.parentElement ?? drop).append(row);
+    window.dispatchEvent(new Event('resize'));
+  }
+
   function syncArrow() {
     const anchor = settings.enabled && settings.channelMenuArrow && location.pathname === '/watch' ? document.querySelector('ytd-watch-metadata #owner #subscribe-button') : null;
     let own = document.querySelector('.jt-sub-arrow');
-    if (!anchor || !ownerChannel()) {
+    // Subscribed: YouTube already shows its own bell with a chevron, so no second arrow.
+    // "Block channel" goes into the bell's own menu instead.
+    const nativeMenu = anchor?.querySelector('#notification-preference-button');
+    if (anchor && ownerChannel() && nativeMenu && nativeMenu.offsetWidth > 0) {
+      if (!nativeMenu.dataset.jtBell) {
+        nativeMenu.dataset.jtBell = '1';
+        nativeMenu.addEventListener('click', () => {
+          for (const delay of [80, 200, 400, 800]) setTimeout(addBellRow, delay);
+        });
+      }
+    }
+    if (!anchor || !ownerChannel() || (nativeMenu && nativeMenu.offsetWidth > 0)) {
       own?.remove();
       closeArrow();
       return;
