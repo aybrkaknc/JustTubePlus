@@ -1,13 +1,65 @@
-<p align="center"><img src="extension/icons/icon-128.png" alt="JustTubePlus" width="96" height="96"></p>
-<h1 align="center">JustTubePlus</h1>
-<p align="center">Özlediğin oynatıcı araçlarıyla daha sakin bir YouTube.<br>
-<a href="README.md">English</a> | Türkçe</p>
+<a id="readme-top"></a>
 
-## Hakkında
+[![Stargazers][stars-shield]][stars-url]
+[![Forks][forks-shield]][forks-url]
+[![Issues][issues-shield]][issues-url]
+[![GPL-3.0 License][license-shield]][license-url]
+
+<br />
+<div align="center">
+  <a href="https://github.com/aybrkaknc/JustTubePlus">
+    <img src="extension/icons/icon-128.png" alt="Logo" width="96" height="96">
+  </a>
+
+  <h3 align="center">JustTubePlus</h3>
+
+  <p align="center">
+    Özlediğin oynatıcı araçlarıyla daha sakin bir YouTube.
+    <br />
+    <a href="README.md">English</a> | Türkçe
+    <br />
+    <br />
+    <a href="https://github.com/aybrkaknc/JustTubePlus/issues/new">Hata Bildir</a>
+    &middot;
+    <a href="https://github.com/aybrkaknc/JustTubePlus/issues/new">Özellik İste</a>
+  </p>
+</div>
+
+<details>
+  <summary>İçindekiler</summary>
+  <ol>
+    <li>
+      <a href="#proje-hakkında">Proje Hakkında</a>
+      <ul>
+        <li><a href="#özellikler">Özellikler</a></li>
+        <li><a href="#kullanılan-teknolojiler">Kullanılan Teknolojiler</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#başlarken">Başlarken</a>
+      <ul>
+        <li><a href="#gereksinimler">Gereksinimler</a></li>
+        <li><a href="#kurulum">Kurulum</a></li>
+      </ul>
+    </li>
+    <li><a href="#kullanım">Kullanım</a></li>
+    <li><a href="#yol-haritası">Yol Haritası</a></li>
+    <li><a href="#katkıda-bulunma">Katkıda Bulunma</a></li>
+    <li><a href="#lisans">Lisans</a></li>
+    <li><a href="#iletişim">İletişim</a></li>
+    <li><a href="#teşekkür">Teşekkür</a></li>
+  </ol>
+</details>
+
+## Proje Hakkında
+
+[![JustTubePlus Ekran Görüntüsü][product-screenshot]](https://github.com/aybrkaknc/JustTubePlus)
 
 JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklentisini temel alan bir tarayıcı eklentisidir. JustTube'un sade görünümünü korur, oynatma kontrolleri ve oynatıcı araçları ekler.
 
-## Özellikler
+Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.
+
+### Özellikler
 
 **Sade arayüz**
 - Düz ve minimal tasarım; Shorts, Mix listeleri, yapay zeka özellikleri, tanıtımlar ve izleme sayfasının istediğin parçaları gizlenir
@@ -28,7 +80,7 @@ JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklenti
 - Eski bilgisayarlar için 30 fps H.264
 - Glance: kısa videolar (varsayılan 20 dakikanın altı) sayfanın üstünde bir pencerede açılır ve hemen oynar; küçük resmin üstüne gelince sessiz önizleme başlar, tıklayınca aynı saniyeden sesli devam eder. Ya da "Tuş ve tık"ı seç: herhangi bir videoya tıklarken bir tuşa (varsayılan Alt) bas.
 
-**Oynatıcı araçları** (oynatıcının ⚙ menüsünde)
+**Oynatıcı araçları** (oynatıcının dişli menüsünde)
 - Ekran görüntüsü, A-B döngü, çevirme, karartma, geniş oynatıcı, resim içinde resim, açılır pencere
 - Ses artırıcı ve görüntü filtreleri, oynatma listesini tersten oynatma
 - Tarayıcında tutulan izleme geçmişi: İzlendi işareti, kaldığın yerden devam, küçük resimlerde İzlendi ve Daha sonra izle düğmeleri
@@ -38,31 +90,74 @@ JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklenti
 - Yazı tipleri: başlık, kanal adı, izlenme, açıklama ve yorumlar için bilgisayarındaki fontlar, boyut ve kalınlık; Türkçe karakter desteği simgeyle gösterilir
 - Klavye kısayolları
 
-Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.
+<p align="right">(<a href="#readme-top">başa dön</a>)</p>
 
-## Kurulum
+### Kullanılan Teknolojiler
 
-1. Bu depoyu indir veya klonla.
-2. `chrome://extensions` adresini aç ve **Geliştirici modu**nu etkinleştir.
-3. **Paketlenmemiş öğe yükle**ye tıkla ve `extension` klasörünü seç.
+* [![JavaScript][JavaScript.com]][JavaScript-url]
+* [![Python][Python.org]][Python-url]
+* [![Node.js][Node.js]][Node-url]
 
-Chrome, Edge ve Brave için geliştirildi. Firefox'ta çalışabilir ama yeni özellikler orada test edilmedi.
+<p align="right">(<a href="#readme-top">başa dön</a>)</p>
 
-## Geliştirme
+## Başlarken
+
+Yerel bir kopyayı çalıştırmak için şu adımları izle.
+
+### Gereksinimler
+
+* Chromium tabanlı bir tarayıcı: Chrome, Edge veya Brave. Firefox'ta çalışabilir ama yeni özellikler orada test edilmedi.
+* Python, yalnızca çevirileri yeniden üretmek için
+* Node.js, yalnızca reklam engelleme kurallarını güncellemek için
+
+### Kurulum
+
+1. Depoyu klonla
+   ```sh
+   git clone https://github.com/aybrkaknc/JustTubePlus.git
+   ```
+2. `chrome://extensions` adresini aç ve **Geliştirici modu**nu etkinleştir
+3. **Paketlenmemiş öğe yükle**ye tıkla ve `extension` klasörünü seç
+
+<p align="right">(<a href="#readme-top">başa dön</a>)</p>
+
+## Kullanım
 
 Çeviriler `scripts/i18n.py` dosyasındadır. Bir metni değiştirdikten sonra çalıştır:
 
-```bash
+```sh
 python scripts/i18n.py
 ```
 
 Hiçbir reklam engelleyici her şeyi yakalamaz. Reklamlar geçmeye başlarsa kuralları güncelle ve eklentiyi yenile:
 
-```bash
+```sh
 node scripts/update_adblock.mjs
 ```
 
 `scripts/package.sh` zip dosyalarını `dist/` klasörüne üretir.
+
+<p align="right">(<a href="#readme-top">başa dön</a>)</p>
+
+## Yol Haritası
+
+Önerilen özellikler ve bilinen hataların listesi için [açık issue'lara](https://github.com/aybrkaknc/JustTubePlus/issues) bak.
+
+<p align="right">(<a href="#readme-top">başa dön</a>)</p>
+
+## Katkıda Bulunma
+
+Açık kaynak topluluğunu öğrenmek, ilham almak ve üretmek için harika bir yer yapan şey katkılardır. Yaptığın her katkı **çok değerlidir**.
+
+Daha iyi yapacak bir önerin varsa depoyu fork'layıp pull request aç. "enhancement" etiketiyle issue da açabilirsin.
+
+1. Projeyi fork'la
+2. Özellik dalını oluştur (`git checkout -b feature/HarikaOzellik`)
+3. Değişikliklerini commit'le (`git commit -m 'Ekle: harika özellik'`)
+4. Dalı push'la (`git push origin feature/HarikaOzellik`)
+5. Pull request aç
+
+<p align="right">(<a href="#readme-top">başa dön</a>)</p>
 
 ## Lisans
 
@@ -70,12 +165,38 @@ JustTubePlus, GNU Genel Kamu Lisansı v3.0 ile dağıtılan özgür bir yazılı
 
 Catzi'nin MIT lisansıyla yayınladığı JustTube (© 2026 Catzi) üzerine kuruludur. Catzi'nin telif satırı ve lisans metni [LICENSE-JustTube-MIT](LICENSE-JustTube-MIT) dosyasında korunur.
 
+<p align="right">(<a href="#readme-top">başa dön</a>)</p>
+
+## İletişim
+
+Proje Bağlantısı: [https://github.com/aybrkaknc/JustTubePlus](https://github.com/aybrkaknc/JustTubePlus)
+
+<p align="right">(<a href="#readme-top">başa dön</a>)</p>
+
 ## Teşekkür
 
-- Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklentisi
-- Raymond Hill'in [uBlock Origin](https://github.com/gorhill/uBlock) eklentisi ve [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): reklam engelleme kodu ve kuralları
-- [Return YouTube Dislike](https://returnyoutubedislike.com/)
-- [SponsorBlock](https://sponsor.ajay.app/) bölüm verisi (CC BY-NC-SA 4.0), katkıda bulunanlara teşekkürle
-- [Inter](https://rsms.me/inter/)
+* Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklentisi
+* Raymond Hill'in [uBlock Origin](https://github.com/gorhill/uBlock) eklentisi ve [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): reklam engelleme kodu ve kuralları
+* [Return YouTube Dislike](https://returnyoutubedislike.com/)
+* [SponsorBlock](https://sponsor.ajay.app/) bölüm verisi (CC BY-NC-SA 4.0), katkıda bulunanlara teşekkürle
+* [Inter](https://rsms.me/inter/)
 
 YouTube veya Google ile bağlantılı değildir.
+
+<p align="right">(<a href="#readme-top">başa dön</a>)</p>
+
+[forks-shield]: https://img.shields.io/github/forks/aybrkaknc/JustTubePlus.svg?style=for-the-badge
+[forks-url]: https://github.com/aybrkaknc/JustTubePlus/network/members
+[stars-shield]: https://img.shields.io/github/stars/aybrkaknc/JustTubePlus.svg?style=for-the-badge
+[stars-url]: https://github.com/aybrkaknc/JustTubePlus/stargazers
+[issues-shield]: https://img.shields.io/github/issues/aybrkaknc/JustTubePlus.svg?style=for-the-badge
+[issues-url]: https://github.com/aybrkaknc/JustTubePlus/issues
+[license-shield]: https://img.shields.io/github/license/aybrkaknc/JustTubePlus.svg?style=for-the-badge
+[license-url]: https://github.com/aybrkaknc/JustTubePlus/blob/main/LICENSE
+[product-screenshot]: images/video-player.png
+[JavaScript.com]: https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E
+[JavaScript-url]: https://developer.mozilla.org/docs/Web/JavaScript
+[Python.org]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
+[Python-url]: https://www.python.org/
+[Node.js]: https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white
+[Node-url]: https://nodejs.org/

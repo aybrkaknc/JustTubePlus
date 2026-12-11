@@ -1,6 +1,6 @@
 # JustTubePlus: Privacy Policy
 
-_Last updated: 8 December 2026_
+_Last updated: 12 December 2026_
 
 [Türkçe aşağıda](#justtubeplus-gizlilik-politikası)
 
@@ -38,6 +38,10 @@ list of downloads stays in this browser; clear it on the settings page.
 - **SponsorBlock:** only if you turn it on. For each video, the first 4 characters
   of the hash of its ID are sent to `sponsor.ajay.app`, so the server can't tell
   which video it is. No cookies. Skipped time is counted in your browser only.
+- **Glance:** when a short video opens in the window over the page, the
+  video loads from YouTube in a hidden copy of the watch page, with your
+  YouTube session as if you had opened it yourself, and its poster loads from
+  `i.ytimg.com`. Nothing goes to any other server.
 - **YouTube:** when you use a button that does something on YouTube (such as
   Subscribe), the request goes to YouTube as if you had clicked YouTube's own
   button.
@@ -51,7 +55,7 @@ https://github.com/aybrkaknc/JustTubePlus/issues
 
 # JustTubePlus: Gizlilik Politikası
 
-_Son güncelleme: 8 Aralık 2026_
+_Son güncelleme: 12 Aralık 2026_
 
 JustTubePlus, YouTube'un görünümünü ve çalışmasını değiştiren bir tarayıcı
 eklentisidir. Sunucusu, hesabı, analizi ve reklamı yoktur.
@@ -87,6 +91,10 @@ veya çerezlerin olmadan YouTube'dan alıp İndirilenler klasörüne kaydeder.
 - **SponsorBlock:** yalnızca sen açarsan. Her video için kimliğinin özetinin ilk 4
   karakteri `sponsor.ajay.app`'e gönderilir; sunucu hangi video olduğunu bilemez.
   Çerez yoktur. Atlanan süre yalnızca tarayıcında sayılır.
+- **Glance:** kısa bir video sayfanın üstündeki pencerede açıldığında video,
+  izleme sayfasının gizli bir kopyasında, kendin açmışsın gibi YouTube
+  oturumunla YouTube'dan yüklenir; posteri `i.ytimg.com`'dan yüklenir. Başka
+  hiçbir sunucuya veri gitmez.
 - **YouTube:** YouTube'da bir işlem yapan bir düğme kullandığında (örneğin Abone
   ol), istek YouTube'un kendi düğmesine basmışsın gibi YouTube'a gider.
 

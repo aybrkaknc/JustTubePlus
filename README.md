@@ -1,13 +1,65 @@
-<p align="center"><img src="extension/icons/icon-128.png" alt="JustTubePlus" width="96" height="96"></p>
-<h1 align="center">JustTubePlus</h1>
-<p align="center">A calmer YouTube with the player tools you miss.<br>
-English | <a href="README.tr.md">Türkçe</a></p>
+<a id="readme-top"></a>
 
-## About
+[![Stargazers][stars-shield]][stars-url]
+[![Forks][forks-shield]][forks-url]
+[![Issues][issues-shield]][issues-url]
+[![GPL-3.0 License][license-shield]][license-url]
+
+<br />
+<div align="center">
+  <a href="https://github.com/aybrkaknc/JustTubePlus">
+    <img src="extension/icons/icon-128.png" alt="Logo" width="96" height="96">
+  </a>
+
+  <h3 align="center">JustTubePlus</h3>
+
+  <p align="center">
+    A calmer YouTube with the player tools you miss.
+    <br />
+    English | <a href="README.tr.md">Türkçe</a>
+    <br />
+    <br />
+    <a href="https://github.com/aybrkaknc/JustTubePlus/issues/new">Report Bug</a>
+    &middot;
+    <a href="https://github.com/aybrkaknc/JustTubePlus/issues/new">Request Feature</a>
+  </p>
+</div>
+
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#built-with">Built With</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+      </ul>
+    </li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#acknowledgments">Acknowledgments</a></li>
+  </ol>
+</details>
+
+## About The Project
+
+[![JustTubePlus Screen Shot][product-screenshot]](https://github.com/aybrkaknc/JustTubePlus)
 
 JustTubePlus is a browser extension based on [JustTube](https://github.com/TheCatzi/JustTube) by Catzi. It keeps JustTube's minimal look and adds playback controls and player tools.
 
-## Features
+English and Turkish interface, a first-time setup, and no analytics or tracking.
+
+### Features
 
 **Calm interface**
 - Flat, minimal design; hide Shorts, Mixes, AI features, promos and any part of the watch page
@@ -28,7 +80,7 @@ JustTubePlus is a browser extension based on [JustTube](https://github.com/TheCa
 - H.264 at 30 fps for older computers
 - Glance: short videos (under 20 minutes by default) open in a window over the page and play at once; pointing at a thumbnail starts a muted preview that carries on, with sound, from the same second when you click. Or choose "Key and click": hold a key (Alt by default) while clicking any video.
 
-**Player tools** (in the player's ⚙ menu)
+**Player tools** (in the player's gear menu)
 - Screenshot, A-B loop, flip, lights off, wide player, picture in picture, pop-up window
 - Volume boost and picture filters, reverse playlist
 - Watch history kept in your browser: watched marks, resume where you left off, Watched and Watch later buttons on thumbnails
@@ -38,31 +90,74 @@ JustTubePlus is a browser extension based on [JustTube](https://github.com/TheCa
 - Clips: save up to 3 minutes of a video as MP4, or only its audio. Recorded in your browser, so saving takes as long as the clip. Make sure you may copy what you record.
 - Keyboard shortcuts
 
-English and Turkish interface, a first-time setup, and no analytics or tracking.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Install
+### Built With
 
-1. Download or clone this repository.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `extension` folder.
+* [![JavaScript][JavaScript.com]][JavaScript-url]
+* [![Python][Python.org]][Python-url]
+* [![Node.js][Node.js]][Node-url]
 
-Built for Chrome, Edge and Brave. Firefox may work, but the new features are not tested there.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-## Development
+## Getting Started
+
+To get a local copy up and running follow these steps.
+
+### Prerequisites
+
+* A Chromium browser: Chrome, Edge or Brave. Firefox may work, but the new features are not tested there.
+* Python, only to rebuild translations
+* Node.js, only to update the ad blocking rules
+
+### Installation
+
+1. Clone the repo
+   ```sh
+   git clone https://github.com/aybrkaknc/JustTubePlus.git
+   ```
+2. Open `chrome://extensions` and turn on **Developer mode**
+3. Click **Load unpacked** and choose the `extension` folder
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Usage
 
 Translations live in `scripts/i18n.py`. After changing any text, run:
 
-```bash
+```sh
 python scripts/i18n.py
 ```
 
 No ad blocker catches everything. When ads start getting through, update the rules and reload the extension:
 
-```bash
+```sh
 node scripts/update_adblock.mjs
 ```
 
 `scripts/package.sh` builds zip files into `dist/`.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Roadmap
+
+See the [open issues](https://github.com/aybrkaknc/JustTubePlus/issues) for a list of proposed features (and known issues).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Contributing
+
+Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## License
 
@@ -70,12 +165,38 @@ JustTubePlus is free software under the GNU General Public License v3.0. See [LI
 
 It is built on JustTube, © 2026 Catzi, released under the MIT License. Catzi's notice and license text are kept in [LICENSE-JustTube-MIT](LICENSE-JustTube-MIT).
 
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Contact
+
+Project Link: [https://github.com/aybrkaknc/JustTubePlus](https://github.com/aybrkaknc/JustTubePlus)
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 ## Acknowledgments
 
-- [JustTube](https://github.com/TheCatzi/JustTube) by Catzi
-- [uBlock Origin](https://github.com/gorhill/uBlock) by Raymond Hill and [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): ad blocking code and rules
-- [Return YouTube Dislike](https://returnyoutubedislike.com/)
-- [SponsorBlock](https://sponsor.ajay.app/) segment data (CC BY-NC-SA 4.0), with attribution to its contributors
-- [Inter](https://rsms.me/inter/)
+* [JustTube](https://github.com/TheCatzi/JustTube) by Catzi
+* [uBlock Origin](https://github.com/gorhill/uBlock) by Raymond Hill and [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): ad blocking code and rules
+* [Return YouTube Dislike](https://returnyoutubedislike.com/)
+* [SponsorBlock](https://sponsor.ajay.app/) segment data (CC BY-NC-SA 4.0), with attribution to its contributors
+* [Inter](https://rsms.me/inter/)
 
 Not affiliated with YouTube or Google.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+[forks-shield]: https://img.shields.io/github/forks/aybrkaknc/JustTubePlus.svg?style=for-the-badge
+[forks-url]: https://github.com/aybrkaknc/JustTubePlus/network/members
+[stars-shield]: https://img.shields.io/github/stars/aybrkaknc/JustTubePlus.svg?style=for-the-badge
+[stars-url]: https://github.com/aybrkaknc/JustTubePlus/stargazers
+[issues-shield]: https://img.shields.io/github/issues/aybrkaknc/JustTubePlus.svg?style=for-the-badge
+[issues-url]: https://github.com/aybrkaknc/JustTubePlus/issues
+[license-shield]: https://img.shields.io/github/license/aybrkaknc/JustTubePlus.svg?style=for-the-badge
+[license-url]: https://github.com/aybrkaknc/JustTubePlus/blob/main/LICENSE
+[product-screenshot]: images/video-player.png
+[JavaScript.com]: https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E
+[JavaScript-url]: https://developer.mozilla.org/docs/Web/JavaScript
+[Python.org]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
+[Python-url]: https://www.python.org/
+[Node.js]: https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white
+[Node-url]: https://nodejs.org/
