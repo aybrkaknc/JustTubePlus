@@ -1668,3 +1668,46 @@ label.field:hover {
 :root.panel[data-theme="light"] {
   --bg: #f8f8f9;
 }
+
+/* Opens the same settings as a full page. Sits at the right of the section's head. */
+.panel .section-head {
+  align-items: flex-start;
+}
+
+.panel .section-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.open-full {
+  display: none;
+}
+
+.panel .open-full {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.panel .open-full:hover {
+  background: var(--hairline);
+}
+
+.panel .open-full svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

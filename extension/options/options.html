@@ -281,6 +281,40 @@
             </label>
           </div>
 
+          <div class="card">
+            <h3 class="card-title">Glance</h3>
+<div class="field field-wide" data-keywords="glance quick look preview short video window popup overlay">
+              <div class="row-text">
+                <span class="row-label" id="glanceMode-label">Quick look</span>
+                <span class="row-desc">Short videos open in a window and play at once, with no page load.</span>
+              </div>
+              <div class="segmented" data-setting="glanceMode" aria-labelledby="glanceMode-label">
+                <button data-value="auto">Automatic</button>
+                <button data-value="modifier">Key and click</button>
+                <button data-value="off">Off</button>
+              </div>
+            </div>
+<label class="field" data-keywords="glance short video length minutes limit duration" data-show-when="glanceMode=auto">
+              <span class="row-text">
+                <span class="row-label">Short video limit</span>
+                <span class="row-desc">Videos shorter than this open in a window. In minutes.</span>
+              </span>
+              <input type="number" class="select number-input" data-setting="glanceMinutes" min="1" max="600" step="1" />
+            </label>
+<label class="field" data-keywords="glance key modifier alt ctrl shift click any video" data-show-when="glanceMode=modifier">
+              <span class="row-text">
+                <span class="row-label">Quick look key</span>
+                <span class="row-desc">Hold it while clicking a video to open it in the window.</span>
+              </span>
+              <select class="select" data-setting="glanceKey">
+                <option value="alt">Alt</option>
+                <option value="ctrl">Ctrl</option>
+                <option value="shift">Shift</option>
+                <option value="meta">Meta</option>
+              </select>
+            </label>
+          </div>
+
         </section>
 
         <section class="section needs-enabled" id="watch">

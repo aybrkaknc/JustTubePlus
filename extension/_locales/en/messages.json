@@ -209,6 +209,9 @@
   "also_search_tags_a5403e4b": {
     "message": "Also search tags"
   },
+  "alt_7dafeffc": {
+    "message": "Alt"
+  },
   "alt_shift_with_and_change_the_speed_s_ta_71663e44": {
     "message": "Alt + Shift with . and , change the speed, S takes a screenshot, A sets an A-B loop. Set the others yourself."
   },
@@ -250,6 +253,9 @@
   },
   "auto_126befb6": {
     "message": "Auto"
+  },
+  "automatic_616a6784": {
+    "message": "Automatic"
   },
   "autoplay_af0c568": {
     "message": "Autoplay"
@@ -488,6 +494,9 @@
   "create_990de47d": {
     "message": "Create"
   },
+  "ctrl_8644f384": {
+    "message": "Ctrl"
+  },
   "custom_9525b78e": {
     "message": "Custom"
   },
@@ -701,6 +710,9 @@
   "github_b22dd5f2": {
     "message": "GitHub"
   },
+  "glance_1629db71": {
+    "message": "Glance"
+  },
   "go_live_b50d7463": {
     "message": "Go live"
   },
@@ -781,6 +793,9 @@
   },
   "history_7d96597f": {
     "message": "History"
+  },
+  "hold_it_while_clicking_a_video_to_open_i_546ae0e2": {
+    "message": "Hold it while clicking a video to open it in the window."
   },
   "home_52f50eae": {
     "message": "Home"
@@ -902,6 +917,9 @@
   "kept_in_this_browser_only_and_never_sent_39ad72f4": {
     "message": "Kept in this browser only, and never sent anywhere."
   },
+  "key_and_click_b49b1941": {
+    "message": "Key and click"
+  },
   "keyboard_shortcuts_31eaddb7": {
     "message": "Keyboard shortcuts"
   },
@@ -941,8 +959,14 @@
   "load_and_search_a9b7ae08": {
     "message": "Load and search"
   },
+  "loading_53af8357": {
+    "message": "Loading"
+  },
   "loading_comments_1_c6d81252": {
     "message": "Loading comments… $1"
+  },
+  "loading_2e7e4ae3": {
+    "message": "Loading…"
   },
   "loads_settings_from_an_exported_file_rep_7a432aa5": {
     "message": "Loads settings from an exported file, replacing the ones you have."
@@ -1003,6 +1027,9 @@
   },
   "merch_concert_tickets_and_product_shelve_3b153775": {
     "message": "Merch, concert tickets and product shelves."
+  },
+  "meta_e8dde678": {
+    "message": "Meta"
   },
   "minimal_video_player_896b7474": {
     "message": "Minimal Video Player"
@@ -1166,8 +1193,14 @@
   "open_youtube_26279f78": {
     "message": "Open YouTube"
   },
+  "open_in_full_page_8d79c89c": {
+    "message": "Open in full page"
+  },
   "open_long_comments_61cfe0d1": {
     "message": "Open long comments"
+  },
+  "open_page_cddc760": {
+    "message": "Open page"
   },
   "open_the_description_3512128c": {
     "message": "Open the description"
@@ -1303,6 +1336,12 @@
   },
   "questions_1ce522a2": {
     "message": "Questions"
+  },
+  "quick_look_fb1948f": {
+    "message": "Quick look"
+  },
+  "quick_look_key_22ff7074": {
+    "message": "Quick look key"
   },
   "quick_switches_a4efafc4": {
     "message": "Quick switches"
@@ -1522,6 +1561,15 @@
   },
   "sharp_edges_everywhere_e90c11bd": {
     "message": "Sharp edges everywhere."
+  },
+  "shift_f9bd04e7": {
+    "message": "Shift"
+  },
+  "short_video_limit_3265a475": {
+    "message": "Short video limit"
+  },
+  "short_videos_open_in_a_window_and_play_a_7d960238": {
+    "message": "Short videos open in a window and play at once, with no page load."
   },
   "shortcuts_f09038a0": {
     "message": "Shortcuts"
@@ -1805,6 +1853,9 @@
   "this_video_can_t_be_recorded_33f1ce22": {
     "message": "This video can't be recorded."
   },
+  "this_video_can_t_play_in_a_preview_b835b10b": {
+    "message": "This video can’t play in a preview."
+  },
   "thumbnail_brightness_e58c162a": {
     "message": "Thumbnail brightness"
   },
@@ -1922,6 +1973,9 @@
   "videos_play_when_you_point_at_them_5df9915f": {
     "message": "Videos play when you point at them."
   },
+  "videos_shorter_than_this_open_in_a_windo_965e8d6b": {
+    "message": "Videos shorter than this open in a window. In minutes."
+  },
   "videos_side_by_side_on_home_subscription_9539160d": {
     "message": "Videos side by side on Home, Subscriptions and search."
   },
@@ -1945,6 +1999,9 @@
   },
   "views_date_and_the_text_under_the_video_60480786": {
     "message": "Views, date and the text under the video."
+  },
+  "volume_1_b4d00781": {
+    "message": "Volume $1%"
   },
   "volume_boost_7de726f4": {
     "message": "Volume boost"

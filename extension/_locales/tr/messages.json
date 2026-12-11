@@ -209,6 +209,9 @@
   "also_search_tags_a5403e4b": {
     "message": "Etiketlerde de ara"
   },
+  "alt_7dafeffc": {
+    "message": "Alt"
+  },
   "alt_shift_with_and_change_the_speed_s_ta_71663e44": {
     "message": "Alt + Shift ile . ve , hızı değiştirir, S ekran görüntüsü alır, A A-B döngüsü kurar. Diğerlerini kendin ata."
   },
@@ -249,6 +252,9 @@
     "message": "Yalnız ses (MP3)"
   },
   "auto_126befb6": {
+    "message": "Otomatik"
+  },
+  "automatic_616a6784": {
     "message": "Otomatik"
   },
   "autoplay_af0c568": {
@@ -488,6 +494,9 @@
   "create_990de47d": {
     "message": "Oluştur"
   },
+  "ctrl_8644f384": {
+    "message": "Ctrl"
+  },
   "custom_9525b78e": {
     "message": "Özel"
   },
@@ -701,6 +710,9 @@
   "github_b22dd5f2": {
     "message": "GitHub"
   },
+  "glance_1629db71": {
+    "message": "Glance"
+  },
   "go_live_b50d7463": {
     "message": "Canlı yayın aç"
   },
@@ -781,6 +793,9 @@
   },
   "history_7d96597f": {
     "message": "Geçmiş"
+  },
+  "hold_it_while_clicking_a_video_to_open_i_546ae0e2": {
+    "message": "Bir videoya tıklarken basılı tut, pencerede açılsın."
   },
   "home_52f50eae": {
     "message": "Ana sayfa"
@@ -902,6 +917,9 @@
   "kept_in_this_browser_only_and_never_sent_39ad72f4": {
     "message": "Yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez."
   },
+  "key_and_click_b49b1941": {
+    "message": "Tuş ve tık"
+  },
   "keyboard_shortcuts_31eaddb7": {
     "message": "Klavye kısayolları"
   },
@@ -941,8 +959,14 @@
   "load_and_search_a9b7ae08": {
     "message": "Yükle ve ara"
   },
+  "loading_53af8357": {
+    "message": "Yükleniyor"
+  },
   "loading_comments_1_c6d81252": {
     "message": "Yorumlar yükleniyor… $1"
+  },
+  "loading_2e7e4ae3": {
+    "message": "Yükleniyor…"
   },
   "loads_settings_from_an_exported_file_rep_7a432aa5": {
     "message": "Dışa aktarılmış dosyadan ayarları yükler ve mevcut ayarların yerine koyar."
@@ -1003,6 +1027,9 @@
   },
   "merch_concert_tickets_and_product_shelve_3b153775": {
     "message": "Ürünler, konser biletleri ve ürün rafları."
+  },
+  "meta_e8dde678": {
+    "message": "Meta"
   },
   "minimal_video_player_896b7474": {
     "message": "Sade video oynatıcı"
@@ -1166,8 +1193,14 @@
   "open_youtube_26279f78": {
     "message": "YouTube'u aç"
   },
+  "open_in_full_page_8d79c89c": {
+    "message": "Tam sayfada aç"
+  },
   "open_long_comments_61cfe0d1": {
     "message": "Uzun yorumları aç"
+  },
+  "open_page_cddc760": {
+    "message": "Sayfada aç"
   },
   "open_the_description_3512128c": {
     "message": "Açıklamayı aç"
@@ -1303,6 +1336,12 @@
   },
   "questions_1ce522a2": {
     "message": "Sorular"
+  },
+  "quick_look_fb1948f": {
+    "message": "Hızlı bakış"
+  },
+  "quick_look_key_22ff7074": {
+    "message": "Hızlı bakış tuşu"
   },
   "quick_switches_a4efafc4": {
     "message": "Hızlı anahtarlar"
@@ -1522,6 +1561,15 @@
   },
   "sharp_edges_everywhere_e90c11bd": {
     "message": "Her yerde keskin köşeler."
+  },
+  "shift_f9bd04e7": {
+    "message": "Shift"
+  },
+  "short_video_limit_3265a475": {
+    "message": "Kısa video sınırı"
+  },
+  "short_videos_open_in_a_window_and_play_a_7d960238": {
+    "message": "Kısa videolar bir pencerede açılır ve sayfa yüklenmeden hemen oynar."
   },
   "shortcuts_f09038a0": {
     "message": "Kısayollar"
@@ -1805,6 +1853,9 @@
   "this_video_can_t_be_recorded_33f1ce22": {
     "message": "Bu video kaydedilemiyor."
   },
+  "this_video_can_t_play_in_a_preview_b835b10b": {
+    "message": "Bu video önizlemede oynatılamıyor."
+  },
   "thumbnail_brightness_e58c162a": {
     "message": "Küçük resim parlaklığı"
   },
@@ -1922,6 +1973,9 @@
   "videos_play_when_you_point_at_them_5df9915f": {
     "message": "Küçük resmin üzerine gelince video oynar."
   },
+  "videos_shorter_than_this_open_in_a_windo_965e8d6b": {
+    "message": "Bundan kısa videolar pencerede açılır. Dakika olarak."
+  },
   "videos_side_by_side_on_home_subscription_9539160d": {
     "message": "Ana sayfa, Abonelikler ve aramada yan yana kaç video olacağı."
   },
@@ -1945,6 +1999,9 @@
   },
   "views_date_and_the_text_under_the_video_60480786": {
     "message": "İzlenme, tarih ve videonun altındaki metin."
+  },
+  "volume_1_b4d00781": {
+    "message": "Ses %$1"
   },
   "volume_boost_7de726f4": {
     "message": "Ses artırıcı"

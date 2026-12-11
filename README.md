@@ -26,6 +26,7 @@ JustTubePlus is a browser extension based on [JustTube](https://github.com/TheCa
 - Starting volume, volume boost, mouse wheel for volume and speed
 - Starting speed and quality; separate quality for full screen and playlists
 - H.264 at 30 fps for older computers
+- Glance: short videos (under 20 minutes by default) open in a window over the page and play at once; pointing at a thumbnail starts a muted preview that carries on, with sound, from the same second when you click. Or choose "Key and click": hold a key (Alt by default) while clicking any video.
 
 **Player tools** (in the player's ⚙ menu)
 - Screenshot, A-B loop, flip, lights off, wide player, picture in picture, pop-up window

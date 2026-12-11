@@ -26,6 +26,7 @@ JustTubePlus, Catzi'nin [JustTube](https://github.com/TheCatzi/JustTube) eklenti
 - Başlangıç sesi, ses artırıcı, fare tekerleğiyle ses ve hız
 - Başlangıç hızı ve kalitesi; tam ekran ve oynatma listeleri için ayrı kalite
 - Eski bilgisayarlar için 30 fps H.264
+- Glance: kısa videolar (varsayılan 20 dakikanın altı) sayfanın üstünde bir pencerede açılır ve hemen oynar; küçük resmin üstüne gelince sessiz önizleme başlar, tıklayınca aynı saniyeden sesli devam eder. Ya da "Tuş ve tık"ı seç: herhangi bir videoya tıklarken bir tuşa (varsayılan Alt) bas.
 
 **Oynatıcı araçları** (oynatıcının ⚙ menüsünde)
 - Ekran görüntüsü, A-B döngü, çevirme, karartma, geniş oynatıcı, resim içinde resim, açılır pencere

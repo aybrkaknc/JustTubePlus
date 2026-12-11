@@ -80,6 +80,12 @@
     flatPlayer: { type: 'bool', default: true },
     // YouTube's preview when you point at a video.
     hoverPreview: { type: 'bool', default: true },
+    // Glance: a short video opens in a window over the page and plays at once.
+    // 'auto' = videos under glanceMinutes; 'modifier' = only with glanceKey held
+    // while clicking (any length); 'off'.
+    glanceMode: { type: 'enum', values: ['auto', 'modifier', 'off'], default: 'auto' },
+    glanceMinutes: { type: 'number', min: 1, max: 600, default: 20 },
+    glanceKey: { type: 'enum', values: ['alt', 'ctrl', 'shift', 'meta'], default: 'alt' },
     // Blocks ads (content/adblock.js, from uBlock Origin).
     blockAds: { type: 'bool', default: true },
     // Video ads are muted (you can unmute) and dimmed. The name is from when it

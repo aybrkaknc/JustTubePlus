@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-11. Version 1.4.1. Last commit before this summary: `308521f`.
+Last updated: 2026-12-11. Version 1.5.0. Last commit before this summary: `25a5900`.
 
 ## Done
 
@@ -25,6 +25,7 @@ Last updated: 2026-12-11. Version 1.4.1. Last commit before this summary: `30852
 | `36f05e3` | Like / Dislike: the chosen side fills the whole pair (green or red), press again to take it back (`vote-fill.js`) |
 | `308521f` | Settings as its own card with icon tabs; three separate cards (Settings, menu, Hide parts); fixes for the settings button and the live chat tab |
 | 1.4.1 | Cards are a shade off the page so gaps show; the toolbar window uses the same cards |
+| 1.5.0 | Glance (`glance.js`, `glance-bridge.js`, `glance.css`): short videos (under 20 min by default) open in a window over the page and play at once, in a hidden copy of the watch page that loads at idle (YouTube refuses /embed inside youtube.com); poster and a ring until the first picture; wheel changes volume and Ctrl+wheel speed when that setting is on; Automatic / Key and click / Off; videos that can't play open normally. Also an "Open in full page" button in the toolbar settings card |
 
 ## Settings page
 

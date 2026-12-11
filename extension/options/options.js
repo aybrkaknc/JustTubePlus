@@ -88,6 +88,21 @@
 
   if (panel) {
     showTab(sections[0].id);
+    // One button in every section's head: the same settings, full page, in a new tab.
+    const openFull = () => {
+      const id = sections.find((s) => s.classList.contains('is-active'))?.id ?? '';
+      api.tabs.create({ url: api.runtime.getURL(`options/options.html#${id}`) }).catch(() => {});
+      window.parent.postMessage({ justtube: 'close-menu' }, location.origin);
+    };
+    for (const head of document.querySelectorAll('.section-head')) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'open-full';
+      b.title = b.ariaLabel = t('Open in full page');
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 6H6.5A2.5 2.5 0 0 0 4 8.5v9A2.5 2.5 0 0 0 6.5 20h9a2.5 2.5 0 0 0 2.5-2.5V14"/></svg>';
+      b.addEventListener('click', openFull);
+      head.append(b);
+    }
     $('nav-bar')?.addEventListener('mouseleave', () => $('nav-bar').classList.remove('held'));
   }
   else setActive(location.hash.slice(1) || sections[0].id);

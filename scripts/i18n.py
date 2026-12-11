@@ -29,7 +29,7 @@ MANIFEST = {
 }
 
 # Names and samples that stay the same in Turkish.
-SAME = {'Aa', 'Video', 'GitHub', 'Inter', 'JustTubePlus', 'PiP', 'Shorts', 'Some text', '1440p', 'SponsorBlock'}
+SAME = {'Aa', 'Video', 'GitHub', 'Inter', 'JustTubePlus', 'PiP', 'Shorts', 'Some text', '1440p', 'SponsorBlock', 'Glance', 'Alt', 'Ctrl', 'Shift', 'Meta'}
 
 TR = {
     'Quality': 'Kalite',
@@ -364,6 +364,7 @@ TR = {
     'Adjust': 'Ayarla',
     'All channels': 'Tüm kanallar',
     'Settings': 'Ayarlar',
+    'Open in full page': 'Tam sayfada aç',
     'All suggested videos': 'Tüm önerilen videolar',
     'Alt + Shift with . and , change the speed, S takes a screenshot, A sets an A-B loop. Set the others yourself.': 'Alt + Shift ile . ve , hızı değiştirir, S ekran görüntüsü alır, A A-B döngüsü kurar. Diğerlerini kendin ata.',
     'Always': 'Her zaman',
@@ -371,6 +372,19 @@ TR = {
     'Auto': 'Otomatik',
     'Autoplay': 'Sonrakini oynat',
     'Autoplay on hover': 'Üzerine gelince oynat',
+    'Automatic': 'Otomatik',
+    'Key and click': 'Tuş ve tık',
+    'Quick look': 'Hızlı bakış',
+    'Quick look key': 'Hızlı bakış tuşu',
+    'Short video limit': 'Kısa video sınırı',
+    'Short videos open in a window and play at once, with no page load.': 'Kısa videolar bir pencerede açılır ve sayfa yüklenmeden hemen oynar.',
+    'Videos shorter than this open in a window. In minutes.': 'Bundan kısa videolar pencerede açılır. Dakika olarak.',
+    'Hold it while clicking a video to open it in the window.': 'Bir videoya tıklarken basılı tut, pencerede açılsın.',
+    'Open page': 'Sayfada aç',
+    'Loading': 'Yükleniyor',
+    'Volume $1%': 'Ses %$1',
+    'Loading…': 'Yükleniyor…',
+    'This video can’t play in a preview.': 'Bu video önizlemede oynatılamıyor.',
     'Back': 'Geri',
     'Back to the video': 'Videoya dön',
     'Background tabs': 'Arka plan sekmeleri',

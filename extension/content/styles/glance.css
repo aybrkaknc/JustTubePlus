@@ -1,0 +1,234 @@
+/* Glance: a short video in a window over the page (glance.js). */
+
+:root[data-jt="on"] .jt-glance {
+  position: fixed;
+  inset: 0;
+  z-index: 2050; /* Under the thumbnail buttons (2100) while a preview plays. */
+  pointer-events: none;
+}
+
+:root[data-jt="on"] .jt-glance[data-state="open"] {
+  z-index: 2400; /* Over the top bar and the side panels. */
+}
+
+:root[data-jt="on"] .jt-glance-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.6);
+  opacity: 0;
+  transition: opacity 120ms var(--jt-ease);
+}
+
+:root[data-jt="on"] .jt-glance[data-state="open"] .jt-glance-scrim {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:root[data-jt="on"] .jt-glance-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  box-sizing: border-box;
+  width: var(--jt-glance-w, 80vw);
+  padding: 8px;
+  transform: translate(-50%, -50%);
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-lg);
+  background: var(--jt-surface);
+  color: var(--jt-text);
+  opacity: 0;
+  visibility: hidden;
+  outline: none;
+  transition: opacity 120ms var(--jt-ease), visibility 0s linear 120ms;
+}
+
+:root[data-jt="on"] .jt-glance[data-state="open"] .jt-glance-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 120ms var(--jt-ease), visibility 0s;
+}
+
+:root[data-jt="on"] .jt-glance-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+:root[data-jt="on"] .jt-glance-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-left: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "Open page" and the close button are the same height. */
+:root[data-jt="on"] .jt-glance-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-surface-hover);
+  color: var(--jt-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-glance-btn:hover {
+  background: var(--jt-surface-active);
+}
+
+:root[data-jt="on"] .jt-glance-x {
+  width: 30px;
+  padding: 0;
+}
+
+:root[data-jt="on"] .jt-glance-stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--jt-r-sm);
+  background: #000;
+}
+
+:root[data-jt="on"] .jt-glance-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 150ms linear;
+}
+
+:root[data-jt="on"] .jt-glance-poster[data-hidden="true"] {
+  opacity: 0;
+}
+
+:root[data-jt="on"] .jt-glance-note {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 10px 14px;
+  background: rgb(0 0 0 / 0.7);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* From the click until the first picture: a ring and a word over the poster. */
+:root[data-jt="on"] .jt-glance-spin {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms linear;
+}
+
+:root[data-jt="on"] .jt-glance-spin[hidden] {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-glance-stage[data-loading="true"] .jt-glance-spin {
+  opacity: 1;
+  transition-delay: 150ms; /* A quick start never flashes it. */
+}
+
+:root[data-jt="on"] .jt-glance-spin i {
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  border: 3px solid rgb(255 255 255 / 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.35);
+  animation: jt-glance-spin 800ms linear infinite;
+}
+
+:root[data-jt="on"] .jt-glance-spin span {
+  padding: 3px 10px;
+  border-radius: var(--jt-r-pill);
+  background: rgb(0 0 0 / 0.55);
+}
+
+@keyframes jt-glance-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The volume or speed, for a moment after the wheel changes it. */
+:root[data-jt="on"] .jt-glance-osd {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  padding: 6px 14px;
+  border-radius: var(--jt-r-pill);
+  background: rgb(0 0 0 / 0.65);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms linear;
+}
+
+:root[data-jt="on"] .jt-glance-osd[data-on="true"] {
+  opacity: 1;
+}
+
+/* The page of the player fills the stage. It stays loaded while the window is
+   closed, and shows only once it has a picture. */
+:root[data-jt="on"] .jt-glance-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-jt="on"] .jt-glance-frame[data-shown="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:root[data-jt="on"][data-jt-glance-open],
+:root[data-jt="on"][data-jt-glance-open] body {
+  overflow: hidden !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-jt="on"] .jt-glance-scrim,
+  :root[data-jt="on"] .jt-glance-panel {
+    transition: none;
+  }
+
+  :root[data-jt="on"] .jt-glance-spin i {
+    animation: none;
+  }
+}

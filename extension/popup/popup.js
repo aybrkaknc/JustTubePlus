@@ -24,6 +24,8 @@
     document.documentElement.style.setProperty('--settings-w', `${Math.max(440, Math.min(553, Math.floor(room)))}px`);
   }
   window.addEventListener('message', (e) => {
+    // The Settings card asks to close the panel after it opened the full page.
+    if (embedded && e.origin === location.origin && e.data?.justtube === 'close-menu') return closeMenu();
     if (!embedded || e.source !== window.parent || e.origin !== 'https://www.youtube.com') return;
     const msg = e.data;
     if (!msg || msg.justtube !== 'host' || typeof msg.width !== 'number') return;
