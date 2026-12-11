@@ -1638,3 +1638,33 @@ label.field:hover {
 .panel body {
   overscroll-behavior: contain;
 }
+
+/* A card of its own: no scrollbar drawn at the edge, like the menu. It still
+   scrolls with the wheel, and never sideways. */
+.panel {
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+.panel::-webkit-scrollbar {
+  display: none;
+}
+
+/* The same card colour as the menu beside it (popup.css). */
+:root.panel {
+  --bg: #f8f8f9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.panel:not([data-theme="light"]) {
+    --bg: #161618;
+  }
+}
+
+:root.panel[data-theme="dark"] {
+  --bg: #161618;
+}
+
+:root.panel[data-theme="light"] {
+  --bg: #f8f8f9;
+}

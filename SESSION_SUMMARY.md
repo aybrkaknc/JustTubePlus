@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-10. Last commit: `aa1fd4a`.
+Last updated: 2026-12-11. Version 1.4.1. Last commit before this summary: `308521f`.
 
 ## Done
 
@@ -19,6 +19,12 @@ Last updated: 2026-12-10. Last commit: `aa1fd4a`.
 | `bb7b2a2` | Settings page regrouped; setup wizard rewritten |
 | `cf571f6`, `d12a319` | "Complete setup" in the wizard; compact one-page popup |
 | `aa1fd4a` | Popup: the Hide parts map fits the menu height |
+| `04c2cb6` | Block channel in the bell menu and the Collaborators dialog |
+| `8bbbee6` | Release 1.3.0 (Chrome zip on GitHub Releases) |
+| `9026bf4` | Subscribe is a rounded square; own More / Less button for the description (top right, slides open and closed as one piece); Like and Dislike without the ratio bar |
+| `36f05e3` | Like / Dislike: the chosen side fills the whole pair (green or red), press again to take it back (`vote-fill.js`) |
+| `308521f` | Settings as its own card with icon tabs; three separate cards (Settings, menu, Hide parts); fixes for the settings button and the live chat tab |
+| 1.4.1 | Cards are a shade off the page so gaps show; the toolbar window uses the same cards |
 
 ## Settings page
 
@@ -37,10 +43,14 @@ The sidebar highlight comes from `current()` in `options.js`: a section counts o
 
 ## Popup (`extension/popup/`)
 
-- Six quick switches (Ad blocking, SponsorBlock, Minimal video, Comment tools, Clips and downloads, Hide Shorts), Videos per row, Quality, Speed, a "This video" card, a package picker, Hide parts of YouTube, All settings, the wizard button.
+- Six quick switches (Ad blocking, SponsorBlock, Minimal video, Comment tools, Clips and downloads, Hide Shorts), Videos per row, Quality, Speed, a "This video" card, a package picker, Hide parts of YouTube, Settings, the wizard button.
+- Three separate cards, each with its own border and corners and a 10 px gap: Settings (left), the menu (338 px), Hide parts of YouTube (right). Card colour is a shade off the page (`--card-bg`, `--backdrop` in `popup.css`) so the gaps show on YouTube's dark page.
+- In YouTube's panel (`header-button.js`) the iframe is see-through (its `color-scheme` matches the page) and both side cards can be open. In the toolbar window nothing is see-through (a backdrop shows in the gaps) and the window is at most 800 px wide, so opening one side card closes the other; Settings is 430 px there.
+- Settings opens `options.html?panel=1` in an iframe: an icon bar on the left (52 px, opens over the content on hover and closes when you pick a section), one section at a time on the right. Width is 440 to 553 px, from the window width (`header-button.js` sends it, `popup.js` sets `--settings-w`). The wheel stays inside the panel (`overscroll-behavior`, and `popup.js` stops it over the menu).
 - Height stays under the browser's 600 px limit (457 px, 501 px with the video card, at most 529 px with the first-open note).
 - For "This video" the content script answers `jt:page-info`, `jt:block-channel` and `jt:hide-video` (`content/blocklist.js`).
 - The map column uses `zoom: 0.75` so it does not make the menu taller.
+- After an extension update, tabs that were already open run the old script; the ⚙ button then shows a "reload" box instead of doing nothing (`header-button.js`).
 
 ## Watch page buttons
 
@@ -74,7 +84,9 @@ The sidebar highlight comes from `current()` in `options.js`: a section counts o
 - Real Firefox.
 - Signed in: blocking and unsubscribing a channel, the Subscribe arrow when subscribed, the filled Save icon, the Thanks button, the Pinned comment filter, the underline of the comment box while typing.
 - SponsorBlock end to end on a real sponsored video (edge cases of the skip notice).
-- The real toolbar popup and the ⚙ panel on YouTube (the popup was tried as a tab).
+- The real toolbar popup and the ⚙ panel on YouTube with the three cards (tried as a page on localhost with a fake `chrome` API; the browser tool cannot take screenshots while the panel is open). Light theme cards.
+- Like / Dislike fill with a real vote (tried by changing `aria-pressed`); the thumb wobble.
+- The Download button on a live stream; the wheel staying inside the panel.
 - The wizard installing the download helper for real.
 - How the notification looks and showing the file when it is clicked.
 - A playlist with a video that cannot be downloaded.

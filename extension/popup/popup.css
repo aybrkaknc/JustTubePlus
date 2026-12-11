@@ -711,32 +711,75 @@ button.icon-link {
   }
 }
 
-/* ---------- Separate cards (in YouTube's panel) ---------- */
+/* ---------- Separate cards ---------- */
 /* Settings, the menu and Hide parts of YouTube are three cards with a gap
-   between, each with its own border and corners; the page behind shows through
-   the gaps. Settings opens on the left, Hide parts on the right, both at once
-   if you like. */
+   between, each with its own border and corners. Settings opens on the left,
+   Hide parts on the right. In YouTube's panel the page shows through the gaps
+   and both can be open at once. In the toolbar's window nothing is see-through,
+   so a backdrop shows in the gaps, and, as the window is at most 800px wide,
+   only one side card is open at a time (popup.js). */
+:root {
+  --card-bg: #f8f8f9;
+  --backdrop: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --card-bg: #161618;
+    --backdrop: #0f0f10;
+  }
+}
+
+:root[data-theme="dark"] {
+  --card-bg: #161618;
+  --backdrop: #0f0f10;
+}
+
+:root[data-theme="light"] {
+  --card-bg: #f8f8f9;
+  --backdrop: #ffffff;
+}
+
+/* The cards are a shade off the page behind them, so the gaps and the edges
+   show: YouTube's dark page is #0f0f0f, which is the menu's own colour. */
+:root:root {
+  --bg: var(--card-bg);
+}
+
 .embedded,
 .embedded body {
   background: transparent;
 }
 
-.embedded .popup-col,
-.embedded .settings-col,
-.embedded .hide-parts {
+html:not(.embedded),
+html:not(.embedded) body {
+  background: var(--backdrop);
+}
+
+html:not(.embedded) {
+  --settings-w: 430px; /* 16 + 338 + 10 + 430 fits the 800px window. */
+}
+
+html:not(.embedded) body {
+  padding: 8px;
+}
+
+.popup-col,
+.settings-col,
+.hide-parts {
   position: relative;
   overflow: hidden;
   border-radius: 12px;
   background: var(--bg);
 }
 
-.embedded .popup-col {
+.popup-col {
   width: 338px;
 }
 
-.embedded .popup-col::after,
-.embedded .settings-col::after,
-.embedded .hide-parts::after {
+.popup-col::after,
+.settings-col::after,
+.hide-parts::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -746,26 +789,26 @@ button.icon-link {
   pointer-events: none;
 }
 
-.embedded .settings-col,
-.embedded .hide-parts {
+.settings-col,
+.hide-parts {
   border: 0;
   margin: 0;
   transition: width 280ms cubic-bezier(0.2, 0, 0, 1), margin 280ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-.embedded .settings-open .settings-col {
+.settings-open .settings-col {
   width: var(--settings-w, 440px);
   margin-right: 10px;
 }
 
-.embedded .popup-open .hide-parts {
+.popup-open .hide-parts {
   width: 354px; /* 352 + the border. */
   margin-left: 10px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .embedded .settings-col,
-  .embedded .hide-parts {
+  .settings-col,
+  .hide-parts {
     transition: none;
   }
 }

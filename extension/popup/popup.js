@@ -177,7 +177,9 @@
 
   settingsButton.addEventListener('click', () => {
     if (!hint.hidden) closeHint();
-    setSettings(settingsButton.getAttribute('aria-expanded') !== 'true');
+    const open = settingsButton.getAttribute('aria-expanded') !== 'true';
+    if (open && !embedded) setHideParts(false); // The toolbar window has room for one.
+    setSettings(open);
   });
 
   $('open-wizard').addEventListener('click', async () => {
@@ -206,6 +208,8 @@
   });
   globalThis.JustTubeFocusMap.mount(mapRoot);
   toggle.addEventListener('click', () => {
-    setHideParts(toggle.getAttribute('aria-expanded') !== 'true');
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    if (open && !embedded) setSettings(false);
+    setHideParts(open);
   });
 })();
