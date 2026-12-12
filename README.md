@@ -78,7 +78,7 @@ English and Turkish interface, a first-time setup, and no analytics or tracking.
 - Starting volume, volume boost, mouse wheel for volume and speed
 - Starting speed and quality; separate quality for full screen and playlists
 - H.264 at 30 fps for older computers
-- Glance: short videos (under 20 minutes by default) open in a window over the page and play at once; pointing at a thumbnail starts a muted preview that carries on, with sound, from the same second when you click. Or choose "Key and click": hold a key (Alt by default) while clicking any video.
+- Glance: short videos (under 20 minutes by default) open in a window over the page and play at once; pointing at a thumbnail starts a muted preview that carries on, with sound, from the same second when you click. Or choose "Key and click": hold a key (Alt by default) while clicking any video. It starts at a volume you set (50% by default). Inside the window, go to the next or previous video with the arrow keys (or N and B), add it to Watch later, block its channel, or pin it to a corner (P) and keep watching while you browse. When the video ends you get Replay and the next video, and what you watch is saved to your watch history.
 
 **Player tools** (in the player's gear menu)
 - Screenshot, A-B loop, flip, lights off, wide player, picture in picture, pop-up window

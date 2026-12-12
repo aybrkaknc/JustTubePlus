@@ -140,6 +140,9 @@
   "account_59f8a2fc": {
     "message": "Hesap"
   },
+  "ad_46d54a78": {
+    "message": "Reklam"
+  },
   "ad_blocking_5b923567": {
     "message": "Reklam engelleme"
   },
@@ -157,6 +160,9 @@
   },
   "add_9dc3aa14": {
     "message": "Ekle"
+  },
+  "added_to_watch_later_f172550b": {
+    "message": "Daha sonra izle listesine eklendi"
   },
   "adding_one_here_doesn_t_unsubscribe_you_88e8d366": {
     "message": "Buradan eklemek abonelikten çıkarmaz."
@@ -713,6 +719,9 @@
   "glance_1629db71": {
     "message": "Glance"
   },
+  "glance_volume_73fa7e7d": {
+    "message": "Glance sesi"
+  },
   "go_live_b50d7463": {
     "message": "Canlı yayın aç"
   },
@@ -826,6 +835,9 @@
   },
   "how_it_changes_9c3e2b9b": {
     "message": "Nasıl değişir"
+  },
+  "how_loud_a_video_starts_in_the_window_in_833acee2": {
+    "message": "Videonun pencerede kaç sesle başlayacağı. Yüzde olarak."
   },
   "how_many_videos_sit_side_by_side_on_home_838312fc": {
     "message": "Ana sayfada, Aboneliklerde ve aramada yan yana kaç video olacağı."
@@ -1070,11 +1082,20 @@
   "muted_words_also_hide_videos_by_their_ta_f4a95d10": {
     "message": "Sessize alınan kelime etikette geçse de gizler."
   },
+  "muted_your_browser_blocks_sound_until_yo_2dd23821": {
+    "message": "Sessiz: tarayıcın sen tıklayana kadar sesi engelliyor"
+  },
   "news_politics_a5d96c2f": {
     "message": "Haberler ve politika"
   },
   "next_dce2da08": {
     "message": "İleri"
+  },
+  "next_video_ab2eb88b": {
+    "message": "Sonraki video"
+  },
+  "next_1_6b3eb479": {
+    "message": "Sıradaki: $1"
   },
   "no_ask_button_ai_summaries_or_quizzes_8aef6365": {
     "message": "Sor düğmesi, yapay zeka özeti ve testleri kalkar."
@@ -1247,6 +1268,9 @@
   "picture_in_picture_isn_t_available_2341ac18": {
     "message": "Resim içinde resim kullanılamıyor"
   },
+  "pin_to_corner_fdb16f86": {
+    "message": "Köşeye sabitle"
+  },
   "pinned_6d0ba1af": {
     "message": "Sabitlenmiş"
   },
@@ -1303,6 +1327,9 @@
   },
   "press_check_6fe6214e": {
     "message": "Kontrol et’e bas."
+  },
+  "previous_video_2bbc634b": {
+    "message": "Önceki video"
   },
   "privacy_ebfa87e7": {
     "message": "Gizlilik"
@@ -1385,6 +1412,9 @@
   "remove_from_watch_later_5222f9de": {
     "message": "Daha sonra izle listesinden çıkar"
   },
+  "removed_from_watch_later_cba764a0": {
+    "message": "Daha sonra izle listesinden çıkarıldı"
+  },
   "removes_the_report_button_beside_like_f3db9e00": {
     "message": "Beğeninin yanındaki Bildir düğmesini kaldırır."
   },
@@ -1402,6 +1432,9 @@
   },
   "replace_not_interested_4018d812": {
     "message": "“İlgilenmiyorum” yerine geç"
+  },
+  "replay_ff9139f2": {
+    "message": "Tekrar oynat"
   },
   "report_4681fa0b": {
     "message": "Bildir"
@@ -1904,6 +1937,9 @@
   "undo_71fd4acf": {
     "message": "Geri al"
   },
+  "unpin_b0b13f81": {
+    "message": "Sabitlemeyi kaldır"
+  },
   "unsubscribe_fd265e36": {
     "message": "Abonelikten çık"
   },
@@ -1939,6 +1975,9 @@
   },
   "video_and_channel_boxes_over_the_last_se_e1f969d9": {
     "message": "Son saniyelerdeki video ve kanal kutuları ile bilgi kartları."
+  },
+  "video_ended_a749dc50": {
+    "message": "Video bitti"
   },
   "video_hidden_cc666b08": {
     "message": "Video gizlendi"

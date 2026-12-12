@@ -7,7 +7,7 @@
   pointer-events: none;
 }
 
-:root[data-jt="on"] .jt-glance[data-state="open"] {
+:root[data-jt="on"] .jt-glance:is([data-state="open"], [data-state="pinned"]) {
   z-index: 2400; /* Over the top bar and the side panels. */
 }
 
@@ -42,7 +42,7 @@
   transition: opacity 120ms var(--jt-ease), visibility 0s linear 120ms;
 }
 
-:root[data-jt="on"] .jt-glance[data-state="open"] .jt-glance-panel {
+:root[data-jt="on"] .jt-glance:is([data-state="open"], [data-state="pinned"]) .jt-glance-panel {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -52,19 +52,68 @@
 :root[data-jt="on"] .jt-glance-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-bottom: 8px;
 }
 
-:root[data-jt="on"] .jt-glance-title {
+:root[data-jt="on"] .jt-glance-head {
   flex: 1;
   min-width: 0;
+  padding-left: 4px;
+}
+
+:root[data-jt="on"] .jt-glance-title,
+:root[data-jt="on"] .jt-glance-sub {
+  display: block;
   overflow: hidden;
-  padding-left: 6px;
-  font-size: 14px;
-  font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+:root[data-jt="on"] .jt-glance-title {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+:root[data-jt="on"] .jt-glance-sub {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+:root[data-jt="on"] .jt-glance-sub:empty {
+  display: none;
+}
+
+/* Pinned: a small window in the corner, no dimming, the page stays usable. */
+:root[data-jt="on"] .jt-glance[data-state="pinned"] .jt-glance-scrim {
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-jt="on"] .jt-glance[data-state="pinned"] .jt-glance-panel {
+  left: auto;
+  top: auto;
+  right: 16px;
+  bottom: 16px;
+  transform: none;
+  cursor: default;
+}
+
+:root[data-jt="on"] .jt-glance[data-state="pinned"] .jt-glance-bar {
+  cursor: grab;
+}
+
+:root[data-jt="on"] .jt-glance[data-state="pinned"] .jt-glance-more,
+:root[data-jt="on"] .jt-glance[data-state="pinned"] .jt-glance-sub {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-glance-btn[hidden] {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-glance-btn[aria-pressed="true"] {
+  background: var(--jt-surface-active);
 }
 
 /* "Open page" and the close button are the same height. */
@@ -175,6 +224,83 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* An ad in Glance's player. */
+:root[data-jt="on"] .jt-glance-ad {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 2px 8px;
+  border-radius: var(--jt-r-sm);
+  background: #fc0;
+  color: #111;
+  font-size: 12px;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+:root[data-jt="on"] .jt-glance-ad[hidden],
+:root[data-jt="on"] .jt-glance-end[hidden] {
+  display: none;
+}
+
+/* When the video ends: Replay and the next one. */
+:root[data-jt="on"] .jt-glance-end {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgb(0 0 0 / 0.82);
+  color: #fff;
+  font-size: 14px;
+}
+
+:root[data-jt="on"] .jt-glance-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 90%;
+}
+
+:root[data-jt="on"] .jt-glance-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: var(--jt-r-pill);
+  background: rgb(255 255 255 / 0.16);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-glance-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-jt="on"] .jt-glance-pill:hover {
+  background: rgb(255 255 255 / 0.26);
+}
+
+:root[data-jt="on"] .jt-glance-main {
+  background: #fff;
+  color: #111;
+}
+
+:root[data-jt="on"] .jt-glance-main:hover {
+  background: rgb(255 255 255 / 0.85);
 }
 
 /* The volume or speed, for a moment after the wheel changes it. */

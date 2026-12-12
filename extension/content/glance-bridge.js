@@ -69,6 +69,7 @@
         ready: 1,
         state: p.getPlayerState(),
         time: Math.round(p.getCurrentTime() * 10) / 10,
+        dur: Math.round(p.getDuration?.() ?? 0),
         id: p.getVideoData?.()?.video_id ?? '',
         ad: p.classList.contains('ad-showing') ? 1 : 0,
         // The video can't play at all (members only, private, age check…).

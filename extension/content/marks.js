@@ -184,9 +184,11 @@
       if (add) later.add(id);
       else later.delete(id);
       refresh();
+      return true;
     } catch (err) {
       console.warn('[JustTube] watch later failed', err);
       label(b, t("Couldn't change Watch later"), false);
+      return false;
     }
   }
 
@@ -305,4 +307,7 @@
     if (!wanted()) hide();
     if (observer) schedule();
   });
+
+  // For Glance: Watch later for a video, and whether it was added in this tab.
+  globalThis.JustTubeMarks = Object.freeze({ toggleLater: (id) => toggleLater(id, document.createElement('button')), isLater: (id) => later.has(id) });
 })();

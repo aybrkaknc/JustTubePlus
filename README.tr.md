@@ -78,7 +78,7 @@ Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.
 - Başlangıç sesi, ses artırıcı, fare tekerleğiyle ses ve hız
 - Başlangıç hızı ve kalitesi; tam ekran ve oynatma listeleri için ayrı kalite
 - Eski bilgisayarlar için 30 fps H.264
-- Glance: kısa videolar (varsayılan 20 dakikanın altı) sayfanın üstünde bir pencerede açılır ve hemen oynar; küçük resmin üstüne gelince sessiz önizleme başlar, tıklayınca aynı saniyeden sesli devam eder. Ya da "Tuş ve tık"ı seç: herhangi bir videoya tıklarken bir tuşa (varsayılan Alt) bas.
+- Glance: kısa videolar (varsayılan 20 dakikanın altı) sayfanın üstünde bir pencerede açılır ve hemen oynar; küçük resmin üstüne gelince sessiz önizleme başlar, tıklayınca aynı saniyeden sesli devam eder. Ya da "Tuş ve tık"ı seç: herhangi bir videoya tıklarken bir tuşa (varsayılan Alt) bas. Seçtiğin sesle başlar (varsayılan %50). Pencerede ok tuşları (veya N ve B) ile sonraki ve önceki videoya geç, Daha sonra izle'ye ekle, kanalını engelle ya da köşeye sabitle (P) ve sayfada gezinirken izlemeye devam et. Video bitince Tekrar oynat ve sıradaki video çıkar; izlediklerin izleme geçmişine kaydedilir.
 
 **Oynatıcı araçları** (oynatıcının dişli menüsünde)
 - Ekran görüntüsü, A-B döngü, çevirme, karartma, geniş oynatıcı, resim içinde resim, açılır pencere

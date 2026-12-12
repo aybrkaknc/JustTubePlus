@@ -84,15 +84,26 @@
     return id;
   }
 
+  /** Stores where a video got to; true once it counts as watched. */
+  function store(id, time, duration) {
+    const old = entries[id];
+    const reached = time / duration >= WATCHED;
+    entries[id] = [Math.floor(time), Math.floor(duration), reached || old?.[2] === 1 ? 1 : (old?.[2] ?? 0), Date.now()];
+    savedAt = performance.now();
+    write();
+  }
+
+  /** For Glance, whose page has no content script: it reports the position itself. */
+  function record(id, time, duration) {
+    if (!settings.enabled || !id || !(duration >= MIN_SECONDS) || time < 1 || performance.now() - savedAt < 5000) return;
+    store(id, time, duration);
+  }
+
   function save(v) {
     if (!settings.enabled) return;
     const id = watchingId(v);
     if (!id || id !== currentId || v.currentTime < 1) return;
-    const old = entries[id];
-    const reached = v.currentTime / v.duration >= WATCHED;
-    entries[id] = [Math.floor(v.currentTime), Math.floor(v.duration), reached || old?.[2] === 1 ? 1 : (old?.[2] ?? 0), Date.now()];
-    savedAt = performance.now();
-    write();
+    store(id, v.currentTime, v.duration);
   }
 
   // ---- Resume ----
@@ -165,5 +176,5 @@
     if (next.enabled) attach();
   });
 
-  globalThis.JustTubeHistory = Object.freeze({ get, mark, clock, onChange: (fn) => listeners.add(fn) });
+  globalThis.JustTubeHistory = Object.freeze({ get, mark, record, clock, onChange: (fn) => listeners.add(fn) });
 })();

@@ -15,6 +15,11 @@
  * hover preview was playing, the video starts from the second it reached.
  * With "Mouse wheel changes volume" on, the wheel changes the volume over the
  * window, and Ctrl+wheel the speed, as on the video page.
+ *
+ * The window can move to the next or previous video card without closing (Right / N and
+ * Left / B, or the buttons in the bar), shows an end card when the video ends, can be
+ * pinned to a corner while you browse, and keeps the watch history (Glance's
+ * page has no content script, so it reports the position itself).
  */
 (() => {
   'use strict';
@@ -31,6 +36,7 @@
   const STUCK = 9000; // ms without a picture before the window says why.
   const VOLUME_STEP = 5; // The same steps as the wheel on the video page.
   const SPEED_STEP = 0.05;
+  const META_ROW = '.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row, #metadata-line';
 
   // What the page inside the window shows: only the player, filling the frame.
   const FRAME_CSS = `
@@ -48,6 +54,12 @@
   const ICONS = {
     open: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10'],
     close: ['M6 6l12 12', 'M18 6 6 18'],
+    prev: ['M15 6l-6 6 6 6'],
+    next: ['M9 6l6 6-6 6'],
+    later: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M12 7.5V12l3 2'],
+    block: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M6 6l12 12'],
+    pin: ['M15 4.5l-4 4-4 1.5-1.5 1.5 7 7 1.5-1.5 1.5-4 4-4', 'M9 15l-4.5 4.5', 'M14.5 4l5.5 5.5'],
+    replay: ['M4 12a8 8 0 1 0 2.3-5.7L4 8.5', 'M4 4v4.5h4.5'],
   };
 
   let settings = { enabled: false };
@@ -66,20 +78,39 @@
     return null;
   }
 
-  /** The /watch link of a card, or null. */
-  function linkOf(card) {
+  /** The /watch link of a card, or null. `mixes` also takes a link into a Mix (list=RD). */
+  function linkOf(card, mixes = false) {
     for (const a of card.querySelectorAll('a[href]')) {
       const href = a.getAttribute('href');
-      if (href?.startsWith('/watch') && !href.includes('list=RD')) return a;
+      if (href?.startsWith('/watch') && (mixes || !href.includes('list=RD'))) return a;
     }
     return null;
   }
 
+  // Lengths seen on the cards: while YouTube's hover preview plays, the card
+  // has no duration badge, and a click then would not be known as a short video.
+  const lengths = new Map();
+
   /** What the card is, or null when it isn't a plain video card. */
   function inspect(card) {
-    const link = linkOf(card);
+    // Music videos link into their own Mix (list=RD), and so do real Mix cards.
+    // Only a card with a length is a video.
+    const first = linkOf(card, true);
+    const firstId = first && kit.videoIdOf(first.getAttribute('href'));
+    if (!firstId) return null;
+    const seconds = durationOf(card) ?? lengths.get(firstId) ?? null;
+    const link = linkOf(card) ?? (seconds !== null ? first : null);
     const id = link && kit.videoIdOf(link.getAttribute('href'));
-    return id ? { card, link, id, seconds: durationOf(card) } : null;
+    if (!id) return null;
+    if (seconds !== null && lengths.get(id) !== seconds) {
+      if (lengths.size > 3000) lengths.clear();
+      lengths.set(id, seconds);
+    }
+    return { card, link, id, seconds };
+  }
+
+  function cacheLengths() {
+    for (const card of document.querySelectorAll(kit.VIDEO_CARDS)) inspect(card);
   }
 
   const auto = () => settings.glanceMode === 'auto';
@@ -121,7 +152,7 @@
   // ---- The window ----
 
   let ui = null;
-  let state = 'idle'; // 'idle' | 'open'
+  let state = 'idle'; // 'idle' | 'open' | 'pinned' (a small window in the corner)
   let current = null; // The card shown in the window.
   let want = null; // { id, at, sent } while the window is open.
   let player = { ready: 0 }; // What glance-bridge.js reports.
@@ -143,7 +174,7 @@
   /** Sizes the stage from the window size. */
   function layout() {
     if (!ui) return;
-    const w = Math.max(280, Math.round(Math.min(innerWidth * 0.8 - 16, (innerHeight - 100) * (16 / 9))));
+    const w = state === 'pinned' ? 344 : Math.max(280, Math.round(Math.min(innerWidth * 0.8 - 16, (innerHeight - 100) * (16 / 9))));
     ui.root.style.setProperty('--jt-glance-w', `${w + 16}px`);
     ui.stage.style.height = `${Math.round((w * 9) / 16)}px`;
   }
@@ -164,7 +195,7 @@
    */
   function onWheel(e) {
     e.preventDefault();
-    if (state !== 'open' || !settings.wheelControl || !e.deltaY || !player.ready) return;
+    if (state === 'idle' || !settings.wheelControl || !e.deltaY || !player.ready) return;
     const direction = e.deltaY < 0 ? 1 : -1;
     if (e.ctrlKey) {
       const rate = Math.round(Math.min(16, Math.max(0.25, (player.rate ?? 1) + direction * SPEED_STEP)) * 100) / 100;
@@ -186,12 +217,24 @@
     } catch {
       player = { ready: 0 };
     }
-    if (state !== 'open') {
+    if (state === 'idle') {
       // Nobody is watching: the page's own autoplay must not keep going.
-      if (player.ready && player.state === 1) send('pauseVideo');
+      if (player.ready && player.state === 1 && !pip()) send('pauseVideo');
       return;
     }
+    ui.ad.hidden = !(player.ad && player.id === want?.id);
+    // Glance's page has no content script, so the history is kept from here.
+    if (want && player.ready && player.id === want.id && !player.ad) globalThis.JustTubeHistory?.record(player.id, player.time, player.dur);
     drive();
+  }
+
+  /** The video of Glance's page is in picture-in-picture (from its own player button). */
+  function pip() {
+    try {
+      return !!ui.frame.contentDocument?.pictureInPictureElement;
+    } catch {
+      return false;
+    }
   }
 
   /** Moves the open window toward "the wanted video is playing". */
@@ -210,33 +253,54 @@
       } else {
         send('loadVideoById', want.at > 1 ? { videoId: want.id, startSeconds: want.at } : want.id);
       }
+      send('setVolume', volume());
       send('unMute');
       send('playVideo');
       const mine = want;
       setTimeout(() => {
         // The browser may refuse sound before the page has had a click: play on, muted.
-        if (state === 'open' && want === mine && player.state !== 1) {
+        if (state !== 'idle' && want === mine && player.state !== 1) {
+          mine.muted = true;
           send('mute');
           send('playVideo');
         }
       }, 1200);
       setTimeout(() => {
         // Still nothing: say it again (a call can be lost while the player starts).
-        if (state !== 'open' || want !== mine || player.state === 1 || player.bad) return;
+        if (state === 'idle' || want !== mine || player.state === 1 || player.bad) return;
         if (player.id !== mine.id) send('loadVideoById', mine.id);
+        mine.muted = true;
         send('mute');
         send('playVideo');
       }, 3500);
       return;
     }
-    if (player.id === want.id && player.state === 1) {
+    if (player.id !== want.id) return;
+    if (player.state === 0) {
+      // Just after Replay the player may still say "ended" for a moment.
+      if (performance.now() > (want.ignoreEnd ?? 0)) showEnd(true);
+      return;
+    }
+    if (player.state === 1) {
+      showEnd(false);
       clearTimeout(stuckTimer);
       ui.poster.dataset.hidden = 'true';
       ui.frame.dataset.shown = 'true';
       ui.note.hidden = true;
       setLoading(false);
+      if (!want.volumeSet && !want.muted) {
+        // Said once more now that the player runs: the first call can be lost.
+        want.volumeSet = true;
+        send('setVolume', volume());
+        send('unMute');
+      } else if (want.muted && !want.told) {
+        want.told = true;
+        flash(t('Muted: your browser blocks sound until you click'));
+      }
     }
   }
+
+  const volume = () => Math.min(100, Math.max(0, Math.round(settings.glanceVolume ?? 50)));
 
   function injectFrame() {
     let tries = 0;
@@ -255,17 +319,9 @@
         }
         // The wheel works over the player too.
         doc.addEventListener('wheel', onWheel, { capture: true, passive: false });
-        // Escape inside the player closes the window too.
-        doc.addEventListener(
-          'keydown',
-          (e) => {
-            if (e.key !== 'Escape' || state !== 'open') return;
-            e.preventDefault();
-            e.stopPropagation();
-            closeGlance();
-          },
-          true,
-        );
+        // The window's keys work while the player has the focus too.
+        // On the window, so it comes before the player's own key handling.
+        doc.defaultView.addEventListener('keydown', (e) => handleKey(e) && e.stopImmediatePropagation(), true);
         send('mute');
       } else if (++tries > 400) {
         clearInterval(timer);
@@ -293,15 +349,29 @@
     panel.setAttribute('aria-modal', 'true');
     panel.tabIndex = -1;
     const bar = kit.el('div', 'jt-glance-bar');
+    const iconButton = (name, label, extra = '') => {
+      const b = kit.el('button', `jt-glance-btn jt-glance-x ${extra}`.trim());
+      b.type = 'button';
+      b.title = label;
+      b.setAttribute('aria-label', label);
+      b.append(icon(name, 16));
+      return b;
+    };
+    const prev = iconButton('prev', t('Previous video'));
+    const next = iconButton('next', t('Next video'));
+    const head = kit.el('div', 'jt-glance-head');
     const title = kit.el('span', 'jt-glance-title');
-    const open = kit.el('button', 'jt-glance-btn');
+    const sub = kit.el('span', 'jt-glance-sub');
+    head.append(title, sub);
+    const later = iconButton('later', t('Watch later'), 'jt-glance-more');
+    const block = iconButton('block', t('Block channel'), 'jt-glance-more');
+    const pin = iconButton('pin', t('Pin to corner'));
+    pin.setAttribute('aria-pressed', 'false');
+    const open = kit.el('button', 'jt-glance-btn jt-glance-more');
     open.type = 'button';
     open.append(icon('open', 16), kit.el('span', '', t('Open page')));
-    const close = kit.el('button', 'jt-glance-btn jt-glance-x');
-    close.type = 'button';
-    close.setAttribute('aria-label', t('Close'));
-    close.append(icon('close', 16));
-    bar.append(title, open, close);
+    const close = iconButton('close', t('Close'));
+    bar.append(prev, next, head, later, block, pin, open, close);
 
     const stage = kit.el('div', 'jt-glance-stage');
     stage.dataset.loading = 'false';
@@ -324,15 +394,39 @@
     osd.dataset.on = 'false';
     const note = kit.el('div', 'jt-glance-note', t('This video can’t play in a preview.'));
     note.hidden = true;
-    stage.append(poster, frame, spin, osd, note);
+    const ad = kit.el('div', 'jt-glance-ad', t('Ad'));
+    ad.hidden = true;
+    const end = kit.el('div', 'jt-glance-end');
+    end.hidden = true;
+    const replay = kit.el('button', 'jt-glance-pill');
+    replay.type = 'button';
+    replay.append(icon('replay', 16), kit.el('span', '', t('Replay')));
+    const nextUp = kit.el('button', 'jt-glance-pill jt-glance-main');
+    nextUp.type = 'button';
+    end.append(kit.el('span', '', t('Video ended')), kit.el('div', 'jt-glance-pills'));
+    end.lastChild.append(replay, nextUp);
+    stage.append(poster, frame, spin, osd, note, ad, end);
     panel.append(bar, stage);
     root.append(scrim, panel);
     document.body.append(root);
-    ui = { root, scrim, panel, stage, poster, frame, spin, osd, note, title, open, close, osdTimer: 0 };
+    ui = { root, scrim, panel, bar, stage, poster, frame, spin, osd, note, ad, end, replay, nextUp, title, sub, prev, next, later, block, pin, open, close, osdTimer: 0 };
 
     scrim.addEventListener('click', closeGlance);
     close.addEventListener('click', closeGlance);
     open.addEventListener('click', openPage);
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+    nextUp.addEventListener('click', () => step(1));
+    replay.addEventListener('click', () => {
+      if (want) want.ignoreEnd = performance.now() + 1500;
+      showEnd(false);
+      send('seekTo', 0, true);
+      send('playVideo');
+    });
+    pin.addEventListener('click', () => setPinned(state !== 'pinned'));
+    later.addEventListener('click', toggleLater);
+    block.addEventListener('click', blockCurrent);
+    bar.addEventListener('pointerdown', dragStart);
     root.addEventListener('wheel', onWheel, { passive: false });
     frame.addEventListener('jt-glance-state', onPlayerState);
     frame.addEventListener('load', injectFrame);
@@ -347,6 +441,7 @@
     if (!settings.enabled || settings.glanceMode === 'off' || state === 'open') return;
     if (e.target instanceof Element && e.target.closest('ytd-video-preview')) return;
     hoverCard = e.target instanceof Element ? e.target.closest(kit.VIDEO_CARDS) : null;
+    if (hoverCard) inspect(hoverCard); // Its length is noted before the preview hides the badge.
   }
 
   // ---- Opening and closing ----
@@ -356,56 +451,235 @@
     return img?.complete && img.naturalWidth && img.currentSrc ? img.currentSrc : `https://i.ytimg.com/vi/${info.id}/hqdefault.jpg`;
   }
 
-  function openGlance(info) {
-    build();
+  /** The card's channel: { path, name }, or null. */
+  function channelOf(card) {
+    for (const a of card.querySelectorAll('a[href]')) {
+      const path = kit.channelPath(a.getAttribute('href'));
+      if (!path) continue;
+      const name = [...card.querySelectorAll('a[href]')]
+        .filter((x) => x.getAttribute('href') === a.getAttribute('href'))
+        .map((x) => x.textContent.trim())
+        .find(Boolean);
+      return { path, name: (name ?? path.slice(1).replace(/^@/, '')).replace(/\s+/g, ' ') };
+    }
+    return null;
+  }
+
+  /** "Channel · 1.2M views · 3 days ago", as far as the card shows it. */
+  function subtitleOf(info) {
+    const channel = channelOf(info.card)?.name;
+    const rows = [...info.card.querySelectorAll(META_ROW)].map((r) => r.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const meta = rows.filter((r) => r !== channel).pop();
+    return [channel, meta].filter(Boolean).join(' · ');
+  }
+
+  /** The cards a step can go to: the ones on the page that Glance would open. */
+  function cards() {
+    const list = [];
+    const ids = new Set();
+    for (const card of document.querySelectorAll(kit.VIDEO_CARDS)) {
+      if (!card.getBoundingClientRect().height) continue;
+      const info = inspect(card);
+      // A card can sit inside another one (a lockup in a rich item): one entry per video.
+      if (info && !ids.has(info.id) && !unplayable.has(info.id) && (!auto() || shortEnough(info))) {
+        ids.add(info.id);
+        list.push(info);
+      }
+    }
+    return list;
+  }
+
+  /** The card `dir` steps from the current one (wrapping), or null. */
+  function neighbour(dir) {
+    const list = cards();
+    if (list.length < 2 || !current) return null;
+    const at = list.findIndex((x) => x.id === current.id);
+    if (at < 0) return list[dir > 0 ? 0 : list.length - 1];
+    return list[(at + dir + list.length) % list.length];
+  }
+
+  /** Where to start: the second YouTube's hover preview reached, else where you left it. */
+  function startAt(id) {
+    const live = previewTime();
+    if (live) return live;
+    const saved = settings.resumeVideos ? globalThis.JustTubeHistory?.get(id) : null;
+    return saved && saved.position >= 10 && saved.position < saved.duration * 0.95 ? saved.position : 0;
+  }
+
+  /** Shows `info` in the window (open or pinned), and asks the player for it. */
+  function show(info) {
     current = info;
-    state = 'open';
-    lastFocus = document.activeElement;
-    layout();
     ui.title.textContent = info.card.querySelector(TITLE)?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+    ui.sub.textContent = subtitleOf(info);
     ui.panel.setAttribute('aria-label', ui.title.textContent);
     ui.poster.src = posterUrl(info);
     ui.poster.dataset.hidden = 'false';
     ui.frame.dataset.shown = 'false';
     ui.note.hidden = true;
+    ui.ad.hidden = true;
     ui.spin.hidden = false;
+    showEnd(false);
     setLoading(true);
-    ui.root.dataset.state = 'open';
-    document.documentElement.setAttribute('data-jt-glance-open', '');
-    // Other videos on the page stop while the window is open (not YouTube's hover preview).
-    pausedPage = [...document.querySelectorAll('video')].filter((v) => !v.paused && !v.closest('ytd-video-preview'));
-    for (const v of pausedPage) v.pause();
-
-    want = { id: info.id, at: previewTime(), sent: false };
+    const marks = globalThis.JustTubeMarks;
+    ui.later.hidden = !(marks && globalThis.JustTubeApi?.signedIn());
+    ui.later.setAttribute('aria-pressed', String(!!marks?.isLater(info.id)));
+    ui.block.hidden = !(globalThis.JustTubeBlockActions && channelOf(info.card));
+    const others = cards().length > 1;
+    ui.prev.hidden = ui.next.hidden = !others;
+    want = { id: info.id, at: startAt(info.id), sent: false };
     ensureFrame(info.id);
     drive();
     clearTimeout(stuckTimer);
     stuckTimer = setTimeout(() => {
-      if (state === 'open' && player.state !== 1) {
+      if (state !== 'idle' && player.state !== 1) {
         ui.spin.hidden = true;
         ui.note.hidden = false;
       }
     }, STUCK);
+  }
+
+  /** Goes to the next or previous card without closing the window. */
+  function step(dir) {
+    const next = state !== 'idle' && neighbour(dir);
+    if (!next) return;
+    show(next);
+    next.card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  /** The end card: Replay, and the next video. */
+  function showEnd(on) {
+    if (!ui || ui.end.hidden === !on) return;
+    ui.end.hidden = !on;
+    if (!on) return;
+    const next = neighbour(1);
+    ui.nextUp.hidden = !next;
+    if (next) ui.nextUp.replaceChildren(icon('next', 16), kit.el('span', '', t('Next: $1', next.card.querySelector(TITLE)?.textContent.replace(/\s+/g, ' ').trim() ?? '')));
+  }
+
+  function pausePage() {
+    // Other videos on the page stop while the window is open (not YouTube's hover preview).
+    pausedPage = [...document.querySelectorAll('video')].filter((v) => !v.paused && !v.closest('ytd-video-preview'));
+    for (const v of pausedPage) v.pause();
+  }
+
+  function resumePage() {
+    for (const v of pausedPage) v.play?.().catch(() => {});
+    pausedPage = [];
+  }
+
+  function openGlance(info) {
+    build();
+    state = 'open';
+    lastFocus = document.activeElement;
+    ui.root.dataset.state = 'open';
+    ui.pin.setAttribute('aria-pressed', 'false');
+    layout();
+    document.documentElement.setAttribute('data-jt-glance-open', '');
+    pausePage();
+    show(info);
     ui.frame.contentWindow?.focus();
   }
 
+  /** Pinned: a small window in the corner that stays while you browse. */
+  function setPinned(on) {
+    if (state === 'idle' || on === (state === 'pinned')) return;
+    state = on ? 'pinned' : 'open';
+    ui.root.dataset.state = state;
+    ui.pin.setAttribute('aria-pressed', String(on));
+    const label = on ? t('Unpin') : t('Pin to corner');
+    ui.pin.title = label;
+    ui.pin.setAttribute('aria-label', label);
+    ui.panel.setAttribute('aria-modal', String(!on));
+    resetPlace();
+    if (on) {
+      document.documentElement.removeAttribute('data-jt-glance-open');
+      resumePage();
+    } else {
+      document.documentElement.setAttribute('data-jt-glance-open', '');
+      pausePage();
+    }
+    layout();
+  }
+
+  // The pinned window moves by its top bar.
+  let drag = null;
+
+  const resetPlace = () => Object.assign(ui.panel.style, { left: '', top: '', right: '', bottom: '' });
+
+  function dragStart(e) {
+    if (state !== 'pinned' || e.button !== 0 || e.target.closest('button')) return;
+    const r = ui.panel.getBoundingClientRect();
+    drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
+    ui.bar.setPointerCapture(e.pointerId);
+    ui.bar.addEventListener('pointermove', dragMove);
+    ui.bar.addEventListener('pointerup', dragEnd, { once: true });
+  }
+
+  function dragMove(e) {
+    if (!drag) return;
+    const r = ui.panel.getBoundingClientRect();
+    const x = Math.min(innerWidth - r.width, Math.max(0, e.clientX - drag.dx));
+    const y = Math.min(innerHeight - r.height, Math.max(0, e.clientY - drag.dy));
+    // Left and top only: the CSS corner (right, bottom) would stretch it.
+    Object.assign(ui.panel.style, { left: `${x}px`, top: `${y}px`, right: 'auto', bottom: 'auto' });
+  }
+
+  function dragEnd() {
+    drag = null;
+    ui.bar.removeEventListener('pointermove', dragMove);
+  }
+
+  async function toggleLater() {
+    if (!current) return;
+    const marks = globalThis.JustTubeMarks;
+    const id = current.id;
+    if (!(await marks.toggleLater(id))) {
+      flash(t("Couldn't change Watch later"));
+      return;
+    }
+    if (current?.id !== id) return;
+    const on = marks.isLater(id);
+    ui.later.setAttribute('aria-pressed', String(on));
+    flash(on ? t('Added to Watch later') : t('Removed from Watch later'));
+  }
+
+  async function blockCurrent() {
+    if (!current) return;
+    const list = cards();
+    const at = Math.max(0, list.findIndex((x) => x.id === current.id));
+    const channel = channelOf(current.card);
+    if (!channel || !(await globalThis.JustTubeBlockActions.blockChannel(channel))) return;
+    // Its cards are hidden now: go on to the one that took its place.
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    const rest = cards().filter((x) => channelOf(x.card)?.path !== channel.path);
+    if (state === 'idle') return;
+    if (!rest.length) closeGlance();
+    else {
+      show(rest[Math.min(at, rest.length - 1)]);
+      current.card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }
+  }
+
   function closeGlance() {
-    if (state !== 'open') return;
+    if (state === 'idle') return;
     state = 'idle';
     current = null;
     want = null;
     hoverCard = null;
+    drag = null;
     clearTimeout(stuckTimer);
     clearTimeout(ui.osdTimer);
     ui.osd.dataset.on = 'false';
     ui.root.dataset.state = 'idle';
+    resetPlace();
+    ui.panel.setAttribute('aria-modal', 'true');
     setLoading(false);
+    showEnd(false);
     document.documentElement.removeAttribute('data-jt-glance-open');
     ui.frame.dataset.shown = 'false';
     ui.note.hidden = true;
-    if (ui.frame.getAttribute('src')) send('pauseVideo');
-    for (const v of pausedPage) v.play?.().catch(() => {});
-    pausedPage = [];
+    if (ui.frame.getAttribute('src') && !pip()) send('pauseVideo');
+    resumePage();
     if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
     lastFocus = null;
   }
@@ -450,7 +724,7 @@
 
   function onClick(e) {
     if (bypass || !settings.enabled || settings.glanceMode === 'off' || e.button !== 0 || !(e.target instanceof Element)) return;
-    if (state === 'open' && ui.root.contains(e.target)) return;
+    if (state !== 'idle' && ui.root.contains(e.target)) return;
     const link = e.target.closest('a[href]');
     if (!link || !link.getAttribute('href')?.startsWith('/watch')) return;
     const card = cardOf(link);
@@ -465,15 +739,50 @@
 
     e.preventDefault();
     e.stopImmediatePropagation();
-    openGlance(info);
+    // A pinned window takes the new video; otherwise the window opens.
+    if (state === 'pinned') show(info);
+    else openGlance(info);
+  }
+
+  const typing = (el) => el instanceof Element && !!el.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]');
+
+  /**
+   * The window's keys: Right or N next video, Left or B previous, P pin, Esc
+   * close; Tab stays inside the open window. The arrows take over the player's
+   * 5 second seek while the window is open (not pinned). True when the key was used.
+   */
+  function handleKey(e) {
+    if (state === 'idle') return false;
+    if (e.key === 'Tab' && state === 'open' && e.target.ownerDocument === document) {
+      const stops = [...ui.panel.querySelectorAll('button:not([hidden])')];
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      const inside = ui.panel.contains(document.activeElement);
+      if (!inside || (e.shiftKey && document.activeElement === first)) {
+        e.preventDefault();
+        (e.shiftKey && inside ? last : first)?.focus();
+        return true;
+      }
+      if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+        return true;
+      }
+      return false;
+    }
+    if (typing(e.target) || e.ctrlKey || e.altKey || e.metaKey) return false;
+    if (e.key === 'Escape') closeGlance();
+    else if (e.shiftKey) return false;
+    else if (e.key === 'n' || e.key === 'N' || (e.key === 'ArrowRight' && state === 'open')) step(1);
+    else if (e.key === 'b' || e.key === 'B' || (e.key === 'ArrowLeft' && state === 'open')) step(-1);
+    else if (e.key === 'p' || e.key === 'P') setPinned(state !== 'pinned');
+    else return false;
+    e.preventDefault();
+    return true;
   }
 
   function onKeyDown(e) {
-    if (state === 'open' && e.key === 'Escape') {
-      e.preventDefault();
-      e.stopPropagation();
-      closeGlance();
-    }
+    if (handleKey(e)) e.stopPropagation();
   }
 
   // ---- Wiring ----
@@ -491,8 +800,12 @@
   }
 
   function scheduleWarm() {
-    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 5000 });
-    else setTimeout(warm, 3000);
+    const run = () => {
+      cacheLengths();
+      warm();
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 5000 });
+    else setTimeout(run, 3000);
   }
 
   function attach() {
@@ -502,11 +815,13 @@
     document.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('pointerover', onPointerOver, { passive: true, capture: true });
     window.addEventListener('resize', layout);
-    const leave = () => closeGlance();
+    // The open window closes when the page changes; a pinned one stays, until a video page opens.
+    const leave = () => state === 'open' && closeGlance();
     document.addEventListener('yt-navigate-start', leave);
     window.addEventListener('popstate', leave);
     document.addEventListener('yt-navigate-finish', () => {
       hoverCard = null;
+      if (state === 'pinned' && location.pathname === '/watch') closeGlance();
       scheduleWarm();
     });
   }

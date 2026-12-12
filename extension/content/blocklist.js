@@ -566,4 +566,7 @@
     if (next.enabled) attach();
     schedule();
   });
+
+  // For Glance.
+  globalThis.JustTubeBlockActions = Object.freeze({ blockChannel });
 })();
