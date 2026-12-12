@@ -179,7 +179,7 @@ Project Link: [https://github.com/aybrkaknc/JustTubePlus](https://github.com/ayb
 * [uBlock Origin](https://github.com/gorhill/uBlock) by Raymond Hill and [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): ad blocking code and rules
 * [Return YouTube Dislike](https://returnyoutubedislike.com/)
 * [SponsorBlock](https://sponsor.ajay.app/) segment data (CC BY-NC-SA 4.0), with attribution to its contributors
-* [Inter](https://rsms.me/inter/)
+* [Inter](https://rsms.me/inter/), [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (OFL-1.1): fonts
 
 Not affiliated with YouTube or Google.
 

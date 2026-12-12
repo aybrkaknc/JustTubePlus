@@ -24,11 +24,46 @@
   const sections = [...document.querySelectorAll('.section')];
   const navItems = [...document.querySelectorAll('.nav-item[data-section]')];
 
+  // A highlight that slides to the chosen item, so moving between sections shows.
+  const navBar = $('nav-bar');
+  const indicator = document.createElement('span');
+  indicator.className = 'nav-ind still';
+  indicator.setAttribute('aria-hidden', 'true');
+  navBar.append(indicator); // Not first: the first group label has no top padding.
+  let activeId = null;
+
+  function placeIndicator(animate = true) {
+    const item = navItems.find((a) => a.dataset.section === activeId);
+    indicator.hidden = !item?.offsetHeight;
+    if (indicator.hidden) return;
+    indicator.classList.toggle('still', !animate);
+    indicator.style.height = `${item.offsetHeight}px`;
+    indicator.style.transform = `translateY(${item.offsetTop}px)`;
+  }
+
+  /** Follows the items while the panel's bar opens or closes (they move as it does). */
+  function trackIndicator() {
+    const end = performance.now() + 320;
+    const tick = () => {
+      placeIndicator(false);
+      if (performance.now() < end) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  addEventListener('resize', () => placeIndicator(false));
+  addEventListener('load', () => placeIndicator(false));
+  if (panel) for (const type of ['mouseenter', 'mouseleave', 'focusin', 'focusout']) navBar.addEventListener(type, trackIndicator);
+
   function setActive(id) {
     for (const a of navItems) {
       if (a.dataset.section === id) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     }
+    if (id === activeId) return;
+    const first = activeId === null;
+    activeId = id;
+    placeIndicator(!first);
   }
 
   /** The section at the top of the screen. */
@@ -44,8 +79,9 @@
     return id;
   }
 
+  const searching = () => document.body.classList.contains('searching');
+
   let ticking = false;
-  let heldUntil = 0; // After a click, the item you chose stays until the page stops moving.
   addEventListener(
     'scroll',
     () => {
@@ -53,41 +89,165 @@
       ticking = true;
       requestAnimationFrame(() => {
         ticking = false;
-        if (!panel && performance.now() > heldUntil) setActive(current());
+        // Only while searching: then the matching sections are stacked.
+        if (searching()) setActive(current());
       });
     },
     { passive: true },
   );
 
-  /** Panel: shows one section, from the top. */
+  // ---- Pages: one section at a time, its cards in balanced columns ----
+
+  const MIN_COL = 420; // The narrowest a column gets, in px.
+  const GAP = 16;
+  const cardsOf = new Map(); // section -> its cards, in order
+  for (const s of sections) {
+    const cards = [...s.querySelectorAll(':scope > .card')];
+    if (!cards.length) continue;
+    const wrap = document.createElement('div');
+    wrap.className = 'section-cols';
+    cards[0].before(wrap);
+    wrap.append(...cards);
+    cardsOf.set(s, cards);
+  }
+
+  /**
+   * Which column each card goes in: the split with the smallest difference
+   * between the tallest and the shortest column, and, among about equal ones,
+   * the one that keeps the cards closest to their order. (Tries every split;
+   * there are few cards.)
+   */
+  function split(heights, n) {
+    const k = heights.length;
+    const assign = new Array(k).fill(0);
+    let best = assign.slice();
+    let bestCost = Infinity;
+    const ORDER_COST = 12; // px of difference one card out of order is worth
+    const visit = (i) => {
+      if (i === k) {
+        const sums = new Array(n).fill(0);
+        const counts = new Array(n).fill(0);
+        for (let j = 0; j < k; j++) {
+          sums[assign[j]] += heights[j];
+          counts[assign[j]]++;
+        }
+        const tall = sums.map((h, c) => h + GAP * Math.max(0, counts[c] - 1));
+        let cost = Math.max(...tall) - Math.min(...tall);
+        for (let a = 0; a < k; a++) for (let b = a + 1; b < k; b++) if (assign[a] > assign[b]) cost += ORDER_COST;
+        if (cost < bestCost) {
+          bestCost = cost;
+          best = assign.slice();
+        }
+        return;
+      }
+      for (let c = 0; c < n; c++) {
+        assign[i] = c;
+        visit(i + 1);
+      }
+    };
+    visit(0);
+    return best;
+  }
+
+  /** Puts a page's cards in as many columns as fit, with the columns ending at about the same height. */
+  function balance(s) {
+    const wrap = s.querySelector(':scope > .section-cols');
+    const cards = cardsOf.get(s);
+    if (!wrap || !cards || !wrap.clientWidth) return;
+    const shown = cards.filter((c) => !c.hidden);
+    const n = Math.max(1, Math.min(shown.length, Math.floor((wrap.clientWidth + GAP) / (MIN_COL + GAP))));
+    const cols = Array.from({ length: n }, () => {
+      const col = document.createElement('div');
+      col.className = 'section-col';
+      return col;
+    });
+    wrap.replaceChildren(...cols);
+    // Every card in the first column, to measure it at the width a column has.
+    cols[0].append(...cards);
+    if (n === 1) return;
+    const heights = shown.map((c) => c.offsetHeight);
+    let where;
+    if (shown.length <= 9) where = split(heights, n);
+    else {
+      // Many cards: each into the shortest column so far.
+      const sums = new Array(n).fill(0);
+      where = heights.map((h) => {
+        const c = sums.indexOf(Math.min(...sums));
+        sums[c] += h + GAP;
+        return c;
+      });
+    }
+    shown.forEach((c, i) => cols[where[i]].append(c));
+    for (const c of cards) if (c.hidden) cols[0].append(c);
+  }
+
+  function balanceAll() {
+    for (const s of sections) if (!s.hidden && getComputedStyle(s).display !== 'none') balance(s);
+  }
+
+  let balancing = 0;
+  new ResizeObserver(() => {
+    cancelAnimationFrame(balancing);
+    balancing = requestAnimationFrame(balanceAll);
+  }).observe(document.querySelector('.content'));
+
+  /** Shows one section, from the top. */
   function showTab(id) {
-    for (const s of sections) s.classList.toggle('is-active', s.id === id);
+    const from = sections.findIndex((s) => s.classList.contains('is-active'));
+    const to = sections.findIndex((s) => s.id === id);
+    if (to < 0) return;
+    for (const s of sections) {
+      s.classList.remove('go-d', 'go-u');
+      s.classList.toggle('is-active', s.id === id);
+    }
+    // The page comes in from the side you moved toward.
+    if (from >= 0 && from !== to) sections[to].classList.add(to > from ? 'go-d' : 'go-u');
     setActive(id);
+    balance(sections[to]);
     scrollTo(0, 0);
   }
 
   for (const a of navItems) {
     a.addEventListener('click', (e) => {
       e.preventDefault();
+      // Picking a page ends a search.
+      if (searching()) {
+        input.value = '';
+        search();
+      }
+      showTab(a.dataset.section);
       if (panel) {
-        showTab(a.dataset.section);
         // The bar closes at once; it opens again once the pointer has left it.
         $('nav-bar')?.classList.add('held');
         if (e.detail > 0) a.blur();
-        return;
+      } else {
+        history.replaceState(null, '', `#${a.dataset.section}`);
       }
-      const target = $(a.dataset.section);
-      if (!target || target.hidden) return;
-      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
-      setActive(a.dataset.section);
-      heldUntil = performance.now() + 900;
-      history.replaceState(null, '', `#${a.dataset.section}`);
     });
   }
 
+  // Previous and next section at the end of each page.
+  sections.forEach((s, i) => {
+    const bar = document.createElement('div');
+    bar.className = 'section-nav';
+    for (const k of [i - 1, i + 1]) {
+      const other = sections[k];
+      if (!other) continue;
+      const name = other.querySelector('.section-title').textContent;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = k < i ? t('Previous: $1', name) : t('Next: $1', name);
+      if (k > i) b.className = 'section-next';
+      b.addEventListener('click', () => {
+        showTab(other.id);
+        if (!panel) history.replaceState(null, '', `#${other.id}`);
+      });
+      bar.append(b);
+    }
+    s.append(bar);
+  });
+
   if (panel) {
-    showTab(sections[0].id);
     // One button in every section's head: the same settings, full page, in a new tab.
     const openFull = () => {
       const id = sections.find((s) => s.classList.contains('is-active'))?.id ?? '';
@@ -95,6 +255,10 @@
       window.parent.postMessage({ justtube: 'close-menu' }, location.origin);
     };
     for (const head of document.querySelectorAll('.section-head')) {
+      const step = document.createElement('span');
+      step.className = 'section-step';
+      step.textContent = `${sections.indexOf(head.closest('.section')) + 1} / ${sections.length}`;
+      head.append(step);
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'open-full';
@@ -104,8 +268,21 @@
       head.append(b);
     }
     $('nav-bar')?.addEventListener('mouseleave', () => $('nav-bar').classList.remove('held'));
+    showTab(sections[0].id);
+  } else {
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      return sections.some((s) => s.id === id) ? id : sections[0].id;
+    };
+    showTab(fromHash());
+    addEventListener('hashchange', () => {
+      if (searching()) {
+        input.value = '';
+        search();
+      }
+      showTab(fromHash());
+    });
   }
-  else setActive(location.hash.slice(1) || sections[0].id);
 
   // ---- Search ----
 
@@ -158,6 +335,11 @@
       for (const el of f.querySelectorAll('.row-label, .row-desc')) highlight(el, f.hidden ? [] : words);
     }
 
+    // A card with no matching setting is hidden too.
+    for (const cards of cardsOf.values()) {
+      for (const c of cards) c.hidden = words.length > 0 && !!c.querySelector('.field') && !c.querySelector('.field:not([hidden])');
+    }
+
     let any = false;
     for (const s of sections) {
       s.hidden = !s.querySelector('.field:not([hidden])');
@@ -168,7 +350,8 @@
     $('no-results').hidden = any;
     $('no-results-query').textContent = input.value.trim();
     if (words.length) scrollTo({ top: 0 });
-    setActive(current());
+    balanceAll();
+    setActive(words.length ? current() : (sections.find((s) => s.classList.contains('is-active'))?.id ?? current()));
   }
 
   input.addEventListener('input', search);

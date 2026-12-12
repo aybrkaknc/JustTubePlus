@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.6.0. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.6.1. Last commit before this summary: `6269c3c`.
 
 ## Done
 
@@ -32,7 +32,7 @@ Last updated: 2026-12-12. Version 1.6.0. Last commit before this summary: `6269c
 
 11 sections in 4 sidebar groups: Pages (Home and feeds, Video page, Appearance), Playback (Player, Ads and sponsors, Watch history, Downloads), Filters (Blocked, Clean up), Other (Shortcuts, Backup and reset). Each section is split into titled cards (`.card` + `.card-title`). A "Setup" card at the top of Backup and reset starts the wizard again.
 
-The sidebar highlight comes from `current()` in `options.js`: a section counts once it reaches the scroll position jumping to it uses (scroll margin plus the root's scroll padding). After a click the chosen item is held for 900 ms.
+Full page and panel share one page model (`showTab` in `options.js`): one section at a time (`.is-active`), address `#id` in the full page, a page slides in from the side you moved toward, Previous / Next buttons at the end. A sliding highlight (`.nav-ind`) marks the chosen sidebar item. The cards of a page sit in balanced columns (`balance`, `split`): as many as fit (a column is at least 420 px, content up to 1600 px wide), the split with the smallest height difference that keeps the card order closest; it runs on resize, page change and search. While searching, every section with a match is shown stacked (`.searching`), and a card with no match is hidden. `current()` (scroll position) is used only then.
 
 ## Setup wizard (`extension/welcome/`)
 

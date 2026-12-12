@@ -746,9 +746,6 @@
   "hidden_3c2dfe59": {
     "message": "Gizli"
   },
-  "hidden_on_home_in_search_beside_a_video__6fb7314": {
-    "message": "Ana sayfada, aramada, video yanında ve bitiş ekranında gizlenir."
-  },
   "hidden_videos_946dbeaf": {
     "message": "Gizlenen videolar"
   },
@@ -781,9 +778,6 @@
   },
   "hide_parts_of_youtube_a7b8d9cd": {
     "message": "Sayfa parçalarını gizle"
-  },
-  "hide_parts_of_youtube_you_don_t_use_88efbc9": {
-    "message": "Kullanmadığın YouTube bölümlerini gizle."
   },
   "hide_topic_filters_on_home_6ddb8e85": {
     "message": "Ana sayfadaki konu filtrelerini gizle"
@@ -826,9 +820,6 @@
   },
   "hover_to_open_sidebar_35a606e": {
     "message": "Kenara gelince menüyü aç"
-  },
-  "how_youtube_looks_corners_text_and_colou_8854d32b": {
-    "message": "YouTube’un görünümü: köşeler, yazı ve renkler."
   },
   "how_big_the_corner_video_is_607536b0": {
     "message": "Köşedeki videonun büyüklüğü."
@@ -926,17 +917,11 @@
   "keep_what_is_set_now_and_choose_every_pa_1efdcf37": {
     "message": "Şu anki ayarı koru ve her sayfayı kendin seç."
   },
-  "kept_in_this_browser_only_and_never_sent_39ad72f4": {
-    "message": "Yalnızca bu tarayıcıda saklanır, hiçbir yere gönderilmez."
-  },
   "key_and_click_b49b1941": {
     "message": "Tuş ve tık"
   },
   "keyboard_shortcuts_31eaddb7": {
     "message": "Klavye kısayolları"
-  },
-  "keyboard_shortcuts_for_speed_and_player__690de706": {
-    "message": "Hız ve oynatıcı araçları için klavye kısayolları."
   },
   "large_f18b9f54": {
     "message": "Büyük"
@@ -1331,6 +1316,9 @@
   "previous_video_2bbc634b": {
     "message": "Önceki video"
   },
+  "previous_1_e84ea9b9": {
+    "message": "Önceki: $1"
+  },
   "privacy_ebfa87e7": {
     "message": "Gizlilik"
   },
@@ -1357,9 +1345,6 @@
   },
   "quality_in_playlists_5b06a1e6": {
     "message": "Oynatma listesi kalitesi"
-  },
-  "quality_sound_autoplay_and_the_player_s__237b8730": {
-    "message": "Kalite, ses, otomatik oynatma ve oynatıcının düğmeleri."
   },
   "questions_1ce522a2": {
     "message": "Sorular"
@@ -1493,9 +1478,6 @@
   "save_in_the_player_bar_bc1a4874": {
     "message": "Kaydet’i oynatıcı çubuğunda göster"
   },
-  "save_videos_with_yt_dlp_af82c77a": {
-    "message": "Videoları yt-dlp ile kaydet."
-  },
   "saved_1_videos_to_downloads_813185c7": {
     "message": "$1 video İndirilenler klasörüne kaydedildi."
   },
@@ -1570,9 +1552,6 @@
   },
   "settings_4b058728": {
     "message": "Ayarlar"
-  },
-  "settings_already_sync_through_your_brows_269adad6": {
-    "message": "Ayarlar zaten tarayıcı hesabınla eşitlenir. Başka tarayıcıya taşımak için dosya kullan."
   },
   "setup_837a3d6": {
     "message": "Kurulum"
@@ -1999,9 +1978,6 @@
   },
   "videos_continue_where_you_stopped_58957f2f": {
     "message": "Video kaldığın saniyeden devam eder."
-  },
-  "videos_on_home_search_and_channel_pages_3a02705b": {
-    "message": "Ana sayfada, aramada ve kanal sayfalarında videolar."
   },
   "videos_open_paused_e0a85233": {
     "message": "Videolar duraklatılmış açılır."

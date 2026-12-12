@@ -179,7 +179,7 @@ Proje Bağlantısı: [https://github.com/aybrkaknc/JustTubePlus](https://github.
 * Raymond Hill'in [uBlock Origin](https://github.com/gorhill/uBlock) eklentisi ve [uAssets](https://github.com/uBlockOrigin/uAssets) (GPL-3.0): reklam engelleme kodu ve kuralları
 * [Return YouTube Dislike](https://returnyoutubedislike.com/)
 * [SponsorBlock](https://sponsor.ajay.app/) bölüm verisi (CC BY-NC-SA 4.0), katkıda bulunanlara teşekkürle
-* [Inter](https://rsms.me/inter/)
+* [Inter](https://rsms.me/inter/), [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) ve [Space Grotesk](https://github.com/floriankarsten/space-grotesk) (OFL-1.1): yazı tipleri
 
 YouTube veya Google ile bağlantılı değildir.
 

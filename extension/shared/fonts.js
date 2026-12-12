@@ -1,12 +1,15 @@
 /*
- * Adds the Inter font that comes with the extension, named "JustTube Inter".
+ * Adds the fonts that come with the extension: Space Grotesk ("JustTube Space
+ * Grotesk", YouTube's default here), Inter ("JustTube Inter") and Bricolage
+ * Grotesque for page titles ("JustTube Bricolage").
  *
  * Used on YouTube and in the popup and options pages. The font files are inside
- * the extension, so nothing is downloaded. The name is different so it doesn't
- * clash with an Inter you have installed.
+ * the extension, so nothing is downloaded. The names are different so they don't
+ * clash with a font you have installed.
  *
- * Inter is © The Inter Project Authors, SIL Open Font License 1.1
- * (fonts/OFL.txt).
+ * Inter is © The Inter Project Authors, Bricolage Grotesque © The Bricolage
+ * Grotesque Project Authors, Space Grotesk © The Space Grotesk Project Authors,
+ * all SIL Open Font License 1.1 (fonts/OFL.txt).
  */
 (() => {
   'use strict';
@@ -25,18 +28,30 @@
     ['inter-latin-wght-normal.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'],
   ];
 
-  function install() {
-    if (document.getElementById(STYLE_ID)) return;
-    const css = SUBSETS.map(
-      ([file, range]) => `@font-face {
-  font-family: "JustTube Inter";
+  // Bricolage Grotesque: the Latin subsets (Turkish letters are in latin-ext).
+  const BRICOLAGE = [
+    ['bricolage-grotesque-latin-ext-wght-normal.woff2', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
+    ['bricolage-grotesque-latin-wght-normal.woff2', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'],
+  ];
+
+  // Space Grotesk: the same two Latin subsets.
+  const SPACE = [
+    ['space-grotesk-latin-ext-wght-normal.woff2', BRICOLAGE[0][1]],
+    ['space-grotesk-latin-wght-normal.woff2', BRICOLAGE[1][1]],
+  ];
+
+  const face = (family, weights, [file, range]) => `@font-face {
+  font-family: "${family}";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: ${weights};
   font-display: swap;
   src: url("${api.runtime.getURL(`fonts/${file}`)}") format("woff2");
   unicode-range: ${range};
-}`,
-    ).join('\n');
+}`;
+
+  function install() {
+    if (document.getElementById(STYLE_ID)) return;
+    const css = [...SUBSETS.map((s) => face('JustTube Inter', '100 900', s)), ...BRICOLAGE.map((s) => face('JustTube Bricolage', '200 800', s)), ...SPACE.map((s) => face('JustTube Space Grotesk', '300 700', s))].join('\n');
     const style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = css;

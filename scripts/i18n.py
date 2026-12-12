@@ -392,6 +392,7 @@ TR = {
     'Replay': 'Tekrar oynat',
     'Video ended': 'Video bitti',
     'Next: $1': 'Sıradaki: $1',
+    'Previous: $1': 'Önceki: $1',
     'Added to Watch later': 'Daha sonra izle listesine eklendi',
     'Removed from Watch later': 'Daha sonra izle listesinden çıkarıldı',
     'Muted: your browser blocks sound until you click': 'Sessiz: tarayıcın sen tıklayana kadar sesi engelliyor',

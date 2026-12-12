@@ -37,7 +37,7 @@
   const known = new Map();
   /** { installed, turkish } for a font setting's value. */
   function check(value) {
-    if (value === 'inter' || value === 'youtube') return { installed: true, turkish: true };
+    if (value in NAMES) return { installed: true, turkish: true };
     if (!known.has(value)) {
       // Icon fonts have no letters, but the list says they're there.
       const installed = families.includes(value) || (draws(value, 'm') && draws(value, 'W'));
@@ -59,7 +59,7 @@
 
   // ---- Lists ----
 
-  const NAMES = { inter: 'Inter', youtube: "YouTube's" };
+  const NAMES = { 'space-grotesk': 'Space Grotesk', inter: 'Inter', youtube: "YouTube's" };
 
   function option(value) {
     const el = document.createElement('option');
@@ -79,7 +79,7 @@
   function fill(select) {
     const key = select.dataset.font;
     const current = settings[key];
-    const values = [...(key === 'font' ? [] : ['']), 'inter', 'youtube', ...families];
+    const values = [...(key === 'font' ? [] : ['']), 'space-grotesk', 'inter', 'youtube', ...families];
     // A font from another computer stays chosen.
     if (!values.includes(current)) values.push(current);
     const signature = values.join('|');
@@ -109,7 +109,7 @@
     input.dataset.font = select.dataset.font;
     input.setAttribute('list', 'font-names');
     input.setAttribute('aria-label', select.getAttribute('aria-label'));
-    input.placeholder = select.dataset.font === 'font' ? 'Inter' : t('Same as general');
+    input.placeholder = select.dataset.font === 'font' ? 'Space Grotesk' : t('Same as general');
     input.addEventListener('change', () => {
       const typed = input.value.trim();
       const name = Object.keys(NAMES).find((k) => NAMES[k].toLowerCase() === typed.toLowerCase() || k === typed.toLowerCase());

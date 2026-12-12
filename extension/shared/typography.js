@@ -6,11 +6,13 @@
   'use strict';
 
   const INTER = '"JustTube Inter", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+  const SPACE = `"JustTube Space Grotesk", ${INTER}`;
   const YOUTUBE = 'Roboto, Arial, sans-serif';
 
-  /** A font setting's value ('inter', 'youtube' or a family) as a CSS list. */
+  /** A font setting's value ('space-grotesk', 'inter', 'youtube' or a family) as a CSS list. */
   function stack(value) {
     if (!value || value === 'inter') return INTER;
+    if (value === 'space-grotesk') return SPACE;
     if (value === 'youtube') return YOUTUBE;
     return `"${value}", ${INTER}`;
   }

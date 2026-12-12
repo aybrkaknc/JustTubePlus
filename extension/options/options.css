@@ -309,7 +309,7 @@ mark {
 
 .content {
   width: 100%;
-  max-width: 800px;
+  max-width: 1600px;
   padding: 16px 40px 64px 24px;
 }
 
@@ -323,8 +323,18 @@ mark {
   margin-bottom: 40px;
 }
 
-.section[hidden] {
+/* One page at a time; while searching, every section with a match. */
+.section {
   display: none;
+}
+
+.section.is-active,
+.searching .section:not([hidden]) {
+  display: block;
+}
+
+.section[hidden] {
+  display: none !important;
 }
 
 .section-head {
@@ -350,14 +360,15 @@ mark {
 }
 
 .section-title {
-  font-size: 20px;
-  line-height: 28px;
+  font-family: "JustTube Bricolage", "JustTube Inter", system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 32px;
 }
 
-.section-desc {
-  margin: 0;
-  color: var(--text-2);
-  font-size: 13px;
+.panel .section-title {
+  font-size: 20px;
+  line-height: 26px;
 }
 
 .card {
@@ -1510,8 +1521,7 @@ label.field:hover {
    there is no top bar. */
 .panel .topbar,
 .panel .nav-links,
-.panel .page-footer,
-.panel .section-icon {
+.panel .page-footer {
   display: none;
 }
 
@@ -1710,4 +1720,212 @@ label.field:hover {
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* ---------- Moving between sections ---------- */
+
+/* The highlight slides to the chosen item (options.js, placeIndicator). */
+.nav-ind {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  right: 12px;
+  z-index: 0;
+  height: 40px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  pointer-events: none;
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), height 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.nav-ind.still {
+  transition: none;
+}
+
+.nav-ind[hidden] {
+  display: none;
+}
+
+.nav-ind::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: -12px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent);
+}
+
+.nav-item {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-item[aria-current="true"] {
+  background: transparent;
+  color: var(--text);
+}
+
+.nav-item[aria-current="true"] svg {
+  color: var(--accent);
+}
+
+.panel .nav-ind {
+  left: 7px;
+  right: 7px;
+}
+
+.panel .nav-ind::before {
+  left: -7px;
+}
+
+.panel .nav-item[aria-current="true"] {
+  background: transparent;
+}
+
+.section-icon {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  color: var(--accent);
+}
+
+.section {
+  margin-bottom: 24px;
+}
+
+/* While searching, the sections are stacked: a line between them. */
+.searching .section + .section {
+  padding-top: 24px;
+  border-top: var(--line) solid var(--hairline);
+}
+
+/* A page's cards, in columns of about the same height (options.js, balance). */
+.section-cols {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.section-col {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 760px;
+  min-width: 0;
+}
+
+.section-col > .card {
+  margin-top: 0;
+}
+
+/* The page slides in from the side you moved toward. */
+.panel .section-head {
+  gap: 10px;
+}
+
+.panel .section-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.panel .section-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.panel .section + .section {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.section.go-d {
+  animation: section-in-d 220ms ease both;
+}
+
+.section.go-u {
+  animation: section-in-u 220ms ease both;
+}
+
+@keyframes section-in-d {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes section-in-u {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+.section-step {
+  flex: none;
+  align-self: center;
+  color: var(--text-2);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.searching .section-nav {
+  display: none;
+}
+
+.section-nav button {
+  max-width: 48%;
+  padding: 6px 12px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.section-nav button:hover {
+  background: var(--hairline);
+}
+
+.section-nav .section-next {
+  margin-left: auto;
+}
+
+/* Narrow window: sections are chips again, as before. */
+@media (max-width: 960px) {
+  :root:not(.panel) .nav-ind {
+    display: none;
+  }
+
+  :root:not(.panel) .nav-item[aria-current="true"] {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  :root:not(.panel) .nav-item[aria-current="true"] svg {
+    color: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-ind {
+    transition: none;
+  }
+
+  .section.go-d,
+  .section.go-u {
+    animation: none;
+  }
 }

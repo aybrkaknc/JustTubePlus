@@ -746,9 +746,6 @@
   "hidden_3c2dfe59": {
     "message": "Hidden"
   },
-  "hidden_on_home_in_search_beside_a_video__6fb7314": {
-    "message": "Hidden on Home, in search, beside a video and on end screens."
-  },
   "hidden_videos_946dbeaf": {
     "message": "Hidden videos"
   },
@@ -781,9 +778,6 @@
   },
   "hide_parts_of_youtube_a7b8d9cd": {
     "message": "Hide parts of YouTube"
-  },
-  "hide_parts_of_youtube_you_don_t_use_88efbc9": {
-    "message": "Hide parts of YouTube you don’t use."
   },
   "hide_topic_filters_on_home_6ddb8e85": {
     "message": "Hide topic filters on Home"
@@ -826,9 +820,6 @@
   },
   "hover_to_open_sidebar_35a606e": {
     "message": "Hover to open sidebar"
-  },
-  "how_youtube_looks_corners_text_and_colou_8854d32b": {
-    "message": "How YouTube looks: corners, text and colours."
   },
   "how_big_the_corner_video_is_607536b0": {
     "message": "How big the corner video is."
@@ -926,17 +917,11 @@
   "keep_what_is_set_now_and_choose_every_pa_1efdcf37": {
     "message": "Keep what is set now and choose every page yourself."
   },
-  "kept_in_this_browser_only_and_never_sent_39ad72f4": {
-    "message": "Kept in this browser only, and never sent anywhere."
-  },
   "key_and_click_b49b1941": {
     "message": "Key and click"
   },
   "keyboard_shortcuts_31eaddb7": {
     "message": "Keyboard shortcuts"
-  },
-  "keyboard_shortcuts_for_speed_and_player__690de706": {
-    "message": "Keyboard shortcuts for speed and player tools."
   },
   "large_f18b9f54": {
     "message": "Large"
@@ -1331,6 +1316,9 @@
   "previous_video_2bbc634b": {
     "message": "Previous video"
   },
+  "previous_1_e84ea9b9": {
+    "message": "Previous: $1"
+  },
   "privacy_ebfa87e7": {
     "message": "Privacy"
   },
@@ -1357,9 +1345,6 @@
   },
   "quality_in_playlists_5b06a1e6": {
     "message": "Quality in playlists"
-  },
-  "quality_sound_autoplay_and_the_player_s__237b8730": {
-    "message": "Quality, sound, autoplay and the player’s buttons."
   },
   "questions_1ce522a2": {
     "message": "Questions"
@@ -1493,9 +1478,6 @@
   "save_in_the_player_bar_bc1a4874": {
     "message": "Save in the player bar"
   },
-  "save_videos_with_yt_dlp_af82c77a": {
-    "message": "Save videos with yt-dlp."
-  },
   "saved_1_videos_to_downloads_813185c7": {
     "message": "Saved $1 videos to Downloads."
   },
@@ -1570,9 +1552,6 @@
   },
   "settings_4b058728": {
     "message": "Settings"
-  },
-  "settings_already_sync_through_your_brows_269adad6": {
-    "message": "Settings already sync through your browser account. Use a file to move them to another browser."
   },
   "setup_837a3d6": {
     "message": "Setup"
@@ -1999,9 +1978,6 @@
   },
   "videos_continue_where_you_stopped_58957f2f": {
     "message": "Videos continue where you stopped."
-  },
-  "videos_on_home_search_and_channel_pages_3a02705b": {
-    "message": "Videos on Home, search and channel pages."
   },
   "videos_open_paused_e0a85233": {
     "message": "Videos open paused."

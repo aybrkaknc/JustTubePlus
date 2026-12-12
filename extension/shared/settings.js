@@ -42,8 +42,9 @@
     themeShade: { type: 'enum', values: ['default', 'black', 'grey'], default: 'default' },
     // How round corners are: thumbnails, the player, buttons, menus.
     corners: { type: 'enum', values: ['square', 'small', 'medium', 'large'], default: 'medium' },
-    // 'inter' (JustTube's), 'youtube' (YouTube's own) or a font on the computer.
-    font: { type: 'font', default: 'inter' },
+    // 'space-grotesk' or 'inter' (both come with the extension), 'youtube'
+    // (YouTube's own) or a font on the computer.
+    font: { type: 'font', default: 'space-grotesk' },
     // The same for parts of YouTube ('' = the one above), with their size in
     // percent and weight (content/typography.js).
     ...Object.fromEntries(
