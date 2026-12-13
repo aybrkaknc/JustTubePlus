@@ -20,7 +20,8 @@
   const { t } = globalThis.JustTubeI18n;
   const THUMB = 'ytd-thumbnail, yt-thumbnail-view-model';
   const YT_PROGRESS = 'ytd-thumbnail-overlay-resume-playback-renderer #progress, [class*="ProgressBarSegment"], [class*="progress-bar"] [style*="width"]';
-  const FEEDS = 'ytd-browse[page-subtype="home"], ytd-watch-next-secondary-results-renderer';
+  // Where "Hide watched" applies: not search, History or playlists.
+  const FEEDS = 'ytd-browse[page-subtype="home"], ytd-browse[page-subtype="subscriptions"], ytd-browse[page-subtype="hashtag-landing-page"], ytd-browse[page-subtype="channels"], ytd-watch-next-secondary-results-renderer';
   const ICONS = {
     check: 'M4.5 12.5 9.5 17.5 19.5 7',
     clock: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
@@ -67,7 +68,7 @@
     const state = id ? stateOf(thumb, id) : null;
 
     // Hiding works on the whole card.
-    const card = thumb.closest('ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer');
+    const card = thumb.closest('ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer, ytd-grid-video-renderer');
     if (card) kit.setFlag(card, 'data-jt-seen', !!(settings.enabled && settings.hideWatched && state?.watched && card.closest(FEEDS)));
 
     let mark = thumb.querySelector(':scope > .jt-mark');

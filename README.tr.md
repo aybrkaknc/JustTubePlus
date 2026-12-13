@@ -70,7 +70,7 @@ Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.
 
 **Akışlar**
 - Abonelikler sayfasının üstünde Reddit'in özel akışları gibi kendi akışların: her biri bir kanal grubu ve yalnızca onların videolarını, Shorts'larını ve yazılarını gösterir
-- Çipleri sürükleyip sırala, nokta yeni video olduğunu gösterir; kanalları düzenleme penceresinden, videonun menüsünden veya kanal sayfasından ekle
+- Çipleri sürükleyip sırala, nokta yeni video olduğunu gösterir; kanalları düzenleme penceresinden, herhangi bir videonun menüsünden veya "Abone olundu" menüsünden (kanal sayfası, video sayfası, kanal listesi) ekle
 
 **Topluluk ve yorumlar**
 - SponsorBlock: sponsor, giriş, kendi tanıtımı, abone ol hatırlatması ve bitiş bölümlerini atla, sor ya da yalnız işaretle (sen açana kadar kapalı)

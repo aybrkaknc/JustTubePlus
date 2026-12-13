@@ -26,6 +26,10 @@
   cursor: pointer;
 }
 
+:root[data-jt="on"] .jt-block-item[hidden] {
+  display: none;
+}
+
 :root[data-jt="on"] .jt-block-item:is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--jt-text) 10%, transparent);
 }

@@ -195,7 +195,7 @@
 
 /* ---------- Low-view videos on Home and beside videos (marked by feed-filter.js) ---------- */
 
-:root[data-jt="on"] :is(ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer)[data-jt-low] {
+:root[data-jt="on"] :is(ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer, ytd-grid-video-renderer)[data-jt-low] {
   display: none !important;
 }
 

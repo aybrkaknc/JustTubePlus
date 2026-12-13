@@ -207,6 +207,11 @@
   transition: background-color 150ms ease;
 }
 
+/* The older menu (channel lists) has 36px rows. */
+tp-yt-paper-listbox > .jt-bell-row {
+  height: 36px;
+}
+
 .jt-bell-row:is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--jt-text) 10%, transparent);
   outline: none;

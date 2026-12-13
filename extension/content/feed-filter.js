@@ -14,7 +14,10 @@
     'ytd-browse[page-subtype="home"] ytd-rich-item-renderer',
     'ytd-watch-next-secondary-results-renderer yt-lockup-view-model',
     'ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer',
+    'ytd-browse[page-subtype="hashtag-landing-page"] ytd-rich-item-renderer',
   ].join(', ');
+  // Topic pages (Gaming…) have the same page type as channels.
+  const TOPIC_ITEMS = 'ytd-browse[page-subtype="channels"] ytd-grid-video-renderer';
   const MULTIPLIER = { k: 1e3, m: 1e6, b: 1e9 };
 
   /**
@@ -59,7 +62,8 @@
 
   function scan() {
     timer = 0;
-    for (const item of document.querySelectorAll(ITEMS)) {
+    const items = globalThis.JustTubeKit.pageChannel() ? ITEMS : `${ITEMS}, ${TOPIC_ITEMS}`;
+    for (const item of document.querySelectorAll(items)) {
       const link = item.querySelector('a[href*="/watch?v="]');
       const key = link ? link.getAttribute('href') : '';
       if (item.dataset.jtKey !== key || item.dataset.jtViews === undefined) {

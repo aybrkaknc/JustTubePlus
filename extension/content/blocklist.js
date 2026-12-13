@@ -16,8 +16,10 @@
   const blocklist = globalThis.JustTubeBlocklist;
   const { t } = globalThis.JustTubeI18n;
 
-  const SCOPES = 'ytd-browse[page-subtype="home"], ytd-search, ytd-watch-next-secondary-results-renderer';
-  const CARDS = 'ytd-rich-item-renderer, ytd-video-renderer, yt-lockup-view-model, ytd-compact-video-renderer, ytd-channel-renderer';
+  // Where videos are suggested or browsed. Not History or playlists, where
+  // they were put on purpose.
+  const SCOPES = 'ytd-browse[page-subtype="home"], ytd-browse[page-subtype="hashtag-landing-page"], ytd-browse[page-subtype="channels"], ytd-search, ytd-watch-next-secondary-results-renderer';
+  const CARDS = 'ytd-rich-item-renderer, ytd-video-renderer, yt-lockup-view-model, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-channel-renderer';
   const TITLE = '#video-title, .ytLockupMetadataViewModelTitle, .yt-lockup-metadata-view-model__title, h3';
   const END_CARDS = '.ytp-videowall-still, .ytp-modern-videowall-still, .ytp-fullscreen-grid-stills-container a';
   const MENU_BUTTON = ':is(.ytLockupMetadataViewModelMenuButton, ytd-menu-renderer, #menu, #menu-button) :is(button, yt-icon-button)';
@@ -169,7 +171,9 @@
   function hidden(card) {
     const id = videoOf(card);
     if (id && videoIds.has(id)) return true;
-    if (channelBlocked(channelOf(card))) return true;
+    const channel = channelOf(card);
+    // A blocked channel's own page still shows its videos.
+    if (!channel?.page && channelBlocked(channel)) return true;
     if (words?.(titleOf(card))) return true;
     if (!id || !deep()) return false;
     if (metaBlocked(id)) return true;
@@ -363,13 +367,21 @@
         if (await blockChannel(channel)) (row?.querySelector('button, a, [role="menuitem"]') ?? row)?.click();
       }));
     }
-    // Your own feeds (content/feeds.js), on the Subscriptions page.
-    if (channel?.path && location.pathname === '/feed/subscriptions' && globalThis.JustTubeFeeds?.enabled()) {
-      rows.push(menuRow('feed', t('Add to feed'), (menu) => {
+    // Your own feeds (content/feeds.js), for channels you're subscribed to:
+    // the row shows once the subscription list says so.
+    if (channel?.path && globalThis.JustTubeFeeds?.enabled()) {
+      const add = menuRow('feed', t('Add to feed'), (menu) => {
         const rect = lastButton.getBoundingClientRect();
         kit.closeMenu(menu, lastButton);
         globalThis.JustTubeFeeds.openPicker(channel, { getBoundingClientRect: () => rect });
-      }));
+      });
+      add.hidden = true;
+      rows.push(add);
+      globalThis.JustTubeFeeds.subscribed(channel.path).then((yes) => {
+        if (!yes || !add.isConnected) return;
+        add.hidden = false;
+        kit.refitMenu(list);
+      });
     }
     for (const row of rows) row.dataset.at = String(lastClickAt);
     list.append(...rows);
@@ -469,21 +481,24 @@
     }
   }
 
-  /** The channel whose "Subscribed" menu this page has. */
-  function menuChannel() {
-    if (location.pathname === '/watch') return ownerChannel();
-    const found = location.pathname.match(/^\/(@[^/]+|channel\/[\w-]+|c\/[^/]+|user\/[^/]+)/);
-    if (!found) return null;
-    const title = document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden]) yt-page-header-view-model h1');
-    return { path: `/${found[1]}`, name: title?.textContent.trim() || found[1] };
+  /** The channel whose "Subscribed" menu that button opens. */
+  function menuChannel(anchor) {
+    // A row of the channel list (Manage subscriptions, search results).
+    const row = anchor.closest('ytd-channel-renderer');
+    if (row) {
+      const path = kit.channelPath(row.querySelector('a[href]')?.getAttribute('href'));
+      const name = row.querySelector('#channel-title #text, ytd-channel-name #text')?.textContent.trim();
+      return path ? { path, name: name || path.slice(1) } : null;
+    }
+    return location.pathname === '/watch' ? ownerChannel() : kit.pageChannel();
   }
 
   /** Adds "Add to feed" and "Block channel" to the open "Subscribed" menu. */
-  function addBellRow(anchor) {
+  function addBellRow(anchor, channel) {
     const ITEMS = '[role="menuitem"], [role="option"], yt-list-item-view-model, tp-yt-paper-item';
     // The dropdown itself can measure 0: look for rows that are on screen.
     const drop = [...document.querySelectorAll('ytd-popup-container tp-yt-iron-dropdown, ytd-popup-container yt-sheet-view-model')].find((d) => [...d.querySelectorAll(ITEMS)].some((i) => i.getBoundingClientRect().height > 0));
-    if (!drop || drop.querySelector('.jt-bell-row') || !menuChannel()) return;
+    if (!drop || drop.querySelector('.jt-bell-row')) return;
     const last = [...drop.querySelectorAll(ITEMS)].pop();
     const row = (icon, label, run) => {
       const b = kit.el('button', 'jt-bell-row');
@@ -491,14 +506,13 @@
       b.setAttribute('role', 'menuitem');
       b.append(kit.svg(ICONS[icon], { size: 24, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } }), kit.el('span', '', label));
       b.addEventListener('click', () => {
-        const channel = menuChannel();
         const rect = anchor.getBoundingClientRect();
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-        if (channel) run(channel, rect);
+        run(channel, rect);
       });
       return b;
     };
-    const rows = [row('block', blockLabel(), (channel) => blockChannel(channel))];
+    const rows = [row('block', blockLabel(), () => blockChannel(channel))];
     if (globalThis.JustTubeFeeds?.enabled()) rows.unshift(row('feed', t('Add to feed'), (channel, rect) => globalThis.JustTubeFeeds.openPicker(channel, { getBoundingClientRect: () => rect })));
     // Into the list itself, under its last row: a row's own parent can be a
     // wrapper that lays things out side by side.
@@ -513,7 +527,9 @@
     // Rows left in a reused menu would belong to another channel.
     document.querySelectorAll('.jt-bell-row').forEach((el) => el.remove());
     // The menu can be slow the first time, and redraws itself once loaded.
-    for (const delay of [80, 200, 400, 800, 1500, 2500, 4000]) setTimeout(() => addBellRow(anchor), delay);
+    const channel = menuChannel(anchor);
+    if (!channel) return;
+    for (const delay of [80, 200, 400, 800, 1500, 2500, 4000]) setTimeout(() => addBellRow(anchor, channel), delay);
   }
 
   function syncArrow() {

@@ -33,7 +33,7 @@
     markWatched: { type: 'bool', default: true },
     resumeVideos: { type: 'bool', default: true },
     thumbButtons: { type: 'bool', default: true }, // Watched and Watch later on thumbnails.
-    hideWatched: { type: 'bool', default: false }, // Out of Home and beside a video.
+    hideWatched: { type: 'bool', default: false }, // Out of feeds, channel pages and beside a video.
     homeRedirect: { type: 'bool', default: false }, // Home opens Subscriptions.
     shortsColumns: { type: 'enum', values: ['auto', '4', '6', '8'], default: 'auto' },
     postsColumns: { type: 'enum', values: ['auto', '2', '3', '4'], default: 'auto' },

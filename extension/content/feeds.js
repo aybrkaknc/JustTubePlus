@@ -304,7 +304,8 @@
     for (const item of all) {
       const match = matches(item, keys);
       kit.setFlag(item.card, 'data-jt-feed-on', match);
-      if (match) found++;
+      // One hidden as watched or blocked doesn't count as something to see.
+      if (match && !item.card.matches('[data-jt-blocked], :has([data-jt-seen]), [data-jt-seen]')) found++;
       if (item.shelf) {
         const shelf = item.card.closest('ytd-rich-section-renderer');
         if (shelf) shelves.set(shelf, shelves.get(shelf) || match);
@@ -331,6 +332,27 @@
   // ---- Channels you're subscribed to ----
 
   let subscriptions = null; // Promise of [{ path, name }].
+  let fetchedAt = 0;
+  const FRESH = 5 * 60 * 1000;
+
+  /** The subscription list, asked again once it is a few minutes old. */
+  function allSubscriptions() {
+    if (!subscriptions || Date.now() - fetchedAt > FRESH) {
+      fetchedAt = Date.now();
+      subscriptions = fetchSubscriptions();
+      subscriptions.catch(() => (subscriptions = null));
+    }
+    return subscriptions;
+  }
+
+  /** Resolves true when you're subscribed to the channel at `path`. */
+  function subscribed(path) {
+    const key = blocklist.channelKey(path);
+    return allSubscriptions().then(
+      (channels) => channels.some((c) => blocklist.channelKey(c.path) === key),
+      () => false,
+    );
+  }
 
   /** Every channelRenderer and continuation token in one of YouTube's answers. */
   function collect(node, out) {
@@ -650,15 +672,13 @@
     draw();
 
     state.textContent = t('Loading subscriptions…');
-    subscriptions ??= fetchSubscriptions();
-    subscriptions.then(
+    allSubscriptions().then(
       (channels) => {
         merge(known, channels);
         state.textContent = '';
         draw();
       },
       (err) => {
-        subscriptions = null;
         console.warn('[JustTube] could not list subscriptions', err);
         state.textContent = t('Couldn’t load all subscriptions');
       },
@@ -772,5 +792,5 @@
     if (observer) schedule();
   });
 
-  globalThis.JustTubeFeeds = Object.freeze({ openPicker, enabled: active });
+  globalThis.JustTubeFeeds = Object.freeze({ openPicker, subscribed, enabled: active });
 })();

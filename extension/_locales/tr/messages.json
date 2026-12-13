@@ -842,8 +842,8 @@
   "hide_watched_videos_14942ee5": {
     "message": "İzlenen videoları gizle"
   },
-  "hides_little_watched_videos_on_home_and__b39cdbbb": {
-    "message": "Ana sayfa ve önerilerde az izlenenleri gizler."
+  "hides_little_watched_videos_on_home_topi_4632a980": {
+    "message": "Ana sayfa, konu sayfaları ve önerilerde az izlenenleri gizler."
   },
   "hides_the_little_and_t_key_labels_keys_s_421eee22": {
     "message": "/ ve T tuş etiketleri gizlenir, tuşlar çalışır."
@@ -2171,8 +2171,8 @@
   "watched_and_watch_later_buttons_on_thumb_d6e969a8": {
     "message": "Küçük resimde İzlendi ve Daha sonra izle düğmeleri."
   },
-  "watched_videos_leave_home_and_suggestion_101266d3": {
-    "message": "İzlenenler ana sayfa ve önerilerden kalkar."
+  "watched_videos_leave_home_subscriptions__40db3cfa": {
+    "message": "İzlenenler ana sayfa, Abonelikler, kanal ve konu sayfaları ile önerilerden kalkar."
   },
   "weight_993014d9": {
     "message": "Kalınlık"

@@ -240,7 +240,21 @@
     return true;
   }
 
-  /** The channel a video card shows: { path, name }, path '' when there is only a name. */
+  const CHANNEL_TAB = /^\/(@[^/]+|channel\/[\w-]+|c\/[^/]+|user\/[^/]+)/;
+
+  /** The channel whose page (any tab of it) this is: { path, name }, or null. */
+  function pageChannel() {
+    const found = location.pathname.match(CHANNEL_TAB);
+    if (!found) return null;
+    const title = document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden]) yt-page-header-view-model h1');
+    return { path: `/${found[1]}`, name: title?.textContent.trim() || found[1] };
+  }
+
+  /**
+   * The channel a video card shows: { path, name }, path '' when there is only a
+   * name. On a channel's own page a card without a link is that channel's, and
+   * says so with `page: true`.
+   */
   function channelOf(card) {
     for (const a of card.querySelectorAll('a[href]')) {
       const path = channelPath(a.getAttribute('href'));
@@ -251,13 +265,21 @@
         .find(Boolean);
       return { path, name: (name ?? path.slice(1).replace(/^@/, '')).replace(/\s+/g, ' ') };
     }
-    // Beside a video there's often no link, only the name.
-    const text = card.querySelector('.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row, ytd-channel-name #text')?.textContent.trim();
+    // There the line under the title is the view count, not a name.
+    if (card.closest('ytd-browse[page-subtype="channels"]')) {
+      const own = pageChannel();
+      if (own) return { ...own, page: true };
+    }
+    // Beside a video and in History there's often no link, only the name: the
+    // first part of the first line.
+    const row = card.querySelector('.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row');
+    const text = (row ? (row.querySelector('span') ?? row) : card.querySelector('ytd-channel-name #text'))?.textContent.trim();
     return text ? { path: '', name: text.replace(/\s+/g, ' ') } : null;
   }
 
   globalThis.JustTubeKit = Object.freeze({
     channelOf,
+    pageChannel,
     SVG_NS,
     onSettings,
     applySettings,

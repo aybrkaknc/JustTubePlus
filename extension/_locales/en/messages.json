@@ -842,8 +842,8 @@
   "hide_watched_videos_14942ee5": {
     "message": "Hide watched videos"
   },
-  "hides_little_watched_videos_on_home_and__b39cdbbb": {
-    "message": "Hides little-watched videos on Home and suggestions."
+  "hides_little_watched_videos_on_home_topi_4632a980": {
+    "message": "Hides little-watched videos on Home, topic pages and suggestions."
   },
   "hides_the_little_and_t_key_labels_keys_s_421eee22": {
     "message": "Hides the little / and T key labels. Keys still work."
@@ -2171,8 +2171,8 @@
   "watched_and_watch_later_buttons_on_thumb_d6e969a8": {
     "message": "Watched and Watch later buttons on thumbnails."
   },
-  "watched_videos_leave_home_and_suggestion_101266d3": {
-    "message": "Watched videos leave Home and suggestions."
+  "watched_videos_leave_home_subscriptions__40db3cfa": {
+    "message": "Watched videos leave Home, Subscriptions, channel and topic pages, and suggestions."
   },
   "weight_993014d9": {
     "message": "Weight"

@@ -70,7 +70,7 @@ English and Turkish interface, a first-time setup, and no analytics or tracking.
 
 **Feeds**
 - Your own feeds at the top of Subscriptions, like Reddit's custom feeds: each is a set of channels and shows only their videos, Shorts and posts
-- Drag chips to reorder, a dot marks new videos, and add channels from the edit dialog, a video's menu or a channel page
+- Drag chips to reorder, a dot marks new videos, and add channels from the edit dialog, any video's menu or a "Subscribed" menu (channel page, video page, channel list)
 
 **Community and comments**
 - SponsorBlock: skip, ask about, or only mark sponsors, intros, self-promotion, subscribe reminders and outros (off until you turn it on)
