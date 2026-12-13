@@ -1,0 +1,549 @@
+/* The playlist window (playlists.js). */
+
+/* A list card opens the window here, so YouTube's "Play all" over its picture would mislead. */
+:root[data-jt="on"][data-jt-playlist-window] yt-collections-stack thumbnail-hover-overlay-view-model {
+  display: none;
+}
+
+/* Pointing at a list card says what the click does: darkened, "Open playlist". */
+:root[data-jt="on"][data-jt-playlist-window] yt-collections-stack yt-thumbnail-view-model::after {
+  content: var(--jt-pl-open-label);
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+:root[data-jt="on"][data-jt-playlist-window] yt-collections-stack:hover yt-thumbnail-view-model::after {
+  opacity: 1;
+}
+
+/* A preview playing over a list card, its buttons and the video's watched mark would mislead too. */
+:root[data-jt="on"][data-jt-playlist-window]:has(yt-collections-stack:hover) :is(#video-preview, .jt-thumb-bar),
+:root[data-jt="on"][data-jt-playlist-window] yt-collections-stack .jt-mark {
+  display: none !important;
+}
+
+:root[data-jt="on"][data-jt-playlist-open] {
+  overflow: hidden;
+}
+
+:root[data-jt="on"] .jt-pl {
+  position: fixed;
+  inset: 0;
+  z-index: 2300; /* Over the top bar; under the Glance window (2400). */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jt-text);
+  font-size: 13px;
+}
+
+:root[data-jt="on"] .jt-pl [hidden] {
+  display: none !important;
+}
+
+:root[data-jt="on"] .jt-pl-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.6);
+}
+
+:root[data-jt="on"] .jt-pl-panel {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: min(1100px, calc(100vw - 32px));
+  height: calc(100vh - 64px);
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-lg);
+  background: var(--jt-bg);
+  outline: none;
+  overflow: hidden;
+}
+
+:root[data-jt="on"] .jt-pl button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-pl button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+:root[data-jt="on"] .jt-pl button:focus-visible,
+:root[data-jt="on"] .jt-pl-card:focus-visible {
+  outline: 2px solid var(--jt-text-2);
+  outline-offset: -2px;
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--jt-r-md, 10px);
+  background: var(--jt-surface);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-btn:not(:disabled):hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-main,
+:root[data-jt="on"] .jt-pl .jt-pl-main:not(:disabled):hover {
+  background: var(--jt-text);
+  color: var(--jt-bg);
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-danger {
+  color: #ff4d6a;
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 10px;
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-icon:hover {
+  background: var(--jt-surface-hover);
+}
+
+/* ---------- Head ---------- */
+
+:root[data-jt="on"] .jt-pl-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+}
+
+:root[data-jt="on"] .jt-pl-cover {
+  flex: none;
+  width: 160px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: var(--jt-surface);
+  overflow: hidden;
+}
+
+:root[data-jt="on"] .jt-pl-cover img,
+:root[data-jt="on"] .jt-pl-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:root[data-jt="on"] .jt-pl-info {
+  flex: 1;
+  min-width: 0;
+}
+
+:root[data-jt="on"] .jt-pl-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[data-jt="on"] .jt-pl-titlebox {
+  flex: 1;
+  min-width: 0;
+}
+
+:root[data-jt="on"] .jt-pl-title,
+:root[data-jt="on"] .jt-pl-rename {
+  font-family: "Bricolage Grotesque", "Roboto", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+:root[data-jt="on"] .jt-pl-title {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+:root[data-jt="on"] .jt-pl-rename {
+  box-sizing: border-box;
+  width: min(360px, 100%);
+  padding: 0 8px;
+  border: 1px solid var(--jt-hairline-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--jt-text);
+}
+
+:root[data-jt="on"] .jt-pl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 10px;
+  color: var(--jt-text-2);
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-chip {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--jt-hairline-strong);
+  border-radius: 8px;
+  color: var(--jt-text);
+}
+
+:root[data-jt="on"] .jt-pl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Search and tools ---------- */
+
+:root[data-jt="on"] .jt-pl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: var(--jt-line) solid var(--jt-hairline);
+  border-bottom: var(--jt-line) solid var(--jt-hairline);
+}
+
+:root[data-jt="on"] .jt-pl-search {
+  flex: 1;
+  min-width: 190px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--jt-surface);
+  color: var(--jt-text-2);
+}
+
+:root[data-jt="on"] .jt-pl-search:focus-within {
+  border-color: var(--jt-hairline-strong);
+}
+
+:root[data-jt="on"] .jt-pl-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--jt-text);
+  font: inherit;
+}
+
+/* ---------- Grid ---------- */
+
+:root[data-jt="on"] .jt-pl-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  align-content: start;
+  gap: 14px 10px;
+  padding: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+:root[data-jt="on"] .jt-pl-panel[data-selecting="true"] .jt-pl-grid {
+  padding-bottom: 80px;
+}
+
+:root[data-jt="on"] .jt-pl-empty {
+  grid-column: 1 / -1;
+  padding: 60px 0;
+  color: var(--jt-text-2);
+  text-align: center;
+}
+
+:root[data-jt="on"] .jt-pl-card {
+  position: relative;
+  min-width: 0;
+  padding: 5px;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 200px;
+}
+
+:root[data-jt="on"] .jt-pl-card:hover {
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-pl-card[data-selected="true"] {
+  background: rgb(255 0 51 / 0.14);
+}
+
+:root[data-jt="on"] .jt-pl-card[data-drag] {
+  opacity: 0.35;
+}
+
+:root[data-jt="on"] .jt-pl-card[data-over] {
+  box-shadow: 0 0 0 2px #ff0033;
+}
+
+:root[data-jt="on"] .jt-pl-thumb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--jt-surface-hover);
+  color: var(--jt-text-2);
+  overflow: hidden;
+}
+
+:root[data-jt="on"] .jt-pl-length {
+  position: absolute;
+  z-index: 3; /* Over the watched mark. */
+  right: 6px;
+  bottom: 8px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgb(0 0 0 / 0.8);
+  color: #fff;
+  font-size: 11px;
+}
+
+:root[data-jt="on"] .jt-pl-thumb .jt-mark-bar {
+  background: #ff0033;
+}
+
+:root[data-jt="on"] .jt-pl-card:hover .jt-mark-watched {
+  opacity: 0;
+}
+
+:root[data-jt="on"] .jt-pl-check {
+  position: absolute;
+  z-index: 3;
+  top: 11px;
+  left: 11px;
+  box-sizing: border-box;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #fff;
+  border-radius: 7px;
+  background: rgb(0 0 0 / 0.55);
+  color: transparent;
+}
+
+:root[data-jt="on"] .jt-pl-card:hover .jt-pl-check,
+:root[data-jt="on"] .jt-pl-grid[data-selecting="true"] .jt-pl-check {
+  display: flex;
+}
+
+:root[data-jt="on"] .jt-pl-card[data-selected="true"] .jt-pl-check {
+  display: flex;
+  border-color: #ff0033;
+  background: #ff0033;
+  color: #fff;
+}
+
+:root[data-jt="on"] .jt-pl-tools {
+  position: absolute;
+  z-index: 3;
+  top: 11px;
+  right: 11px;
+  display: none;
+  gap: 4px;
+}
+
+:root[data-jt="on"] .jt-pl-card:hover .jt-pl-tools,
+:root[data-jt="on"] .jt-pl-card:focus-within .jt-pl-tools {
+  display: flex;
+}
+
+:root[data-jt="on"] .jt-pl-grid[data-selecting="true"] .jt-pl-tools {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-tools .jt-pl-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 0.75);
+  color: #fff;
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-tools .jt-pl-icon:hover {
+  background: #ff0033;
+}
+
+:root[data-jt="on"] .jt-pl-card h3 {
+  display: -webkit-box;
+  height: 36px;
+  margin: 6px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+:root[data-jt="on"] .jt-pl-by {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--jt-text-2);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+:root[data-jt="on"] .jt-pl-by a {
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Selection bar, message, question, menu ---------- */
+
+:root[data-jt="on"] .jt-pl-selbar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: 14px;
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-pl-selbar .jt-pl-btn {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-pl-space {
+  flex: 1;
+}
+
+:root[data-jt="on"] .jt-pl-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 92%;
+  min-height: 36px;
+  padding: 2px 8px 2px 14px;
+  border-radius: 12px;
+  background: var(--jt-text);
+  color: var(--jt-bg);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+:root[data-jt="on"] .jt-pl-panel[data-selecting="true"] .jt-pl-toast {
+  bottom: 74px;
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-undo {
+  height: 30px;
+  padding: 0 8px;
+  font-weight: 700;
+}
+
+:root[data-jt="on"] .jt-pl-ask {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.7);
+}
+
+:root[data-jt="on"] .jt-pl-box {
+  max-width: 340px;
+  padding: 16px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: 16px;
+  background: var(--jt-surface);
+  font-size: 14px;
+}
+
+:root[data-jt="on"] .jt-pl-box p {
+  margin: 0 0 14px;
+}
+
+:root[data-jt="on"] .jt-pl-box .jt-pl-actions {
+  justify-content: flex-end;
+}
+
+:root[data-jt="on"] .jt-pl-box .jt-pl-btn:not(.jt-pl-main) {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-pl-menu {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  min-width: 200px;
+  max-width: 320px;
+  padding: 6px;
+  overflow: auto;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: 16px;
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-menu button {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-menu button:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-menu button[aria-checked="true"] {
+  background: rgb(255 0 51 / 0.14);
+}

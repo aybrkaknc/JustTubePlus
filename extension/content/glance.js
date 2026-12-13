@@ -20,6 +20,10 @@
  * Left / B, or the buttons in the bar), shows an end card when the video ends, can be
  * pinned to a corner while you browse, and keeps the watch history (Glance's
  * page has no content script, so it reports the position itself).
+ *
+ * Opened from a playlist (playlists.js), the list stands beside the picture and
+ * a button goes back to it. Once a video plays, its first comments are read
+ * (glance-comments.js) and wait behind "Show comments" in the same place.
  */
 (() => {
   'use strict';
@@ -38,6 +42,8 @@
   const GIVE_UP = 8000; // ms of "can't play" before the video's page opens instead.
   const VOLUME_STEP = 5; // The same steps as the wheel on the video page.
   const SPEED_STEP = 0.05;
+  const SIDE = 268; // The playlist beside the picture, with its gap.
+  const SIDE_FROM = 900; // Narrower windows have no room for it.
   const META_ROW = '.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row, #metadata-line';
 
   // What the page inside the window shows: only the player, filling the frame.
@@ -56,6 +62,9 @@
   const ICONS = {
     open: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10'],
     close: ['M6 6l12 12', 'M18 6 6 18'],
+    back: ['M19 12H5', 'M11 6l-6 6 6 6'],
+    side: ['M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 'M15 5v14'],
+    comments: ['M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'],
     prev: ['M15 6l-6 6 6 6'],
     next: ['M9 6l6 6-6 6'],
     later: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M12 7.5V12l3 2'],
@@ -95,6 +104,8 @@
 
   /** What the card is, or null when it isn't a plain video card. */
   function inspect(card) {
+    // A playlist's card shows a video's picture but is not that video.
+    if (card.matches('ytd-playlist-renderer, ytd-grid-playlist-renderer') || card.querySelector('yt-collections-stack')) return null;
     // Music videos link into their own Mix (list=RD), and so do real Mix cards.
     // Only a card with a length is a video.
     const first = linkOf(card, true);
@@ -156,6 +167,12 @@
   let ui = null;
   let state = 'idle'; // 'idle' | 'open' | 'pinned' (a small window in the corner)
   let current = null; // The card shown in the window.
+  let source = null; // Another list of videos to step through (the playlist window), or null for the page's cards.
+  let sourceName = '';
+  let sourceBack = null; // Shows the list again, at the video.
+  let sideHidden = false; // Closed by hand, until the page reloads.
+  let commentsOpen = false; // Hidden each time the window opens.
+  let comments = { id: null, state: 'waiting', list: [], params: null }; // 'waiting' | 'ready' | 'failed'
   let want = null; // { id, at, sent } while the window is open.
   let player = { ready: 0 }; // What glance-bridge.js reports.
   let pausedPage = [];
@@ -176,8 +193,27 @@
   /** Sizes the stage from the window size. */
   function layout() {
     if (!ui) return;
-    const w = state === 'pinned' ? 344 : Math.max(280, Math.round(Math.min(innerWidth * 0.8 - 16, (innerHeight - 100) * (16 / 9))));
-    ui.root.style.setProperty('--jt-glance-w', `${w + 16}px`);
+    const roomy = state === 'open' && innerWidth >= SIDE_FROM;
+    const side = roomy && (commentsOpen || (!!source && !sideHidden));
+    const room = side ? innerWidth * 0.94 - 16 - SIDE : innerWidth * 0.8 - 16;
+    const w = state === 'pinned' ? 344 : Math.max(280, Math.round(Math.min(room, (innerHeight - 100) * (16 / 9))));
+    ui.root.style.setProperty('--jt-glance-w', `${w + 16 + (side ? SIDE : 0)}px`);
+    ui.side.hidden = !side;
+    ui.back.hidden = !source;
+    ui.sideButton.hidden = !source || !roomy;
+    ui.sideButton.setAttribute('aria-pressed', String(side));
+    // With the list there, the "Comments" tab opens them; the button is for single videos.
+    const readable = !!(globalThis.JustTubeGlanceComments && globalThis.JustTubeApi?.signedIn());
+    ui.commentsButton.hidden = !!source || !roomy || !readable;
+    ui.commentsTab.hidden = !readable;
+    ui.sideName.hidden = !!source;
+    ui.tabs.hidden = !source;
+    ui.listTab.setAttribute('aria-selected', String(!commentsOpen));
+    ui.commentsTab.setAttribute('aria-selected', String(commentsOpen));
+    ui.sideList.hidden = commentsOpen;
+    ui.commentList.hidden = !commentsOpen;
+    ui.compose.hidden = !commentsOpen || !comments.params;
+    ui.sideName.textContent = t('Comments');
     ui.stage.style.height = `${Math.round((w * 9) / 16)}px`;
   }
 
@@ -213,6 +249,162 @@
 
   // ---- The player ----
 
+  /** "Watched" in the bar: by the history, or by the mark on its card. */
+  function showSeen() {
+    if (!current) return;
+    const entry = globalThis.JustTubeHistory?.get(current.id);
+    ui.seen.hidden = !isSeen(current);
+    const row = source && ui.sideList.querySelector('[aria-current="true"]');
+    if (row && !ui.seen.hidden && !row.querySelector('.jt-glance-rowseen')) row.firstChild.append(kit.el('span', 'jt-glance-rowseen', t('Watched')));
+  }
+
+  function isSeen(info) {
+    const entry = globalThis.JustTubeHistory?.get(info.id);
+    return entry?.watched === 1 || (entry?.watched !== -1 && !!info.card.querySelector('.jt-mark-watched'));
+  }
+
+  /** The playlist beside the picture: every video, the playing one marked. */
+  function drawSide(list) {
+    ui.listTab.title = sourceName;
+    const rows = list.map((info) => {
+      const row = kit.el('button', 'jt-glance-row');
+      row.type = 'button';
+      row.setAttribute('aria-current', String(info.id === current.id));
+      const thumb = kit.el('span', 'jt-glance-rowthumb');
+      const img = kit.el('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = `https://i.ytimg.com/vi/${info.id}/mqdefault.jpg`;
+      thumb.append(img);
+      if (isSeen(info)) thumb.append(kit.el('span', 'jt-glance-rowseen', t('Watched')));
+      if (info.length) thumb.append(kit.el('span', 'jt-glance-rowlength', info.length));
+      const text = kit.el('span', 'jt-glance-rowtext');
+      text.append(kit.el('span', '', info.title), kit.el('small', '', info.channel));
+      row.append(thumb, text);
+      row.addEventListener('click', () => info.id !== current.id && show(info));
+      return row;
+    });
+    ui.sideList.replaceChildren(...rows);
+  }
+
+  /** The button's word, and the comments themselves. */
+  function drawComments() {
+    const ready = comments.state === 'ready' && (comments.list.length > 0 || !!comments.params);
+    ui.compose.hidden = !commentsOpen || !comments.params;
+    let label = t('Loading comments…');
+    if (comments.state === 'failed') label = t('Comments unavailable');
+    else if (comments.state === 'ready') label = !ready ? t('No comments') : commentsOpen ? t('Hide comments') : t('Show comments');
+    ui.commentsButton.lastChild.textContent = label;
+    ui.commentsButton.disabled = !ready && !commentsOpen;
+    ui.commentsButton.setAttribute('aria-pressed', String(commentsOpen));
+    if (!ready) {
+      ui.commentList.replaceChildren(kit.el('p', 'jt-glance-note2', label));
+      return;
+    }
+    const rows = comments.list.map((c) => {
+      const row = kit.el('div', 'jt-glance-comment');
+      const avatar = kit.el('img');
+      avatar.alt = '';
+      avatar.loading = 'lazy';
+      if (c.avatar) avatar.src = c.avatar;
+      const body = kit.el('div');
+      body.append(kit.el('small', '', [c.author, c.time].filter(Boolean).join(' · ')), kit.el('p', '', c.text));
+      if (c.likes) body.append(kit.el('small', '', t('$1 likes', c.likes)));
+      row.append(avatar, body);
+      return row;
+    });
+    const all = kit.el('button', 'jt-glance-allcomments', t('See all comments on the page'));
+    all.type = 'button';
+    all.addEventListener('click', openPage);
+    ui.commentList.replaceChildren(...rows, all);
+    ui.commentList.scrollTop = 0;
+  }
+
+  /** Read once the video plays, so opening stays quick. */
+  async function loadComments(id) {
+    const reader = globalThis.JustTubeGlanceComments;
+    if (!reader || !globalThis.JustTubeApi?.signedIn() || comments.id === id) return;
+    comments = { id, state: 'waiting', list: [], params: null };
+    const mine = comments;
+    try {
+      const { list, params } = await reader.get(id);
+      mine.list = [...list];
+      mine.params = params;
+      mine.state = 'ready';
+    } catch (err) {
+      console.warn('[JustTube] comments not read', err);
+      mine.state = 'failed';
+    }
+    if (comments === mine && state !== 'idle') drawComments();
+  }
+
+  /** The box under the comments: tall while written in. */
+  function sizeCompose(active) {
+    const box = ui.input;
+    box.style.height = '';
+    if (active) box.style.height = `${Math.min(120, Math.max(72, box.scrollHeight + 2))}px`;
+    ui.composeRow.hidden = !active;
+    ui.send.disabled = !box.value.trim() || box.readOnly;
+  }
+
+  function resetCompose() {
+    ui.input.value = '';
+    ui.input.readOnly = false;
+    ui.input.blur();
+    sizeCompose(false);
+  }
+
+  async function sendComment() {
+    const text = ui.input.value.trim();
+    const mine = comments;
+    if (!text || !mine.params || ui.input.readOnly) return;
+    ui.input.readOnly = true;
+    ui.send.disabled = true;
+    ui.send.textContent = t('Sending…');
+    let sent = false;
+    try {
+      await globalThis.JustTubeGlanceComments.add(mine.id, text);
+      sent = true;
+    } catch (err) {
+      console.warn('[JustTube] comment not posted', err);
+    }
+    ui.send.textContent = t('Send');
+    if (sent) mine.list.unshift({ author: t('You'), avatar: '', time: t('just now'), text, likes: '' });
+    if (state === 'idle' || comments !== mine) return;
+    ui.input.readOnly = false;
+    if (sent) {
+      resetCompose();
+      drawComments();
+      flash(t('Comment posted'));
+    } else {
+      sizeCompose(true); // The text stays, to try again.
+      flash(t("Couldn't post the comment"));
+    }
+  }
+
+  function showComments(on) {
+    commentsOpen = on;
+    layout();
+    drawComments();
+  }
+
+  /** The playing video's row is kept in view, without moving the page. */
+  function revealRow() {
+    const row = ui.sideList.querySelector('[aria-current="true"]');
+    if (!row || ui.side.hidden) return;
+    const box = ui.sideList.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (r.top < box.top || r.bottom > box.bottom) ui.sideList.scrollTop += r.top - box.top - (box.height - r.height) / 2;
+  }
+
+  /** Closes the window and shows the video in the list, opening it again if need be. */
+  function backToList() {
+    const id = current?.id;
+    const back = sourceBack;
+    closeGlance();
+    back?.(id);
+  }
+
   function onPlayerState() {
     try {
       player = JSON.parse(ui.frame.dataset.p);
@@ -227,6 +419,7 @@
     ui.ad.hidden = !(player.ad && player.id === want?.id);
     // Glance's page has no content script, so the history is kept from here.
     if (want && player.ready && player.id === want.id && !player.ad) globalThis.JustTubeHistory?.record(player.id, player.time, player.dur);
+    showSeen();
     drive();
   }
 
@@ -299,6 +492,7 @@
       ui.note.hidden = true;
       setLoading(false);
       want.played = true;
+      loadComments(want.id);
       if (!want.volumeSet && !want.muted) {
         // Said once more now that the player runs: the first call can be lost,
         // and a reloaded player starts muted.
@@ -369,12 +563,24 @@
       b.append(icon(name, 16));
       return b;
     };
+    const back = kit.el('button', 'jt-glance-btn');
+    back.type = 'button';
+    back.append(icon('back', 16), kit.el('span', '', t('Back to list')));
+    back.hidden = true;
+    const sideButton = iconButton('side', t('Show or hide the list'));
+    sideButton.hidden = true;
+    const commentsButton = kit.el('button', 'jt-glance-btn');
+    commentsButton.type = 'button';
+    commentsButton.append(icon('comments', 16), kit.el('span'));
+    commentsButton.hidden = true;
     const prev = iconButton('prev', t('Previous video'));
     const next = iconButton('next', t('Next video'));
     const head = kit.el('div', 'jt-glance-head');
     const title = kit.el('span', 'jt-glance-title');
     const sub = kit.el('span', 'jt-glance-sub');
     head.append(title, sub);
+    const seen = kit.el('span', 'jt-glance-seen', t('Watched'));
+    seen.hidden = true;
     const later = iconButton('later', t('Watch later'), 'jt-glance-more');
     const block = iconButton('block', t('Block channel'), 'jt-glance-more');
     const pin = iconButton('pin', t('Pin to corner'));
@@ -383,7 +589,7 @@
     open.type = 'button';
     open.append(icon('open', 16), kit.el('span', '', t('Open page')));
     const close = iconButton('close', t('Close'));
-    bar.append(prev, next, head, later, block, pin, open, close);
+    bar.append(back, prev, next, head, seen, commentsButton, sideButton, later, block, pin, open, close);
 
     const stage = kit.el('div', 'jt-glance-stage');
     stage.dataset.loading = 'false';
@@ -418,10 +624,61 @@
     end.append(kit.el('span', '', t('Video ended')), kit.el('div', 'jt-glance-pills'));
     end.lastChild.append(replay, nextUp);
     stage.append(poster, frame, spin, osd, note, ad, end);
-    panel.append(bar, stage);
+    const body = kit.el('div', 'jt-glance-body');
+    const side = kit.el('div', 'jt-glance-side');
+    side.hidden = true;
+    const sideInner = kit.el('div', 'jt-glance-sidein');
+    const sideName = kit.el('strong');
+    const sideList = kit.el('div', 'jt-glance-list');
+    const tabs = kit.el('div', 'jt-glance-tabs');
+    tabs.setAttribute('role', 'tablist');
+    const tab = (label) => {
+      const b = kit.el('button', 'jt-glance-tab', label);
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      tabs.append(b);
+      return b;
+    };
+    const listTab = tab(t('List'));
+    const commentsTab = tab(t('Comments'));
+    const commentList = kit.el('div', 'jt-glance-list');
+    commentList.hidden = true;
+    const compose = kit.el('div', 'jt-glance-compose');
+    compose.hidden = true;
+    const input = kit.el('textarea');
+    input.placeholder = t('Write a comment…');
+    input.setAttribute('aria-label', t('Write a comment…'));
+    input.maxLength = 10000;
+    const composeRow = kit.el('div', 'jt-glance-composerow');
+    composeRow.hidden = true;
+    const cancel = kit.el('button', 'jt-glance-btn', t('Cancel'));
+    cancel.type = 'button';
+    const sendButton = kit.el('button', 'jt-glance-btn jt-glance-send', t('Send'));
+    sendButton.type = 'button';
+    composeRow.append(cancel, sendButton);
+    compose.append(input, composeRow);
+    sideInner.append(sideName, tabs, sideList, commentList, compose);
+    input.addEventListener('focus', () => sizeCompose(true));
+    input.addEventListener('input', () => sizeCompose(true));
+    cancel.addEventListener('click', resetCompose);
+    sendButton.addEventListener('click', sendComment);
+    // What is typed here is text, not a shortcut.
+    for (const type of ['keydown', 'keyup', 'keypress']) {
+      input.addEventListener(type, (e) => {
+        e.stopPropagation();
+        if (type !== 'keydown') return;
+        if (e.key === 'Escape') resetCompose();
+        else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) sendComment();
+      });
+    }
+    side.append(sideInner);
+    // The wheel scrolls the list here; it is not the volume.
+    side.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+    body.append(stage, side);
+    panel.append(bar, body);
     root.append(scrim, panel);
     document.body.append(root);
-    ui = { root, scrim, panel, bar, stage, poster, frame, spin, osd, note, ad, end, replay, nextUp, title, sub, prev, next, later, block, pin, open, close, osdTimer: 0 };
+    ui = { root, scrim, panel, bar, stage, poster, frame, spin, osd, note, ad, end, replay, nextUp, title, sub, seen, back, sideButton, side, sideName, sideList, commentsButton, tabs, listTab, commentsTab, commentList, compose, input, composeRow, send: sendButton, prev, next, later, block, pin, open, close, osdTimer: 0 };
 
     scrim.addEventListener('click', closeGlance);
     close.addEventListener('click', closeGlance);
@@ -429,6 +686,20 @@
     prev.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
     nextUp.addEventListener('click', () => step(1));
+    back.addEventListener('click', backToList);
+    sideButton.addEventListener('click', () => {
+      // Hides the panel, or brings it back with the list.
+      sideHidden = !ui.side.hidden;
+      showComments(false);
+      revealRow();
+    });
+    commentsButton.addEventListener('click', () => showComments(!commentsOpen));
+    listTab.addEventListener('click', () => {
+      sideHidden = false;
+      showComments(false);
+      revealRow();
+    });
+    commentsTab.addEventListener('click', () => showComments(true));
     replay.addEventListener('click', () => {
       if (want) want.ignoreEnd = performance.now() + 1500;
       showEnd(false);
@@ -475,6 +746,7 @@
 
   /** The cards a step can go to: the ones on the page that Glance would open. */
   function cards() {
+    if (source) return source().filter((info) => !unplayable.has(info.id));
     const list = [];
     const ids = new Set();
     for (const card of document.querySelectorAll(kit.VIDEO_CARDS)) {
@@ -510,7 +782,18 @@
   function show(info) {
     current = info;
     ui.title.textContent = info.card.querySelector(TITLE)?.textContent.replace(/\s+/g, ' ').trim() ?? '';
-    ui.sub.textContent = subtitleOf(info);
+    const list = source ? cards() : null;
+    ui.sub.textContent = list ? [info.channel, `${list.findIndex((x) => x.id === info.id) + 1} / ${list.length}`].filter(Boolean).join(' · ') : subtitleOf(info);
+    if (list) drawSide(list);
+    else ui.sideList.replaceChildren();
+    if (comments.id !== info.id) {
+      comments = { id: null, state: 'waiting', list: [], params: null };
+      resetCompose();
+    }
+    layout();
+    drawComments();
+    revealRow();
+    showSeen();
     ui.panel.setAttribute('aria-label', ui.title.textContent);
     ui.poster.src = posterUrl(info);
     ui.poster.dataset.hidden = 'false';
@@ -523,7 +806,7 @@
     const marks = globalThis.JustTubeMarks;
     ui.later.hidden = !(marks && globalThis.JustTubeApi?.signedIn());
     ui.later.setAttribute('aria-pressed', String(!!marks?.isLater(info.id)));
-    ui.block.hidden = !(globalThis.JustTubeBlockActions && channelOf(info.card));
+    ui.block.hidden = !!source || !(globalThis.JustTubeBlockActions && channelOf(info.card));
     const others = cards().length > 1;
     ui.prev.hidden = ui.next.hidden = !others;
     want = { id: info.id, at: startAt(info.id), sent: false };
@@ -543,7 +826,7 @@
     const next = state !== 'idle' && neighbour(dir);
     if (!next) return;
     show(next);
-    next.card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    next.card.scrollIntoView({ block: source ? 'nearest' : 'center', behavior: 'smooth' });
   }
 
   /** The end card: Replay, and the next video. */
@@ -664,6 +947,8 @@
     if (state === 'idle') return;
     state = 'idle';
     current = null;
+    source = null;
+    commentsOpen = false;
     want = null;
     hoverCard = null;
     drag = null;
@@ -740,8 +1025,18 @@
     e.preventDefault();
     e.stopImmediatePropagation();
     // A pinned window takes the new video; otherwise the window opens.
+    source = null;
     if (state === 'pinned') show(info);
     else openGlance(info);
+  }
+
+  /** Opens `info` from a list of its own: `list()` gives the videos the arrows go through. */
+  function openFrom(info, list, name, back) {
+    if (state !== 'idle') closeGlance();
+    source = list;
+    sourceName = name ?? '';
+    sourceBack = back ?? null;
+    openGlance(info);
   }
 
   const typing = (el) => el instanceof Element && !!el.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]');
@@ -754,7 +1049,7 @@
   function handleKey(e) {
     if (state === 'idle') return false;
     if (e.key === 'Tab' && state === 'open' && e.target.ownerDocument === document) {
-      const stops = [...ui.panel.querySelectorAll('button:not([hidden])')];
+      const stops = [...ui.panel.querySelectorAll('button:not([hidden]):not([disabled]), textarea')].filter((b) => b.offsetParent);
       const first = stops[0];
       const last = stops[stops.length - 1];
       const inside = ui.panel.contains(document.activeElement);
@@ -825,6 +1120,8 @@
       scheduleWarm();
     });
   }
+
+  globalThis.JustTubeGlance = Object.freeze({ open: openFrom, state: () => state });
 
   kit.onSettings((next) => {
     settings = next;

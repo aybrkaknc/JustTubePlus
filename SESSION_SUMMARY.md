@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.9.1. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.10.0. Last commit before this summary: `6269c3c`.
 
 ## Done
 
@@ -122,3 +122,9 @@ Full page and panel share one page model (`showTab` in `options.js`): one sectio
 ## Glance (1.9.1)
 
 "Not available" from the player only opens the page if it lasts 8 s (the ad blocker reloads the player and it plays a few seconds later). Muting happens only if nothing plays for 6 s.
+
+## Playlist window (1.10.0)
+
+`content/playlist-data.js` + `content/playlists.js` + `styles/playlists.css`, on `/feed/playlists` and channel pages; setting `playlistGlance`. Videos play in Glance (`JustTubeGlance.open(info, source, name, back)`) with the list beside the picture and "Back to list". `content/glance-comments.js` reads the first ten comments once a video plays and posts yours. Date sorting is saved on the list by YouTube (manual order is kept).
+
+Not tested live: posting a comment, unliking from Liked videos, moving to another list, real downloads. In scripted tests a click inside the window was sometimes lost until the mouse left the panel; cause unknown.
