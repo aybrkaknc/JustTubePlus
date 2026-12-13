@@ -1,6 +1,7 @@
 /* Block list (blocklist.js) and Reset recommendations (reset.js). */
 
-:root[data-jt="on"] [data-jt-blocked] {
+:root[data-jt="on"] [data-jt-blocked],
+:root[data-jt="on"] ytd-popup-container [data-jt-menu-off] {
   display: none !important;
 }
 

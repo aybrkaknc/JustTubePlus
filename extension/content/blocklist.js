@@ -23,12 +23,23 @@
   const TITLE = '#video-title, .ytLockupMetadataViewModelTitle, .yt-lockup-metadata-view-model__title, h3';
   const END_CARDS = '.ytp-videowall-still, .ytp-modern-videowall-still, .ytp-fullscreen-grid-stills-container a';
   const MENU_BUTTON = ':is(.ytLockupMetadataViewModelMenuButton, ytd-menu-renderer, #menu, #menu-button) :is(button, yt-icon-button)';
-  const NOT_INTERESTED = /^(not interested|ilgilenmiyorum|ilgimi çekmiyor)$/i;
-  const DONT_RECOMMEND = /^(don'?t recommend channel|kanalı önerme|bu kanalı önerme)$/i;
+  // Matched against blocklist.fold (lower case, İ ı I all "i"): /i alone
+  // doesn't match the Turkish İ.
+  const NOT_INTERESTED = /^(not interested|ilgilenmiyorum|ilgimi çekmiyor)$/;
+  const DONT_RECOMMEND = /^(don'?t recommend channel|kanali önerme|bu kanali önerme)$/;
+  const DOWNLOAD = /^(download|indir)$/;
+  // YouTube's rows that can be kept out of a video's ⋮ menu: setting → text.
+  const MENU_OFF = {
+    menuHideNotInterested: NOT_INTERESTED,
+    menuHideDontRecommend: DONT_RECOMMEND,
+    menuHideShare: /^(share|paylaş)$/,
+    menuHideReport: /^(report|bildir|şikayet et)$/,
+  };
   const ICONS = {
     hide: ['M3 3l18 18', 'M10.6 5.1A10 10 0 0 1 12 5c6 0 9 7 9 7a16 16 0 0 1-2.2 3.2M6.6 6.6C4.3 8.2 3 12 3 12s3 7 9 7a9 9 0 0 0 4.3-1.1', 'M9.9 9.9a3 3 0 0 0 4.2 4.2'],
     block: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M6 6l12 12'],
     feed: ['M4 6h16', 'M4 12h16', 'M4 18h9'],
+    download: ['M12 4v11', 'M7.5 10.5 12 15l4.5-4.5', 'M5 20h14'],
   };
   const META_KEY = 'videoMeta';
   const META_MAX = 2000;
@@ -310,7 +321,7 @@
   const rowText = (row) => (row.textContent || '').replace(/\s+/g, ' ').trim().replace(/’/g, "'");
 
   function nativeRow(list, pattern) {
-    return [...list.children].find((row) => !row.classList.contains('jt-block-item') && pattern.test(rowText(row)));
+    return [...list.children].find((row) => !row.classList.contains('jt-block-item') && pattern.test(blocklist.fold(rowText(row))));
   }
 
   function menuRow(kind, label, onClick) {
@@ -342,9 +353,20 @@
     const from = lastButton.getBoundingClientRect();
     if (Math.max(0, box.left - from.right, from.left - box.right) > 48 || Math.max(0, box.top - from.bottom, from.top - box.bottom) > 48) return;
 
-    if (settings.replaceFeedback) {
-      for (const pattern of [NOT_INTERESTED, DONT_RECOMMEND]) nativeRow(list, pattern)?.setAttribute('data-jt-blocked', '');
+    // Its own mark: sync() takes data-jt-blocked off anything that isn't a card.
+    list.querySelectorAll(':scope > [data-jt-menu-off]').forEach((row) => row.removeAttribute('data-jt-menu-off'));
+    for (const [key, pattern] of Object.entries(MENU_OFF)) {
+      if (settings[key]) nativeRow(list, pattern)?.setAttribute('data-jt-menu-off', '');
     }
+    // Our Download (yt-dlp) takes the place of YouTube's, whose row can be
+    // drawn after ours: looked at on every pass.
+    const downloads = globalThis.JustTubeDownload;
+    const native = downloads?.enabled() ? nativeRow(list, DOWNLOAD) : null;
+    native?.setAttribute('data-jt-menu-off', '');
+    const placed = list.querySelector(`:scope > .jt-block-item[data-at="${lastClickAt}"][data-kind="download"]`);
+    // Moved only when it isn't there already: this runs on every change of the
+    // menu, and a move is a change, so it would call itself without end.
+    if (native && placed && placed.nextElementSibling !== native) native.before(placed);
     if (list.querySelector(`:scope > .jt-block-item[data-at="${lastClickAt}"]`)) return;
     for (const old of list.querySelectorAll(':scope > .jt-block-item')) old.remove();
 
@@ -353,6 +375,15 @@
     const channel = channelOf(card);
     const title = titleOf(card);
     const rows = [];
+    if (id && downloads?.enabled()) {
+      const own = menuRow('download', t('Download'), (menu) => {
+        kit.closeMenu(menu, lastButton);
+        downloads.start(id, title);
+      });
+      own.dataset.at = String(lastClickAt);
+      if (native) native.before(own);
+      else rows.push(own);
+    }
     if (id) {
       rows.push(menuRow('hide', t('Hide video'), (menu) => {
         feedback(menu, NOT_INTERESTED);

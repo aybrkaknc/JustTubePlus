@@ -1,0 +1,191 @@
+/* The download card in the bottom-left corner (content/tray.js). */
+
+:root[data-jt="on"] .jt-tray {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 2300;
+  color: var(--jt-text);
+  font-size: 13px;
+}
+
+/* Not over a full-screen video. */
+:root[data-jt="on"]:has(:fullscreen) .jt-tray {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-tray-card {
+  box-sizing: border-box;
+  width: min(360px, calc(100vw - 32px));
+  padding: 6px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-lg);
+  background: var(--jt-bg);
+}
+
+:root[data-jt="on"] :is(.jt-tray-card, .jt-tray-pill)[hidden] {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-tray-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px 8px 10px;
+}
+
+:root[data-jt="on"] .jt-tray-head h2 {
+  margin: 0;
+  font-family: "JustTube Bricolage", "JustTube Inter", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+:root[data-jt="on"] :is(.jt-tray-count, .jt-tray-status) {
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+:root[data-jt="on"] .jt-tray-space {
+  flex: 1;
+}
+
+:root[data-jt="on"] .jt-tray-list {
+  max-height: min(320px, 50vh);
+  overflow-y: auto;
+}
+
+:root[data-jt="on"] .jt-tray-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 6px 10px 10px;
+  border-radius: var(--jt-r-sm);
+}
+
+:root[data-jt="on"] .jt-tray-item:hover {
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-tray-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-tray-item:is([data-state="running"], [data-state="error"]) .jt-tray-icon {
+  background: color-mix(in srgb, var(--jt-accent) 14%, transparent);
+  color: var(--jt-accent);
+}
+
+:root[data-jt="on"] .jt-tray-main {
+  flex: 1;
+  min-width: 0;
+}
+
+:root[data-jt="on"] .jt-tray-name {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-jt="on"] .jt-tray-status {
+  margin-top: 3px;
+}
+
+:root[data-jt="on"] .jt-tray-item[data-state="error"] .jt-tray-status {
+  color: var(--jt-accent);
+  opacity: 1;
+}
+
+:root[data-jt="on"] .jt-tray-bar {
+  height: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-tray-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--jt-accent);
+  transition: width 300ms linear;
+}
+
+:root[data-jt="on"] :is(.jt-tray-ib, .jt-tray-btn) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  color: var(--jt-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-tray-ib {
+  width: 32px;
+  padding: 0;
+  background: transparent;
+}
+
+:root[data-jt="on"] .jt-tray-btn {
+  padding: 0 12px;
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] :is(.jt-tray-ib, .jt-tray-btn):hover,
+:root[data-jt="on"] .jt-tray-item:hover .jt-tray-btn {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-tray-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px 0 6px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: 999px;
+  background: var(--jt-bg);
+  color: var(--jt-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-tray-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: conic-gradient(var(--jt-accent) calc(var(--done, 0) * 1%), var(--jt-surface-hover) 0);
+}
+
+:root[data-jt="on"] .jt-tray-ring b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--jt-bg);
+}

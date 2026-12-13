@@ -27,7 +27,12 @@
     // Block list (storage.local "blocked", shared/blocklist.js).
     searchTags: { type: 'bool', default: true }, // Muted words in tags too.
     searchDescription: { type: 'bool', default: false },
-    replaceFeedback: { type: 'bool', default: true }, // Ours instead of "Not interested".
+    replaceFeedback: { type: 'bool', default: true }, // Our rows also send YouTube "Not interested" / "Don't recommend".
+    // YouTube's own rows kept out of a video's ⋮ menu.
+    menuHideNotInterested: { type: 'bool', default: true },
+    menuHideDontRecommend: { type: 'bool', default: true },
+    menuHideShare: { type: 'bool', default: true },
+    menuHideReport: { type: 'bool', default: true },
     resetButton: { type: 'bool', default: true }, // Reset recommendations on Home.
     // Watch history (this browser only): marks on thumbnails and resuming.
     markWatched: { type: 'bool', default: true },

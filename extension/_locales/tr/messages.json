@@ -47,6 +47,9 @@
   "1_comments_not_loaded_yet_e9f8500a": {
     "message": "$1 yorum henüz yüklenmedi."
   },
+  "1_downloads_c2c8243": {
+    "message": "$1 indirme"
+  },
   "1_h_2_min_9dcea474": {
     "message": "$1 sa $2 dk"
   },
@@ -232,6 +235,9 @@
   },
   "also_search_tags_a5403e4b": {
     "message": "Etiketlerde de ara"
+  },
+  "also_tell_youtube_2f93e3c8": {
+    "message": "YouTube’a da bildir"
   },
   "alt_7dafeffc": {
     "message": "Alt"
@@ -725,6 +731,9 @@
   "filters_b3aa6ec": {
     "message": "Filtreler"
   },
+  "finished_a7b2cec3": {
+    "message": "Bitti"
+  },
   "fit_10_mb_1e1eb644": {
     "message": "10 MB sığdır"
   },
@@ -839,8 +848,23 @@
   "hide_video_a0c67faa": {
     "message": "Videoyu gizle"
   },
+  "hide_video_and_block_channel_also_send_n_6456e135": {
+    "message": "Videoyu gizle ve Kanalı engelle, “İlgilenmiyorum” ve “Kanalı önerme” de gönderir."
+  },
   "hide_watched_videos_14942ee5": {
     "message": "İzlenen videoları gizle"
+  },
+  "hide_don_t_recommend_channel_9ab58b9": {
+    "message": "“Kanalı önerme” gizlensin"
+  },
+  "hide_not_interested_66f9858c": {
+    "message": "“İlgilenmiyorum” gizlensin"
+  },
+  "hide_report_4c5f306": {
+    "message": "“Bildir” gizlensin"
+  },
+  "hide_share_f264b02b": {
+    "message": "“Paylaş” gizlensin"
   },
   "hides_little_watched_videos_on_home_topi_4632a980": {
     "message": "Ana sayfa, konu sayfaları ve önerilerde az izlenenleri gizler."
@@ -1099,6 +1123,9 @@
   },
   "minimal_video_e16acbd3": {
     "message": "Sade video"
+  },
+  "minimize_f0ffec5d": {
+    "message": "Küçült"
   },
   "miniplayer_a89a1cd3": {
     "message": "Mini oynatıcı"
@@ -1519,9 +1546,6 @@
   },
   "removes_the_video_player_the_sound_keeps_cb727a1c": {
     "message": "Video oynatıcıyı kaldırır, ses devam eder. K veya Boşluk oynatır ve duraklatır."
-  },
-  "replace_not_interested_4018d812": {
-    "message": "“İlgilenmiyorum” yerine geç"
   },
   "replay_ff9139f2": {
     "message": "Tekrar oynat"
@@ -2024,6 +2048,9 @@
   "travel_events_ffa940e4": {
     "message": "Seyahat ve etkinlik"
   },
+  "try_again_213e90fa": {
+    "message": "Tekrar dene"
+  },
   "turn_justtubeplus_on_or_off_b15cbc91": {
     "message": "JustTubePlus'ı aç veya kapat"
   },
@@ -2098,6 +2125,9 @@
   },
   "video_titles_26533213": {
     "message": "Video başlıkları"
+  },
+  "video_menu_4e313f7d": {
+    "message": "Video ⋮ menüsü"
   },
   "videos_continue_where_you_stopped_58957f2f": {
     "message": "Video kaldığın saniyeden devam eder."
@@ -2263,8 +2293,5 @@
   },
   "a_r_zt_rk_effbb9fe": {
     "message": "Çağrı Öztürk"
-  },
-  "menu_gets_hide_video_and_block_channel_i_32ba5cad": {
-    "message": "⋮ menüsüne Videoyu gizle ve Kanalı engelle gelir."
   }
 }

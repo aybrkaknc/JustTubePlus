@@ -47,6 +47,9 @@
   "1_comments_not_loaded_yet_e9f8500a": {
     "message": "$1 comments not loaded yet."
   },
+  "1_downloads_c2c8243": {
+    "message": "$1 downloads"
+  },
   "1_h_2_min_9dcea474": {
     "message": "$1 h $2 min"
   },
@@ -232,6 +235,9 @@
   },
   "also_search_tags_a5403e4b": {
     "message": "Also search tags"
+  },
+  "also_tell_youtube_2f93e3c8": {
+    "message": "Also tell YouTube"
   },
   "alt_7dafeffc": {
     "message": "Alt"
@@ -725,6 +731,9 @@
   "filters_b3aa6ec": {
     "message": "Filters"
   },
+  "finished_a7b2cec3": {
+    "message": "Finished"
+  },
   "fit_10_mb_1e1eb644": {
     "message": "Fit 10 MB"
   },
@@ -839,8 +848,23 @@
   "hide_video_a0c67faa": {
     "message": "Hide video"
   },
+  "hide_video_and_block_channel_also_send_n_6456e135": {
+    "message": "Hide video and Block channel also send “Not interested” and “Don’t recommend”."
+  },
   "hide_watched_videos_14942ee5": {
     "message": "Hide watched videos"
+  },
+  "hide_don_t_recommend_channel_9ab58b9": {
+    "message": "Hide “Don’t recommend channel”"
+  },
+  "hide_not_interested_66f9858c": {
+    "message": "Hide “Not interested”"
+  },
+  "hide_report_4c5f306": {
+    "message": "Hide “Report”"
+  },
+  "hide_share_f264b02b": {
+    "message": "Hide “Share”"
   },
   "hides_little_watched_videos_on_home_topi_4632a980": {
     "message": "Hides little-watched videos on Home, topic pages and suggestions."
@@ -1099,6 +1123,9 @@
   },
   "minimal_video_e16acbd3": {
     "message": "Minimal video"
+  },
+  "minimize_f0ffec5d": {
+    "message": "Minimize"
   },
   "miniplayer_a89a1cd3": {
     "message": "Miniplayer"
@@ -1519,9 +1546,6 @@
   },
   "removes_the_video_player_the_sound_keeps_cb727a1c": {
     "message": "Removes the video player. The sound keeps playing. K or Space plays and pauses."
-  },
-  "replace_not_interested_4018d812": {
-    "message": "Replace “Not interested”"
   },
   "replay_ff9139f2": {
     "message": "Replay"
@@ -2024,6 +2048,9 @@
   "travel_events_ffa940e4": {
     "message": "Travel & Events"
   },
+  "try_again_213e90fa": {
+    "message": "Try again"
+  },
   "turn_justtubeplus_on_or_off_b15cbc91": {
     "message": "Turn JustTubePlus on or off"
   },
@@ -2098,6 +2125,9 @@
   },
   "video_titles_26533213": {
     "message": "Video titles"
+  },
+  "video_menu_4e313f7d": {
+    "message": "Video ⋮ menu"
   },
   "videos_continue_where_you_stopped_58957f2f": {
     "message": "Videos continue where you stopped."
@@ -2263,8 +2293,5 @@
   },
   "a_r_zt_rk_effbb9fe": {
     "message": "Çağrı Öztürk"
-  },
-  "menu_gets_hide_video_and_block_channel_i_32ba5cad": {
-    "message": "⋮ menu gets Hide video and Block channel instead."
   }
 }

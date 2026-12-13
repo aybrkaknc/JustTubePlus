@@ -298,6 +298,14 @@ api.runtime.onConnect.addListener((page) => {
   page.onMessage.addListener((msg) => {
     if (msg?.cmd === 'download') startDownload(msg);
     else if (msg?.cmd === 'cancel') cancelDownload(msg.id);
+    // The page names a job; the file and the settings are the ones held here.
+    else if (msg?.cmd === 'reveal') {
+      const file = jobs.get(msg.id)?.file;
+      if (file) reveal(file);
+    } else if (msg?.cmd === 'retry') {
+      const job = jobs.get(msg.id);
+      if (job && !active(job)) startDownload(job);
+    }
     else if (msg?.cmd === 'reveal') reveal(String(msg.file ?? ''));
     else if (msg?.cmd === 'clear') clearDownloads();
     else if (msg?.cmd === 'check' || msg?.cmd === 'setup') {

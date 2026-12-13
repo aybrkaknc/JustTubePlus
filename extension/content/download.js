@@ -364,7 +364,8 @@
   function hideMenuRows() {
     const list = kit.openMenuList();
     for (const item of list?.children ?? []) {
-      if (/^(download|indir)$/i.test((item.textContent || '').trim())) item.hidden = true;
+      // Not our own row in a card's menu (blocklist.js).
+      if (!item.classList.contains('jt-block-item') && /^(download|indir)$/.test(globalThis.JustTubeBlocklist.fold(item.textContent || ''))) item.hidden = true;
     }
   }
 
@@ -386,6 +387,12 @@
 
   // For the button on thumbnails (marks.js) and quick clips (clip.js).
   globalThis.JustTubeDownload = Object.freeze({
+    enabled: on,
+    // For the download card (tray.js).
+    jobs: () => [...jobs.values()],
+    connect: () => send({ cmd: 'hello' }),
+    reveal: (id) => send({ cmd: 'reveal', id }),
+    retry: (id) => send({ cmd: 'retry', id }),
     start: (video, title) => send({ cmd: 'download', video, title, ...choice }),
     state: (id) => jobs.get(id)?.state ?? null,
     job: (id) => jobs.get(id) ?? null,
