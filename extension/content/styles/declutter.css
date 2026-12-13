@@ -88,9 +88,19 @@
 
 /* ---------- Your own feeds (feeds.js) ---------- */
 
-:root[data-jt="on"] ytd-browse[page-subtype="subscriptions"] :is(ytd-rich-item-renderer, ytd-rich-section-renderer)[data-jt-feed-off],
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer[data-jt-feed-filter] :is(ytd-rich-item-renderer, ytd-rich-section-renderer):not([data-jt-feed-on]),
 :root[data-jt="on"] ytd-browse[page-subtype="subscriptions"] ytd-continuation-item-renderer[data-jt-feed-stop] {
   display: none !important;
+}
+
+/* Still on screen for YouTube to load from, but its placeholders aren't seen. */
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer[data-jt-feed-filter] :is(ytd-continuation-item-renderer, ytd-ghost-grid-renderer) {
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0;
 }
 
 /* ---------- Home topic chips ---------- */

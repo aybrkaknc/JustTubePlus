@@ -8,7 +8,23 @@
   gap: 8px;
   box-sizing: border-box;
   width: 100%;
-  padding: 12px calc(var(--ytd-rich-grid-gutter-margin, 16px) + var(--jt-page-gutter, 0px)) 4px;
+  padding: 24px calc(var(--ytd-rich-grid-gutter-margin, 16px) + var(--jt-page-gutter, 0px)) 4px;
+}
+
+:root[data-jt="on"] .jt-feed-title {
+  margin: 0 6px 0 0;
+  color: var(--jt-text);
+  font-family: "JustTube Bricolage", "JustTube Inter", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+:root[data-jt="on"] .jt-feed-rule {
+  width: 1px;
+  height: 22px;
+  margin-right: 4px;
+  background: var(--jt-hairline-strong);
 }
 
 :root[data-jt="on"] .jt-feed-chip {
@@ -89,6 +105,8 @@
 }
 
 :root[data-jt="on"] .jt-feed-note {
+  box-sizing: border-box;
+  min-height: 130px;
   padding: 24px 16px;
   color: var(--jt-text);
   font-size: 14px;

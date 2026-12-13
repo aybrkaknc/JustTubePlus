@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.7.0. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.7.1. Last commit before this summary: `6269c3c`.
 
 ## Done
 
@@ -30,7 +30,7 @@ Last updated: 2026-12-12. Version 1.7.0. Last commit before this summary: `6269c
 
 ## Feeds (1.7.0)
 
-`shared/feeds.js` (store, `storage.local.feeds`) and `content/feeds.js` (bar, filter, dialog, picker) on `ytd-browse[page-subtype="subscriptions"]`. Cards are hidden with `data-jt-feed-off` (`declutter.css`); after `LOAD_LIMIT` loads with no new match the continuation is hidden behind "Load more". Subscriptions come from `youtubei/v1/browse` `FEchannels`, with page cards and the sidebar as fallback. Not tried signed in.
+`shared/feeds.js` (store, `storage.local.feeds`) and `content/feeds.js` (bar, filter, dialog, picker) on `ytd-browse[page-subtype="subscriptions"]`. Cards are hidden with `data-jt-feed-on` (`declutter.css`); after `LOAD_LIMIT` loads with no new match the continuation is hidden behind "Load more". Subscriptions come from `youtubei/v1/browse` `FEchannels`, with page cards and the sidebar as fallback. Not tried signed in.
 
 ## Settings page
 

@@ -421,6 +421,7 @@ TR = {
     'You can have up to $1 feeds': 'En fazla $1 akışın olabilir',
     'No videos from this feed yet. Scroll to load more.': 'Bu akışta henüz video yok. Daha fazlası için kaydır.',
     'Load more': 'Daha fazla yükle',
+    'No videos from this feed in what’s loaded so far.': 'Şimdiye kadar yüklenenlerde bu akıştan video yok.',
     'New videos': 'Yeni videolar',
     'Add to feed': 'Akışa ekle',
     '$1 added to $2': '$1, $2 akışına eklendi',

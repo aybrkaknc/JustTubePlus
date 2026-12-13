@@ -20,7 +20,7 @@
   const { t } = globalThis.JustTubeI18n;
 
   const PAGE = 'ytd-browse[page-subtype="subscriptions"]:not([hidden])';
-  const LOAD_LIMIT = 8; // Loads with no new match before YouTube's loading is paused.
+  const LOAD_LIMIT = 5; // Loads without you scrolling before YouTube's loading is paused.
   const ICONS = {
     plus: ['M12 5v14', 'M5 12h14'],
     pencil: ['M14.5 4.5l5 5L9 20H4v-5z', 'M12.5 6.5l5 5'],
@@ -45,7 +45,7 @@
   let queued = false;
   let signature = '';
   let dragged = null;
-  let stall = { items: 0, matches: 0, loads: 0, paused: false };
+  let stall = { items: 0, loads: 0, y: 0, paused: false };
   const baselining = new Set();
 
   const active = () => settings.enabled && settings.feedsBar;
@@ -90,21 +90,33 @@
     return keys;
   }
 
+  // What each card shows, read once: a long list is gone through often.
+  const read = new WeakMap();
+
+  function infoOf(card) {
+    const href = card.querySelector('a[href*="/watch?v="]')?.getAttribute('href') ?? '';
+    let info = read.get(card);
+    // YouTube can reuse a card for another video.
+    if (!info || info.href !== href || !info.channel) {
+      info = { href, id: kit.videoIdOf(href), channel: kit.channelOf(card) };
+      read.set(card, info);
+    }
+    return info;
+  }
+
   /** Is a card from one of the feed's channels? Unreadable normal cards stay. */
   function matches({ card, shelf }, keys) {
-    const channel = kit.channelOf(card);
+    const { channel } = infoOf(card);
     if (!channel) return !shelf;
     return keys.has(keyOf(channel)) || keys.has(blocklist.fold(channel.name));
   }
-
-  const videoIdOf = (card) => kit.videoIdOf(card.querySelector('a[href*="/watch?v="]')?.getAttribute('href') ?? '');
 
   /** The newest videos of a feed that are loaded (the page lists newest first). */
   function newest(all, keys) {
     const ids = [];
     for (const item of all) {
-      if (item.shelf || !kit.channelOf(item.card) || !matches(item, keys)) continue;
-      const id = videoIdOf(item.card);
+      if (item.shelf || !infoOf(item.card).channel || !matches(item, keys)) continue;
+      const { id } = infoOf(item.card);
       if (id && !ids.includes(id)) ids.push(id);
       if (ids.length >= store.MAX_SEEN) break;
     }
@@ -115,7 +127,7 @@
 
   function select(id) {
     selected = id;
-    stall = { items: 0, matches: 0, loads: 0, paused: false };
+    stall = { items: 0, loads: 0, y: 0, paused: false };
     const grid = document.querySelector(`${PAGE} ytd-rich-grid-renderer`);
     const feed = feeds.find((f) => f.id === id);
     if (grid && feed) {
@@ -205,40 +217,39 @@
     });
     // Always in its place, so nothing shifts; shown only with a feed chosen.
     edit.style.visibility = selected ? 'visible' : 'hidden';
-    bar.replaceChildren(chip(t('All'), '', null), ...feeds.map((f) => chip(f.name, f.id, f, dots.has(f.id) && f.id !== selected)), add, edit);
+    bar.replaceChildren(kit.el('h2', 'jt-feed-title', t('Feeds')), kit.el('span', 'jt-feed-rule'), chip(t('All'), '', null), ...feeds.map((f) => chip(f.name, f.id, f, dots.has(f.id) && f.id !== selected)), add, edit);
   }
 
-  function note(grid, show) {
+  /** Under the cards: loading, nothing found, or "Load more" once paused. */
+  function note(grid, empty, paused, loading) {
+    // Kept while a feed is chosen: coming and going, it would move the page.
     let el = grid.querySelector(':scope > .jt-feed-note');
-    if (!show) {
-      el?.remove();
-      return;
-    }
     if (!el) {
       el = kit.el('div', 'jt-feed-note');
       el.append(kit.el('p', '', ''), button('jt-feed-more', '', kit.el('span', '', t('Load more'))));
       el.querySelector('button').addEventListener('click', () => {
-        stall = { items: 0, matches: 0, loads: 0, paused: false };
+        stall = { items: 0, loads: 0, y: 0, paused: false };
         sync();
       });
       grid.append(el);
     }
-    const text = t('No videos from this feed yet. Scroll to load more.');
+    const text = loading ? t('Loading…') : !empty ? '' : paused ? t('No videos from this feed in what’s loaded so far.') : t('No videos from this feed yet. Scroll to load more.');
     const p = el.querySelector('p');
     if (p.textContent !== text) p.textContent = text;
-    el.querySelector('button').hidden = !stall.paused;
+    el.querySelector('button').hidden = !paused;
   }
 
   /**
-   * With most cards hidden YouTube keeps loading more. After several loads with
-   * nothing new for the feed, its loader is hidden until "Load more".
+   * With most cards hidden YouTube's loader stays on screen and loads page
+   * after page. After several loads without you scrolling on, it is hidden
+   * until "Load more".
    */
-  function guardLoading(grid, total, found) {
+  function guardLoading(total) {
     if (!selected) return false;
     if (total > stall.items) {
-      stall.loads = found > stall.matches ? 0 : stall.loads + 1;
+      stall.loads = scrollY > stall.y + 200 ? 0 : stall.loads + 1;
       stall.items = total;
-      stall.matches = found;
+      stall.y = scrollY;
       if (stall.loads >= LOAD_LIMIT) stall.paused = true;
     }
     return stall.paused;
@@ -247,8 +258,9 @@
   // ---- Showing only the feed ----
 
   function clear() {
-    document.querySelectorAll('[data-jt-feed-off], [data-jt-feed-stop]').forEach((el) => {
-      el.removeAttribute('data-jt-feed-off');
+    document.querySelectorAll('[data-jt-feed-on], [data-jt-feed-filter], [data-jt-feed-stop]').forEach((el) => {
+      el.removeAttribute('data-jt-feed-on');
+      el.removeAttribute('data-jt-feed-filter');
       el.removeAttribute('data-jt-feed-stop');
     });
     document.querySelectorAll('.jt-feed-note').forEach((el) => el.remove());
@@ -291,18 +303,23 @@
     const shelves = new Map(); // shelf -> has a match
     for (const item of all) {
       const match = matches(item, keys);
-      kit.setFlag(item.card, 'data-jt-feed-off', !match);
+      kit.setFlag(item.card, 'data-jt-feed-on', match);
       if (match) found++;
       if (item.shelf) {
         const shelf = item.card.closest('ytd-rich-section-renderer');
         if (shelf) shelves.set(shelf, shelves.get(shelf) || match);
       }
     }
-    for (const [shelf, has] of shelves) kit.setFlag(shelf, 'data-jt-feed-off', !has);
-    const paused = guardLoading(grid, all.length, found);
+    for (const [shelf, has] of shelves) kit.setFlag(shelf, 'data-jt-feed-on', has);
+    const paused = guardLoading(all.length);
     const loader = grid.querySelector('ytd-continuation-item-renderer');
-    if (loader) kit.setFlag(loader, 'data-jt-feed-stop', paused);
-    note(grid, found === 0);
+    // On the grid, so cards and loaders YouTube adds later are hidden at once:
+    // only the ones marked above show.
+    kit.setFlag(grid, 'data-jt-feed-filter', true);
+    if (loader) {
+      kit.setFlag(loader, 'data-jt-feed-stop', paused);
+    }
+    note(grid, found === 0, paused, !!loader && !paused);
   }
 
   function schedule() {
@@ -612,6 +629,19 @@
       dialog.remove();
       if (document.querySelector(PAGE)) select(id);
       else toast(t('Feed saved'));
+    });
+
+    // Enter saves (on a button it presses that button), Escape closes. After the
+    // sort menu's own Escape, which only closes the menu.
+    dialog.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.isComposing) return;
+      if (e.key === 'Enter' && !e.target.closest('button')) {
+        e.preventDefault();
+        if (!e.repeat) save.click();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        dialog.remove();
+      }
     });
 
     document.body.append(dialog);
