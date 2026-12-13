@@ -451,19 +451,7 @@
     return img?.complete && img.naturalWidth && img.currentSrc ? img.currentSrc : `https://i.ytimg.com/vi/${info.id}/hqdefault.jpg`;
   }
 
-  /** The card's channel: { path, name }, or null. */
-  function channelOf(card) {
-    for (const a of card.querySelectorAll('a[href]')) {
-      const path = kit.channelPath(a.getAttribute('href'));
-      if (!path) continue;
-      const name = [...card.querySelectorAll('a[href]')]
-        .filter((x) => x.getAttribute('href') === a.getAttribute('href'))
-        .map((x) => x.textContent.trim())
-        .find(Boolean);
-      return { path, name: (name ?? path.slice(1).replace(/^@/, '')).replace(/\s+/g, ' ') };
-    }
-    return null;
-  }
+  const channelOf = kit.channelOf;
 
   /** "Channel · 1.2M views · 3 days ago", as far as the card shows it. */
   function subtitleOf(info) {

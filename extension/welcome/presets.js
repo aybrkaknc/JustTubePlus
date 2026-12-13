@@ -10,7 +10,7 @@
   /** Every setting on the wizard's pages. */
   const MANAGED = [
     'corners', 'themeShade', 'textSize', 'fullTitles',
-    'columns', 'searchGrid', 'shorts', 'hideFeedChips', 'searchHome', 'homeRedirect', 'hideAi',
+    'columns', 'searchGrid', 'shorts', 'hideFeedChips', 'feedsBar', 'searchHome', 'homeRedirect', 'hideAi',
     'simpleWatch', 'descExtras', 'commentTools', 'chapterList', 'channelMenuArrow', 'hideShare', 'hideThanks', 'hideReport',
     'quality', 'speed', 'defaultVolume', 'blockAutoplay', 'wheelControl', 'floatPlayer',
     'blockAds', 'adSkip', 'sponsorBlock', 'sbSponsor',
@@ -23,6 +23,7 @@
     adSkip: true,
     shorts: 'hide',
     hideFeedChips: true,
+    feedsBar: false,
     hideAi: true,
     simpleWatch: true,
     descExtras: 'hide',

@@ -1051,15 +1051,6 @@ label.field:hover {
   text-align: center;
 }
 
-.page-footer {
-  display: grid;
-  gap: 4px;
-}
-
-.searching .page-footer {
-  display: none;
-}
-
 /* ---------- Narrow windows ---------- */
 
 @media (max-width: 960px) {
@@ -1520,8 +1511,7 @@ label.field:hover {
    again as soon as you pick a section. The menu keeps the on/off switch, so
    there is no top bar. */
 .panel .topbar,
-.panel .nav-links,
-.panel .page-footer {
+.panel .nav-links {
   display: none;
 }
 

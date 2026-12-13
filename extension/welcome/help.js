@@ -30,6 +30,7 @@
     searchGrid: { page: 'home', what: () => t('Shows search results as cards in a grid instead of one long list.') },
     shorts: { page: 'home', what: () => t('What happens to Shorts.'), options: () => [[t('As video'), t('Shorts open in the normal player, among the other videos.')], [t('Hide'), t('Shorts disappear everywhere.')], [t('Keep as Shorts'), t('Nothing changes.')]] },
     hideFeedChips: { page: 'home', what: () => t('Removes the topic filters (All, Music, Gaming…) above the Home feed.') },
+    feedsBar: { page: 'home', what: () => t('Groups your subscriptions into feeds of your own, such as Music. A feed shows only its channels’ videos.') },
     searchHome: { page: 'home', what: () => t('Home shows only the logo and a search box, with no recommendations.') },
     homeRedirect: { page: 'home', what: () => t('Opening Home takes you to your Subscriptions instead.') },
     simpleWatch: { page: 'watch', what: () => t('The video sits in the middle. The Up next list slides in from the screen edge, and extra buttons move into menus.') },

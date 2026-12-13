@@ -219,6 +219,13 @@
               </span>
               <input type="checkbox" class="switch" data-setting="hideFeedChips" />
             </label>
+<label class="field" data-keywords="feeds subscriptions channels custom groups reddit multireddit">
+              <span class="row-text">
+                <span class="row-label">Feeds on Subscriptions</span>
+                <span class="row-desc">Your own groups of channels, as chips at the top of Subscriptions.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="feedsBar" />
+            </label>
 <label class="field" data-keywords="reset recommendations algorithm history delete home">
               <span class="row-text">
                 <span class="row-label">Reset recommendations button</span>
@@ -1295,14 +1302,6 @@
         </section>
 
 
-        <footer class="page-footer muted small">
-          <span id="version"></span>
-          <span>
-            JustTubePlus collects no data. Settings are stored in your browser and synced by your
-            browser account. The only outside request is for dislike counts, with Show dislikes on: the ID of the video you're watching is sent to returnyoutubedislikeapi.com.
-          </span>
-          <span>Not affiliated with YouTube or Google.</span>
-        </footer>
       </main>
     </div>
 
@@ -1311,6 +1310,7 @@
     <script src="../shared/fonts.js"></script>
     <script src="../shared/typography.js"></script>
     <script src="../shared/blocklist.js"></script>
+    <script src="../shared/feeds.js"></script>
     <script src="../ui/controls.js"></script>
     <script src="../ui/focus-map.js"></script>
     <script src="typography.js"></script>

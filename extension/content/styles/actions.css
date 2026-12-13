@@ -184,24 +184,32 @@
   background: var(--yt-spec-10-percent-layer, rgb(255 255 255 / 0.2));
 }
 
+/* Like YouTube's rows in this menu as layout.css draws them: 8px in from the
+   sides, rounded, the same highlight. */
 .jt-bell-row {
   display: flex;
   align-items: center;
-  gap: 16px;
-  width: 100%;
-  padding: 0 16px;
-  height: 36px;
+  gap: 12px;
+  box-sizing: border-box;
+  width: calc(100% - 16px);
+  height: 40px;
+  margin: 0 8px;
+  padding: 0 8px;
   border: 0;
+  border-radius: var(--jt-r-sm);
   background: transparent;
-  color: var(--yt-spec-text-primary, inherit);
+  color: var(--jt-text);
   font: inherit;
   font-size: 14px;
   text-align: left;
+  white-space: nowrap;
   cursor: pointer;
+  transition: background-color 150ms ease;
 }
 
-.jt-bell-row:hover {
-  background: var(--yt-spec-10-percent-layer, rgb(255 255 255 / 0.1));
+.jt-bell-row:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--jt-text) 10%, transparent);
+  outline: none;
 }
 
 .jt-bell-row svg {

@@ -147,6 +147,7 @@
     shorts: { type: 'enum', values: ['player', 'hide', 'youtube'], default: 'player' },
     quietSidebar: { type: 'bool', default: true },
     hideFeedChips: { type: 'bool', default: true },
+    feedsBar: { type: 'bool', default: true }, // Your own feeds on the Subscriptions page.
     hideVoiceSearch: { type: 'bool', default: true },
     hideKeyHints: { type: 'bool', default: false }, // The "/" key in the search box.
     // Where History, Playlists, Watch later… go: in the sidebar under Channels,

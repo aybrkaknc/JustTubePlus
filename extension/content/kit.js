@@ -240,7 +240,24 @@
     return true;
   }
 
+  /** The channel a video card shows: { path, name }, path '' when there is only a name. */
+  function channelOf(card) {
+    for (const a of card.querySelectorAll('a[href]')) {
+      const path = channelPath(a.getAttribute('href'));
+      if (!path) continue;
+      const name = [...card.querySelectorAll('a[href]')]
+        .filter((x) => x.getAttribute('href') === a.getAttribute('href'))
+        .map((x) => x.textContent.trim())
+        .find(Boolean);
+      return { path, name: (name ?? path.slice(1).replace(/^@/, '')).replace(/\s+/g, ' ') };
+    }
+    // Beside a video there's often no link, only the name.
+    const text = card.querySelector('.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row, ytd-channel-name #text')?.textContent.trim();
+    return text ? { path: '', name: text.replace(/\s+/g, ' ') } : null;
+  }
+
   globalThis.JustTubeKit = Object.freeze({
+    channelOf,
     SVG_NS,
     onSettings,
     applySettings,

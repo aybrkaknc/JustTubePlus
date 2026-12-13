@@ -68,6 +68,10 @@ Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.
 - uBlock Origin'in YouTube kurallarıyla reklam engelleme; geçen reklamlar susturulur ve karartılır
 - Koyu tema tonları ve kendi CSS'in
 
+**Akışlar**
+- Abonelikler sayfasının üstünde Reddit'in özel akışları gibi kendi akışların: her biri bir kanal grubu ve yalnızca onların videolarını, Shorts'larını ve yazılarını gösterir
+- Çipleri sürükleyip sırala, nokta yeni video olduğunu gösterir; kanalları düzenleme penceresinden, videonun menüsünden veya kanal sayfasından ekle
+
 **Topluluk ve yorumlar**
 - SponsorBlock: sponsor, giriş, kendi tanıtımı, abone ol hatırlatması ve bitiş bölümlerini atla, sor ya da yalnız işaretle (sen açana kadar kapalı)
 - Vurgulu yorum arama; zaman damgalı, soru, kanal sahibi ve sabitlenmiş yorum süzgeçleri; uzun yorumlar kendiliğinden açılır

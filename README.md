@@ -68,6 +68,10 @@ English and Turkish interface, a first-time setup, and no analytics or tracking.
 - Ad blocking with uBlock Origin's YouTube rules; ads that get through are muted and dimmed
 - Dark mode shades and your own CSS
 
+**Feeds**
+- Your own feeds at the top of Subscriptions, like Reddit's custom feeds: each is a set of channels and shows only their videos, Shorts and posts
+- Drag chips to reorder, a dot marks new videos, and add channels from the edit dialog, a video's menu or a channel page
+
 **Community and comments**
 - SponsorBlock: skip, ask about, or only mark sponsors, intros, self-promotion, subscribe reminders and outros (off until you turn it on)
 - Comment search with highlighting, filters for timestamped comments, questions, the channel owner and pinned ones; long comments open by themselves

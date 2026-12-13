@@ -1,0 +1,496 @@
+/* Your own feeds on the Subscriptions page (content/feeds.js). The bar sits
+   above YouTube's own chips and starts at the same edge as the cards. */
+
+:root[data-jt="on"] .jt-feeds {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px calc(var(--ytd-rich-grid-gutter-margin, 16px) + var(--jt-page-gutter, 0px)) 4px;
+}
+
+:root[data-jt="on"] .jt-feed-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-surface);
+  color: var(--jt-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-feed-chip:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-feed-chip[aria-pressed="true"] {
+  background: var(--jt-text);
+  color: var(--jt-bg);
+}
+
+:root[data-jt="on"] .jt-feed-count {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+:root[data-jt="on"] .jt-feed-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--jt-accent);
+}
+
+:root[data-jt="on"] .jt-feed-dragged {
+  opacity: 0.4;
+}
+
+:root[data-jt="on"] .jt-feed-target {
+  box-shadow: -3px 0 0 var(--jt-accent);
+}
+
+:root[data-jt="on"] .jt-feed-add {
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+}
+
+:root[data-jt="on"] .jt-feed-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  background: transparent;
+  color: var(--jt-text);
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-feed-edit:hover {
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-feeds button:focus-visible,
+:root[data-jt="on"] .jt-feed-note button:focus-visible {
+  outline: 2px solid var(--jt-text);
+  outline-offset: 2px;
+}
+
+:root[data-jt="on"] .jt-feed-note {
+  padding: 24px 16px;
+  color: var(--jt-text);
+  font-size: 14px;
+  text-align: center;
+}
+
+:root[data-jt="on"] .jt-feed-note p {
+  margin: 0 0 12px;
+  opacity: 0.7;
+}
+
+:root[data-jt="on"] .jt-feed-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-surface);
+  color: var(--jt-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-feed-more:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-feed-more[hidden] {
+  display: none;
+}
+
+/* ---------- The edit dialog ---------- */
+
+:root[data-jt="on"] .jt-feed-dialog {
+  max-height: min(640px, calc(100vh - 32px));
+  overflow: visible; /* The sort cards open over its edges. */
+}
+
+:root[data-jt="on"] .jt-feed-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-jt="on"] .jt-feed-input {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  margin-bottom: 10px;
+  padding: 0 12px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-sm);
+  background: transparent;
+  color: var(--jt-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* The search and the sort button are the head of the channel list. */
+:root[data-jt="on"] .jt-feed-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: var(--jt-line) solid var(--jt-hairline);
+  border-radius: var(--jt-r-sm);
+}
+
+:root[data-jt="on"] .jt-feed-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-bottom: var(--jt-line) solid var(--jt-hairline);
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-feed-head:focus-within {
+  border-bottom-color: var(--jt-accent);
+}
+
+:root[data-jt="on"] .jt-feed-head > svg {
+  flex: none;
+  opacity: 0.6;
+}
+
+:root[data-jt="on"] .jt-feed-search {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--jt-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+:root[data-jt="on"] .jt-feed-divider {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  background: var(--jt-hairline-strong);
+}
+
+:root[data-jt="on"] .jt-dialog button.jt-feed-sort {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: var(--jt-line) solid transparent;
+  background: transparent;
+  font-size: 13px;
+}
+
+:root[data-jt="on"] .jt-dialog button.jt-feed-sort:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-dialog button.jt-feed-sort[aria-expanded="true"] {
+  border-color: var(--jt-accent);
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-feed-sort > svg:last-child {
+  transition: transform 200ms var(--jt-ease);
+}
+
+:root[data-jt="on"] .jt-feed-sort[aria-expanded="true"] > svg:last-child {
+  transform: rotate(180deg);
+}
+
+:root[data-jt="on"] .jt-feed-menu {
+  position: absolute;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 224px;
+  padding: 6px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-lg);
+  background: var(--jt-surface);
+  animation: jt-feed-pop 140ms var(--jt-ease);
+}
+
+:root[data-jt="on"] .jt-feed-menu[hidden] {
+  display: none;
+}
+
+@keyframes jt-feed-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-jt="on"] .jt-feed-menu {
+    animation: none;
+  }
+}
+
+:root[data-jt="on"] .jt-feed-menu-title {
+  padding: 6px 10px 4px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+:root[data-jt="on"] .jt-dialog button.jt-feed-mi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  background: transparent;
+  font-size: 13px;
+  text-align: left;
+}
+
+:root[data-jt="on"] .jt-dialog button.jt-feed-mi:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-dialog button.jt-feed-mi[aria-checked="true"] {
+  background: color-mix(in srgb, var(--jt-accent) 14%, transparent);
+}
+
+:root[data-jt="on"] .jt-feed-mi-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-feed-mi:is(:hover, [aria-expanded="true"]) .jt-feed-mi-icon {
+  background: color-mix(in srgb, var(--jt-accent) 16%, transparent);
+  color: var(--jt-accent);
+}
+
+:root[data-jt="on"] .jt-feed-mi-label {
+  flex: 1;
+}
+
+:root[data-jt="on"] .jt-feed-mi-value {
+  overflow: hidden;
+  max-width: 72px;
+  font-size: 11px;
+  opacity: 0.6;
+  text-overflow: ellipsis;
+}
+
+:root[data-jt="on"] .jt-feed-radio {
+  box-sizing: border-box;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--jt-hairline-strong);
+  border-radius: 50%;
+}
+
+:root[data-jt="on"] .jt-feed-mi[aria-checked="true"] .jt-feed-radio {
+  border: 5px solid var(--jt-accent);
+  background: #fff;
+}
+
+:root[data-jt="on"] .jt-feed-list {
+  flex: 1;
+  min-height: 120px;
+  height: 320px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+:root[data-jt="on"] .jt-feed-channel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border-radius: var(--jt-r-sm);
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-feed-channel:hover {
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-feed-channel:has(input:checked) {
+  background: color-mix(in srgb, var(--jt-accent) 12%, transparent);
+}
+
+:root[data-jt="on"] .jt-feed-avatar {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--jt-surface-active);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:root[data-jt="on"] .jt-feed-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:root[data-jt="on"] .jt-feed-channel-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The box stays in place for the keyboard; ours is drawn instead. */
+:root[data-jt="on"] .jt-feed-channel input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+:root[data-jt="on"] .jt-feed-box {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--jt-hairline-strong);
+  border-radius: 7px;
+  color: transparent;
+}
+
+:root[data-jt="on"] .jt-feed-channel input:checked + .jt-feed-box {
+  border-color: var(--jt-accent);
+  background: var(--jt-accent);
+  color: #fff;
+}
+
+:root[data-jt="on"] .jt-feed-channel input:focus-visible + .jt-feed-box {
+  outline: 2px solid var(--jt-text);
+  outline-offset: 2px;
+}
+
+:root[data-jt="on"] .jt-feed-none {
+  padding: 24px;
+  font-size: 13px;
+  opacity: 0.6;
+  text-align: center;
+}
+
+:root[data-jt="on"] .jt-feed-status {
+  margin: 8px 0 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+:root[data-jt="on"] .jt-feed-status:empty {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-dialog button.jt-feed-save {
+  background: var(--jt-text);
+  color: var(--jt-bg);
+}
+
+:root[data-jt="on"] .jt-dialog button.jt-feed-delete {
+  margin-right: auto;
+  color: var(--jt-accent);
+}
+
+/* ---------- The list of feeds for one channel ---------- */
+
+:root[data-jt="on"] .jt-feed-picker {
+  position: fixed;
+  z-index: 2400;
+  box-sizing: border-box;
+  min-width: 220px;
+  max-width: 300px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 6px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-lg);
+  background: var(--jt-bg);
+  color: var(--jt-text);
+  font-size: 14px;
+}
+
+:root[data-jt="on"] .jt-feed-picker-title {
+  overflow: hidden;
+  padding: 6px 10px;
+  font-size: 12px;
+  opacity: 0.7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-jt="on"] .jt-feed-pick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-feed-pick:hover {
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-feed-gap {
+  width: 18px;
+}

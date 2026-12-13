@@ -26,6 +26,7 @@
   const ICONS = {
     hide: ['M3 3l18 18', 'M10.6 5.1A10 10 0 0 1 12 5c6 0 9 7 9 7a16 16 0 0 1-2.2 3.2M6.6 6.6C4.3 8.2 3 12 3 12s3 7 9 7a9 9 0 0 0 4.3-1.1', 'M9.9 9.9a3 3 0 0 0 4.2 4.2'],
     block: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M6 6l12 12'],
+    feed: ['M4 6h16', 'M4 12h16', 'M4 18h9'],
   };
   const META_KEY = 'videoMeta';
   const META_MAX = 2000;
@@ -53,20 +54,7 @@
 
   // ---- What a card shows ----
 
-  function channelOf(card) {
-    for (const a of card.querySelectorAll('a[href]')) {
-      const path = kit.channelPath(a.getAttribute('href'));
-      if (!path) continue;
-      const name = [...card.querySelectorAll('a[href]')]
-        .filter((x) => x.getAttribute('href') === a.getAttribute('href'))
-        .map((x) => x.textContent.trim())
-        .find(Boolean);
-      return { path, name: (name ?? path.slice(1).replace(/^@/, '')).replace(/\s+/g, ' ') };
-    }
-    // Beside a video there's often no link, only the name.
-    const text = card.querySelector('.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row, ytd-channel-name #text')?.textContent.trim();
-    return text ? { path: '', name: text.replace(/\s+/g, ' ') } : null;
-  }
+  const channelOf = kit.channelOf;
 
   function videoOf(card) {
     const link = card.querySelector('a[href*="/watch?v="], a[href*="/shorts/"]');
@@ -375,6 +363,14 @@
         if (await blockChannel(channel)) (row?.querySelector('button, a, [role="menuitem"]') ?? row)?.click();
       }));
     }
+    // Your own feeds (content/feeds.js), on the Subscriptions page.
+    if (channel?.path && location.pathname === '/feed/subscriptions' && globalThis.JustTubeFeeds?.enabled()) {
+      rows.push(menuRow('feed', t('Add to feed'), (menu) => {
+        const rect = lastButton.getBoundingClientRect();
+        kit.closeMenu(menu, lastButton);
+        globalThis.JustTubeFeeds.openPicker(channel, { getBoundingClientRect: () => rect });
+      }));
+    }
     for (const row of rows) row.dataset.at = String(lastClickAt);
     list.append(...rows);
     kit.refitMenu(list);
@@ -473,38 +469,59 @@
     }
   }
 
-  /** Adds "Block channel" to the open menu of YouTube's bell button. */
-  function addBellRow() {
-    const drop = [...document.querySelectorAll('ytd-popup-container tp-yt-iron-dropdown, ytd-popup-container yt-sheet-view-model')].find((d) => d.offsetWidth > 0 && d.offsetHeight > 0 && d.querySelector('[role="menuitem"], [role="option"], yt-list-item-view-model, tp-yt-paper-item'));
-    if (!drop || drop.querySelector('.jt-bell-row')) return;
-    const last = [...drop.querySelectorAll('[role="menuitem"], [role="option"], yt-list-item-view-model, tp-yt-paper-item')].pop();
-    const row = kit.el('button', 'jt-bell-row');
-    row.type = 'button';
-    row.setAttribute('role', 'menuitem');
-    row.append(kit.svg(ICONS.block, { size: 24, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } }), kit.el('span', '', blockLabel()));
-    row.addEventListener('click', () => {
-      const channel = ownerChannel();
-      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      if (channel) blockChannel(channel);
-    });
-    (last?.parentElement ?? drop).append(row);
+  /** The channel whose "Subscribed" menu this page has. */
+  function menuChannel() {
+    if (location.pathname === '/watch') return ownerChannel();
+    const found = location.pathname.match(/^\/(@[^/]+|channel\/[\w-]+|c\/[^/]+|user\/[^/]+)/);
+    if (!found) return null;
+    const title = document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden]) yt-page-header-view-model h1');
+    return { path: `/${found[1]}`, name: title?.textContent.trim() || found[1] };
+  }
+
+  /** Adds "Add to feed" and "Block channel" to the open "Subscribed" menu. */
+  function addBellRow(anchor) {
+    const ITEMS = '[role="menuitem"], [role="option"], yt-list-item-view-model, tp-yt-paper-item';
+    // The dropdown itself can measure 0: look for rows that are on screen.
+    const drop = [...document.querySelectorAll('ytd-popup-container tp-yt-iron-dropdown, ytd-popup-container yt-sheet-view-model')].find((d) => [...d.querySelectorAll(ITEMS)].some((i) => i.getBoundingClientRect().height > 0));
+    if (!drop || drop.querySelector('.jt-bell-row') || !menuChannel()) return;
+    const last = [...drop.querySelectorAll(ITEMS)].pop();
+    const row = (icon, label, run) => {
+      const b = kit.el('button', 'jt-bell-row');
+      b.type = 'button';
+      b.setAttribute('role', 'menuitem');
+      b.append(kit.svg(ICONS[icon], { size: 24, pathAttrs: { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.6', 'stroke-linecap': 'round' } }), kit.el('span', '', label));
+      b.addEventListener('click', () => {
+        const channel = menuChannel();
+        const rect = anchor.getBoundingClientRect();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        if (channel) run(channel, rect);
+      });
+      return b;
+    };
+    const rows = [row('block', blockLabel(), (channel) => blockChannel(channel))];
+    if (globalThis.JustTubeFeeds?.enabled()) rows.unshift(row('feed', t('Add to feed'), (channel, rect) => globalThis.JustTubeFeeds.openPicker(channel, { getBoundingClientRect: () => rect })));
+    // Into the list itself, under its last row: a row's own parent can be a
+    // wrapper that lays things out side by side.
+    (drop.querySelector('yt-list-view-model, tp-yt-paper-listbox') ?? last?.parentElement ?? drop).append(...rows);
     window.dispatchEvent(new Event('resize'));
+  }
+
+  /** YouTube's "Subscribed" button (watch page and channel page) opens that menu. */
+  function onSubscribedClick(e) {
+    const anchor = e.target instanceof Element && e.target.closest('yt-subscribe-button-view-model, ytd-subscribe-button-renderer #notification-preference-button');
+    if (!anchor) return;
+    // Rows left in a reused menu would belong to another channel.
+    document.querySelectorAll('.jt-bell-row').forEach((el) => el.remove());
+    // The menu can be slow the first time, and redraws itself once loaded.
+    for (const delay of [80, 200, 400, 800, 1500, 2500, 4000]) setTimeout(() => addBellRow(anchor), delay);
   }
 
   function syncArrow() {
     const anchor = settings.enabled && settings.channelMenuArrow && location.pathname === '/watch' ? document.querySelector('ytd-watch-metadata #owner #subscribe-button') : null;
     let own = document.querySelector('.jt-sub-arrow');
-    // Subscribed: YouTube already shows its own bell with a chevron, so no second arrow.
-    // "Block channel" goes into the bell's own menu instead.
+    // Subscribed: YouTube already shows its own bell with a chevron, so no second
+    // arrow; the rows go into the bell's own menu instead (onSubscribedClick).
     const nativeMenu = anchor?.querySelector('#notification-preference-button');
-    if (anchor && ownerChannel() && nativeMenu && nativeMenu.offsetWidth > 0) {
-      if (!nativeMenu.dataset.jtBell) {
-        nativeMenu.dataset.jtBell = '1';
-        nativeMenu.addEventListener('click', () => {
-          for (const delay of [80, 200, 400, 800]) setTimeout(addBellRow, delay);
-        });
-      }
-    }
     if (!anchor || !ownerChannel() || (nativeMenu && nativeMenu.offsetWidth > 0)) {
       own?.remove();
       closeArrow();
@@ -555,6 +572,7 @@
     observer = new MutationObserver(schedule);
     kit.whenElement('ytd-app').then((app) => observer.observe(app, { childList: true, subtree: true }));
     window.addEventListener('click', onClickCapture, true);
+    window.addEventListener('click', onSubscribedClick, true);
     document.addEventListener('yt-navigate-finish', schedule);
     kit.whenElement('ytd-popup-container').then((popups) => new MutationObserver(syncMenu).observe(popups, { childList: true, subtree: true }));
     blocklist.load().then(compile);

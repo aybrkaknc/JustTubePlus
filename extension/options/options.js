@@ -8,7 +8,6 @@
   document.documentElement.lang = api.i18n.getUILanguage();
   localize();
 
-  $('version').textContent = `JustTubePlus v${api.runtime.getManifest().version}`;
   globalThis.JustTubeUI.bindControls();
   for (const el of document.querySelectorAll('[data-focus-map]')) globalThis.JustTubeFocusMap.mount(el);
 
@@ -432,7 +431,7 @@
 
   $('export').addEventListener('click', async () => {
     const settings = await load();
-    const file = { app: 'JustTubePlus', version: api.runtime.getManifest().version, settings, history: await readHistory(), blocked: await globalThis.JustTubeBlocklist.load() };
+    const file = { app: 'JustTubePlus', version: api.runtime.getManifest().version, settings, history: await readHistory(), blocked: await globalThis.JustTubeBlocklist.load(), feeds: await globalThis.JustTubeFeedStore.load() };
     const blob = new Blob([`${JSON.stringify(file, null, 2)}\n`], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -470,6 +469,9 @@
       if (!settings || typeof settings !== 'object' || Array.isArray(settings)) throw new Error('not settings');
       await replaceAll(settings);
       // The block list from the file replaces this one.
+      if (data.feeds && typeof data.feeds === 'object') {
+        await globalThis.JustTubeFeedStore.edit((d) => Object.assign(d, globalThis.JustTubeFeedStore.normalize(data.feeds)));
+      }
       if (data.blocked && typeof data.blocked === 'object') {
         await globalThis.JustTubeBlocklist.edit((d) => Object.assign(d, globalThis.JustTubeBlocklist.normalize(data.blocked)));
       }
