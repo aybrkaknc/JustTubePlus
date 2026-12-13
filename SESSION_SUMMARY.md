@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.6.1. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.6.2. Last commit before this summary: `6269c3c`.
 
 ## Done
 
@@ -38,7 +38,7 @@ Full page and panel share one page model (`showTab` in `options.js`): one sectio
 
 - Full page, 9 steps (the Downloads step is skipped off Windows): Welcome, Look, Home, Video page, Player, Ads and sponsors, Downloads and clips, Privacy, All set.
 - `welcome.html` was generated from the rows of the settings page (preview drawings removed); the controls save through `ui/controls.js`.
-- Packages (`presets.js`): Recommended = the defaults of every setting the wizard asks about; Plain = ad blocking, Shorts / topic filters / AI hidden, extras hidden, SponsorBlock and Clip/Download off; Custom. Choosing a ready package applies it and turns the first page's Next into "Complete setup". A change made by hand turns the package into Custom.
+- Packages (`presets.js`): Recommended = the defaults of every setting the wizard asks about; Plain = ad blocking, Shorts / topic filters / AI hidden, extras hidden, SponsorBlock and Clip/Download off, Glance only with a key held; Custom. The Look page asks for the font (Space Grotesk, Inter, YouTube's) and the Player page for Glance (mode, volume); keep new features in `welcome.html`, `help.js` and `MANAGED` in `presets.js`. Choosing a ready package applies it and turns the first page's Next into "Complete setup". A change made by hand turns the package into Custom.
 - Right panel (`help.js`): what the setting under the pointer does and what each choice changes.
 - `helper.js`: checks the download helper over the `jt:download` port and hands out the setup file.
 - Progress is kept in `storage.local` (`wizardStep`, `wizardPack`).

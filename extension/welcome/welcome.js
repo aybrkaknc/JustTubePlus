@@ -119,6 +119,7 @@
       [t('Package'), NAMES[pack]()],
       [t('Ad blocking'), onOff(s.blockAds)],
       [t('SponsorBlock'), onOff(s.sponsorBlock)],
+      [t('Quick look'), { auto: t('Automatic'), modifier: t('Key and click'), off: t('Off') }[s.glanceMode]],
       [t('Dislike counts'), onOff(s.showDislikes)],
       [t('Clip and Download buttons'), onOff(s.clipButton || s.downloadButton)],
     ];

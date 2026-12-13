@@ -84,6 +84,17 @@
                           </span>
                           <input type="checkbox" class="switch" data-setting="fullTitles" />
                         </label>
+            <label class="field" data-keywords="font typeface text style space grotesk inter roboto">
+                          <span class="row-text">
+                            <span class="row-label">Font</span>
+                            <span class="row-desc">The typeface of all text on YouTube.</span>
+                          </span>
+                          <select class="select" data-setting="font">
+                            <option value="space-grotesk">Space Grotesk</option>
+                            <option value="inter">Inter</option>
+                            <option value="youtube">YouTube's</option>
+                          </select>
+                        </label>
         </div>
       </section>
       <section class="step" data-step="home" data-name="Home and feeds" hidden>
@@ -291,6 +302,30 @@
                             <span class="row-desc">The video follows in a corner as you scroll down.</span>
                           </span>
                           <input type="checkbox" class="switch" data-setting="floatPlayer" />
+                        </label>
+        </div>
+      </section>
+      <section class="step" data-step="glance" data-name="Quick look" hidden>
+        <h2 class="section-title">Quick look</h2>
+        <p class="section-desc">Watch short videos without leaving the page.</p>
+        <div class="card">
+            <div class="field" data-keywords="glance quick look preview short video window popup overlay">
+                          <div class="row-text">
+                            <span class="row-label" id="glanceMode-label">Quick look</span>
+                            <span class="row-desc">Short videos open in a window and play at once, with no page load.</span>
+                          </div>
+                          <div class="segmented" data-setting="glanceMode" aria-labelledby="glanceMode-label">
+                            <button data-value="auto">Automatic</button>
+                            <button data-value="modifier">Key and click</button>
+                            <button data-value="off">Off</button>
+                          </div>
+                        </div>
+            <label class="field" data-keywords="glance volume sound loudness start">
+                          <span class="row-text">
+                            <span class="row-label">Glance volume</span>
+                            <span class="row-desc">How loud a video starts in the window. In percent.</span>
+                          </span>
+                          <input type="number" class="select number-input" data-setting="glanceVolume" min="0" max="100" step="5" />
                         </label>
         </div>
       </section>

@@ -110,6 +110,9 @@
   "a_menu_beside_subscribe_with_block_chann_aba6b6f": {
     "message": "Abone ol yanında Kanalı engelle menüsü."
   },
+  "a_neutral_easy_to_read_typeface_79a23ed3": {
+    "message": "Tarafsız, kolay okunan bir yazı tipi."
+  },
   "a_scissors_button_in_the_player_s_bottom_6fdbb3c8": {
     "message": "Oynatıcının alt çubuğunda bir makas düğmesi. Videonun bir parçasını dosya olarak kaydeder."
   },
@@ -124,6 +127,9 @@
   },
   "a_sunny_walk_along_the_bosphorus_ee667803": {
     "message": "Işığın şöleni: Boğaz kıyısında güneşli bir yürüyüş"
+  },
+  "a_video_opens_in_a_window_over_the_page__20af3b76": {
+    "message": "Video, sayfanın üstündeki bir pencerede açılır ve sayfa yüklenmeden hemen oynar. Videolar arasında N ve B ya da ok tuşlarıyla gez, pencereyi P ile köşeye sabitle."
   },
   "a_b_loop_d93c4657": {
     "message": "A-B döngü"
@@ -689,6 +695,9 @@
   "folded_10358abb": {
     "message": "Daraltılmış"
   },
+  "font_a77a5eb0": {
+    "message": "Yazı tipi"
+  },
   "fonts_68a32cf9": {
     "message": "Yazı tipleri"
   },
@@ -827,6 +836,9 @@
   "how_it_changes_9c3e2b9b": {
     "message": "Nasıl değişir"
   },
+  "how_loud_a_video_starts_in_the_glance_wi_c50a07ad": {
+    "message": "Videonun Glance penceresinde kaç sesle başlayacağı. İzlerken fare tekerleği değiştirir."
+  },
   "how_loud_a_video_starts_in_the_window_in_833acee2": {
     "message": "Videonun pencerede kaç sesle başlayacağı. Yüzde olarak."
   },
@@ -875,6 +887,9 @@
   "installing_this_can_take_a_few_minutes_da088f83": {
     "message": "Kuruluyor… birkaç dakika sürebilir."
   },
+  "inter_d91f6e09": {
+    "message": "Inter"
+  },
   "intro_d3f90251": {
     "message": "Giriş"
   },
@@ -910,6 +925,9 @@
   },
   "justtubeplus_s_dark_grey_cc1ae100": {
     "message": "JustTubePlus’ın koyu grisi."
+  },
+  "justtubeplus_s_own_typeface_21dfdafc": {
+    "message": "JustTubePlus'ın kendi yazı tipi."
   },
   "keep_as_shorts_35a48fdb": {
     "message": "Shorts olarak kalsın"
@@ -1186,6 +1204,9 @@
   },
   "only_tabs_you_are_not_looking_at_stay_pa_90bdcc2e": {
     "message": "Yalnız bakmadığın sekmeler duraklatılmış kalır."
+  },
+  "only_when_you_hold_a_key_alt_by_default__ef0e2d16": {
+    "message": "Yalnızca bir videoya tıklarken bir tuşa (varsayılan Alt) basılı tutarsan."
   },
   "open_justtubeplus_setup_bat_ccb780be": {
     "message": "İnen JustTubePlus-setup.bat dosyasını aç"
@@ -1580,6 +1601,9 @@
   "short_video_limit_3265a475": {
     "message": "Kısa video sınırı"
   },
+  "short_videos_under_20_minutes_by_default_1fb551cf": {
+    "message": "Kısa videolar (varsayılan 20 dakikanın altı) pencerede açılır."
+  },
   "short_videos_open_in_a_window_and_play_a_7d960238": {
     "message": "Kısa videolar bir pencerede açılır ve sayfa yüklenmeden hemen oynar."
   },
@@ -1678,6 +1702,9 @@
   },
   "sound_b3ca9a34": {
     "message": "Ses"
+  },
+  "space_grotesk_6cd01e6": {
+    "message": "Space Grotesk"
   },
   "speed_a6b8020": {
     "message": "Hız"
@@ -1822,6 +1849,12 @@
   },
   "the_speed_every_video_starts_at_c2203c6d": {
     "message": "Her videonun başladığı hız."
+  },
+  "the_typeface_of_all_text_on_youtube_fa40eaf2": {
+    "message": "YouTube'daki tüm yazıların yazı tipi."
+  },
+  "the_typeface_of_all_text_on_youtube_font_f17f1254": {
+    "message": "YouTube'daki tüm yazıların yazı tipi. Başlık gibi tek tek bölümlerin yazı tipleri ayarlardadır."
   },
   "the_video_follows_in_a_corner_as_you_scr_25d51912": {
     "message": "Aşağı inince video köşede devam eder."
@@ -1979,6 +2012,9 @@
   "videos_continue_where_you_stopped_58957f2f": {
     "message": "Video kaldığın saniyeden devam eder."
   },
+  "videos_open_as_usual_4f049a5b": {
+    "message": "Videolar her zamanki gibi açılır."
+  },
   "videos_open_paused_e0a85233": {
     "message": "Videolar duraklatılmış açılır."
   },
@@ -2035,6 +2071,9 @@
   },
   "watch_later_48d1eaa2": {
     "message": "Daha sonra izle"
+  },
+  "watch_short_videos_without_leaving_the_p_35e3c3b6": {
+    "message": "Kısa videoları sayfadan ayrılmadan izle."
   },
   "watched_93db9e49": {
     "message": "İzlendi"
@@ -2098,6 +2137,15 @@
   },
   "youtube_watch_history_b6e6780d": {
     "message": "YouTube izleme geçmişi"
+  },
+  "youtube_s_fb0760d8": {
+    "message": "YouTube'unki"
+  },
+  "youtube_s_41d935c2": {
+    "message": "YouTube'unki"
+  },
+  "youtube_s_own_font_left_as_it_is_a0d9a5d1": {
+    "message": "YouTube'un kendi yazı tipi, olduğu gibi bırakılır."
   },
   "youtube_s_size_7d7f18cb": {
     "message": "YouTube’un boyutu."

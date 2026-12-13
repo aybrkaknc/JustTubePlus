@@ -15,6 +15,7 @@
     'quality', 'speed', 'defaultVolume', 'blockAutoplay', 'wheelControl', 'floatPlayer',
     'blockAds', 'adSkip', 'sponsorBlock', 'sbSponsor',
     'clipButton', 'downloadButton', 'showDislikes',
+    'font', 'glanceMode', 'glanceVolume',
   ];
 
   const PLAIN = {
@@ -26,6 +27,7 @@
     simpleWatch: true,
     descExtras: 'hide',
     sponsorBlock: false,
+    glanceMode: 'modifier',
     clipButton: false,
     downloadButton: false,
   };

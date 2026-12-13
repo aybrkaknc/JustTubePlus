@@ -41,12 +41,12 @@
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 32px 24px 24px;
+  padding: 20px 24px 16px;
 }
 
 .wz-rail {
   position: sticky;
-  top: 32px;
+  top: 20px;
   align-self: start;
   display: grid;
   gap: 2px;
