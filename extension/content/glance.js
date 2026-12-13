@@ -34,6 +34,8 @@
   const BADGE = 'badge-shape, [class*="BadgeShapeText"], [class*="badge-shape__text"], ytd-thumbnail-overlay-time-status-renderer';
   const CLOCK = /^\d{1,2}(?::\d{2}){1,2}$/;
   const STUCK = 9000; // ms without a picture before the window says why.
+  const MUTE_AFTER = 6000; // ms without playing before trying muted.
+  const GIVE_UP = 8000; // ms of "can't play" before the video's page opens instead.
   const VOLUME_STEP = 5; // The same steps as the wheel on the video page.
   const SPEED_STEP = 0.05;
   const META_ROW = '.ytContentMetadataViewModelMetadataRow, .yt-content-metadata-view-model__metadata-row, #metadata-line';
@@ -241,10 +243,20 @@
   function drive() {
     if (!want || !player.ready) return;
     if (player.bad && (player.rid || player.id) === want.id) {
-      // It can't play here (members only, age check…): open its page instead.
-      unplayable.add(want.id);
-      goToPage(current, 0);
-      return;
+      // YouTube can say "not available" for a few seconds and then play: the ad
+      // blocker reloads the player. Only if it stays (members only, age
+      // check…) does the video's page open instead.
+      if (want.badSince === undefined) {
+        want.badSince = performance.now();
+        const mine = want;
+        setTimeout(() => want === mine && drive(), GIVE_UP + 100);
+      } else if (performance.now() - want.badSince >= GIVE_UP) {
+        unplayable.add(want.id);
+        goToPage(current, 0);
+        return;
+      }
+    } else if (player.rid === want.id) {
+      want.badSince = undefined;
     }
     if (!want.sent) {
       want.sent = true;
@@ -257,22 +269,20 @@
       send('unMute');
       send('playVideo');
       const mine = want;
+      // Still nothing: say it again (a call can be lost while the player starts).
       setTimeout(() => {
-        // The browser may refuse sound before the page has had a click: play on, muted.
-        if (state !== 'idle' && want === mine && player.state !== 1) {
-          mine.muted = true;
-          send('mute');
-          send('playVideo');
-        }
-      }, 1200);
-      setTimeout(() => {
-        // Still nothing: say it again (a call can be lost while the player starts).
         if (state === 'idle' || want !== mine || player.state === 1 || player.bad) return;
         if (player.id !== mine.id) send('loadVideoById', mine.id);
+        send('playVideo');
+      }, 3500);
+      // Loading can be slow; only one that stays still this long is the browser
+      // refusing sound before the page has had a click: play on, muted.
+      setTimeout(() => {
+        if (state === 'idle' || want !== mine || mine.played || player.bad) return;
         mine.muted = true;
         send('mute');
         send('playVideo');
-      }, 3500);
+      }, MUTE_AFTER);
       return;
     }
     if (player.id !== want.id) return;
@@ -288,8 +298,10 @@
       ui.frame.dataset.shown = 'true';
       ui.note.hidden = true;
       setLoading(false);
+      want.played = true;
       if (!want.volumeSet && !want.muted) {
-        // Said once more now that the player runs: the first call can be lost.
+        // Said once more now that the player runs: the first call can be lost,
+        // and a reloaded player starts muted.
         want.volumeSet = true;
         send('setVolume', volume());
         send('unMute');

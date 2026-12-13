@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.9.0. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.9.1. Last commit before this summary: `6269c3c`.
 
 ## Done
 
@@ -118,3 +118,7 @@ Full page and panel share one page model (`showTab` in `options.js`): one sectio
 - The "Clip button" row in the settings still says "up to 3 minutes". That is not true while the helper is installed.
 - The "How this content was made" part of a description was not checked on a video with an AI notice.
 - The "Hide live chat" row left the settings page; the setting itself is still in the schema.
+
+## Glance (1.9.1)
+
+"Not available" from the player only opens the page if it lasts 8 s (the ad blocker reloads the player and it plays a few seconds later). Muting happens only if nothing plays for 6 s.
