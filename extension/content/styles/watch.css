@@ -1052,6 +1052,12 @@
   animation: jt-float-in var(--jt-motion) var(--jt-ease);
 }
 
+/* YouTube names the player and the page under it for view transitions; while
+   one runs, the text and buttons below can be painted over the small player. */
+:root[data-jt="on"] ytd-watch-flexy[data-jt-float] :is(#player-container, #below) {
+  view-transition-name: none !important;
+}
+
 :root[data-jt="on"] ytd-watch-flexy[data-jt-float] #player-container #movie_player,
 :root[data-jt="on"] ytd-watch-flexy[data-jt-float] #player-container #container.ytd-player,
 :root[data-jt="on"] ytd-watch-flexy[data-jt-float] #player-container ytd-player {
