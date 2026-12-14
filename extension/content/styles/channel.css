@@ -1,56 +1,105 @@
 /* Channel pages with the "Channel layout" setting (channel-header.js): a short
    header, so videos and their titles are on the first screen. */
 
+/* Spacing is 8, 12, 16, 24 or 32px; banner, picture, tabs, buttons and videos
+   share the same two edges; every control is 36px tall. */
+
+/* 16px under the top bar, the banner 120px. */
 :root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header-banner {
-  height: 112px !important;
+  height: 136px !important;
 }
 
 /* YouTube holds the banner's place open with padding. */
 :root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header-banner-sizer {
-  padding-top: 112px !important;
+  padding-top: 136px !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header-banner yt-image-banner-view-model {
+  top: 16px !important;
 }
 
 :root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header-banner :is(yt-image-banner-view-model, .ytImageBannerViewModelHost, img) {
-  height: 112px !important;
+  height: 120px !important;
+  border-radius: 12px !important;
   object-fit: cover;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header {
+  padding-top: 24px !important;
+  padding-bottom: 20px !important; /* 16px to the eye: the tab bar sits 4px up. */
+}
+
+/* The videos' column is 20px wider than the header's: brought in. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] ytd-two-column-browse-results-renderer {
+  box-sizing: border-box;
+  padding-right: 10px !important;
+  padding-left: 10px !important;
 }
 
 :root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header yt-decorated-avatar-view-model,
 :root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header yt-decorated-avatar-view-model :is(yt-avatar-shape, .ytSpecAvatarShapeHost, img) {
-  width: 88px !important;
-  height: 88px !important;
+  width: 96px !important;
+  height: 96px !important;
 }
 
 /* A live channel's ring and picture. */
 :root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header :is(.ytSpecAvatarShapeAvatarSizeGiant, .ytSpecAvatarShapeImageOverlays) {
-  width: 88px !important;
-  height: 88px !important;
+  width: 96px !important;
+  height: 96px !important;
 }
 
 :root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytSpecAvatarShapeLiveRing {
-  width: 92px !important;
-  height: 92px !important;
+  width: 100px !important;
+  height: 100px !important;
 }
 
-/* Name and details on the left, the buttons on the right. */
-:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadlineInfo {
+/* Name, handle and numbers on the left, the buttons on the right. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header yt-decorated-avatar-view-model {
+  margin-right: 24px !important;
+}
+
+/* Name 36 + gap 12 + numbers 48 = the picture's 96. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo {
+  height: 96px;
+  row-gap: 12px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: center;
-  column-gap: 16px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: 36px 48px;
+  align-content: start;
+  align-items: baseline;
+  column-gap: 12px;
 }
 
-:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadlineInfo > * {
-  grid-column: 1;
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo > * {
+  grid-column: 1 / span 2;
   min-width: 0;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
 
-:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadlineInfo > yt-flexible-actions-view-model {
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo > .ytPageHeaderViewModelTitle {
+  grid-column: 1;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo h1 {
+  font-family: "JustTube Bricolage", "JustTube Inter", system-ui, sans-serif !important;
+  font-size: 30px !important;
+  line-height: 36px !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo > .jt-ch-handle {
   grid-column: 2;
-  grid-row: 1 / span 4;
-  align-self: center;
+  overflow: hidden;
+  color: var(--jt-text-2);
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo > yt-flexible-actions-view-model {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -62,7 +111,63 @@
   margin: 0 !important;
 }
 
-.jt-ch-actions,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header yt-flexible-actions-view-model :is(button, a).ytSpecButtonShapeNextHost {
+  height: 36px !important;
+}
+
+/* Subscribe at the far right, "Community" and the like before it. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header yt-flexible-actions-view-model > .ytFlexibleActionsViewModelAction:has(yt-subscribe-button-view-model) {
+  order: 1;
+}
+
+/* Once the numbers are there, YouTube's lines under the name are not needed. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo:has(> .jt-ch-stats) > :is(yt-content-metadata-view-model, yt-description-preview-view-model, yt-attribution-view-model) {
+  display: none !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo > .jt-ch-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  height: 48px;
+}
+
+:root[data-jt="on"] .jt-ch-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-right: 32px;
+  color: var(--jt-text-2);
+  font-family: "JustTube Space Grotesk", "JustTube Inter", system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+:root[data-jt="on"] .jt-ch-stat b {
+  color: var(--jt-text);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 24px;
+  text-transform: none;
+}
+
+/* Subscribers lead: larger, red, set apart by a hairline. */
+:root[data-jt="on"] .jt-ch-subs {
+  margin-right: 32px;
+  border-right: 1px solid var(--jt-hairline-strong);
+}
+
+:root[data-jt="on"] .jt-ch-subs b {
+  color: #ff0033;
+  font-size: 28px;
+  line-height: 24px;
+}
+
 .jt-ch-tools {
   display: flex;
   align-items: center;
@@ -132,20 +237,174 @@
 :root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: flex-start !important;
-  column-gap: 8px;
+  gap: 8px;
+  padding: 20px 0 16px !important; /* The list starts 4px under the tab bar. */
 }
 
 :root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) > chip-bar-view-model {
   margin: 0 !important;
+  padding: 0 !important;
 }
 
-/* Level with the chips, at the right end of the row. */
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) > chip-bar-view-model :is(div, chip-view-model) {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* At the right end of the row. */
 :root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-tools {
-  margin: 14px 0 0 auto;
+  margin: 0 0 0 auto;
+}
+
+/* YouTube's sort chips and ours, one size. */
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) :is(chip-bar-view-model button, chip-bar-view-model button > div:first-child, .jt-ch-btn) {
+  height: 36px !important;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-tools .jt-ch-btn {
+  padding: 0 16px;
 }
 
 :root[data-jt="on"] ytd-browse[page-subtype="channels"][data-jt-unwatched] ytd-rich-item-renderer:is([data-jt-watched], :has([data-jt-watched])) {
   display: none !important;
+}
+
+/* "Abone ol" with the arrow beside it (blocklist.js), as one button. */
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] #page-header yt-subscribe-button-view-model:has(> .jt-sub-arrow) {
+  display: inline-flex;
+  align-items: stretch;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] #page-header yt-subscribe-button-view-model:has(> .jt-sub-arrow) button:not(.jt-sub-arrow) {
+  border-radius: var(--jt-r-sm, 10px) 0 0 var(--jt-r-sm, 10px) !important;
+}
+
+/* "Half watched" stands where YouTube's "Oldest" was. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] [data-jt-oldest] {
+  display: none !important;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="channels"][data-jt-partial-only] ytd-rich-item-renderer:not([data-jt-partial], :has([data-jt-partial])),
+:root[data-jt="on"] ytd-browse[page-subtype="channels"][data-jt-partial-only][data-jt-enough] ytd-rich-grid-renderer ytd-continuation-item-renderer {
+  display: none !important;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-none {
+  margin: 48px 0;
+  color: var(--jt-text-2);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- The videos ---------- */
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer > #contents {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 32px 16px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer > #contents > ytd-rich-item-renderer {
+  width: auto !important;
+  margin: 0 !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] ytd-rich-grid-renderer > #contents > ytd-continuation-item-renderer {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Tabs: headings on a line as wide as the content ---------- */
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #tabs-divider,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] yt-tab-group-shape .tabGroupShapeSlider,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] yt-tab-shape .ytTabShapeTabBar {
+  display: none !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] :is(ytd-tabbed-page-header #tabs-container, #tabs-inner-container, #tabsContainer, #tabsContent, tp-yt-paper-tabs, yt-tab-group-shape) {
+  height: 56px !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] yt-tab-group-shape {
+  border: 0 !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] tp-yt-paper-tabs#tabs {
+  border-bottom: 1px solid var(--jt-hairline) !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] yt-tab-shape {
+  position: relative;
+  isolation: isolate;
+  height: 56px !important;
+  margin: 0 32px 0 0 !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] yt-tab-shape .ytTabShapeTab {
+  font-family: "JustTube Bricolage", "JustTube Inter", system-ui, sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  line-height: 56px !important;
+}
+
+/* A stage light rising from the line under the open tab. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] yt-tab-shape::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -28px;
+  background: radial-gradient(50% 90% at 50% 100%, rgb(255 0 51 / 0.34), rgb(255 0 51 / 0.1) 55%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] yt-tab-shape:hover::before {
+  opacity: 0.35;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] yt-tab-shape[aria-selected="true"]::before {
+  opacity: 1;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] yt-tab-shape[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #ff0033;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo > .ytPageHeaderViewModelTitle,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline > .ytPageHeaderViewModelHeadlineInfo h1 {
+  height: 36px;
+  margin: 0 !important;
+  font-size: 30px !important;
+  line-height: 36px !important;
+}
+
+/* YouTube's line is taller than ours and pushed the name down, clipped. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline h1 {
+  display: block;
+}
+
+:root[data-jt="on"] .jt-ch-stat small {
+  font-size: inherit;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .jt-sub-arrow {
+  box-sizing: border-box;
+  align-self: flex-start;
+  height: 36px;
+}
+
+/* The page font is set on every element, so the name is set on its spans too. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline h1 :not(svg, path) {
+  font-family: "JustTube Bricolage", "JustTube Inter", system-ui, sans-serif !important;
 }

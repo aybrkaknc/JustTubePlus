@@ -2,9 +2,15 @@
  * A channel page's own controls (with the "Channel layout" setting, which also
  * shortens the header, styles/channel.css):
  *
- * - "Add to feed" (subscribed channels) and "Block channel" in the header.
+ * - The channel's numbers under its name: subscribers, videos, views and the
+ *   year it was made, from its "About" data. YouTube's own lines (description,
+ *   links) are hidden; "Channel info" in the Subscribe menu (blocklist.js)
+ *   opens YouTube's window with them.
  * - The channel's name in the tab bar once the header has scrolled away.
- * - "Unwatched" and "Play all" beside the sort chips of Videos and Live.
+ * - "Hide watched", "Half watched" and "Play all" beside the sort chips of
+ *   Videos and Live; "Half watched" takes the place of the "Oldest" chip.
+ *
+ * Exposes globalThis.JustTubeChannel = { openAbout }.
  */
 (() => {
   'use strict';
@@ -15,75 +21,138 @@
   const BROWSE = 'ytd-browse[page-subtype="channels"]:not([hidden])';
   const LINE = { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
   const ICONS = {
-    feed: ['M4 4h6v6H4z', 'M14 4h6v6h-6z', 'M4 14h6v6H4z', 'M17 14v6', 'M14 17h6'],
-    block: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M6 6l12 12'],
     unwatched: ['M4 4l16 16', 'M9.5 5.5A9 9 0 0 1 21 12a12 12 0 0 1-2.2 2.9', 'M6.5 7.5A12 12 0 0 0 3 12c1.8 3.7 5 6.5 9 6.5 1.3 0 2.5-.3 3.6-.8'],
     play: ['M8 5.5v13l11-6.5z'],
+    partial: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M12 7.5V12l3 2'],
   };
+  const ENOUGH = 300; // Loaded videos at which "Half watched" stops asking for more.
 
   let settings = { enabled: false };
   let observer = null;
   let queued = false;
   let unwatched = false; // Off again on every page.
-  const subscribed = new Map(); // channel path → true, false, or null while asked
+  let partial = false;
+  const about = new Map(); // channel path → its numbers, null while asked, false if not to be had
+  const KEPT = 30 * 60 * 1000;
 
   const on = () => settings.enabled && settings.channelLayout;
   const browse = () => document.querySelector(BROWSE);
 
-  function button(icon, label, run, iconOnly = false) {
+  function button(icon, label, run) {
     const b = kit.el('button', 'jt-ch-btn');
     b.type = 'button';
     b.title = label;
     b.setAttribute('aria-label', label);
     b.append(kit.svg(ICONS[icon], { size: 18, pathAttrs: LINE }));
-    if (!iconOnly) b.append(kit.el('span', '', label));
+    b.append(kit.el('span', '', label));
     b.addEventListener('click', run);
     return b;
   }
 
-  // ---- Header ----
+  // ---- The numbers under the name ----
 
-  /** Asked again, the last answer stands until the new one: the button doesn't blink out. */
+  /** The first value under `key`, anywhere in `node`. */
+  function find(node, key) {
+    if (!node || typeof node !== 'object') return undefined;
+    if (key in node) return node[key];
+    for (const value of Object.values(node)) {
+      const found = find(value, key);
+      if (found !== undefined) return found;
+    }
+    return undefined;
+  }
+
+  /** YouTube's texts ("256 B abone") cut down to what is shown. */
+  function numbers(data) {
+    const first = (text) => (text ?? '').replace(/\s+\S+$/, ''); // Without the word at the end.
+    const views = Number((data.viewCountText ?? '').replace(/\D/g, ''));
+    return {
+      subscribers: first(data.subscriberCountText),
+      videos: first(data.videoCountText),
+      views: views || null,
+      viewsText: data.viewCountText ?? '',
+      year: (data.joinedDateText?.content ?? '').match(/\b(?:19|20)\d\d\b/)?.[0] ?? '',
+    };
+  }
+
+  async function read(path) {
+    const key = `jt:about:${path}`;
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(key) ?? 'null');
+      if (kept && Date.now() - kept.time < KEPT) return kept.info;
+    } catch {
+      /* Storage isn't available: just fetch. */
+    }
+    const response = await fetch(`${location.origin}${path}/about`, { credentials: 'same-origin' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = (await response.text()).match(/var ytInitialData = (\{.*?\});<\/script>/s)?.[1];
+    const found = data && find(JSON.parse(data), 'aboutChannelViewModel');
+    if (!found) throw new Error('no about data');
+    const info = numbers(found);
+    try {
+      sessionStorage.setItem(key, JSON.stringify({ time: Date.now(), info }));
+    } catch {
+      /* Full or not available. That's fine. */
+    }
+    return info;
+  }
+
   function ask(path) {
-    if (!subscribed.has(path)) subscribed.set(path, null);
-    globalThis.JustTubeFeeds.subscribed(path).then((yes) => {
-      subscribed.set(path, yes);
-      schedule();
-    });
+    about.set(path, null);
+    read(path).then(
+      (info) => {
+        about.set(path, info);
+        schedule();
+      },
+      // YouTube's own lines then stay as they are.
+      (err) => {
+        about.set(path, false);
+        console.warn('[JustTube] channel numbers not read', err);
+      },
+    );
   }
 
-  function syncActions(page) {
-    const row = page.querySelector('#page-header yt-flexible-actions-view-model');
-    if (!row) return;
+  function stat(value, label, className = '') {
+    const item = kit.el('span', `jt-ch-stat ${className}`.trim());
+    item.append(kit.el('b', '', value), kit.el('small', '', label));
+    return item;
+  }
+
+  function syncStats(page) {
+    const box = page.querySelector('#page-header .ytPageHeaderViewModelHeadlineInfo');
+    const title = box?.querySelector(':scope > .ytPageHeaderViewModelTitle');
+    if (!title) return;
     const channel = kit.pageChannel();
-    let own = row.querySelector(':scope > .jt-ch-actions');
-    if (!channel || !globalThis.JustTubeBlockActions) {
+    let own = box.querySelector(':scope > .jt-ch-stats');
+    let handle = box.querySelector(':scope > .jt-ch-handle');
+    const info = channel && about.get(channel.path);
+    if (channel && !about.has(channel.path)) ask(channel.path);
+    if (!info || (own && own.dataset.path !== channel.path)) {
       own?.remove();
-      return;
+      handle?.remove();
+      own = handle = null;
     }
-    const feeds = globalThis.JustTubeFeeds;
-    const canFeed = !!feeds?.enabled();
-    if (canFeed && !subscribed.has(channel.path)) ask(channel.path);
-    const signature = `${channel.path}|${canFeed && subscribed.get(channel.path) === true}`;
-    if (own?.dataset.signature === signature) return;
-    own?.remove();
-    own = kit.el('div', 'jt-ch-actions');
-    own.dataset.signature = signature;
-    if (canFeed && subscribed.get(channel.path) === true) {
-      const add = button('feed', t('Add to feed'), () => feeds.openPicker(channel, add));
-      own.append(add);
+    if (!info || own) return;
+    handle = kit.el('span', 'jt-ch-handle', channel.path.startsWith('/@') ? decodeURIComponent(channel.path.slice(1)) : '');
+    own = kit.el('div', 'jt-ch-stats');
+    own.dataset.path = channel.path;
+    if (info.subscribers) own.append(stat(info.subscribers, t('Subscribers'), 'jt-ch-subs'));
+    if (info.videos) own.append(stat(info.videos, t('Videos')));
+    if (info.views !== null) {
+      const short = new Intl.NumberFormat(document.documentElement.lang || undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(info.views);
+      const views = stat(short, t('Views'));
+      views.title = info.viewsText;
+      own.append(views);
     }
-    own.append(button('block', t('Block channel'), () => globalThis.JustTubeBlockActions.blockChannel(channel), true));
-    row.append(own);
+    if (info.year) own.append(stat(info.year, t('Year joined')));
+    title.after(handle, own);
   }
 
-  /** Subscribing or unsubscribing here changes which buttons belong. */
-  function onSubscribeClick(e) {
-    if (!(e.target instanceof Element) || !e.target.closest('yt-subscribe-button-view-model, ytd-subscribe-button-renderer, tp-yt-iron-dropdown')) return;
-    setTimeout(() => {
-      const channel = on() && globalThis.JustTubeFeeds?.enabled() && kit.pageChannel();
-      if (channel) ask(channel.path);
-    }, 3000);
+  /** YouTube's own window with the description and the links ("…more" opens it). */
+  function openAbout() {
+    const header = browse()?.querySelector('#page-header');
+    // Without a description, the "and 4 more links" line opens it.
+    (header?.querySelector('yt-description-preview-view-model') ?? header?.querySelector('yt-attribution-view-model a:last-of-type'))?.click();
   }
 
   // ---- The name in the tab bar ----
@@ -135,19 +204,51 @@
       own = null;
     }
     kit.setFlag(page, 'data-jt-unwatched', !!chips && unwatched);
-    if (!chips) return;
+    kit.setFlag(page, 'data-jt-partial-only', !!chips && partial);
+    // Few videos are half watched: without a limit YouTube would load the whole channel.
+    const items = partial ? page.querySelectorAll('ytd-rich-grid-renderer ytd-rich-item-renderer') : [];
+    kit.setFlag(page, 'data-jt-enough', !!chips && items.length >= ENOUGH);
+    if (!chips) {
+      page.querySelector('.jt-ch-none')?.remove();
+      return;
+    }
+    // The third sort chip is "Oldest".
+    const sorts = chips.querySelector('.jt-sort-chips');
+    const oldest = sorts ? sorts.children[2] : chips.querySelectorAll('chip-view-model')[2];
+    if (oldest) kit.setFlag(oldest, 'data-jt-oldest', true);
+    syncNone(page);
     if (!own) {
       own = kit.el('div', 'jt-ch-tools');
-      const only = button('unwatched', t('Unwatched'), () => {
+      const only = button('unwatched', t('Hide watched'), () => {
         unwatched = !unwatched;
         schedule();
       });
       only.classList.add('jt-ch-only');
-      own.append(only);
+      const half = button('partial', t('Half watched'), () => {
+        partial = !partial;
+        schedule();
+      });
+      half.classList.add('jt-ch-half');
+      own.append(only, half);
       if (globalThis.JustTubeApi?.signedIn()) own.append(button('play', t('Play all'), () => playAll(listKind())));
       chips.parentElement.append(own);
     }
     own.querySelector('.jt-ch-only').setAttribute('aria-pressed', String(unwatched));
+    own.querySelector('.jt-ch-half').setAttribute('aria-pressed', String(partial));
+  }
+
+  /** A word instead of an empty grid. */
+  function syncNone(page) {
+    const grid = page.querySelector('ytd-rich-grid-renderer');
+    let none = page.querySelector('.jt-ch-none');
+    const empty = partial && !!grid && ![...grid.querySelectorAll('ytd-rich-item-renderer')].some((item) => item.getBoundingClientRect().height);
+    if (!empty) {
+      none?.remove();
+      return;
+    }
+    if (none) return;
+    none = kit.el('p', 'jt-ch-none', t('No half watched videos here yet'));
+    grid.before(none);
   }
 
   // ---- Wiring ----
@@ -156,10 +257,13 @@
     queued = false;
     const page = on() ? browse() : null;
     if (!page) {
-      if (!on()) document.querySelectorAll('.jt-ch-actions, .jt-ch-name, .jt-ch-tools').forEach((el) => el.remove());
+      if (!on()) {
+        document.querySelectorAll('.jt-ch-stats, .jt-ch-handle, .jt-ch-name, .jt-ch-tools, .jt-ch-none').forEach((el) => el.remove());
+        document.querySelectorAll('[data-jt-oldest]').forEach((el) => el.removeAttribute('data-jt-oldest'));
+      }
       return;
     }
-    syncActions(page);
+    syncStats(page);
     syncName(page);
     syncTools(page);
   }
@@ -175,10 +279,11 @@
     observer = new MutationObserver(schedule);
     kit.whenElement('ytd-app').then((app) => observer.observe(app, { childList: true, subtree: true }));
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('click', onSubscribeClick, true);
-    document.addEventListener('yt-navigate-start', () => (unwatched = false));
+    document.addEventListener('yt-navigate-start', () => (unwatched = partial = false));
     document.addEventListener('yt-navigate-finish', schedule);
   }
+
+  globalThis.JustTubeChannel = Object.freeze({ openAbout });
 
   kit.onSettings((next) => {
     settings = next;

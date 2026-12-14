@@ -36,6 +36,7 @@
     menuHideReport: /^(report|bildir|şikayet et)$/,
   };
   const ICONS = {
+    info: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M12 11v6', 'M12 7.5v.5'],
     hide: ['M3 3l18 18', 'M10.6 5.1A10 10 0 0 1 12 5c6 0 9 7 9 7a16 16 0 0 1-2.2 3.2M6.6 6.6C4.3 8.2 3 12 3 12s3 7 9 7a9 9 0 0 0 4.3-1.1', 'M9.9 9.9a3 3 0 0 0 4.2 4.2'],
     block: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M6 6l12 12'],
     feed: ['M4 6h16', 'M4 12h16', 'M4 18h9'],
@@ -450,6 +451,9 @@
     return path ? { path, name: (a.textContent || '').trim() || path } : null;
   }
 
+  /** The channel the arrow is for: the video's on its page, else the channel page's. */
+  const arrowChannel = () => (location.pathname === '/watch' ? ownerChannel() : kit.pageChannel());
+
   function openArrow(button) {
     if (arrowPopup) return closeArrow();
     const popup = kit.el('div', 'jt-sub-popup');
@@ -460,11 +464,12 @@
         t('Block channel'),
         ICONS.block,
         () => {
-          const channel = ownerChannel();
+          const channel = arrowChannel();
           if (channel) blockChannel(channel);
         },
       ],
     ];
+    if (location.pathname !== '/watch') rows.unshift([t('Channel info'), ICONS.info, () => globalThis.JustTubeChannel?.openAbout()]);
     for (const [label, icon, run] of rows) {
       const row = kit.el('button');
       row.type = 'button';
@@ -544,6 +549,8 @@
       return b;
     };
     const rows = [row('block', blockLabel(), () => blockChannel(channel))];
+    // In a channel's header, whose description and links are hidden.
+    if (settings.channelLayout && anchor.closest('yt-page-header-view-model') && globalThis.JustTubeChannel) rows.unshift(row('info', t('Channel info'), () => globalThis.JustTubeChannel.openAbout()));
     if (globalThis.JustTubeFeeds?.enabled()) rows.unshift(row('feed', t('Add to feed'), (channel, rect) => globalThis.JustTubeFeeds.openPicker(channel, { getBoundingClientRect: () => rect })));
     // Into the list itself, under its last row: a row's own parent can be a
     // wrapper that lays things out side by side.
@@ -553,6 +560,7 @@
 
   /** YouTube's "Subscribed" button (watch page and channel page) opens that menu. */
   function onSubscribedClick(e) {
+    if (e.target instanceof Element && e.target.closest('.jt-sub-arrow')) return;
     const anchor = e.target instanceof Element && e.target.closest('yt-subscribe-button-view-model, ytd-subscribe-button-renderer #notification-preference-button');
     if (!anchor) return;
     // Rows left in a reused menu would belong to another channel.
@@ -564,12 +572,18 @@
   }
 
   function syncArrow() {
-    const anchor = settings.enabled && settings.channelMenuArrow && location.pathname === '/watch' ? document.querySelector('ytd-watch-metadata #owner #subscribe-button') : null;
+    const onVideo = location.pathname === '/watch';
+    let anchor = null;
+    if (settings.enabled && onVideo && settings.channelMenuArrow) anchor = document.querySelector('ytd-watch-metadata #owner #subscribe-button');
+    else if (settings.enabled && !onVideo && settings.channelLayout && kit.isChannelPage()) {
+      anchor = document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden]) #page-header yt-subscribe-button-view-model');
+    }
     let own = document.querySelector('.jt-sub-arrow');
     // Subscribed: YouTube already shows its own bell with a chevron, so no second
     // arrow; the rows go into the bell's own menu instead (onSubscribedClick).
-    const nativeMenu = anchor?.querySelector('#notification-preference-button');
-    if (!anchor || !ownerChannel() || (nativeMenu && nativeMenu.offsetWidth > 0)) {
+    // On a channel page the subscribed button is the one with the bell.
+    const nativeMenu = anchor?.querySelector(onVideo ? '#notification-preference-button' : 'animated-icon');
+    if (!anchor || !arrowChannel() || (nativeMenu && nativeMenu.offsetWidth > 0)) {
       own?.remove();
       closeArrow();
       return;

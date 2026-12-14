@@ -70,8 +70,9 @@
     // Hiding works on the whole card.
     const card = thumb.closest('ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer, ytd-grid-video-renderer');
     if (card) kit.setFlag(card, 'data-jt-seen', !!(settings.enabled && settings.hideWatched && state?.watched && card.closest(FEEDS)));
-    // For the "Unwatched" button on a channel (channel-header.js).
+    // For the filter buttons on a channel (channel-header.js).
     if (card) kit.setFlag(card, 'data-jt-watched', !!(settings.enabled && state?.watched));
+    if (card) kit.setFlag(card, 'data-jt-partial', !!(settings.enabled && state && !state.watched && state.part > 0.01));
 
     let mark = thumb.querySelector(':scope > .jt-mark');
     const label = !on ? '' : state.watched ? t('Watched') : state.position >= 10 ? t('Resume at $1', history.clock(state.position)) : '';

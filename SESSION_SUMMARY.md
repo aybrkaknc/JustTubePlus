@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.12.0. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.13.0. Last commit before this summary: `6269c3c`.
 
 ## Done
 
@@ -132,3 +132,7 @@ Not tested live: posting a comment, unliking from Liked videos, moving to anothe
 ## Channel pages (1.12.0)
 
 `content/channel-header.js` + `styles/channel.css` (setting `channelLayout`); tabs are named by address in `content/channel-page.js` (`data-jt-tab`) and hidden by `channelHide*` settings.
+
+Header numbers come from `/about` (`aboutChannelViewModel`); "Channel info" opens YouTube's own window (1.13.0).
+
+Header redesign (1.13.0): spacing 8/12/16/24/32px on one content column, controls 36px, heading-style tabs with a red underline and light (`styles/channel.css`); "Half watched" replaces the "Oldest" sort chip.

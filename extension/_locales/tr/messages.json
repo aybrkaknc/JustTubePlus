@@ -149,8 +149,8 @@
   "a_search_box_and_filter_buttons_above_th_89b837c9": {
     "message": "Yorumların üstünde arama kutusu ve süzgeç düğmeleri."
   },
-  "a_short_channel_header_with_add_to_feed__edd79d3a": {
-    "message": "Akışa ekle ve Engelle düğmeli kısa kanal başlığı; videoların üstünde İzlenmeyenler ve Tümünü oynat."
+  "a_short_channel_header_with_its_numbers__ae301292": {
+    "message": "Sayılarıyla kısa kanal başlığı; videoların üstünde İzlediklerimi Gizle, Yarıda Bıraktıklarım ve Tümünü oynat."
   },
   "a_shorter_left_menu_without_explore_and__99633fe3": {
     "message": "Sol menüden Keşfet ve alt bağlantılar kalkar."
@@ -409,6 +409,9 @@
   },
   "channel_and_buttons_5f323bfc": {
     "message": "Kanal ve düğmeler"
+  },
+  "channel_info_94f15050": {
+    "message": "Kanal bilgisi"
   },
   "channel_layout_866406c2": {
     "message": "Kanal düzeni"
@@ -854,6 +857,9 @@
   "groups_your_subscriptions_into_feeds_of__46240e0d": {
     "message": "Aboneliklerini Müzik gibi kendi akışlarına ayırır. Akış yalnızca kendi kanallarının videolarını gösterir."
   },
+  "half_watched_d0b0d33e": {
+    "message": "Yarıda Bıraktıklarım"
+  },
   "half_watched_videos_go_dark_and_say_watc_9c32610f": {
     "message": "Yarısını geçtiğin videolar kararır, İzlendi yazar."
   },
@@ -919,6 +925,9 @@
   },
   "hide_video_and_block_channel_also_send_n_6456e135": {
     "message": "Videoyu gizle ve Kanalı engelle, “İlgilenmiyorum” ve “Kanalı önerme” de gönderir."
+  },
+  "hide_watched_d26385ef": {
+    "message": "İzlediklerimi Gizle"
   },
   "hide_watched_videos_14942ee5": {
     "message": "İzlenen videoları gizle"
@@ -1324,6 +1333,9 @@
   },
   "no_downloads_available_de9bb180": {
     "message": "İndirilen video yok"
+  },
+  "no_half_watched_videos_here_yet_8a610145": {
+    "message": "Burada yarıda bıraktığın video yok"
   },
   "no_hidden_videos_90f97a90": {
     "message": "Gizlenen video yok."
@@ -2075,6 +2087,9 @@
   "subscribed_to_1_87fb8b3d": {
     "message": "$1 kanalına abone olundu"
   },
+  "subscribers_d8a8cb50": {
+    "message": "Abone"
+  },
   "subscribe_2cc1815f": {
     "message": "Abone ol…"
   },
@@ -2264,9 +2279,6 @@
   "unsubscribed_from_1_bfee5f09": {
     "message": "$1 aboneliği bırakıldı"
   },
-  "unwatched_dcafed38": {
-    "message": "İzlenmeyenler"
-  },
   "up_next_cb3b6d31": {
     "message": "Sıradaki"
   },
@@ -2321,6 +2333,9 @@
   "video_menu_4e313f7d": {
     "message": "Video ⋮ menüsü"
   },
+  "videos_63609fed": {
+    "message": "Video"
+  },
   "videos_continue_where_you_stopped_58957f2f": {
     "message": "Video kaldığın saniyeden devam eder."
   },
@@ -2356,6 +2371,9 @@
   },
   "view_your_channel_458dad90": {
     "message": "Kanalını görüntüle"
+  },
+  "views_dc1d4671": {
+    "message": "Görüntüleme"
   },
   "views_and_dates_658e3b51": {
     "message": "İzlenme ve tarih"
@@ -2431,6 +2449,9 @@
   },
   "write_a_comment_1fbc5040": {
     "message": "Yorum yaz…"
+  },
+  "year_joined_2ffad385": {
+    "message": "Katıldığı yıl"
   },
   "yes_delete_permanently_b283eca6": {
     "message": "Evet, kalıcı olarak sil"
