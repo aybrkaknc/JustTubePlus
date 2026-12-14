@@ -1,12 +1,12 @@
 /* The playlist window (playlists.js). */
 
 /* A list card opens the window here, so YouTube's "Play all" over its picture would mislead. */
-:root[data-jt="on"][data-jt-playlist-window] yt-collections-stack thumbnail-hover-overlay-view-model {
+:root[data-jt="on"][data-jt-playlist-window] a[href*="list="]:not([href*="list=RD"]) yt-collections-stack thumbnail-hover-overlay-view-model {
   display: none;
 }
 
 /* Pointing at a list card says what the click does: darkened, "Open playlist". */
-:root[data-jt="on"][data-jt-playlist-window] yt-collections-stack yt-thumbnail-view-model::after {
+:root[data-jt="on"][data-jt-playlist-window] a[href*="list="]:not([href*="list=RD"]) yt-collections-stack yt-thumbnail-view-model::after {
   content: var(--jt-pl-open-label);
   position: absolute;
   inset: 0;
@@ -24,13 +24,13 @@
   transition: opacity 120ms ease;
 }
 
-:root[data-jt="on"][data-jt-playlist-window] yt-collections-stack:hover yt-thumbnail-view-model::after {
+:root[data-jt="on"][data-jt-playlist-window] a[href*="list="]:not([href*="list=RD"]) yt-collections-stack:hover yt-thumbnail-view-model::after {
   opacity: 1;
 }
 
 /* A preview playing over a list card, its buttons and the video's watched mark would mislead too. */
-:root[data-jt="on"][data-jt-playlist-window]:has(yt-collections-stack:hover) :is(#video-preview, .jt-thumb-bar),
-:root[data-jt="on"][data-jt-playlist-window] yt-collections-stack .jt-mark {
+:root[data-jt="on"][data-jt-playlist-window]:has(a[href*="list="]:not([href*="list=RD"]) yt-collections-stack:hover) :is(#video-preview, .jt-thumb-bar),
+:root[data-jt="on"][data-jt-playlist-window] a[href*="list="]:not([href*="list=RD"]) yt-collections-stack .jt-mark {
   display: none !important;
 }
 

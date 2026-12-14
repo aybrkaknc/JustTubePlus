@@ -475,7 +475,7 @@ TR = {
     'No videos in this list': 'Bu listede video yok',
     'Nothing to clean up': 'Temizlenecek video yok',
     'Oldest added': 'En eski eklenen',
-    'On the Playlists page and channel pages, a list opens in a window with its videos.': 'Oynatma listeleri sayfasında ve kanal sayfalarında liste, videolarıyla bir pencerede açılır.',
+    'On the Playlists page, channel pages and search, a list opens in a window with its videos.': 'Oynatma listeleri sayfasında, kanal sayfalarında ve aramada liste, videolarıyla bir pencerede açılır.',
     'Open the playlist page': 'Liste sayfasını aç',
     'Order saved': 'Sıra kaydedildi',
     'Play all': 'Tümünü oynat',

@@ -1,6 +1,6 @@
 /*
- * The playlist window: on the Playlists page and on a channel's pages, a click
- * on a list opens its videos
+ * The playlist window: on the Playlists page, on a channel's pages and in search
+ * results, a click on a list opens its videos
  * in a grid over the page, without opening the list. From there: play (in a
  * Glance window, arrows go through the list), download, remove, move to another
  * list, reorder by dragging, sort by date added, rename, change who can see it.
@@ -857,8 +857,8 @@
     if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
   }
 
-  /** Where a list card opens the window: your Playlists page and channel pages. */
-  const listPage = () => location.pathname === '/feed/playlists' || kit.CHANNEL_PAGE.test(location.pathname);
+  /** Where a list card opens the window: your Playlists page, channel pages and search. */
+  const listPage = () => location.pathname === '/feed/playlists' || location.pathname === '/results' || kit.CHANNEL_PAGE.test(location.pathname);
 
   /** A list card there opens the window. */
   function onClick(e) {
