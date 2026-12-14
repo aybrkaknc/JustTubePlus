@@ -242,7 +242,7 @@
     badge.hidden = true;
     sort.append(kit.svg(['M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3'], { size: 18, pathAttrs: ICON }), kit.el('span', '', t('Sort by')), badge);
     sort.addEventListener('click', () => (tools.querySelector('.jt-cm-menu').hidden ? openMenu() : closeMenu()));
-    row.append(field, count, sort);
+    row.append(count, field, sort);
     const menu = kit.el('div', 'jt-cm-menu');
     menu.setAttribute('role', 'menu');
     menu.hidden = true;
