@@ -337,7 +337,13 @@
   white-space: nowrap;
 }
 
+:root[data-jt="on"][data-jt-search-grid="on"] ytd-search ytd-channel-renderer #channel-title #container {
+  /* YouTube's box doesn't let a long name shrink: it was cut under the badge. */
+  display: block;
+}
+
 :root[data-jt="on"][data-jt-search-grid="on"] ytd-search ytd-channel-renderer #channel-title #text {
+  display: block;
   font-size: 2.2rem !important;
   line-height: 2.8rem !important;
   font-weight: 600;
