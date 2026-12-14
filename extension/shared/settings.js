@@ -19,6 +19,13 @@
     searchGrid: { type: 'bool', default: true },
     // Channel pages open on Videos instead of Home.
     channelVideos: { type: 'bool', default: true },
+    // Tabs left off a channel page. Without Home, channels open on Videos.
+    channelHideHome: { type: 'bool', default: true },
+    channelHidePosts: { type: 'bool', default: true },
+    channelHideStore: { type: 'bool', default: true },
+    channelHideShorts: { type: 'bool', default: true },
+    // Short header, its own buttons and filters (channel-header.js).
+    channelLayout: { type: 'bool', default: true },
     // Home is only the logo and a search box.
     searchHome: { type: 'bool', default: false },
     iconOnlyMiniGuide: { type: 'bool', default: true },

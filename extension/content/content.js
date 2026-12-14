@@ -74,6 +74,11 @@
     shorts: 'data-jt-shorts',
     quietSidebar: 'data-jt-quiet-sidebar',
     hideFeedChips: 'data-jt-hide-feed-chips',
+    channelHideHome: 'data-jt-ch-home', // Also read by channel-page.js, like the next three.
+    channelHidePosts: 'data-jt-ch-posts',
+    channelHideStore: 'data-jt-ch-store',
+    channelHideShorts: 'data-jt-ch-shorts',
+    channelLayout: 'data-jt-channel-layout',
     hideVoiceSearch: 'data-jt-hide-voice',
     hideKeyHints: 'data-jt-hide-key-hints',
     youLinks: 'data-jt-you',

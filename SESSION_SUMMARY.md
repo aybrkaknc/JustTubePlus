@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.10.3. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.12.0. Last commit before this summary: `6269c3c`.
 
 ## Done
 
@@ -128,3 +128,7 @@ Full page and panel share one page model (`showTab` in `options.js`): one sectio
 `content/playlist-data.js` + `content/playlists.js` + `styles/playlists.css`, on `/feed/playlists`, channel pages and `/results`; setting `playlistGlance`. Videos play in Glance (`JustTubeGlance.open(info, source, name, back)`) with the list beside the picture and "Back to list". `content/glance-comments.js` reads the first ten comments once a video plays and posts yours. Date sorting is saved on the list by YouTube (manual order is kept).
 
 Not tested live: posting a comment, unliking from Liked videos, moving to another list, real downloads. In scripted tests a click inside the window was sometimes lost until the mouse left the panel; cause unknown.
+
+## Channel pages (1.12.0)
+
+`content/channel-header.js` + `styles/channel.css` (setting `channelLayout`); tabs are named by address in `content/channel-page.js` (`data-jt-tab`) and hidden by `channelHide*` settings.

@@ -1540,20 +1540,22 @@
     const channel = path.match(kit.CHANNEL_PAGE)?.[0] ?? (kit.isChannelPage() ? path.match(/^\/[^/]+/)[0] : '');
     if (channel !== channelHandled) channelHandled = '';
     const atRoot = !!channel && /^\/?$/.test(path.slice(channel.length));
-    if (!settings.channelVideos || !atRoot || channelHandled === channel) {
+    if (!(settings.channelVideos || settings.channelHideHome) || !atRoot || channelHandled === channel) {
       if (html.hasAttribute('data-jt-channel-switching') && !atRoot) setChannelSwitching(false);
       return;
     }
     if (!html.hasAttribute('data-jt-channel-switching')) setChannelSwitching(true);
     const browse = document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden])');
-    const tabs = browse ? [...browse.querySelectorAll('yt-tab-group-shape yt-tab-shape, tp-yt-paper-tab')].filter((t) => t.getBoundingClientRect().width > 0) : [];
-    if (!tabs.length) return; // Not built yet. The next change tries again.
+    // All of them: Home may be left off (settings) and still be the open one.
+    const tabs = browse ? [...browse.querySelectorAll('yt-tab-group-shape yt-tab-shape, tp-yt-paper-tab')] : [];
+    const shown = (tab) => tab.getBoundingClientRect().width > 0;
+    if (!tabs.some(shown)) return; // Not built yet. The next change tries again.
     const title = (t) => (t.getAttribute('tab-title') ?? t.textContent).trim();
     // Only while Home is the open tab.
     if (tabs[0].getAttribute('aria-selected') !== 'true' && !tabs[0].matches('.iron-selected')) return;
     let videos = tabs.find((t) => /^videos$/i.test(title(t)));
-    // Other languages: Videos is the tab after Home.
-    if (!videos && !/^en\b/i.test(html.lang)) videos = tabs[1];
+    // Other languages, or no Videos tab: the first tab shown after Home.
+    if (!videos && (!/^en\b/i.test(html.lang) || settings.channelHideHome)) videos = tabs.slice(1).find(shown);
     channelHandled = channel;
     if (!videos) {
       setChannelSwitching(false);

@@ -51,16 +51,19 @@
 
 /* On a channel: its Shorts tab would open empty, and its shelves mix Shorts
    in among videos. A shelf with nothing else goes whole. */
-:root[data-jt="on"][data-jt-shorts="hide"] ytd-browse[page-subtype="channels"] yt-tab-shape[tab-title="Shorts"],
+:root[data-jt="on"][data-jt-shorts="hide"] ytd-browse[page-subtype="channels"] yt-tab-shape[data-jt-tab="shorts"],
 :root[data-jt="on"][data-jt-shorts="hide"] ytd-browse[page-subtype="channels"] yt-horizontal-list-renderer #items > :is(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
 :root[data-jt="on"][data-jt-shorts="hide"] ytd-browse[page-subtype="channels"] ytd-item-section-renderer:has(yt-horizontal-list-renderer #items > :is(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2)):not(:has(yt-horizontal-list-renderer #items > :not(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2))) {
   display: none !important;
 }
 
-/* YouTube still counts the hidden tab's gap when it places the line under a
-   later tab, so the line is pulled back by it. */
-:root[data-jt="on"][data-jt-shorts="hide"] ytd-browse[page-subtype="channels"] yt-tab-group-shape:has(yt-tab-shape[tab-title="Shorts"] ~ yt-tab-shape[aria-selected="true"]) .tabGroupShapeSlider {
-  margin-left: -24px;
+/* Tabs left off (settings). channel-page.js names them, and moves the line
+   under the open tab back by the space of those before it. */
+:root[data-jt="on"][data-jt-ch-home="on"] ytd-browse[page-subtype="channels"] yt-tab-shape[data-jt-tab="home"],
+:root[data-jt="on"][data-jt-ch-posts="on"] ytd-browse[page-subtype="channels"] yt-tab-shape[data-jt-tab="posts"],
+:root[data-jt="on"][data-jt-ch-store="on"] ytd-browse[page-subtype="channels"] yt-tab-shape[data-jt-tab="store"],
+:root[data-jt="on"][data-jt-ch-shorts="on"] ytd-browse[page-subtype="channels"] yt-tab-shape[data-jt-tab="shorts"] {
+  display: none !important;
 }
 
 /* ---------- Rating surveys ---------- */

@@ -1,0 +1,151 @@
+/* Channel pages with the "Channel layout" setting (channel-header.js): a short
+   header, so videos and their titles are on the first screen. */
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header-banner {
+  height: 112px !important;
+}
+
+/* YouTube holds the banner's place open with padding. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header-banner-sizer {
+  padding-top: 112px !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header-banner :is(yt-image-banner-view-model, .ytImageBannerViewModelHost, img) {
+  height: 112px !important;
+  object-fit: cover;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header yt-decorated-avatar-view-model,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header yt-decorated-avatar-view-model :is(yt-avatar-shape, .ytSpecAvatarShapeHost, img) {
+  width: 88px !important;
+  height: 88px !important;
+}
+
+/* A live channel's ring and picture. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header :is(.ytSpecAvatarShapeAvatarSizeGiant, .ytSpecAvatarShapeImageOverlays) {
+  width: 88px !important;
+  height: 88px !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytSpecAvatarShapeLiveRing {
+  width: 92px !important;
+  height: 92px !important;
+}
+
+/* Name and details on the left, the buttons on the right. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadlineInfo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  column-gap: 16px;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadlineInfo > * {
+  grid-column: 1;
+  min-width: 0;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadlineInfo > yt-flexible-actions-view-model {
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header yt-flexible-actions-view-model > .ytFlexibleActionsViewModelAction {
+  margin: 0 !important;
+}
+
+.jt-ch-actions,
+.jt-ch-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[data-jt="on"] .jt-ch-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--jt-surface);
+  color: var(--jt-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-ch-btn:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-ch-btn[aria-pressed="true"] {
+  background: var(--jt-text);
+  color: var(--jt-bg);
+}
+
+/* ---------- The name in the tab bar ---------- */
+
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-name {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 16px;
+  display: none;
+  max-width: 150px;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--jt-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* Only where there is room left of the tabs. */
+@media (min-width: 1360px) {
+  :root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-name[data-jt-stuck] {
+    display: block;
+  }
+}
+
+/* ---------- Beside the sort chips ---------- */
+
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-start !important;
+  column-gap: 8px;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) > chip-bar-view-model {
+  margin: 0 !important;
+}
+
+/* Level with the chips, at the right end of the row. */
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-tools {
+  margin: 14px 0 0 auto;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="channels"][data-jt-unwatched] ytd-rich-item-renderer:is([data-jt-watched], :has([data-jt-watched])) {
+  display: none !important;
+}

@@ -13,6 +13,10 @@
  *    order in a dropdown ("Latest ▾"). This shows the options as chips instead.
  *    Clicking one picks the option in YouTube's hidden dropdown
  *    (html[data-jt-sorting], layout.css), so YouTube does the sorting.
+ *
+ * 3. Tabs: names each tab by its address (data-jt-tab="home", "posts"…), so
+ *    declutter.css can leave the chosen ones out in any language, and keeps the
+ *    line under the open tab in place.
  */
 (() => {
   'use strict';
@@ -144,6 +148,36 @@
     }
   }
 
+  // ---- 3. Tabs ----
+
+  const TAB_PATHS = { featured: 'home', posts: 'posts', community: 'posts', store: 'store', shorts: 'shorts' };
+  const TAB_GAP = 24; // YouTube's space after a tab.
+
+  function scanTabs() {
+    const browse = document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden])');
+    const data = browse?.data?.contents?.twoColumnBrowseResultsRenderer?.tabs;
+    if (!data) return;
+    const kinds = new Map(); // tab title → kind
+    for (const entry of data) {
+      const tab = entry.tabRenderer;
+      const url = tab?.endpoint?.commandMetadata?.webCommandMetadata?.url;
+      const kind = url && TAB_PATHS[url.split('?')[0].split('/').pop()];
+      if (kind) kinds.set(tab.title, kind);
+    }
+    const tabs = [...browse.querySelectorAll('yt-tab-group-shape yt-tab-shape')];
+    for (const tab of tabs) {
+      const kind = kinds.get(tab.getAttribute('tab-title'));
+      if (kind && tab.getAttribute('data-jt-tab') !== kind) tab.setAttribute('data-jt-tab', kind);
+    }
+    // YouTube still counts a hidden tab's space when it places the line.
+    const line = browse.querySelector('yt-tab-group-shape .tabGroupShapeSlider');
+    if (!line) return;
+    const open = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+    const gone = tabs.slice(0, Math.max(0, open)).filter((tab) => getComputedStyle(tab).display === 'none').length;
+    const shift = gone ? `-${gone * TAB_GAP}px` : '';
+    if (line.style.marginLeft !== shift) line.style.marginLeft = shift;
+  }
+
   // ---- Observer ----
 
   // Checks again when the page changes, at most once a frame, only on channel
@@ -157,8 +191,14 @@
       queued = false;
       scanMemberships();
       scanSortChips();
+      scanTabs();
     });
   }
-  new MutationObserver(queue).observe(root, { childList: true, subtree: true });
+  new MutationObserver(queue).observe(root, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['aria-selected', 'data-jt-ch-home', 'data-jt-ch-posts', 'data-jt-ch-store', 'data-jt-ch-shorts'],
+  });
   document.addEventListener('yt-navigate-finish', queue);
 })();
