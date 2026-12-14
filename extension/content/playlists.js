@@ -858,7 +858,7 @@
   }
 
   /** Where a list card opens the window: your Playlists page, channel pages and search. */
-  const listPage = () => location.pathname === '/feed/playlists' || location.pathname === '/results' || kit.CHANNEL_PAGE.test(location.pathname);
+  const listPage = () => location.pathname === '/feed/playlists' || location.pathname === '/results' || kit.isChannelPage();
 
   /** A list card there opens the window. */
   function onClick(e) {

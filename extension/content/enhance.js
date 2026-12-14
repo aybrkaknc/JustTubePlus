@@ -1537,7 +1537,7 @@
 
   function syncChannelTab() {
     const path = location.pathname;
-    const channel = path.match(kit.CHANNEL_PAGE)?.[0] ?? '';
+    const channel = path.match(kit.CHANNEL_PAGE)?.[0] ?? (kit.isChannelPage() ? path.match(/^\/[^/]+/)[0] : '');
     if (channel !== channelHandled) channelHandled = '';
     const atRoot = !!channel && /^\/?$/.test(path.slice(channel.length));
     if (!settings.channelVideos || !atRoot || channelHandled === channel) {

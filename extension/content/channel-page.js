@@ -150,7 +150,8 @@
   // pages.
   let queued = false;
   function queue() {
-    if (queued || !CHANNEL_PAGE.test(location.pathname)) return;
+    // The second test: a channel at an old address, youtube.com/name.
+    if (queued || !(CHANNEL_PAGE.test(location.pathname) || document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden])'))) return;
     queued = true;
     requestAnimationFrame(() => {
       queued = false;

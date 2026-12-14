@@ -242,12 +242,20 @@
 
   const CHANNEL_TAB = /^\/(@[^/]+|channel\/[\w-]+|c\/[^/]+|user\/[^/]+)/;
 
+  // Some channels keep an old address, youtube.com/name, which looks like any
+  // other page: there the page itself says it is a channel.
+  const channelBrowse = () => document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden])');
+  const isChannelPage = () => CHANNEL_PAGE.test(location.pathname) || !!channelBrowse();
+
   /** The channel whose page (any tab of it) this is: { path, name }, or null. */
   function pageChannel() {
-    const found = location.pathname.match(CHANNEL_TAB);
+    const header = channelBrowse()?.querySelector('yt-page-header-view-model');
+    let found = location.pathname.match(CHANNEL_TAB)?.[1];
+    // At an old address: the @handle in the header is how cards elsewhere link to it.
+    found ??= [...(header?.querySelectorAll('yt-content-metadata-view-model span') ?? [])].map((s) => s.textContent.trim()).find((text) => text.startsWith('@'));
     if (!found) return null;
-    const title = document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden]) yt-page-header-view-model h1');
-    return { path: `/${found[1]}`, name: title?.textContent.trim() || found[1] };
+    const title = header?.querySelector('h1');
+    return { path: `/${found}`, name: title?.textContent.trim() || found };
   }
 
   /**
@@ -280,6 +288,7 @@
   globalThis.JustTubeKit = Object.freeze({
     channelOf,
     pageChannel,
+    isChannelPage,
     SVG_NS,
     onSettings,
     applySettings,

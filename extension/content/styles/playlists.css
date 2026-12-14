@@ -547,3 +547,45 @@
 :root[data-jt="on"] .jt-pl .jt-pl-menu button[aria-checked="true"] {
   background: rgb(255 0 51 / 0.14);
 }
+
+/* A channel's search shows lists in the older layout: the same label there. */
+:root[data-jt="on"][data-jt-playlist-window] ytd-playlist-renderer ytd-thumbnail-overlay-hover-text-renderer {
+  display: none !important;
+}
+
+:root[data-jt="on"][data-jt-playlist-window] ytd-playlist-renderer ytd-playlist-thumbnail {
+  position: relative;
+}
+
+:root[data-jt="on"][data-jt-playlist-window] ytd-playlist-renderer ytd-playlist-thumbnail::after {
+  content: var(--jt-pl-open-label);
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--jt-r-md, 12px);
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+
+:root[data-jt="on"][data-jt-playlist-window] ytd-playlist-renderer ytd-playlist-thumbnail:hover::after {
+  opacity: 1;
+}
+
+:root[data-jt="on"][data-jt-playlist-window]:has(ytd-playlist-renderer ytd-playlist-thumbnail:hover) :is(#video-preview, .jt-thumb-bar),
+:root[data-jt="on"][data-jt-playlist-window] ytd-playlist-renderer .jt-mark {
+  display: none !important;
+}
+
+/* "View full playlist" is cut off on every list card of a channel; the window
+   has its own button to the page. */
+:root[data-jt="on"][data-jt-playlist-window] ytd-browse[page-subtype="channels"] yt-lockup-view-model .ytContentMetadataViewModelMetadataRow:has(a[href^="/playlist?list="]) {
+  display: none !important;
+}
