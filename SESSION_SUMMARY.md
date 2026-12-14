@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.10.2. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.10.3. Last commit before this summary: `6269c3c`.
 
 ## Done
 

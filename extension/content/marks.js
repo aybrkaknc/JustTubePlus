@@ -216,8 +216,6 @@
   function hide() {
     clearInterval(timer);
     bar?.remove();
-    // The preview's own buttons are hidden only while ours are up.
-    document.documentElement.removeAttribute('data-jt-thumb-bar');
     thumb = null;
   }
 
@@ -246,7 +244,6 @@
       return box;
     })();
     document.body.append(bar);
-    document.documentElement.toggleAttribute('data-jt-thumb-bar', !!settings.hoverPreview);
     refresh();
     place();
     // The preview's controls appear a moment later.
@@ -279,7 +276,12 @@
     if (!wanted() || !(e.target instanceof Element)) return;
     const pointed = buttonAt(e.clientX, e.clientY);
     for (const b of bar?.children ?? []) b.classList.toggle('jt-hover', b === pointed);
-    const over = e.target.closest(THUMB);
+    let over = e.target.closest(THUMB);
+    // Reached from the title, the preview already covers the thumbnail: the one
+    // under the pointer is meant.
+    if (!over && e.target.closest('ytd-video-preview')) {
+      over = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches(THUMB) && !el.closest('ytd-video-preview'));
+    }
     if (over) return show(over);
     if (!thumb || bar?.contains(e.target)) return;
     const r = thumb.getBoundingClientRect();
@@ -304,6 +306,8 @@
 
   kit.onSettings((next) => {
     settings = next;
+    // Ours stand in for the preview's own buttons, wherever the pointer is on the card.
+    document.documentElement.toggleAttribute('data-jt-thumb-bar', !!(wanted() && next.hoverPreview));
     if (next.enabled) attach();
     if (!wanted()) hide();
     if (observer) schedule();

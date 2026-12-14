@@ -3,7 +3,7 @@
  */
 
 /* ---------- Preview: sound and captions ---------- */
-/* Ours stand in for them (marks.js). Hidden, not removed: ours click them. */
+/* Ours stand in for them (marks.js) on the thumbnail. Hidden, not removed: ours click them. */
 
 :root[data-jt="on"][data-jt-thumb-bar] ytd-video-preview .ytInlinePlayerControlsTopRightControls {
   visibility: hidden !important;
