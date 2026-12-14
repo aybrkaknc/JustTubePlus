@@ -1397,6 +1397,9 @@
   "nothing_else_leaves_your_browser_no_cook_3893b72f": {
     "message": "Başka hiçbir şey tarayıcından çıkmaz: çerez, hesap ve izleme geçmişi yok. Reklam engelleme bilgisayarında çalışır."
   },
+  "nothing_on_this_channel_matches_6f5e6c3f": {
+    "message": "Bu kanalda sonuç yok"
+  },
   "nothing_to_clean_up_17eb17cb": {
     "message": "Temizlenecek video yok"
   },
@@ -1811,6 +1814,9 @@
   "search_c646a2c9": {
     "message": "Ara"
   },
+  "search_1_6d498ee4": {
+    "message": "$1 içinde ara"
+  },
   "search_comments_7f2b2dbd": {
     "message": "Yorumlarda ara"
   },
@@ -1825,6 +1831,9 @@
   },
   "search_subscriptions_6ff4d287": {
     "message": "Abonelik ara"
+  },
+  "search_this_channel_eba022f0": {
+    "message": "Kanalda ara"
   },
   "search_this_list_ed1b3c85": {
     "message": "Listede ara"
@@ -2326,6 +2335,9 @@
   },
   "video_quality_d0231605": {
     "message": "Video kalitesi"
+  },
+  "video_results_3ce49f4a": {
+    "message": "Videolar"
   },
   "video_titles_26533213": {
     "message": "Video başlıkları"

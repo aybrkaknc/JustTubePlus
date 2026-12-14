@@ -408,3 +408,261 @@
 :root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] #page-header .ytPageHeaderViewModelHeadline h1 :not(svg, path) {
   font-family: "JustTube Bricolage", "JustTube Inter", system-ui, sans-serif !important;
 }
+
+/* ---------- Search: the field in the tab bar ---------- */
+
+/* Ours stands in for YouTube's magnifier. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] ytd-expandable-tab-renderer {
+  display: none !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-find {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 360px;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-find label {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 6px 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--jt-surface);
+  color: var(--jt-text-2);
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-find label:focus-within {
+  border-color: var(--jt-hairline-strong);
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-find svg {
+  flex: none;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-find input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--jt-text);
+  font: inherit;
+  font-size: 14px;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-find input::-webkit-search-cancel-button {
+  display: none;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-clear[hidden] {
+  display: none;
+}
+
+/* Searching, the field is the open "tab": the red line and the light. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-find[data-jt-active]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -28px;
+  background: radial-gradient(50% 90% at 50% 100%, rgb(255 0 51 / 0.3), rgb(255 0 51 / 0.08) 55%, transparent 100%);
+  pointer-events: none;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-find[data-jt-active]::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #ff0033;
+}
+
+/* The tabs fit: no scroll arrows, so the field reaches the edge of the column. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] tp-yt-paper-tabs#tabs > tp-yt-paper-icon-button {
+  display: none !important;
+}
+
+@media (max-width: 1100px) {
+  :root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"] .jt-ch-find {
+    width: 240px;
+  }
+}
+
+/* ---------- Search: the row above the results ---------- */
+
+::highlight(jt-ch-find) {
+  background-color: rgb(255 0 51 / 0.3);
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] .jt-ch-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 20px 0 16px; /* The list starts 4px under the tab bar. */
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] .jt-ch-kinds {
+  display: flex;
+  gap: 8px;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] .jt-ch-search .jt-ch-btn {
+  height: 36px;
+  padding: 0 16px;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] .jt-ch-search .jt-ch-tools {
+  margin: 0 0 0 auto;
+}
+
+/* ---------- Search: playlists (four a row), then videos (three) ---------- */
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer > #contents {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px 16px;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer > #contents > ytd-item-section-renderer,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer > #contents > ytd-item-section-renderer > #contents {
+  display: contents !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer > #contents > ytd-item-section-renderer > :not(#contents) {
+  display: none !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer > #contents > * {
+  grid-column: 1 / -1;
+  order: 4;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer > #contents > .jt-ch-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 -20px;
+  color: var(--jt-text);
+  font-family: "JustTube Bricolage", "JustTube Inter", system-ui, sans-serif !important;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] .jt-ch-heading * {
+  font-family: inherit !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] .jt-ch-heading small {
+  color: var(--jt-text-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer > #contents > .jt-ch-heading[data-of="lists"] {
+  order: 0;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer > #contents > .jt-ch-heading[data-of="videos"] {
+  order: 2;
+}
+
+/* Anything else, such as YouTube's "no results" line, takes the full width. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-item-section-renderer > #contents > :not(ytd-video-renderer, ytd-playlist-renderer) {
+  grid-column: 1 / -1;
+  order: 4;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer ytd-playlist-renderer {
+  grid-column: span 3;
+  order: 1;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-section-list-renderer ytd-video-renderer {
+  grid-column: span 4;
+  order: 3;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Each result a card: the picture, then the name under it. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-video-renderer > #dismissible,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-playlist-renderer {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] :is(ytd-video-renderer ytd-thumbnail, ytd-playlist-renderer ytd-playlist-thumbnail) {
+  box-sizing: border-box;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  margin: 0 !important;
+  flex: none !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] :is(ytd-video-renderer, ytd-video-renderer > #dismissible, ytd-playlist-renderer) {
+  height: auto !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] :is(ytd-video-renderer .text-wrapper, ytd-playlist-renderer #content) {
+  flex: none !important;
+  width: 100%;
+  height: auto !important;
+  margin: 12px 0 0 !important;
+  padding: 0 !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] :is(ytd-video-renderer, ytd-playlist-renderer) #video-title {
+  font-size: 14px !important;
+  font-weight: 500;
+  line-height: 20px !important;
+}
+
+/* One channel, so no name; no description, badges or first videos of a list. */
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-video-renderer :is(#byline-container, ytd-video-meta-block #separator, #channel-info, #description-text, .metadata-snippet-container, ytd-badge-supported-renderer#badges, #expandable-metadata),
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search] ytd-playlist-renderer #content :is(ytd-video-meta-block, ytd-channel-name, #byline-container, #description-text, ul, #view-more, ytd-badge-supported-renderer) {
+  display: none !important;
+}
+
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search][data-jt-ch-search="videos"] ytd-playlist-renderer,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search][data-jt-ch-search="lists"] ytd-video-renderer,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search][data-jt-unwatched] ytd-playlist-renderer,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search][data-jt-unwatched] ytd-video-renderer[data-jt-watched],
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search][data-jt-partial-only] ytd-playlist-renderer,
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search][data-jt-partial-only] ytd-video-renderer:not([data-jt-partial]),
+:root[data-jt="on"][data-jt-channel-layout="on"] ytd-browse[page-subtype="channels"][data-jt-ch-search][data-jt-enough] ytd-section-list-renderer ytd-continuation-item-renderer {
+  display: none !important;
+}

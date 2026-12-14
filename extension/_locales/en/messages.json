@@ -1397,6 +1397,9 @@
   "nothing_else_leaves_your_browser_no_cook_3893b72f": {
     "message": "Nothing else leaves your browser: no cookies, no account, no watch history. Ad blocking works on your computer."
   },
+  "nothing_on_this_channel_matches_6f5e6c3f": {
+    "message": "Nothing on this channel matches"
+  },
   "nothing_to_clean_up_17eb17cb": {
     "message": "Nothing to clean up"
   },
@@ -1811,6 +1814,9 @@
   "search_c646a2c9": {
     "message": "Search"
   },
+  "search_1_6d498ee4": {
+    "message": "Search $1"
+  },
   "search_comments_7f2b2dbd": {
     "message": "Search comments"
   },
@@ -1825,6 +1831,9 @@
   },
   "search_subscriptions_6ff4d287": {
     "message": "Search subscriptions"
+  },
+  "search_this_channel_eba022f0": {
+    "message": "Search this channel"
   },
   "search_this_list_ed1b3c85": {
     "message": "Search this list"
@@ -2326,6 +2335,9 @@
   },
   "video_quality_d0231605": {
     "message": "Video quality"
+  },
+  "video_results_3ce49f4a": {
+    "message": "Video results"
   },
   "video_titles_26533213": {
     "message": "Video titles"

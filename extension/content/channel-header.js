@@ -9,6 +9,8 @@
  * - The channel's name in the tab bar once the header has scrolled away.
  * - "Hide watched", "Half watched" and "Play all" beside the sort chips of
  *   Videos and Live; "Half watched" takes the place of the "Oldest" chip.
+ * - A search field in the tab bar. Results (styles/channel.css) become lists
+ *   above a grid of videos, with their own filters and the word marked.
  *
  * Exposes globalThis.JustTubeChannel = { openAbout }.
  */
@@ -24,6 +26,8 @@
     unwatched: ['M4 4l16 16', 'M9.5 5.5A9 9 0 0 1 21 12a12 12 0 0 1-2.2 2.9', 'M6.5 7.5A12 12 0 0 0 3 12c1.8 3.7 5 6.5 9 6.5 1.3 0 2.5-.3 3.6-.8'],
     play: ['M8 5.5v13l11-6.5z'],
     partial: ['M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17z', 'M12 7.5V12l3 2'],
+    search: ['M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12z', 'M15.5 15.5 20 20'],
+    close: ['M6 6l12 12', 'M18 6 6 18'],
   };
   const ENOUGH = 300; // Loaded videos at which "Half watched" stops asking for more.
 
@@ -32,6 +36,8 @@
   let queued = false;
   let unwatched = false; // Off again on every page.
   let partial = false;
+  let kind = 'all'; // Search results shown: 'all', 'videos' or 'lists'.
+  const PLAYED_MOST = 50; // Videos "Play all" takes from search results.
   const about = new Map(); // channel path → its numbers, null while asked, false if not to be had
   const KEPT = 30 * 60 * 1000;
 
@@ -251,6 +257,188 @@
     grid.before(none);
   }
 
+  // ---- Search ----
+
+  function query() {
+    if (!/\/search\/?$/.test(location.pathname)) return '';
+    // YouTube drops ?query= from the address once the page is up; its own (hidden) field keeps the word.
+    const typed = browse()?.querySelector('ytd-expandable-tab-renderer input')?.value;
+    return (new URLSearchParams(location.search).get('query') || typed || '').trim();
+  }
+
+  /** The field at the right of the tab bar, on every tab of the channel. */
+  function syncField(page) {
+    const bar = page.querySelector('ytd-tabbed-page-header #tabsContainer');
+    const channel = kit.pageChannel();
+    if (!bar || !channel) return;
+    let own = bar.querySelector(':scope > .jt-ch-find');
+    if (!own) {
+      own = kit.el('div', 'jt-ch-find');
+      const box = kit.el('label');
+      const input = document.createElement('input');
+      input.type = 'search';
+      input.spellcheck = false;
+      input.setAttribute('aria-label', t('Search this channel'));
+      const clear = button('close', t('Clear search'), () => location.assign(`${own.dataset.path}/videos`));
+      clear.className = 'jt-ch-clear';
+      clear.lastChild.remove(); // The icon alone.
+      box.append(kit.svg(ICONS.search, { size: 18, pathAttrs: LINE }), input, clear);
+      own.append(box);
+      input.addEventListener('keydown', (e) => {
+        e.stopPropagation(); // Typing here, not a shortcut.
+        const text = input.value.trim();
+        if (e.key === 'Enter' && text) location.assign(`${own.dataset.path}/search?query=${encodeURIComponent(text)}`);
+      });
+      for (const type of ['keyup', 'keypress']) input.addEventListener(type, (e) => e.stopPropagation());
+      bar.append(own);
+    }
+    own.dataset.path = channel.path;
+    const input = own.querySelector('input');
+    input.placeholder = t('Search $1', channel.name);
+    const q = query();
+    if (own.dataset.query !== q) {
+      own.dataset.query = q;
+      input.value = q;
+    }
+    kit.setFlag(own, 'data-jt-active', !!q);
+    own.querySelector('.jt-ch-clear').hidden = !q;
+  }
+
+  const results = (page) => page.querySelector('ytd-section-list-renderer > #contents');
+
+  function playResults(page) {
+    const ids = [...page.querySelectorAll('ytd-video-renderer')]
+      .filter((v) => v.getBoundingClientRect().height)
+      .map((v) => kit.videoIdOf(v.querySelector('a[href^="/watch"]')?.getAttribute('href') ?? ''))
+      .filter(Boolean);
+    // YouTube makes a passing list of these.
+    if (ids.length) location.assign(`/watch_videos?video_ids=${ids.slice(0, PLAYED_MOST).join(',')}`);
+  }
+
+  function searchRow(page) {
+    const row = kit.el('div', 'jt-ch-search');
+    const kinds = kit.el('div', 'jt-ch-kinds');
+    for (const [value, label] of [['all', t('All')], ['videos', t('Video results')], ['lists', t('Lists')]]) {
+      const b = kit.el('button', 'jt-ch-btn');
+      b.type = 'button';
+      b.dataset.kind = value;
+      b.dataset.label = label;
+      b.addEventListener('click', () => {
+        kind = value;
+        schedule();
+      });
+      kinds.append(b);
+    }
+    const tools = kit.el('div', 'jt-ch-tools');
+    const only = button('unwatched', t('Hide watched'), () => {
+      unwatched = !unwatched;
+      schedule();
+    });
+    only.classList.add('jt-ch-only');
+    const half = button('partial', t('Half watched'), () => {
+      partial = !partial;
+      schedule();
+    });
+    half.classList.add('jt-ch-half');
+    tools.append(only, half, button('play', t('Play all'), () => playResults(page)));
+    row.append(kinds, tools);
+    return row;
+  }
+
+  /** The word searched for, marked in the titles. */
+  function markWord(page, word) {
+    if (!globalThis.CSS?.highlights) return;
+    CSS.highlights.delete('jt-ch-find');
+    const wanted = word.toLocaleLowerCase();
+    if (!wanted) return;
+    const ranges = [];
+    for (const title of page.querySelectorAll('ytd-video-renderer #video-title, ytd-playlist-renderer #video-title')) {
+      const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent.toLocaleLowerCase();
+        for (let at = text.indexOf(wanted); at >= 0; at = text.indexOf(wanted, at + wanted.length)) {
+          const range = new Range();
+          range.setStart(node, at);
+          range.setEnd(node, Math.min(at + wanted.length, node.length));
+          ranges.push(range);
+        }
+      }
+    }
+    if (ranges.length) CSS.highlights.set('jt-ch-find', new Highlight(...ranges));
+  }
+
+  /** "Videos 20" over the videos, "Playlists 9" over the lists, when both show. */
+  function heading(list, name, title, count, show) {
+    let own = list.querySelector(`:scope > .jt-ch-heading[data-of="${name}"]`);
+    if (!show) {
+      own?.remove();
+      return;
+    }
+    if (!own) {
+      own = kit.el('h2', 'jt-ch-heading');
+      own.dataset.of = name;
+      own.append(kit.el('span'), kit.el('small'));
+      list.append(own);
+    }
+    const [label, number] = own.children;
+    if (label.textContent !== title) label.textContent = title;
+    if (number.textContent !== String(count)) number.textContent = String(count);
+  }
+
+  function clearSearch(page) {
+    page?.removeAttribute('data-jt-ch-search');
+    document.querySelectorAll('.jt-ch-search, .jt-ch-heading').forEach((el) => el.remove());
+    globalThis.CSS?.highlights?.delete('jt-ch-find');
+  }
+
+  function syncSearch(page) {
+    const word = query();
+    const list = word ? results(page) : null;
+    if (!list) {
+      if (page.hasAttribute('data-jt-ch-search')) clearSearch(page);
+      return;
+    }
+    page.setAttribute('data-jt-ch-search', kind);
+    kit.setFlag(page, 'data-jt-unwatched', unwatched);
+    kit.setFlag(page, 'data-jt-partial-only', partial);
+
+    // Shorts hidden by the setting aren't results.
+    const noShorts = document.documentElement.getAttribute('data-jt-shorts') === 'hide';
+    const videos = [...list.querySelectorAll('ytd-video-renderer')].filter((v) => !(noShorts && v.querySelector('a#thumbnail[href^="/shorts/"]'))).length;
+    const lists = list.querySelectorAll('ytd-playlist-renderer').length;
+    // A filter that hides most results would otherwise load the whole channel.
+    kit.setFlag(page, 'data-jt-enough', (partial || unwatched || kind === 'lists') && videos + lists >= ENOUGH);
+
+    const section = list.closest('ytd-section-list-renderer');
+    let row = section.parentElement.querySelector(':scope > .jt-ch-search');
+    if (!row) {
+      row = searchRow(page);
+      section.before(row);
+    }
+    const counts = { all: videos + lists, videos, lists };
+    for (const b of row.querySelectorAll('[data-kind]')) {
+      const text = `${b.dataset.label} ${counts[b.dataset.kind]}`;
+      if (b.textContent !== text) b.textContent = text;
+      b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
+    }
+    row.querySelector('.jt-ch-only').setAttribute('aria-pressed', String(unwatched));
+    row.querySelector('.jt-ch-half').setAttribute('aria-pressed', String(partial));
+
+    // The watch filters are about videos: lists are left out while one is on.
+    const both = kind === 'all' && !unwatched && !partial && videos > 0 && lists > 0;
+    heading(list, 'lists', t('Playlists'), lists, both);
+    heading(list, 'videos', t('Video results'), videos, both);
+
+    const none = ![...list.querySelectorAll('ytd-video-renderer, ytd-playlist-renderer')].some((el) => el.getBoundingClientRect().height);
+    let note = list.querySelector(':scope > .jt-ch-none');
+    // Not while more can still load, or when YouTube says so itself.
+    const loading = list.querySelector('ytd-continuation-item-renderer') && !page.hasAttribute('data-jt-enough');
+    if (none && !loading && !list.querySelector('ytd-message-renderer')) {
+      if (!note) list.append(kit.el('p', 'jt-ch-none', t('Nothing on this channel matches')));
+    } else note?.remove();
+    markWord(page, word);
+  }
+
   // ---- Wiring ----
 
   function sync() {
@@ -258,14 +446,20 @@
     const page = on() ? browse() : null;
     if (!page) {
       if (!on()) {
-        document.querySelectorAll('.jt-ch-stats, .jt-ch-handle, .jt-ch-name, .jt-ch-tools, .jt-ch-none').forEach((el) => el.remove());
+        clearSearch(browse());
+        document.querySelectorAll('.jt-ch-stats, .jt-ch-handle, .jt-ch-name, .jt-ch-tools, .jt-ch-none, .jt-ch-find').forEach((el) => el.remove());
         document.querySelectorAll('[data-jt-oldest]').forEach((el) => el.removeAttribute('data-jt-oldest'));
       }
       return;
     }
     syncStats(page);
     syncName(page);
-    syncTools(page);
+    syncField(page);
+    if (query()) syncSearch(page);
+    else {
+      if (page.hasAttribute('data-jt-ch-search')) clearSearch(page);
+      syncTools(page);
+    }
   }
 
   function schedule() {
@@ -279,7 +473,10 @@
     observer = new MutationObserver(schedule);
     kit.whenElement('ytd-app').then((app) => observer.observe(app, { childList: true, subtree: true }));
     window.addEventListener('scroll', schedule, { passive: true });
-    document.addEventListener('yt-navigate-start', () => (unwatched = partial = false));
+    document.addEventListener('yt-navigate-start', () => {
+      unwatched = partial = false;
+      kind = 'all';
+    });
     document.addEventListener('yt-navigate-finish', schedule);
   }
 

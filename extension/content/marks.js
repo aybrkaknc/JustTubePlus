@@ -19,7 +19,7 @@
   const history = globalThis.JustTubeHistory;
   const { t } = globalThis.JustTubeI18n;
   const THUMB = 'ytd-thumbnail, yt-thumbnail-view-model';
-  const YT_PROGRESS = 'ytd-thumbnail-overlay-resume-playback-renderer #progress, [class*="ProgressBarSegment"], [class*="progress-bar"] [style*="width"]';
+  const YT_PROGRESS = 'ytd-thumbnail-overlay-resume-playback-renderer #progress, [class*="ResumePlaybackProgress"], [class*="ProgressBarSegment"], [class*="progress-bar"] [style*="width"]';
   // Where "Hide watched" applies: not search, History or playlists.
   const FEEDS = 'ytd-browse[page-subtype="home"], ytd-browse[page-subtype="subscriptions"], ytd-browse[page-subtype="hashtag-landing-page"], ytd-browse[page-subtype="channels"], ytd-watch-next-secondary-results-renderer';
   const ICONS = {
@@ -57,7 +57,8 @@
     const entry = history.get(id);
     const youtube = youtubeProgress(thumb);
     const own = entry?.duration ? entry.position / entry.duration : 0;
-    const part = own || youtube;
+    // The further of the two: a few seconds in a preview don't undo YouTube's bar.
+    const part = Math.max(own, youtube);
     const watched = entry?.watched === 1 || (entry?.watched !== -1 && youtube >= 0.5);
     return { watched, part: entry?.watched === -1 && !own ? 0 : part, position: entry?.position ?? 0 };
   }
@@ -68,8 +69,9 @@
     const state = id ? stateOf(thumb, id) : null;
 
     // Hiding works on the whole card.
-    const card = thumb.closest('ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer, ytd-grid-video-renderer');
-    if (card) kit.setFlag(card, 'data-jt-seen', !!(settings.enabled && settings.hideWatched && state?.watched && card.closest(FEEDS)));
+    const card = thumb.closest('ytd-rich-item-renderer, yt-lockup-view-model, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-video-renderer');
+    // Search results are never hidden by the setting, only by their own buttons.
+    if (card && !card.matches('ytd-video-renderer')) kit.setFlag(card, 'data-jt-seen', !!(settings.enabled && settings.hideWatched && state?.watched && card.closest(FEEDS)));
     // For the filter buttons on a channel (channel-header.js).
     if (card) kit.setFlag(card, 'data-jt-watched', !!(settings.enabled && state?.watched));
     if (card) kit.setFlag(card, 'data-jt-partial', !!(settings.enabled && state && !state.watched && state.part > 0.01));

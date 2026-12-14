@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.13.0. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.14.0. Last commit before this summary: `6269c3c`.
 
 ## Done
 
@@ -136,3 +136,5 @@ Not tested live: posting a comment, unliking from Liked videos, moving to anothe
 Header numbers come from `/about` (`aboutChannelViewModel`); "Channel info" opens YouTube's own window (1.13.0).
 
 Header redesign (1.13.0): spacing 8/12/16/24/32px on one content column, controls 36px, heading-style tabs with a red underline and light (`styles/channel.css`); "Half watched" replaces the "Oldest" sort chip.
+
+Channel search (1.14.0): `syncField` / `syncSearch` in `content/channel-header.js`; YouTube's own renderers are re-laid out in `styles/channel.css`.
