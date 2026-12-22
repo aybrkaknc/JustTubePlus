@@ -76,8 +76,7 @@
   /** What to show when no setting is under the pointer. */
   function overview(root, step) {
     root.replaceChildren(
-      el('div', 'wz-help-kind', t('This page')),
-      el('div', 'wz-help-title', step.querySelector('.section-title')?.textContent ?? ''),
+      el('div', 'wz-help-title wz-help-page', step.querySelector('.section-title')?.textContent ?? ''),
       el('p', 'wz-help-text', step.querySelector('.section-desc')?.textContent ?? ''),
       el('p', 'wz-help-muted', t('Point at a setting to see what it does and how it changes YouTube.')),
     );
@@ -88,7 +87,7 @@
     const info = HELP[key];
     if (!info) return false;
     const label = field.querySelector('.row-label')?.textContent ?? key;
-    const parts = [el('div', 'wz-help-kind', t('Explanation')), el('div', 'wz-help-title', label), el('p', 'wz-help-text', info.what())];
+    const parts = [el('div', 'wz-help-title wz-help-page', label), el('p', 'wz-help-text', info.what())];
     const options = info.options?.() ?? [];
     if (options.length) {
       parts.push(el('div', 'wz-help-kind wz-help-gap', t('How it changes')));

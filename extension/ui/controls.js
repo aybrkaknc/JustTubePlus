@@ -4,6 +4,8 @@
  * - class="switch" data-setting="key": a checkbox.
  * - class="segmented" data-setting="key": a row of buttons with data-value.
  * - class="select" data-setting="key": a dropdown.
+ * - type="number" data-setting="key": a box with - and + and its unit
+ *   (data-unit="min", "%" or "px") inside.
  * - type="range" data-setting="key": a slider for a number. An <output
  *   for="id"> shows its value with a % sign.
  *
@@ -50,8 +52,9 @@
       showRange(root, input);
     }
 
-    for (const input of root.querySelectorAll('input[type="number"][data-setting]')) {
+    for (const input of root.querySelectorAll('input.num-input[data-setting]')) {
       if (document.activeElement !== input) input.value = String(settings[input.dataset.setting]);
+      input.dispatchEvent(new Event('jt:value'));
     }
 
     // data-show-when="key=value": only shown while the setting has that value.
@@ -76,7 +79,105 @@
     input.style.setProperty('--fill', `${((Number(input.value) - min) / (max - min)) * 100}%`);
   }
 
+  /** A number box: the value and its unit inside, - and + side by side. */
+  function numberBox(input) {
+    const { t } = globalThis.JustTubeI18n;
+    const min = Number(input.min);
+    const max = Number(input.max);
+    const step = Number(input.step) || 1;
+    const wrap = document.createElement('span');
+    wrap.className = 'num';
+    const unit = document.createElement('span');
+    unit.className = 'num-unit';
+    unit.textContent = input.dataset.unit === 'min' ? t('min') : (input.dataset.unit ?? '');
+    const buttons = document.createElement('span');
+    buttons.className = 'num-buttons';
+    const make = (label, path) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', label);
+      b.innerHTML = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${path}"/></svg>`;
+      return b;
+    };
+    const less = make(t('Decrease'), 'M2 6h8');
+    const more = make(t('Increase'), 'M2 6h8M6 2v8');
+    buttons.append(less, more);
+    input.className = 'num-input';
+    input.type = 'text';
+    input.inputMode = 'numeric';
+    input.replaceWith(wrap);
+    wrap.append(input, unit, buttons);
+
+    const clamp = (v) => Math.min(max, Math.max(min, v));
+    const sync = () => {
+      const v = Number(input.value);
+      less.disabled = v <= min;
+      more.disabled = v >= max;
+    };
+    const nudge = (dir) => {
+      const v = Number(input.value);
+      input.value = String(clamp((Number.isFinite(v) ? v : min) + dir * step));
+      sync();
+    };
+    const commit = () => input.dispatchEvent(new Event('change', { bubbles: true }));
+    let timer = 0;
+    const stop = () => {
+      if (!timer) return;
+      clearTimeout(timer);
+      timer = 0;
+      commit();
+    };
+    for (const [button, dir] of [[less, -1], [more, 1]]) {
+      button.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        nudge(dir);
+        // Held down: speeds up after a short wait.
+        timer = setTimeout(function again() {
+          nudge(dir);
+          timer = setTimeout(again, 70);
+        }, 400);
+      });
+      for (const type of ['pointerup', 'pointerleave', 'pointercancel']) button.addEventListener(type, stop);
+      // Keyboard: Enter or Space.
+      button.addEventListener('click', (e) => {
+        if (e.detail !== 0) return;
+        nudge(dir);
+        commit();
+      });
+    }
+    input.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      nudge(e.key === 'ArrowUp' ? 1 : -1);
+      commit();
+    });
+    // Scrolling over the box steps it; saved once the wheel stops.
+    let wheelTimer = 0;
+    wrap.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        nudge(e.deltaY < 0 ? 1 : -1);
+        clearTimeout(wheelTimer);
+        wheelTimer = setTimeout(commit, 300);
+      },
+      { passive: false },
+    );
+    for (const type of ['input', 'change', 'jt:value']) input.addEventListener(type, sync);
+    sync();
+  }
+
+  /** Lists with the dropdown drawn in our colours, where the browser can. */
+  function themedSelect(select) {
+    if (!CSS.supports('appearance', 'base-select') || select.querySelector(':scope > button')) return;
+    const button = document.createElement('button');
+    button.append(document.createElement('selectedcontent'));
+    select.prepend(button);
+  }
+
   function wire(root) {
+    for (const select of root.querySelectorAll('select.select')) themedSelect(select);
+    for (const input of root.querySelectorAll('input[type="number"][data-setting]')) numberBox(input);
     for (const input of root.querySelectorAll('input[type="checkbox"][data-setting]')) {
       input.addEventListener('change', () => save({ [input.dataset.setting]: input.checked }));
     }
@@ -90,7 +191,7 @@
     for (const select of root.querySelectorAll('select[data-setting]')) {
       select.addEventListener('change', () => save({ [select.dataset.setting]: select.value }));
     }
-    for (const input of root.querySelectorAll('input[type="number"][data-setting]')) {
+    for (const input of root.querySelectorAll('input.num-input[data-setting]')) {
       input.addEventListener('change', () => {
         const value = Number(input.value);
         if (!input.value || !Number.isFinite(value)) return;

@@ -605,6 +605,9 @@
   "dark_theme_5a026490": {
     "message": "Dark theme"
   },
+  "decrease_54696761": {
+    "message": "Decrease"
+  },
   "default_19dc307e": {
     "message": "Default"
   },
@@ -763,9 +766,6 @@
   },
   "everything_under_the_video_title_channel_e9c8e1a1": {
     "message": "Everything under the video: title, channel, buttons and description."
-  },
-  "explanation_a94fd930": {
-    "message": "Explanation"
   },
   "export_e86349d3": {
     "message": "Export"
@@ -1042,6 +1042,9 @@
   },
   "in_pixels_200_to_1280_the_height_follows_63dbab56": {
     "message": "In pixels, 200 to 1280. The height follows at 16:9."
+  },
+  "increase_2548314d": {
+    "message": "Increase"
   },
   "install_b50cbd40": {
     "message": "Install"
@@ -2246,9 +2249,6 @@
   "this_changes_the_settings_the_setup_asks_1cdec36f": {
     "message": "This changes the settings the setup asks about. Continue?"
   },
-  "this_page_5b2b00a8": {
-    "message": "This page"
-  },
   "this_replaces_the_choices_you_made_by_ha_7f613307": {
     "message": "This replaces the choices you made by hand. Continue?"
   },
@@ -2578,6 +2578,9 @@
   },
   "just_now_a715ef0f": {
     "message": "just now"
+  },
+  "min_c98f4557": {
+    "message": "min"
   },
   "a_r_zt_rk_effbb9fe": {
     "message": "Çağrı Öztürk"

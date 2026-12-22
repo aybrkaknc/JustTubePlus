@@ -180,6 +180,12 @@
   font-weight: 500;
 }
 
+.wz-help-page {
+  margin: 0 0 10px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
 .wz-help-text,
 .wz-help-option {
   margin: 0 0 8px;

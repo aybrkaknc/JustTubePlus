@@ -154,11 +154,17 @@
   flex-direction: column;
 }
 
+:root[data-jt="on"] .jt-feed-input:focus {
+  border-color: var(--jt-text-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--jt-text) 35%, transparent);
+  outline: 0;
+}
+
 :root[data-jt="on"] .jt-feed-input {
   flex: none;
   box-sizing: border-box;
   width: 100%;
-  height: 40px;
+  height: 36px;
   margin-bottom: 10px;
   padding: 0 12px;
   border: var(--jt-line) solid var(--jt-hairline-strong);

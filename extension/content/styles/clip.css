@@ -87,6 +87,12 @@
   margin-left: auto;
 }
 
+:root[data-jt="on"] .jt-clip-time input:focus {
+  border-color: var(--jt-text-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--jt-text) 35%, transparent);
+  outline: 0;
+}
+
 :root[data-jt="on"] .jt-clip-time input {
   box-sizing: border-box;
   width: 84px;

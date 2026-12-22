@@ -605,6 +605,9 @@
   "dark_theme_5a026490": {
     "message": "Koyu tema"
   },
+  "decrease_54696761": {
+    "message": "Azalt"
+  },
   "default_19dc307e": {
     "message": "Varsayılan"
   },
@@ -763,9 +766,6 @@
   },
   "everything_under_the_video_title_channel_e9c8e1a1": {
     "message": "Videonun altındaki her şey: başlık, kanal, düğmeler ve açıklama."
-  },
-  "explanation_a94fd930": {
-    "message": "Açıklama"
   },
   "export_e86349d3": {
     "message": "Dışa aktar"
@@ -1042,6 +1042,9 @@
   },
   "in_pixels_200_to_1280_the_height_follows_63dbab56": {
     "message": "Piksel olarak, 200 ile 1280 arası. Yükseklik 16:9 oranıyla belirlenir."
+  },
+  "increase_2548314d": {
+    "message": "Arttır"
   },
   "install_b50cbd40": {
     "message": "Kur"
@@ -2246,9 +2249,6 @@
   "this_changes_the_settings_the_setup_asks_1cdec36f": {
     "message": "Bu, kurulumun sorduğu ayarları değiştirir. Devam edilsin mi?"
   },
-  "this_page_5b2b00a8": {
-    "message": "Bu sayfa"
-  },
   "this_replaces_the_choices_you_made_by_ha_7f613307": {
     "message": "Bu, elle yaptığın seçimlerin yerine geçer. Devam edilsin mi?"
   },
@@ -2578,6 +2578,9 @@
   },
   "just_now_a715ef0f": {
     "message": "şimdi"
+  },
+  "min_c98f4557": {
+    "message": "dk"
   },
   "a_r_zt_rk_effbb9fe": {
     "message": "Çağrı Öztürk"

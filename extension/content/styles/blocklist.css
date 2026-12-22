@@ -86,6 +86,46 @@
   cursor: pointer;
 }
 
+.jt-dialog-check input {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: 5px;
+  background: var(--jt-bg);
+  cursor: pointer;
+}
+
+.jt-dialog-check input::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border: 2px solid #fff;
+  border-top: 0;
+  border-right: 0;
+  opacity: 0;
+  rotate: -45deg;
+  translate: 0 -1px;
+}
+
+.jt-dialog-check input:checked {
+  border-color: var(--jt-accent);
+  background: var(--jt-accent);
+}
+
+.jt-dialog-check input:checked::after {
+  opacity: 1;
+}
+
+.jt-dialog-check input:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--jt-text) 35%, transparent);
+  outline: 0;
+}
+
 .jt-dialog-buttons {
   display: flex;
   justify-content: flex-end;

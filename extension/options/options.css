@@ -1173,12 +1173,8 @@ label.field:hover {
   line-height: 1;
 }
 
-.field > .number-input {
+.field > .num {
   grid-area: control;
-  width: 112px;
-  padding-right: 8px;
-  background-image: none;
-  cursor: text;
 }
 
 /* ---------- Fonts ---------- */
@@ -1415,10 +1411,24 @@ label.field:hover {
   gap: 8px;
 }
 
+.block-input:hover {
+  border-color: var(--text-3);
+}
+
+.block-input:focus {
+  border-color: var(--text-2);
+  box-shadow: 0 0 0 3px var(--focus);
+  outline: 0;
+}
+
+.block-input::placeholder {
+  color: var(--text-3);
+}
+
 .block-input {
   flex: 1;
   min-width: 0;
-  height: 32px;
+  height: 36px;
   padding: 0 12px;
   border: var(--line) solid var(--hairline-strong);
   border-radius: var(--r-sm);

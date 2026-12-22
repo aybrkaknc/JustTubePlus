@@ -8,9 +8,43 @@
 }
 
 .jt-download-subs input {
-  width: 16px;
-  height: 16px;
-  accent-color: var(--jt-accent);
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: 5px;
+  background: var(--jt-bg);
+  cursor: pointer;
+}
+
+.jt-download-subs input::after {
+  content: "";
+  width: 10px;
+  height: 6px;
+  border: 2px solid #fff;
+  border-top: 0;
+  border-right: 0;
+  opacity: 0;
+  rotate: -45deg;
+  translate: 0 -1px;
+}
+
+.jt-download-subs input:checked {
+  border-color: var(--jt-accent);
+  background: var(--jt-accent);
+}
+
+.jt-download-subs input:checked::after {
+  opacity: 1;
+}
+
+.jt-download-subs input:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--jt-text) 35%, transparent);
+  outline: 0;
 }
 
 :root[data-jt="on"] .jt-download-panel .jt-download-start {
