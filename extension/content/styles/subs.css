@@ -4,7 +4,7 @@
   display: none !important;
 }
 
-:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools, .jt-subs-menu) button {
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools, .jt-subs-menu, .jt-subs-more) button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -47,7 +47,7 @@
   background: var(--jt-surface-active);
 }
 
-:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools) .jt-subs-btn {
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools, .jt-subs-more) .jt-subs-btn {
   height: 32px;
   padding: 0 12px;
   border-radius: var(--jt-r-sm);
@@ -55,7 +55,7 @@
   white-space: nowrap;
 }
 
-:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools) .jt-subs-btn:hover {
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools, .jt-subs-more) .jt-subs-btn:hover {
   background: var(--jt-surface-hover);
 }
 
@@ -316,6 +316,13 @@
   font-size: 13px;
 }
 
+/* "Load more", under the cards while a filter holds the loader. */
+:root[data-jt="on"] .jt-subs-more {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
 /* The count on a feed chip. */
 :root[data-jt="on"] .jt-feed-unread {
   min-width: 18px;
@@ -333,7 +340,7 @@
 /* ---------- The cards ---------- */
 
 :root[data-jt="on"] [data-jt-subs-hide],
-:root[data-jt="on"] [data-jt-subs-stop],
+:root[data-jt="on"] [data-jt-subs-stop] ytd-continuation-item-renderer,
 :root[data-jt="on"] [data-jt-subs-noshorts] ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2) {
   display: none !important;
 }

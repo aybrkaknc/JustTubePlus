@@ -57,6 +57,7 @@
   let areaSignature = '';
   let menu = null;
   let stall = { items: 0, loads: 0, y: 0, paused: false };
+  let more = 0; // Cards there were when "Load more" was pressed: one more page may come.
 
   const on = () => settings.enabled && settings.subscriptionTools;
   const history = () => globalThis.JustTubeHistory;
@@ -354,6 +355,7 @@
   function choose(key) {
     channel = key;
     panelOpen = false;
+    more = 0;
     stall = { items: 0, loads: 0, y: 0, paused: false };
     sync();
   }
@@ -447,7 +449,7 @@
     known = settings.subsChannels ? channels(cards, keys) : [];
     const next = channel && settings.subsUnread ? queue(cards) : [];
     const loose = !settings.feedsBar;
-    const signature = JSON.stringify([known.map((c) => [c.key, c.count, !!c.avatar]), channel, next.length, channel && shown, compact(), stall.paused, undo?.length ?? 0, loose, panelOpen, settings.subsChannels]);
+    const signature = JSON.stringify([known.map((c) => [c.key, c.count, !!c.avatar]), channel, next.length, channel && shown, compact(), undo?.length ?? 0, loose, panelOpen, settings.subsChannels]);
     if (area?.isConnected && signature === areaSignature && area.parentElement) return;
     areaSignature = signature;
     if (!area) {
@@ -486,10 +488,6 @@
       back.title = t('$1 videos marked as watched', undo.length);
       parts.push(back);
     }
-    if (stall.paused) parts.push(button('jt-subs-btn', t('Load more'), null, () => {
-      stall = { items: 0, loads: 0, y: 0, paused: false };
-      sync();
-    }));
     // Without the feeds bar the switch and Filter go on this line.
     if (loose) parts.push(tools());
     line.replaceChildren(...parts);
@@ -553,7 +551,39 @@
     });
     document.querySelectorAll(`${PAGE} #contents > [style*="order"]`).forEach((el) => (el.style.order = ''));
     area?.remove();
+    document.querySelector('.jt-subs-more')?.remove();
     closeMenu();
+  }
+
+  /**
+   * With most cards hidden YouTube's loader stays on screen and loads page
+   * after page, moving everything each time. A channel or "only unread" leaves
+   * few cards, so loading stops at once; the other filters after a few pages
+   * without you scrolling. "Load more" then fetches one.
+   */
+  function guard(grid, total) {
+    if (!filtering()) stall = { items: 0, loads: 0, y: 0, paused: false };
+    else if (total > stall.items) {
+      stall.loads = scrollY > stall.y + 200 ? 0 : stall.loads + 1;
+      stall = { items: total, loads: stall.loads, y: scrollY, paused: stall.paused || stall.loads >= LOAD_LIMIT };
+    }
+    if (more && total > more) more = 0;
+    const held = !more && (!!channel || show.fresh || stall.paused);
+    // On the grid, so a loader YouTube puts in later is hidden at once too.
+    set(grid, 'data-jt-subs-stop', held ? '' : null);
+
+    let box = grid.querySelector(':scope > .jt-subs-more');
+    if (!held || !grid.querySelector('ytd-continuation-item-renderer')) {
+      box?.remove();
+    } else if (!box) {
+      box = kit.el('div', 'jt-subs-more');
+      box.append(button('jt-subs-btn', t('Load more'), null, () => {
+        more = itemsOf(grid).length;
+        stall = { items: 0, loads: 0, y: 0, paused: false };
+        sync();
+      }));
+      grid.append(box);
+    }
   }
 
   function sync() {
@@ -591,13 +621,7 @@
     // Shelves and the loader stay after the sorted videos.
     for (const other of grid.querySelectorAll(':scope > #contents > :not(ytd-rich-item-renderer)')) setOrder(other, byDate ? '' : '100000');
 
-    const loader = grid.querySelector('ytd-continuation-item-renderer');
-    if (!filtering()) stall = { items: 0, loads: 0, y: 0, paused: false };
-    else if (cards.length > stall.items) {
-      stall.loads = scrollY > stall.y + 200 ? 0 : stall.loads + 1;
-      stall = { items: cards.length, loads: stall.loads, y: scrollY, paused: stall.paused || stall.loads >= LOAD_LIMIT };
-    }
-    if (loader) set(loader, 'data-jt-subs-stop', stall.paused ? '' : null);
+    guard(grid, cards.length);
 
     if (toolbar) paintTools();
     drawArea(grid, cards, shown);
