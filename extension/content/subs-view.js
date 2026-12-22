@@ -372,6 +372,22 @@
     return b;
   }
 
+  /** Which ends of the strip have channels beyond them. */
+  function fade(strip) {
+    strip.toggleAttribute('data-more-before', strip.scrollLeft > 1);
+    strip.toggleAttribute('data-more-after', strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 1);
+  }
+
+  /** The wheel moves along the strip; at either end the page scrolls again. */
+  function scrollable(strip) {
+    strip.addEventListener('scroll', () => fade(strip), { passive: true });
+    strip.addEventListener('wheel', (e) => {
+      const from = strip.scrollLeft;
+      strip.scrollLeft += e.deltaX || e.deltaY;
+      if (strip.scrollLeft !== from) e.preventDefault();
+    }, { passive: false });
+  }
+
   // ---- All channels: a searchable list under the strip ----
 
   function makePanel() {
@@ -459,6 +475,7 @@
 
     const strip = kit.el('div', 'jt-subs-strip');
     strip.append(...known.map(face));
+    scrollable(strip);
     const line = area.querySelector('.jt-subs-line');
     const scrolled = line.querySelector('.jt-subs-strip')?.scrollLeft ?? 0;
     const parts = [strip];
@@ -494,6 +511,7 @@
     area.querySelector('.jt-subs-panel').hidden = !panelOpen;
     place(grid);
     strip.scrollLeft = scrolled;
+    fade(strip);
     if (panelOpen) drawList();
   }
 
@@ -660,6 +678,10 @@
       else togglePanel();
     }, true);
     // Channel pictures load as you scroll, without a change the observer sees.
+    window.addEventListener('resize', () => {
+      const strip = area?.querySelector('.jt-subs-strip');
+      if (strip) fade(strip);
+    });
     window.addEventListener('scroll', () => {
       closeMenu();
       schedule();
