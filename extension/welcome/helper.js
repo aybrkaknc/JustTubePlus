@@ -54,6 +54,14 @@
     }[state];
     status.textContent = text;
     status.dataset.state = state;
+    // Ready: a clear badge, and only a small way to check again.
+    const ready = state === 'ready';
+    $('helper-card').dataset.state = state;
+    $('helper-ready').hidden = !ready;
+    status.hidden = ready;
+    $('helper-file').hidden = ready;
+    $('helper-check').hidden = ready;
+    $('helper-again').hidden = !ready;
     const steps = $('helper-steps');
     steps.hidden = state === 'ready' || state === 'checking';
     if (!steps.hidden && !steps.firstChild) {
@@ -87,6 +95,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     $('helper-file')?.addEventListener('click', () => send({ cmd: 'setupFile' }));
     $('helper-check')?.addEventListener('click', () => globalThis.JustTubeHelper.check());
+    $('helper-again')?.addEventListener('click', () => globalThis.JustTubeHelper.check());
     render();
     globalThis.JustTubeHelper.check();
   });

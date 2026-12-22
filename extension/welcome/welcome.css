@@ -217,8 +217,35 @@
   gap: 8px;
 }
 
-#helper-status[data-state="ready"] {
-  color: var(--text);
+.wz-ready {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #2ba640;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.wz-ready[hidden] {
+  display: none;
+}
+
+.wz-ready svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#helper-card[data-state="ready"] {
+  border-color: #2ba640;
+}
+
+#helper-card[data-state="ready"] .row-label {
+  font-size: 15px;
 }
 
 #helper-steps {

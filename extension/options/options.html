@@ -539,10 +539,21 @@
                 <button data-value="large">Large</button>
               </div>
             </div>
+<div class="field" data-keywords="theme light dark system mode windows">
+              <div class="row-text">
+                <span class="row-label" id="theme-label">Theme</span>
+                <span class="row-desc">YouTube and these pages: follow the computer, or always light or dark.</span>
+              </div>
+              <div class="segmented" data-setting="theme" aria-labelledby="theme-label">
+                <button data-value="system">System</button>
+                <button data-value="light">Light theme</button>
+                <button data-value="dark">Dark theme</button>
+              </div>
+</div>
 <div class="field" data-keywords="theme dark black grey amoled">
               <div class="row-text">
                 <span class="row-label" id="themeShade-label">Dark mode shade</span>
-                <span class="row-desc">Dark background: default, pure black or grey.</span>
+                <span class="row-desc">Dark background: default, pure black or grey. Only in dark mode.</span>
               </div>
               <div class="segmented" data-setting="themeShade" aria-labelledby="themeShade-label">
                 <button data-value="default">Default</button>
@@ -1374,6 +1385,7 @@
 
     <script src="../shared/settings.js"></script>
     <script src="../shared/i18n.js"></script>
+    <script src="../shared/theme.js"></script>
     <script src="../shared/fonts.js"></script>
     <script src="../shared/typography.js"></script>
     <script src="../shared/blocklist.js"></script>

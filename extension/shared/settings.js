@@ -51,6 +51,8 @@
     postsColumns: { type: 'enum', values: ['auto', '2', '3', '4'], default: 'auto' },
     // Appearance
     fullTitles: { type: 'bool', default: false }, // Video titles are never cut off.
+    // 'system' follows the computer's light/dark mode.
+    theme: { type: 'enum', values: ['system', 'light', 'dark'], default: 'system' },
     themeShade: { type: 'enum', values: ['default', 'black', 'grey'], default: 'default' },
     // How round corners are: thumbnails, the player, buttons, menus.
     corners: { type: 'enum', values: ['square', 'small', 'medium', 'large'], default: 'medium' },

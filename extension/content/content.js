@@ -43,15 +43,16 @@
   // ---- Theme ----
 
   /**
-   * While JustTube is on, light/dark follows the system. When off, YouTube
-   * decides.
+   * While JustTube is on, light/dark is the one chosen (Theme: system, light
+   * or dark). When off, YouTube decides.
    */
   function themeIsForced(s) {
     return s.enabled;
   }
 
   function wantDark(s) {
-    return themeIsForced(s) ? systemDark.matches : youtubeDark;
+    if (!themeIsForced(s)) return youtubeDark;
+    return s.theme === 'system' ? systemDark.matches : s.theme === 'dark';
   }
 
   function setDark(on) {

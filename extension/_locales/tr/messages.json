@@ -266,6 +266,12 @@
   "always_ad4bbd04": {
     "message": "Her zaman"
   },
+  "always_dark_whatever_the_computer_uses_e7837680": {
+    "message": "Bilgisayar ne kullanırsa kullansın hep koyu."
+  },
+  "always_light_whatever_the_computer_uses_4df65db0": {
+    "message": "Bilgisayar ne kullanırsa kullansın hep açık."
+  },
   "an_arrow_inside_the_subscribe_button_its_745453c9": {
     "message": "Abone ol düğmesinin içinde bir ok. Menüsünde Kanalı engelle var, kanalı her yerden gizler."
   },
@@ -590,11 +596,14 @@
   "custom_css_eac8d2c1": {
     "message": "Özel CSS"
   },
-  "dark_background_default_pure_black_or_gr_bcae40b7": {
-    "message": "Koyu arka plan: varsayılan, tam siyah veya gri."
+  "dark_background_default_pure_black_or_gr_973b9f95": {
+    "message": "Koyu arka plan: varsayılan, simsiyah veya gri. Yalnızca koyu modda."
   },
   "dark_mode_shade_174cb3f1": {
     "message": "Koyu tema tonu"
+  },
+  "dark_theme_5a026490": {
+    "message": "Koyu tema"
   },
   "default_19dc307e": {
     "message": "Varsayılan"
@@ -802,6 +811,9 @@
   },
   "folded_10358abb": {
     "message": "Daraltılmış"
+  },
+  "follows_the_light_or_dark_mode_of_your_c_192706c5": {
+    "message": "Bilgisayarının açık veya koyu modunu izler."
   },
   "font_a77a5eb0": {
     "message": "Yazı tipi"
@@ -1022,6 +1034,12 @@
   "import_28dd6896": {
     "message": "İçe aktar…"
   },
+  "in_automatic_mode_videos_shorter_than_th_c9327179": {
+    "message": "Otomatik modda bundan kısa videolar pencerede açılır. Uzunlar normal sayfada açılır."
+  },
+  "in_key_and_click_mode_hold_this_key_whil_5662ed66": {
+    "message": "Tuş ve tıklama modunda, bir videoyu pencerede açmak için tıklarken bu tuşa bas."
+  },
   "in_pixels_200_to_1280_the_height_follows_63dbab56": {
     "message": "Piksel olarak, 200 ile 1280 arası. Yükseklik 16:9 oranıyla belirlenir."
   },
@@ -1099,6 +1117,12 @@
   },
   "light_8ad2f8cf": {
     "message": "İnce"
+  },
+  "light_or_dark_for_youtube_and_these_page_a91ddc8a": {
+    "message": "YouTube ve bu sayfalar için açık veya koyu."
+  },
+  "light_theme_f8e348fa": {
+    "message": "Açık tema"
   },
   "lighter_video_for_old_computers_reload_a_356d5b01": {
     "message": "Eski bilgisayarı yormayan video. Değiştirince yenile."
@@ -1394,9 +1418,6 @@
   "nothing_downloaded_yet_b5edd701": {
     "message": "Henüz bir şey indirilmedi."
   },
-  "nothing_else_leaves_your_browser_no_cook_3893b72f": {
-    "message": "Başka hiçbir şey tarayıcından çıkmaz: çerez, hesap ve izleme geçmişi yok. Reklam engelleme bilgisayarında çalışır."
-  },
   "nothing_on_this_channel_matches_6f5e6c3f": {
     "message": "Bu kanalda sonuç yok"
   },
@@ -1420,6 +1441,9 @@
   },
   "on_60e47df0": {
     "message": "Açık"
+  },
+  "on_the_playlists_page_channel_pages_and__1d829b04": {
+    "message": "Oynatma listeleri sayfasında, kanal sayfalarında ve aramada bir liste yeni sayfa yerine videolarıyla bir pencerede açılır."
   },
   "on_the_playlists_page_channel_pages_and__82b1610b": {
     "message": "Oynatma listeleri sayfasında, kanal sayfalarında ve aramada liste, videolarıyla bir pencerede açılır."
@@ -2033,6 +2057,9 @@
   "sponsorblock_c5ae3c9e": {
     "message": "SponsorBlock"
   },
+  "sponsorblock_also_sends_a_request_it_is__1058f169": {
+    "message": "SponsorBlock da bir istek gönderir; Reklamlar ve sponsorlar sayfasından ayarlanır. Bunun dışında hiçbir şey tarayıcından çıkmaz: çerez yok, hesap yok, izleme geçmişi yok. Reklam engelleme bilgisayarında çalışır."
+  },
   "sponsorblock_saved_1_37aea454": {
     "message": "SponsorBlock $1 kazandırdı"
   },
@@ -2113,6 +2140,9 @@
   },
   "switch_account_234242a6": {
     "message": "Hesap değiştir"
+  },
+  "system_8f3184bc": {
+    "message": "Sistem"
   },
   "text_size_2c041143": {
     "message": "Yazı boyutu"
@@ -2204,6 +2234,9 @@
   "theatre_25e3c5ec": {
     "message": "Sinema"
   },
+  "theme_4eaf7c92": {
+    "message": "Tema"
+  },
   "this_browser_can_t_list_your_fonts_type__6ebf84e4": {
     "message": "Bu tarayıcı yazı tiplerini listeleyemiyor. Yazı tipinin adını yaz."
   },
@@ -2264,8 +2297,8 @@
   "turn_justtubeplus_on_or_off_b15cbc91": {
     "message": "JustTubePlus'ı aç veya kapat"
   },
-  "two_features_send_a_small_request_out_tu_45d53cb7": {
-    "message": "İki özellik dışarı küçük bir istek gönderir. İstemezsen kapat."
+  "turn_off_what_sends_a_small_request_out__c29370f5": {
+    "message": "İstersen dışarı küçük bir istek gönderen özelliği kapat."
   },
   "type_a_word_or_phrase_3542d93c": {
     "message": "Kelime veya ifade yaz"
@@ -2441,6 +2474,18 @@
   "what_shows_on_home_in_search_and_on_chan_8063952a": {
     "message": "Ana sayfada, aramada ve kanallarda ne görüneceği."
   },
+  "what_to_do_with_intro_parts_30bc6113": {
+    "message": "Intro bölümleriyle ne yapılacağı."
+  },
+  "what_to_do_with_outro_parts_f7026fc4": {
+    "message": "Outro bölümleriyle ne yapılacağı."
+  },
+  "what_to_do_with_parts_that_ask_you_to_li_983511b1": {
+    "message": "Beğen veya abone ol diye isteyen bölümlerle ne yapılacağı."
+  },
+  "what_to_do_with_parts_where_the_creator__576d7103": {
+    "message": "Üreticinin kendi ürünlerini tanıttığı bölümlerle ne yapılacağı."
+  },
   "what_to_do_with_sponsor_parts_b851906b": {
     "message": "Sponsor bölümleriyle ne yapılacağı."
   },
@@ -2482,6 +2527,9 @@
   },
   "you_re_subscribed_to_1_blocking_will_uns_f324f011": {
     "message": "$1 kanalına abonesin. Engellersen abonelikten çıkılacak."
+  },
+  "youtube_and_these_pages_follow_the_compu_fd6e4848": {
+    "message": "YouTube ve bu sayfalar: bilgisayarı izle veya hep açık ya da koyu olsun."
   },
   "youtube_builds_your_home_page_from_your__a2377681": {
     "message": "YouTube ana sayfanı geçmişine göre oluşturur. Silmek, hesabınla oturum açılan tüm cihazları etkiler ve geri alınamaz."

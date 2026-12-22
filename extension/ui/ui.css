@@ -602,3 +602,34 @@ button {
   font: 13px/1.5 ui-monospace, Consolas, monospace;
   resize: vertical;
 }
+
+/* Dark mode shade (set by shared/theme.js). Dark only. */
+:root[data-theme="dark"][data-shade="black"] {
+  --bg: #000000;
+  --surface: #121214;
+  --surface-hover: #1c1c1f;
+}
+
+:root[data-theme="dark"][data-shade="grey"] {
+  --bg: #1f1f23;
+  --surface: #2a2a2f;
+  --surface-hover: #34343a;
+  --hairline: #34343a;
+  --hairline-strong: #46464e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])[data-shade="black"] {
+    --bg: #000000;
+    --surface: #121214;
+    --surface-hover: #1c1c1f;
+  }
+
+  :root:not([data-theme])[data-shade="grey"] {
+    --bg: #1f1f23;
+    --surface: #2a2a2f;
+    --surface-hover: #34343a;
+    --hairline: #34343a;
+    --hairline-strong: #46464e;
+  }
+}

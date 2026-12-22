@@ -13,9 +13,9 @@
     'columns', 'searchGrid', 'shorts', 'hideFeedChips', 'feedsBar', 'searchHome', 'homeRedirect', 'hideAi',
     'simpleWatch', 'descExtras', 'commentTools', 'chapterList', 'channelMenuArrow', 'hideShare', 'hideThanks', 'hideReport',
     'quality', 'speed', 'defaultVolume', 'blockAutoplay', 'wheelControl', 'floatPlayer',
-    'blockAds', 'adSkip', 'sponsorBlock', 'sbSponsor',
+    'blockAds', 'adSkip', 'sponsorBlock', 'sbSponsor', 'sbIntro', 'sbSelfpromo', 'sbInteraction', 'sbOutro',
     'clipButton', 'downloadButton', 'showDislikes',
-    'font', 'glanceMode', 'glanceVolume',
+    'font', 'glanceMode', 'glanceMinutes', 'glanceKey', 'playlistGlance', 'glanceVolume',
   ];
 
   const PLAIN = {

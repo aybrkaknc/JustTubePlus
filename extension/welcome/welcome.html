@@ -53,10 +53,21 @@
                             <button data-value="large">Large</button>
                           </div>
                         </div>
+            <div class="field" data-keywords="theme light dark system mode windows">
+                          <div class="row-text">
+                            <span class="row-label" id="theme-label">Theme</span>
+                            <span class="row-desc">YouTube and these pages: follow the computer, or always light or dark.</span>
+                          </div>
+                          <div class="segmented" data-setting="theme" aria-labelledby="theme-label">
+                            <button data-value="system">System</button>
+                            <button data-value="light">Light theme</button>
+                            <button data-value="dark">Dark theme</button>
+                          </div>
+</div>
             <div class="field" data-keywords="theme dark black grey amoled">
                           <div class="row-text">
                             <span class="row-label" id="themeShade-label">Dark mode shade</span>
-                            <span class="row-desc">Dark background: default, pure black or grey.</span>
+                            <span class="row-desc">Dark background: default, pure black or grey. Only in dark mode.</span>
                           </div>
                           <div class="segmented" data-setting="themeShade" aria-labelledby="themeShade-label">
                             <button data-value="default">Default</button>
@@ -327,6 +338,32 @@
                             <button data-value="off">Off</button>
                           </div>
                         </div>
+            <label class="field" data-keywords="glance short video length minutes limit duration" data-show-when="glanceMode=auto">
+                        <span class="row-text">
+                          <span class="row-label">Short video limit</span>
+                          <span class="row-desc">Videos shorter than this open in a window. In minutes.</span>
+                        </span>
+                        <input type="number" class="select number-input" data-setting="glanceMinutes" min="1" max="600" step="1" />
+                      </label>
+            <label class="field" data-keywords="glance key modifier alt ctrl shift click any video" data-show-when="glanceMode=modifier">
+                        <span class="row-text">
+                          <span class="row-label">Quick look key</span>
+                          <span class="row-desc">Hold it while clicking a video to open it in the window.</span>
+                        </span>
+                        <select class="select" data-setting="glanceKey">
+                          <option value="alt">Alt</option>
+                          <option value="ctrl">Ctrl</option>
+                          <option value="shift">Shift</option>
+                          <option value="meta">Meta</option>
+                        </select>
+                      </label>
+            <label class="field" data-keywords="glance playlist list videos grid window manage remove reorder rename">
+                        <span class="row-text">
+                          <span class="row-label">Playlist window</span>
+                          <span class="row-desc">On the Playlists page, channel pages and search, a list opens in a window with its videos.</span>
+                        </span>
+                        <input type="checkbox" class="switch" data-setting="playlistGlance" />
+                      </label>
             <label class="field" data-keywords="glance volume sound loudness start">
                           <span class="row-text">
                             <span class="row-label">Glance volume</span>
@@ -373,6 +410,54 @@
                             <option value="off">Off</option>
                           </select>
                         </label>
+            <label class="field" data-keywords="sponsorblock skip segment intro">
+                        <span class="row-text">
+                          <span class="row-label"><span class="sb-dot" style="background:#00ffff"></span>Intro</span>
+                          <span class="row-desc">Opening animation or recap.</span>
+                        </span>
+                        <select class="select" data-setting="sbIntro">
+                          <option value="skip">Skip</option>
+                          <option value="ask">Ask</option>
+                          <option value="mark">Mark only</option>
+                          <option value="off">Off</option>
+                        </select>
+                      </label>
+          <label class="field" data-keywords="sponsorblock skip segment self-promotion">
+                        <span class="row-text">
+                          <span class="row-label"><span class="sb-dot" style="background:#ffff00"></span>Self-promotion</span>
+                          <span class="row-desc">The creator’s own products.</span>
+                        </span>
+                        <select class="select" data-setting="sbSelfpromo">
+                          <option value="skip">Skip</option>
+                          <option value="ask">Ask</option>
+                          <option value="mark">Mark only</option>
+                          <option value="off">Off</option>
+                        </select>
+                      </label>
+          <label class="field" data-keywords="sponsorblock skip segment subscribe reminder">
+                        <span class="row-text">
+                          <span class="row-label"><span class="sb-dot" style="background:#cc00ff"></span>Subscribe reminder</span>
+                          <span class="row-desc">Asks to like, subscribe or follow.</span>
+                        </span>
+                        <select class="select" data-setting="sbInteraction">
+                          <option value="skip">Skip</option>
+                          <option value="ask">Ask</option>
+                          <option value="mark">Mark only</option>
+                          <option value="off">Off</option>
+                        </select>
+                      </label>
+          <label class="field" data-keywords="sponsorblock skip segment outro">
+                        <span class="row-text">
+                          <span class="row-label"><span class="sb-dot" style="background:#0202ed"></span>Outro</span>
+                          <span class="row-desc">Ending credits and cards.</span>
+                        </span>
+                        <select class="select" data-setting="sbOutro">
+                          <option value="skip">Skip</option>
+                          <option value="ask">Ask</option>
+                          <option value="mark">Mark only</option>
+                          <option value="off">Off</option>
+                        </select>
+                      </label>
         </div>
       </section>
       <section class="step" data-step="downloads" data-name="Downloads and clips" hidden>
@@ -394,15 +479,17 @@
                           <input type="checkbox" class="switch" data-setting="downloadButton" />
                         </label>
         </div>
-        <div class="card wz-helper" id="helper-card">
+        <div class="card wz-helper" id="helper-card" data-state="checking">
           <div class="field">
             <div class="row-text">
               <span class="row-label">Download helper</span>
+              <span class="wz-ready" id="helper-ready" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 7"/></svg>The helper is ready.</span>
               <span class="row-desc" id="helper-status">Checking…</span>
             </div>
             <div class="wz-helper-buttons">
               <button type="button" class="text-button" id="helper-file">Download setup file</button>
               <button type="button" class="text-button" id="helper-check">Check</button>
+              <button type="button" class="text-button" id="helper-again" hidden>Check again</button>
             </div>
           </div>
           <div class="wz-note" id="helper-steps"></div>
@@ -410,7 +497,7 @@
       </section>
       <section class="step" data-step="privacy" data-name="Privacy" hidden>
         <h2 class="section-title">Privacy</h2>
-        <p class="section-desc">Two features send a small request out. Turn them off if you prefer.</p>
+        <p class="section-desc">Turn off what sends a small request out, if you prefer.</p>
         <div class="card">
             <label class="field" data-keywords="dislikes count ratio return youtube dislike privacy">
                           <span class="row-text">
@@ -419,15 +506,8 @@
                           </span>
                           <input type="checkbox" class="switch" data-setting="showDislikes" />
                         </label>
-            <label class="field" data-keywords="sponsorblock sponsor skip segments community">
-                          <span class="row-text">
-                            <span class="row-label">SponsorBlock</span>
-                            <span class="row-desc">Looks up marked parts at sponsor.ajay.app. It can't tell which video.</span>
-                          </span>
-                          <input type="checkbox" class="switch" data-setting="sponsorBlock" />
-                        </label>
         </div>
-        <p class="wz-note">Nothing else leaves your browser: no cookies, no account, no watch history. Ad blocking works on your computer.</p>
+        <p class="wz-note">SponsorBlock also sends a request; it is set on the Ads and sponsors page. Nothing else leaves your browser: no cookies, no account, no watch history. Ad blocking works on your computer.</p>
       </section>
       <section class="step" data-step="ready" data-name="All set" hidden>
         <h2 class="section-title">You're ready</h2>
@@ -449,6 +529,7 @@
     </footer>
     <script src="../shared/settings.js"></script>
     <script src="../shared/i18n.js"></script>
+    <script src="../shared/theme.js"></script>
     <script src="../shared/fonts.js"></script>
     <script src="../ui/controls.js"></script>
     <script src="presets.js"></script>

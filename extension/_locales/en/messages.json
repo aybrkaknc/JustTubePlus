@@ -266,6 +266,12 @@
   "always_ad4bbd04": {
     "message": "Always"
   },
+  "always_dark_whatever_the_computer_uses_e7837680": {
+    "message": "Always dark, whatever the computer uses."
+  },
+  "always_light_whatever_the_computer_uses_4df65db0": {
+    "message": "Always light, whatever the computer uses."
+  },
   "an_arrow_inside_the_subscribe_button_its_745453c9": {
     "message": "An arrow inside the Subscribe button. Its menu has Block channel, which hides the channel everywhere."
   },
@@ -590,11 +596,14 @@
   "custom_css_eac8d2c1": {
     "message": "Custom CSS"
   },
-  "dark_background_default_pure_black_or_gr_bcae40b7": {
-    "message": "Dark background: default, pure black or grey."
+  "dark_background_default_pure_black_or_gr_973b9f95": {
+    "message": "Dark background: default, pure black or grey. Only in dark mode."
   },
   "dark_mode_shade_174cb3f1": {
     "message": "Dark mode shade"
+  },
+  "dark_theme_5a026490": {
+    "message": "Dark theme"
   },
   "default_19dc307e": {
     "message": "Default"
@@ -802,6 +811,9 @@
   },
   "folded_10358abb": {
     "message": "Folded"
+  },
+  "follows_the_light_or_dark_mode_of_your_c_192706c5": {
+    "message": "Follows the light or dark mode of your computer."
   },
   "font_a77a5eb0": {
     "message": "Font"
@@ -1022,6 +1034,12 @@
   "import_28dd6896": {
     "message": "Import…"
   },
+  "in_automatic_mode_videos_shorter_than_th_c9327179": {
+    "message": "In Automatic mode, videos shorter than this open in the window. Longer ones open the normal page."
+  },
+  "in_key_and_click_mode_hold_this_key_whil_5662ed66": {
+    "message": "In Key and click mode, hold this key while clicking a video to open it in the window."
+  },
   "in_pixels_200_to_1280_the_height_follows_63dbab56": {
     "message": "In pixels, 200 to 1280. The height follows at 16:9."
   },
@@ -1099,6 +1117,12 @@
   },
   "light_8ad2f8cf": {
     "message": "Light"
+  },
+  "light_or_dark_for_youtube_and_these_page_a91ddc8a": {
+    "message": "Light or dark, for YouTube and these pages."
+  },
+  "light_theme_f8e348fa": {
+    "message": "Light theme"
   },
   "lighter_video_for_old_computers_reload_a_356d5b01": {
     "message": "Lighter video for old computers. Reload after changing."
@@ -1394,9 +1418,6 @@
   "nothing_downloaded_yet_b5edd701": {
     "message": "Nothing downloaded yet."
   },
-  "nothing_else_leaves_your_browser_no_cook_3893b72f": {
-    "message": "Nothing else leaves your browser: no cookies, no account, no watch history. Ad blocking works on your computer."
-  },
   "nothing_on_this_channel_matches_6f5e6c3f": {
     "message": "Nothing on this channel matches"
   },
@@ -1420,6 +1441,9 @@
   },
   "on_60e47df0": {
     "message": "On"
+  },
+  "on_the_playlists_page_channel_pages_and__1d829b04": {
+    "message": "On the Playlists page, channel pages and search, a list opens in a window with its videos instead of a new page."
   },
   "on_the_playlists_page_channel_pages_and__82b1610b": {
     "message": "On the Playlists page, channel pages and search, a list opens in a window with its videos."
@@ -2033,6 +2057,9 @@
   "sponsorblock_c5ae3c9e": {
     "message": "SponsorBlock"
   },
+  "sponsorblock_also_sends_a_request_it_is__1058f169": {
+    "message": "SponsorBlock also sends a request; it is set on the Ads and sponsors page. Nothing else leaves your browser: no cookies, no account, no watch history. Ad blocking works on your computer."
+  },
   "sponsorblock_saved_1_37aea454": {
     "message": "SponsorBlock saved $1"
   },
@@ -2113,6 +2140,9 @@
   },
   "switch_account_234242a6": {
     "message": "Switch account"
+  },
+  "system_8f3184bc": {
+    "message": "System"
   },
   "text_size_2c041143": {
     "message": "Text size"
@@ -2204,6 +2234,9 @@
   "theatre_25e3c5ec": {
     "message": "Theatre"
   },
+  "theme_4eaf7c92": {
+    "message": "Theme"
+  },
   "this_browser_can_t_list_your_fonts_type__6ebf84e4": {
     "message": "This browser can't list your fonts. Type a font's name."
   },
@@ -2264,8 +2297,8 @@
   "turn_justtubeplus_on_or_off_b15cbc91": {
     "message": "Turn JustTubePlus on or off"
   },
-  "two_features_send_a_small_request_out_tu_45d53cb7": {
-    "message": "Two features send a small request out. Turn them off if you prefer."
+  "turn_off_what_sends_a_small_request_out__c29370f5": {
+    "message": "Turn off what sends a small request out, if you prefer."
   },
   "type_a_word_or_phrase_3542d93c": {
     "message": "Type a word or phrase"
@@ -2441,6 +2474,18 @@
   "what_shows_on_home_in_search_and_on_chan_8063952a": {
     "message": "What shows on Home, in search and on channels."
   },
+  "what_to_do_with_intro_parts_30bc6113": {
+    "message": "What to do with intro parts."
+  },
+  "what_to_do_with_outro_parts_f7026fc4": {
+    "message": "What to do with outro parts."
+  },
+  "what_to_do_with_parts_that_ask_you_to_li_983511b1": {
+    "message": "What to do with parts that ask you to like or subscribe."
+  },
+  "what_to_do_with_parts_where_the_creator__576d7103": {
+    "message": "What to do with parts where the creator promotes their own things."
+  },
   "what_to_do_with_sponsor_parts_b851906b": {
     "message": "What to do with sponsor parts."
   },
@@ -2482,6 +2527,9 @@
   },
   "you_re_subscribed_to_1_blocking_will_uns_f324f011": {
     "message": "You're subscribed to $1. Blocking will unsubscribe you."
+  },
+  "youtube_and_these_pages_follow_the_compu_fd6e4848": {
+    "message": "YouTube and these pages: follow the computer, or always light or dark."
   },
   "youtube_builds_your_home_page_from_your__a2377681": {
     "message": "YouTube builds your Home page from your history. Deleting it affects every device signed in to your account and cannot be undone."

@@ -66,7 +66,7 @@ Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.
 - Yalnızca aramalı ana sayfa veya ana sayfa yerine Abonelikler
 - Izgara görünümlü arama sonuçları ve beğenmeme sayısı
 - uBlock Origin'in YouTube kurallarıyla reklam engelleme; geçen reklamlar susturulur ve karartılır
-- Koyu tema tonları ve kendi CSS'in
+- Tema (sistem, açık veya koyu; Windows'tan bağımsız), koyu tema tonları ve kendi CSS'in
 
 **Akışlar**
 - Abonelikler sayfasının üstünde Reddit'in özel akışları gibi kendi akışların: her biri bir kanal grubu ve yalnızca onların videolarını, Shorts'larını ve yazılarını gösterir

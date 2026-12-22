@@ -66,7 +66,7 @@ English and Turkish interface, a first-time setup, and no analytics or tracking.
 - Search-only Home, or open Subscriptions instead of Home
 - Search results as a grid and dislike counts
 - Ad blocking with uBlock Origin's YouTube rules; ads that get through are muted and dimmed
-- Dark mode shades and your own CSS
+- Theme (system, light or dark, apart from Windows), dark mode shades and your own CSS
 
 **Feeds**
 - Your own feeds at the top of Subscriptions, like Reddit's custom feeds: each is a set of channels and shows only their videos, Shorts and posts
