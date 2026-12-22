@@ -70,6 +70,102 @@
   white-space: nowrap;
 }
 
+:root[data-jt="on"] .jt-glance-head {
+  position: relative;
+}
+
+/* The arrow's video, laid over the title: the bar keeps its height. */
+:root[data-jt="on"] .jt-glance-peek {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 150ms ease, transform 150ms ease;
+  pointer-events: none;
+}
+
+:root[data-jt="on"] .jt-glance-head[data-peek="true"] > .jt-glance-peek {
+  opacity: 1;
+  transform: none;
+}
+
+:root[data-jt="on"] .jt-glance-head[data-peek="true"] > :not(.jt-glance-peek) {
+  visibility: hidden;
+}
+
+:root[data-jt="on"] .jt-glance-peekthumb {
+  position: relative;
+  flex: none;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--jt-r-sm);
+}
+
+:root[data-jt="on"] .jt-glance-peekthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:root[data-jt="on"] .jt-glance-peeklength {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgb(0 0 0 / 0.8);
+  color: #fff;
+  font-size: 10px;
+  line-height: 13px;
+}
+
+:root[data-jt="on"] .jt-glance-peektext {
+  min-width: 0;
+}
+
+:root[data-jt="on"] .jt-glance-votes {
+  display: flex;
+  gap: 4px;
+  margin: 2px 0 0 -6px;
+}
+
+:root[data-jt="on"] .jt-glance-vote {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--jt-r-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-glance-vote:hover:enabled {
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-glance-vote:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+:root[data-jt="on"] .jt-glance-vote[aria-pressed="true"] {
+  color: var(--jt-accent);
+}
+
+:root[data-jt="on"] .jt-glance-vote[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
 :root[data-jt="on"] .jt-glance-seen {
   padding: 3px 8px;
   border-radius: 6px;

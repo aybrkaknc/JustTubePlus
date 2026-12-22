@@ -56,9 +56,6 @@
   "1_here_8a44d1b4": {
     "message": "Burada: $1"
   },
-  "1_likes_6b72f0fe": {
-    "message": "$1 beğeni"
-  },
   "1_matches_61f83343": {
     "message": "$1 eşleşme"
   },
@@ -575,6 +572,9 @@
   "couldn_t_unsubscribe_from_1_31a33295": {
     "message": "$1 aboneliği bırakılamadı"
   },
+  "couldn_t_vote_on_the_comment_c0e55e4": {
+    "message": "Yorum oylanamadı"
+  },
   "couldn_t_load_all_subscriptions_5ccb38ba": {
     "message": "Abonelikler tümüyle yüklenemedi"
   },
@@ -652,6 +652,9 @@
   },
   "descriptions_start_fully_open_a33b3c88": {
     "message": "Açıklama baştan tamamen açık gelir."
+  },
+  "dislike_becc6c74": {
+    "message": "Beğenme"
   },
   "dislike_counts_accf5a90": {
     "message": "Beğenmeme sayıları"
@@ -1111,6 +1114,9 @@
   },
   "lights_off_fe3cae1": {
     "message": "Karart"
+  },
+  "like_8c141b56": {
+    "message": "Beğen"
   },
   "liked_videos_8fa0d22e": {
     "message": "Beğenilen videolar"

@@ -103,6 +103,11 @@
   background: #ff0033;
 }
 
+/* Stays red under the pointer: the black hover above would hide that it is on. */
+.jt-thumb-button[aria-pressed="true"]:is(.jt-hover, :focus-visible) {
+  background: #d9002b;
+}
+
 .jt-thumb-button[hidden] {
   display: none;
 }

@@ -56,9 +56,6 @@
   "1_here_8a44d1b4": {
     "message": "$1 here"
   },
-  "1_likes_6b72f0fe": {
-    "message": "$1 likes"
-  },
   "1_matches_61f83343": {
     "message": "$1 matches"
   },
@@ -575,6 +572,9 @@
   "couldn_t_unsubscribe_from_1_31a33295": {
     "message": "Couldn't unsubscribe from $1"
   },
+  "couldn_t_vote_on_the_comment_c0e55e4": {
+    "message": "Couldn't vote on the comment"
+  },
   "couldn_t_load_all_subscriptions_5ccb38ba": {
     "message": "Couldn’t load all subscriptions"
   },
@@ -652,6 +652,9 @@
   },
   "descriptions_start_fully_open_a33b3c88": {
     "message": "Descriptions start fully open."
+  },
+  "dislike_becc6c74": {
+    "message": "Dislike"
   },
   "dislike_counts_accf5a90": {
     "message": "Dislike counts"
@@ -1111,6 +1114,9 @@
   },
   "lights_off_fe3cae1": {
     "message": "Lights off"
+  },
+  "like_8c141b56": {
+    "message": "Like"
   },
   "liked_videos_8fa0d22e": {
     "message": "Liked videos"

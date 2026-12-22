@@ -64,6 +64,8 @@
     close: ['M6 6l12 12', 'M18 6 6 18'],
     back: ['M19 12H5', 'M11 6l-6 6 6 6'],
     side: ['M5 5h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z', 'M15 5v14'],
+    like: ['M7 11v9H4v-9zM7 11l4-7c2 0 2.5 1.5 2 3.5L12.5 10H19a2 2 0 0 1 2 2.300L19.500 18.500a2 2 0 0 1-2 1.500H7'],
+    dislike: ['M7 13V4H4v9zM7 13l4 7c2 0 2.5-1.5 2-3.500L12.500 14H19a2 2 0 0 0 2-2.300L19.500 5.500a2 2 0 0 0-2-1.500H7'],
     comments: ['M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-4 3.5V16H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z'],
     prev: ['M15 6l-6 6 6 6'],
     next: ['M9 6l6 6-6 6'],
@@ -319,7 +321,7 @@
       if (c.avatar) avatar.src = c.avatar;
       const body = kit.el('div');
       body.append(kit.el('small', '', [c.author, c.time].filter(Boolean).join(' · ')), kit.el('p', '', c.text));
-      if (c.likes) body.append(kit.el('small', '', t('$1 likes', c.likes)));
+      body.append(votes(c));
       row.append(avatar, body);
       return row;
     });
@@ -330,6 +332,40 @@
     ui.commentList.scrollTop = 0;
   }
 
+  /** Like and dislike under a comment. Off for one YouTube gave no buttons for. */
+  function votes(c) {
+    const row = kit.el('div', 'jt-glance-votes');
+    const buttons = ['like', 'dislike'].map((kind) => {
+      const b = kit.el('button', 'jt-glance-vote');
+      b.type = 'button';
+      b.setAttribute('aria-label', kind === 'like' ? t('Like') : t('Dislike'));
+      b.disabled = !c.actions?.[kind];
+      b.append(icon(kind, 15), kit.el('span'));
+      row.append(b);
+      return [kind, b];
+    });
+    const show = () => {
+      for (const [kind, b] of buttons) b.setAttribute('aria-pressed', String(c.vote === kind));
+      buttons[0][1].lastChild.textContent = (c.vote === 'like' ? c.likesLiked : c.likes) ?? '';
+    };
+    for (const [kind, b] of buttons) {
+      b.addEventListener('click', async () => {
+        if (row.dataset.busy) return;
+        row.dataset.busy = 'true';
+        try {
+          await globalThis.JustTubeGlanceComments.vote(c, kind);
+          show();
+        } catch (err) {
+          console.warn('[JustTube] comment not voted', err);
+          flash(t("Couldn't vote on the comment"));
+        }
+        delete row.dataset.busy;
+      });
+    }
+    show();
+    return row;
+  }
+
   /** Read once the video plays, so opening stays quick. */
   async function loadComments(id) {
     const reader = globalThis.JustTubeGlanceComments;
@@ -337,7 +373,8 @@
     comments = { id, state: 'waiting', list: [], params: null };
     const mine = comments;
     try {
-      const { list, params } = await reader.get(id);
+      const { list, params, me } = await reader.get(id);
+      mine.me = me;
       mine.list = [...list];
       mine.params = params;
       mine.state = 'ready';
@@ -379,7 +416,7 @@
       console.warn('[JustTube] comment not posted', err);
     }
     ui.send.textContent = t('Send');
-    if (sent) mine.list.unshift({ author: t('You'), avatar: '', time: t('just now'), text, likes: '' });
+    if (sent) mine.list.unshift({ author: t('You'), avatar: mine.me ?? '', time: t('just now'), text, likes: '' });
     if (state === 'idle' || comments !== mine) return;
     ui.input.readOnly = false;
     if (sent) {
@@ -588,7 +625,20 @@
     const head = kit.el('div', 'jt-glance-head');
     const title = kit.el('span', 'jt-glance-title');
     const sub = kit.el('span', 'jt-glance-sub');
-    head.append(title, sub);
+    // Over an arrow, the video it leads to shows here, in the title's place.
+    const peek = kit.el('div', 'jt-glance-peek');
+    peek.setAttribute('aria-hidden', 'true');
+    const peekThumb = kit.el('span', 'jt-glance-peekthumb');
+    const peekImage = kit.el('img');
+    peekImage.alt = '';
+    const peekLength = kit.el('span', 'jt-glance-peeklength');
+    peekThumb.append(peekImage, peekLength);
+    const peekText = kit.el('span', 'jt-glance-peektext');
+    const peekTitle = kit.el('span', 'jt-glance-title');
+    const peekSub = kit.el('span', 'jt-glance-sub');
+    peekText.append(peekTitle, peekSub);
+    peek.append(peekThumb, peekText);
+    head.append(title, sub, peek);
     const seen = kit.el('span', 'jt-glance-seen', t('Watched'));
     seen.hidden = true;
     const later = iconButton('later', t('Watch later'), 'jt-glance-more');
@@ -688,7 +738,7 @@
     panel.append(bar, body);
     root.append(scrim, panel);
     document.body.append(root);
-    ui = { root, scrim, panel, bar, stage, poster, frame, spin, osd, note, ad, end, replay, nextUp, title, sub, seen, back, sideButton, side, sideName, sideList, commentsButton, tabs, listTab, commentsTab, commentList, compose, input, composeRow, send: sendButton, prev, next, later, block, pin, open, close, osdTimer: 0 };
+    ui = { root, scrim, panel, bar, stage, poster, frame, spin, osd, note, ad, end, replay, nextUp, title, sub, seen, back, sideButton, head, peekImage, peekLength, peekTitle, peekSub, peekDir: 0, side, sideName, sideList, commentsButton, tabs, listTab, commentsTab, commentList, compose, input, composeRow, send: sendButton, prev, next, later, block, pin, open, close, osdTimer: 0 };
 
     scrim.addEventListener('click', closeGlance);
     close.addEventListener('click', closeGlance);
@@ -696,6 +746,13 @@
     prev.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
     nextUp.addEventListener('click', () => step(1));
+    for (const [button, dir] of [[prev, -1], [next, 1]]) {
+      button.removeAttribute('title'); // The browser's own tooltip would cover the preview.
+      for (const type of ['pointerenter', 'focus']) button.addEventListener(type, () => showPeek(dir));
+      button.addEventListener('pointerleave', () => showPeek(0));
+      // The new video's player takes the focus while the pointer stays on the arrow.
+      button.addEventListener('blur', () => button.matches(':hover') || showPeek(0));
+    }
     back.addEventListener('click', backToList);
     sideButton.addEventListener('click', () => {
       // Hides the panel, or brings it back with the list.
@@ -819,6 +876,7 @@
     ui.block.hidden = !!source || !(globalThis.JustTubeBlockActions && channelOf(info.card));
     const others = cards().length > 1;
     ui.prev.hidden = ui.next.hidden = !others;
+    showPeek(others ? ui.peekDir : 0); // The pointer may still be on the arrow.
     want = { id: info.id, at: startAt(info.id), sent: false };
     ensureFrame(info.id);
     drive();
@@ -837,6 +895,21 @@
     if (!next) return;
     show(next);
     next.card.scrollIntoView({ block: source ? 'nearest' : 'center', behavior: 'smooth' });
+  }
+
+  /** The previous (-1) or next (1) video in the title's place; 0 puts the title back. */
+  function showPeek(dir) {
+    ui.peekDir = dir;
+    const other = dir ? neighbour(dir) : null;
+    ui.head.dataset.peek = other ? 'true' : 'false';
+    if (!other) return;
+    const s = other.seconds ?? lengths.get(other.id);
+    const two = (n) => String(n).padStart(2, '0');
+    ui.peekImage.src = `https://i.ytimg.com/vi/${other.id}/mqdefault.jpg`;
+    ui.peekLength.textContent = s == null ? '' : s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}` : `${Math.floor(s / 60)}:${two(s % 60)}`;
+    ui.peekLength.hidden = s == null;
+    ui.peekTitle.textContent = other.card.querySelector(TITLE)?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+    ui.peekSub.textContent = `${dir < 0 ? t('Previous video') : t('Next video')} · ${dir < 0 ? 'B' : 'N'}`;
   }
 
   /** The end card: Replay, and the next video. */
