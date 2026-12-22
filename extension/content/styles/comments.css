@@ -4,7 +4,7 @@ ytd-comment-thread-renderer[data-jt-cm-hide] {
   display: none !important;
 }
 
-::highlight(jt-find) {
+:root::highlight(jt-find) {
   background-color: #ffd54f;
   color: #0f0f0f;
 }
@@ -18,10 +18,6 @@ ytd-comment-thread-renderer[data-jt-cm-hide] {
   position: relative;
   margin: 0 0 16px;
   color: var(--jt-text, var(--yt-spec-text-primary));
-}
-
-:root[data-jt-hide-comments="on"] #jt-cm-tools {
-  display: none;
 }
 
 .jt-cm-top {

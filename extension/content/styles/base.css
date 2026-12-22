@@ -60,7 +60,7 @@
   -webkit-backdrop-filter: none !important;
 }
 
-:root[data-jt="on"] ::selection {
+:root[data-jt="on"]::selection {
   background: color-mix(in srgb, var(--jt-accent) 22%, transparent);
 }
 
@@ -673,6 +673,9 @@ ytd-masthead #end > .jt-settings-button svg {
   opacity: 0;
   visibility: hidden;
   transform: translateY(-4px);
+  /* The shadow follows the cards' own shapes (the frame is see-through between
+     them), so they read as floating above the page. */
+  filter: drop-shadow(0 12px 32px rgb(0 0 0 / 0.55)) drop-shadow(0 2px 8px rgb(0 0 0 / 0.35));
   transition: opacity 140ms ease, transform 140ms ease, visibility 0s linear 140ms;
 }
 

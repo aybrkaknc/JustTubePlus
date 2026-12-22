@@ -260,14 +260,6 @@
   display: none;
 }
 
-/* Live chat open (data-jt-chat-open): no panel, YouTube's layout with the
-   chat on the right and Up next under it. "Hide chat" brings the panel back. */
-
-/* Up next hidden (focus.css): the tab names what's left in the panel. */
-:root[data-jt="on"][data-jt-simple-watch="on"][data-jt-hide-up-next="on"] ytd-watch-flexy[data-jt-panel][playlist] #secondary > .jt-upnext-tab .jt-upnext-label::before {
-  content: var(--jt-text-playlist, "Playlist");
-}
-
 @media (prefers-reduced-motion: reduce) {
   :root[data-jt="on"][data-jt-simple-watch="on"] ytd-watch-flexy #secondary {
     transition-duration: 0ms !important;
@@ -1192,4 +1184,10 @@
 
 :root:not([data-jt="on"]) .jt-chat-tab {
   display: none;
+}
+
+/* With the video centred, YouTube's glow behind it reaches past the window's
+   edge and adds a sideways scrollbar. */
+:root[data-jt="on"][data-jt-simple-watch="on"] ytd-watch-flexy {
+  overflow-x: clip;
 }

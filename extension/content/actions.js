@@ -135,6 +135,18 @@
     }
   }
 
+  /** Without the Minimal Video Player YouTube's own buttons are on show: the
+      ones turned off are hidden where they are. */
+  function syncRemoved() {
+    const off = settings.enabled && !settings.simpleWatch
+      ? [settings.hideShare && SHARE, settings.hideThanks && THANKS, settings.hideReport && REPORT].filter(Boolean)
+      : [];
+    for (const item of document.querySelectorAll(`${ACTIONS} > :is(#top-level-buttons-computed, #flexible-item-buttons) > *`)) {
+      const liked = item.matches(KEEP_LIKE) || item.querySelector(KEEP_LIKE);
+      item.toggleAttribute('data-jt-removed', !liked && off.some((pattern) => pattern.test(labelOf(item))));
+    }
+  }
+
   // ---- Save in the player's bar ----
 
   function syncSave() {
@@ -175,6 +187,7 @@
   function sync() {
     queued = false;
     syncGroup();
+    syncRemoved();
     syncSave();
   }
 

@@ -21,7 +21,7 @@
    Either way, the Shorts filter in search still shows them. */
 
 /* Sidebar entry: the only one at the top without a link. */
-:root[data-jt="on"]:is([data-jt-shorts="player"], [data-jt-shorts="hide"]) :is(ytd-guide-section-renderer:first-of-type ytd-guide-entry-renderer:has(> a#endpoint:not([href]))),
+:root[data-jt="on"]:is([data-jt-shorts="player"], [data-jt-shorts="hide"]) :is(ytd-guide-section-renderer:first-of-type ytd-guide-entry-renderer:not(#header-entry):has(> a#endpoint:not([href]))),
 :root[data-jt="on"]:is([data-jt-shorts="player"], [data-jt-shorts="hide"]) ytd-guide-entry-renderer:has(> a#endpoint[href^="/shorts"]):not(jt-w.jt-w),
 /* Small sidebar. */
 :root[data-jt="on"]:is([data-jt-shorts="player"], [data-jt-shorts="hide"]) ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]):not(jt-w#jt-w.jt-w),
@@ -156,7 +156,7 @@
   order: 2;
 }
 
-:root[data-jt="on"][data-jt-you="sidebar"][data-jt-signed-in] :is(ytd-guide-collapsible-section-entry-renderer:has(a[href="/feed/you"]) > #header-entry),
+:root[data-jt="on"][data-jt-you="sidebar"][data-jt-signed-in] :is(ytd-guide-collapsible-section-entry-renderer:has(a[href="/feed/you"]) > :is(#header, #header-entry)),
 :root[data-jt="on"][data-jt-you="sidebar"][data-jt-signed-in] ytd-guide-entry-renderer:has(> a#endpoint[href="/feed/you"]),
 :root[data-jt="on"][data-jt-you="sidebar"][data-jt-signed-in] ytd-mini-guide-entry-renderer:has(a[href="/feed/you"]):not(#jt-w) {
   display: none !important;

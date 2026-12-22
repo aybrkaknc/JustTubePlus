@@ -125,6 +125,8 @@
       render();
     });
     const el = kit.el('div', 'jt-tray');
+    // For tray.css: not over a full-screen video. A :has() on the page's root is costly.
+    document.addEventListener('fullscreenchange', () => document.documentElement.toggleAttribute('data-jt-full', !!document.fullscreenElement));
     el.append(card, pill);
     return { el, card, pill, list, count, ring, label };
   }

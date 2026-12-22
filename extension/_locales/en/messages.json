@@ -56,9 +56,6 @@
   "1_here_8a44d1b4": {
     "message": "$1 here"
   },
-  "1_hidden_af0e887a": {
-    "message": "$1 hidden"
-  },
   "1_likes_6b72f0fe": {
     "message": "$1 likes"
   },
@@ -116,9 +113,6 @@
   "a_home_button_to_delete_your_history_ask_e48f57be": {
     "message": "A Home button to delete your history. Asks twice."
   },
-  "a_youtube_watch_page_click_a_part_to_hid_39f40521": {
-    "message": "A YouTube watch page: click a part to hide it"
-  },
   "a_calmer_youtube_with_the_tools_you_miss_234cbe21": {
     "message": "A calmer YouTube with the tools you miss. Pick a package, then change anything you like. Nothing is final: it is all in the settings later."
   },
@@ -149,6 +143,9 @@
   "a_neutral_easy_to_read_typeface_79a23ed3": {
     "message": "A neutral, easy to read typeface."
   },
+  "a_pressed_place_no_longer_shows_it_47d835d2": {
+    "message": "A pressed place no longer shows it."
+  },
   "a_scissors_button_in_the_player_s_bottom_6fdbb3c8": {
     "message": "A scissors button in the player’s bottom bar. It saves part of a video as a file."
   },
@@ -167,8 +164,8 @@
   "a_sunny_walk_along_the_bosphorus_ee667803": {
     "message": "A sunny walk along the Bosphorus"
   },
-  "a_video_opens_in_a_window_over_the_page__20af3b76": {
-    "message": "A video opens in a window over the page and plays at once, with no page load. Move between videos with N and B or the arrow keys, pin the window to a corner with P."
+  "a_video_opens_in_a_window_over_the_page__6b95a5c": {
+    "message": "A video opens in a window over the page and plays at once, with no page load. Move between videos with N and B, skip 5 seconds with the arrow keys, pin the window to a corner with P."
   },
   "a_b_loop_d93c4657": {
     "message": "A-B loop"
@@ -178,9 +175,6 @@
   },
   "a_b_loop_on_ba94a860": {
     "message": "A-B loop on"
-  },
-  "aa_4bd55257": {
-    "message": "Aa"
   },
   "account_59f8a2fc": {
     "message": "Account"
@@ -227,8 +221,11 @@
   "ads_and_sponsors_6a17d793": {
     "message": "Ads and sponsors"
   },
-  "ads_that_get_through_are_silent_and_dark_dc4bd9a5": {
-    "message": "Ads that get through are silent and dark."
+  "ads_play_as_usual_1bb7c445": {
+    "message": "Ads play as usual."
+  },
+  "ads_that_get_through_e93896a7": {
+    "message": "Ads that get through"
   },
   "ads_that_still_get_through_are_muted_and_e16a701f": {
     "message": "Ads that still get through are muted and dimmed."
@@ -242,8 +239,8 @@
   "all_open_one_long_list_d533cc2c": {
     "message": "All open, one long list."
   },
-  "all_suggested_videos_b204a5fd": {
-    "message": "All suggested videos"
+  "all_set_fff49704": {
+    "message": "All set"
   },
   "all_text_on_youtube_smaller_or_bigger_a9d9db2e": {
     "message": "All text on YouTube, smaller or bigger."
@@ -275,9 +272,6 @@
   "always_ad4bbd04": {
     "message": "Always"
   },
-  "always_dark_whatever_the_computer_uses_e7837680": {
-    "message": "Always dark, whatever the computer uses."
-  },
   "always_light_whatever_the_computer_uses_4df65db0": {
     "message": "Always light, whatever the computer uses."
   },
@@ -298,6 +292,9 @@
   },
   "arrow_on_subscribe_37ef5917": {
     "message": "Arrow on Subscribe"
+  },
+  "as_is_aa5836b": {
+    "message": "As is"
   },
   "as_video_79570e0a": {
     "message": "As video"
@@ -407,11 +404,11 @@
   "brightness_f884324a": {
     "message": "Brightness"
   },
-  "buttons_14251c6": {
-    "message": "Buttons"
-  },
   "buttons_in_the_player_d2028b6f": {
     "message": "Buttons in the player"
+  },
+  "buttons_to_remove_under_the_video_e108ddcb": {
+    "message": "Buttons to remove under the video"
   },
   "cancel_35afca3b": {
     "message": "Cancel"
@@ -421,9 +418,6 @@
   },
   "centred_video_suggestions_appear_at_the__c0f9d877": {
     "message": "Centred video; suggestions appear at the edge."
-  },
-  "channel_655d8a44": {
-    "message": "Channel"
   },
   "channel_and_buttons_5f323bfc": {
     "message": "Channel and buttons"
@@ -440,23 +434,20 @@
   "channel_names_da22f5bc": {
     "message": "Channel names"
   },
+  "channel_opens_on_182685f2": {
+    "message": "Channel opens on"
+  },
   "channel_owner_7ac3945b": {
     "message": "Channel owner"
   },
-  "channel_pages_open_on_videos_c68a4d17": {
-    "message": "Channel pages open on Videos."
-  },
-  "channel_pages_open_on_their_videos_tab_78f222a6": {
-    "message": "Channel pages open on their Videos tab."
+  "channel_pages_1778d49c": {
+    "message": "Channel pages"
   },
   "channel_pictures_655037b7": {
     "message": "Channel pictures"
   },
   "channels_c9409495": {
     "message": "Channels"
-  },
-  "channels_open_on_videos_387fe4bc": {
-    "message": "Channels open on Videos"
   },
   "chapter_list_c58f6922": {
     "message": "Chapter list"
@@ -479,9 +470,6 @@
   "chosen_channels_c7280f9": {
     "message": "Chosen channels"
   },
-  "clean_up_21754877": {
-    "message": "Clean up"
-  },
   "clear_4a57fc2": {
     "message": "Clear"
   },
@@ -494,15 +482,6 @@
   "clear_watched_6a65f90c": {
     "message": "Clear watched"
   },
-  "click_a_hidden_part_to_bring_it_back_53201364": {
-    "message": "Click a hidden part to bring it back."
-  },
-  "click_a_part_of_the_page_to_hide_it_or_u_25bd6aba": {
-    "message": "Click a part of the page to hide it, or use the buttons. Click it again to bring it back."
-  },
-  "click_a_part_of_the_page_to_hide_it_6eede85e": {
-    "message": "Click a part of the page to hide it."
-  },
   "clip_d33ddb1b": {
     "message": "Clip"
   },
@@ -511,9 +490,6 @@
   },
   "clip_button_3bc19955": {
     "message": "Clip button"
-  },
-  "clips_and_downloads_55a748bc": {
-    "message": "Clips and downloads"
   },
   "close_cd86acc3": {
     "message": "Close"
@@ -529,9 +505,6 @@
   },
   "comment_search_and_filters_f5822b44": {
     "message": "Comment search and filters"
-  },
-  "comment_tools_5bf4db65": {
-    "message": "Comment tools"
   },
   "comment_what_a_lovely_video_b4f86f0e": {
     "message": "Comment: What a lovely video!"
@@ -620,14 +593,8 @@
   "custom_css_eac8d2c1": {
     "message": "Custom CSS"
   },
-  "dark_background_default_pure_black_or_gr_973b9f95": {
-    "message": "Dark background: default, pure black or grey. Only in dark mode."
-  },
-  "dark_mode_shade_174cb3f1": {
-    "message": "Dark mode shade"
-  },
   "dark_theme_5a026490": {
-    "message": "Dark theme"
+    "message": "Dark"
   },
   "decrease_54696761": {
     "message": "Decrease"
@@ -695,6 +662,9 @@
   "don_t_play_the_next_video_f592dc48": {
     "message": "Don't play the next video"
   },
+  "don_t_recommend_channel_e55d3612": {
+    "message": "Don’t recommend channel"
+  },
   "download_6964bb19": {
     "message": "Download"
   },
@@ -755,17 +725,8 @@
   "education_1697d235": {
     "message": "Education"
   },
-  "elevator_music_while_an_ad_is_muted_73b77626": {
-    "message": "Elevator music while an ad is muted."
-  },
   "end_cf93764a": {
     "message": "End"
-  },
-  "end_cards_716026ed": {
-    "message": "End cards"
-  },
-  "end_screen_c4edc3f2": {
-    "message": "End screen"
   },
   "end_selection_c14f8108": {
     "message": "End selection"
@@ -793,9 +754,6 @@
   },
   "everything_under_and_beside_the_video_dea73d43": {
     "message": "Everything under and beside the video."
-  },
-  "everything_under_the_video_title_channel_e9c8e1a1": {
-    "message": "Everything under the video: title, channel, buttons and description."
   },
   "export_e86349d3": {
     "message": "Export"
@@ -854,8 +812,14 @@
   "fonts_on_this_computer_1_5b69bc12": {
     "message": "Fonts on this computer: $1"
   },
+  "full_page_cb3b43ef": {
+    "message": "Full page"
+  },
   "full_quality_d085cb95": {
     "message": "Full quality"
+  },
+  "full_settings_page_6169cb30": {
+    "message": "Full settings page"
   },
   "full_video_titles_b6f1dea6": {
     "message": "Full video titles"
@@ -914,17 +878,20 @@
   "hidden_3c2dfe59": {
     "message": "Hidden"
   },
+  "hidden_channel_tabs_fc724a02": {
+    "message": "Hidden channel tabs"
+  },
   "hidden_videos_946dbeaf": {
     "message": "Hidden videos"
-  },
-  "hidden_with_1_a6846d82": {
-    "message": "Hidden with $1"
   },
   "hide_e10c7bcd": {
     "message": "Hide"
   },
   "hide_explore_in_the_sidebar_c18fedce": {
     "message": "Hide Explore in the sidebar"
+  },
+  "hide_home_tab_7e429523": {
+    "message": "Hide Home tab"
   },
   "hide_shorts_a1f721e4": {
     "message": "Hide Shorts"
@@ -944,6 +911,9 @@
   "hide_comments_37919ed9": {
     "message": "Hide comments"
   },
+  "hide_in_menu_3322768b": {
+    "message": "Hide in menu"
+  },
   "hide_keyboard_shortcut_hints_50f08a5a": {
     "message": "Hide keyboard shortcut hints"
   },
@@ -953,23 +923,11 @@
   "hide_memberships_fa460a94": {
     "message": "Hide memberships"
   },
-  "hide_parts_of_youtube_a7b8d9cd": {
-    "message": "Hide parts of YouTube"
-  },
-  "hide_the_home_tab_on_channels_82d5d6bd": {
-    "message": "Hide the Home tab on channels"
-  },
-  "hide_the_posts_tab_on_channels_15b3af5": {
-    "message": "Hide the Posts tab on channels"
-  },
-  "hide_the_shorts_tab_on_channels_bddf9c6d": {
-    "message": "Hide the Shorts tab on channels"
-  },
-  "hide_the_store_tab_on_channels_fd0b24af": {
-    "message": "Hide the Store tab on channels"
-  },
   "hide_topic_filters_on_home_6ddb8e85": {
     "message": "Hide topic filters on Home"
+  },
+  "hide_under_video_6cce88a8": {
+    "message": "Hide under video"
   },
   "hide_video_a0c67faa": {
     "message": "Hide video"
@@ -982,18 +940,6 @@
   },
   "hide_watched_videos_14942ee5": {
     "message": "Hide watched videos"
-  },
-  "hide_don_t_recommend_channel_9ab58b9": {
-    "message": "Hide “Don’t recommend channel”"
-  },
-  "hide_not_interested_66f9858c": {
-    "message": "Hide “Not interested”"
-  },
-  "hide_report_4c5f306": {
-    "message": "Hide “Report”"
-  },
-  "hide_share_f264b02b": {
-    "message": "Hide “Share”"
   },
   "hides_little_watched_videos_on_home_topi_4632a980": {
     "message": "Hides little-watched videos on Home, topic pages and suggestions."
@@ -1013,23 +959,11 @@
   "home_and_feeds_50515066": {
     "message": "Home and feeds"
   },
-  "home_opens_subscriptions_386e14b1": {
-    "message": "Home opens Subscriptions"
-  },
-  "home_shows_just_a_search_box_no_videos_1a4359a7": {
-    "message": "Home shows just a search box, no videos."
-  },
   "home_shows_only_the_logo_and_a_search_bo_a2bbb63c": {
     "message": "Home shows only the logo and a search box, with no recommendations."
   },
-  "home_takes_you_to_subscriptions_e216af62": {
-    "message": "Home takes you to Subscriptions."
-  },
   "hover_to_open_sidebar_35a606e": {
     "message": "Hover to open sidebar"
-  },
-  "how_big_the_corner_video_is_607536b0": {
-    "message": "How big the corner video is."
   },
   "how_it_changes_9c3e2b9b": {
     "message": "How it changes"
@@ -1109,6 +1043,9 @@
   "justtubeplus_2140513d": {
     "message": "JustTubePlus"
   },
+  "justtubeplus_is_off_36dadc66": {
+    "message": "JustTubePlus is off"
+  },
   "justtubeplus_links_9398d5f8": {
     "message": "JustTubePlus links"
   },
@@ -1167,16 +1104,13 @@
     "message": "Light or dark, for YouTube and these pages."
   },
   "light_theme_f8e348fa": {
-    "message": "Light theme"
+    "message": "Light"
   },
   "lighter_video_for_old_computers_reload_a_356d5b01": {
     "message": "Lighter video for old computers. Reload after changing."
   },
   "lights_off_fe3cae1": {
     "message": "Lights off"
-  },
-  "like_share_save_and_the_rest_of_the_row__962c0026": {
-    "message": "Like, Share, Save and the rest of the row under the video."
   },
   "liked_videos_8fa0d22e": {
     "message": "Liked videos"
@@ -1210,9 +1144,6 @@
   },
   "loads_settings_from_an_exported_file_rep_7a432aa5": {
     "message": "Loads settings from an exported file, replacing the ones you have."
-  },
-  "logo_search_and_buttons_comes_back_when__2d6f7cff": {
-    "message": "Logo, search and buttons. Comes back when you point at the top edge."
   },
   "long_comments_show_in_full_23a02f36": {
     "message": "Long comments show in full."
@@ -1268,12 +1199,6 @@
   "menus_buttons_and_everything_else_28f5d4ff": {
     "message": "Menus, buttons and everything else."
   },
-  "merch_tickets_63307a07": {
-    "message": "Merch & tickets"
-  },
-  "merch_concert_tickets_and_product_shelve_3b153775": {
-    "message": "Merch, concert tickets and product shelves."
-  },
   "meta_e8dde678": {
     "message": "Meta"
   },
@@ -1325,8 +1250,11 @@
   "music_584a1d74": {
     "message": "Music"
   },
-  "mute_and_dim_ads_ec116551": {
-    "message": "Mute and dim ads"
+  "muted_and_dimmed_with_elevator_music_21decb6e": {
+    "message": "Muted and dimmed, with elevator music."
+  },
+  "muted_and_dimmed_6311200f": {
+    "message": "Muted and dimmed."
   },
   "muted_words_4d027029": {
     "message": "Muted words"
@@ -1382,15 +1310,6 @@
   "no_join_buttons_or_members_only_videos_ece7dac2": {
     "message": "No Join buttons or members-only videos."
   },
-  "no_report_button_beside_like_6dc80e59": {
-    "message": "No Report button beside Like."
-  },
-  "no_share_button_beside_like_5144ecdc": {
-    "message": "No Share button beside Like."
-  },
-  "no_thanks_button_beside_like_3f20e166": {
-    "message": "No Thanks button beside Like."
-  },
   "no_turkish_or_english_subtitles_abc64a4": {
     "message": "No Turkish or English subtitles."
   },
@@ -1445,9 +1364,6 @@
   "no_winget_get_app_installer_from_the_mic_6fd6e5fd": {
     "message": "No winget? Get \"App Installer\" from the Microsoft Store. To download by hand:"
   },
-  "none_hidden_be5543d5": {
-    "message": "None hidden"
-  },
   "none_of_them_show_991b9b7b": {
     "message": "None of them show."
   },
@@ -1462,6 +1378,9 @@
   },
   "not_installed_538c8aac": {
     "message": "Not installed"
+  },
+  "not_interested_54ccbe6d": {
+    "message": "Not interested"
   },
   "not_set_up_87e5eacf": {
     "message": "Not set up"
@@ -1514,9 +1433,6 @@
   "on_top_fa29ca4b": {
     "message": "On top"
   },
-  "on_while_suggested_videos_are_hidden_b9a2fbbc": {
-    "message": "On while suggested videos are hidden"
-  },
   "one_video_at_a_time_a8ba057b": {
     "message": "One video at a time"
   },
@@ -1553,6 +1469,9 @@
   "open_all_1_a3e357d4": {
     "message": "Open all ($1)"
   },
+  "open_here_35d34315": {
+    "message": "Open here"
+  },
   "open_in_full_page_8d79c89c": {
     "message": "Open in full page"
   },
@@ -1565,6 +1484,9 @@
   "open_playlist_9774eb4d": {
     "message": "Open playlist"
   },
+  "open_settings_here_47b69a4": {
+    "message": "Open settings here"
+  },
   "open_the_description_3512128c": {
     "message": "Open the description"
   },
@@ -1573,6 +1495,9 @@
   },
   "open_the_video_and_press_download_to_set_1ae76693": {
     "message": "Open the video and press Download to set up."
+  },
+  "opening_home_de9fc25e": {
+    "message": "Opening Home"
   },
   "opening_home_takes_you_to_your_subscript_73bf65b5": {
     "message": "Opening Home takes you to your Subscriptions instead."
@@ -1670,6 +1595,9 @@
   "pop_up_18a051d2": {
     "message": "Pop-up"
   },
+  "posts_1e29627c": {
+    "message": "Posts"
+  },
   "posts_per_row_c3b7601f": {
     "message": "Posts per row"
   },
@@ -1685,20 +1613,20 @@
   "press_check_6fe6214e": {
     "message": "Press Check."
   },
+  "pressed_buttons_are_not_shown_beside_lik_bd4e083": {
+    "message": "Pressed buttons are not shown beside Like."
+  },
+  "pressed_tabs_are_left_off_channel_pages_6555f9ce": {
+    "message": "Pressed tabs are left off channel pages."
+  },
   "previous_video_2bbc634b": {
     "message": "Previous video"
-  },
-  "previous_1_e84ea9b9": {
-    "message": "Previous: $1"
   },
   "privacy_ebfa87e7": {
     "message": "Privacy"
   },
   "private_d01f2cac": {
     "message": "Private"
-  },
-  "profile_photos_97266953": {
-    "message": "Profile photos"
   },
   "public_ccdfbfa0": {
     "message": "Public"
@@ -1766,15 +1694,6 @@
   "remove_1_videos_from_this_list_8d3704b9": {
     "message": "Remove $1 videos from this list?"
   },
-  "remove_report_259e859": {
-    "message": "Remove Report"
-  },
-  "remove_share_76de1bde": {
-    "message": "Remove Share"
-  },
-  "remove_thanks_a770981e": {
-    "message": "Remove Thanks"
-  },
   "remove_from_watch_later_5222f9de": {
     "message": "Remove from Watch later"
   },
@@ -1787,20 +1706,11 @@
   "removed_from_watch_later_cba764a0": {
     "message": "Removed from Watch later"
   },
-  "removes_the_report_button_beside_like_f3db9e00": {
-    "message": "Removes the Report button beside Like."
-  },
-  "removes_the_share_button_beside_like_15c0ce2f": {
-    "message": "Removes the Share button beside Like."
-  },
-  "removes_the_thanks_button_beside_like_it_b1d285a4": {
-    "message": "Removes the Thanks button beside Like (it only shows on some videos)."
+  "removes_the_buttons_you_press_from_the_r_593a48ce": {
+    "message": "Removes the buttons you press from the row beside Like. Thanks only shows on some videos."
   },
   "removes_the_topic_filters_all_music_gami_8344d7ea": {
     "message": "Removes the topic filters (All, Music, Gaming…) above the Home feed."
-  },
-  "removes_the_video_player_the_sound_keeps_cb727a1c": {
-    "message": "Removes the video player. The sound keeps playing. K or Space plays and pauses."
   },
   "rename_c80631f3": {
     "message": "Rename"
@@ -1919,6 +1829,9 @@
   "search_comments_7f2b2dbd": {
     "message": "Search comments"
   },
+  "search_only_2c2d93c5": {
+    "message": "Search only"
+  },
   "search_results_become_cards_instead_of_a_4cd9dcbb": {
     "message": "Search results become cards instead of a list."
   },
@@ -1939,9 +1852,6 @@
   },
   "search_this_list_by_title_or_channel_5209d1e": {
     "message": "Search this list by title or channel"
-  },
-  "search_only_home_66b89aad": {
-    "message": "Search-only Home"
   },
   "sections_cb46d1cd": {
     "message": "Sections"
@@ -2084,6 +1994,12 @@
   "shuffle_92e2b8ee": {
     "message": "Shuffle"
   },
+  "silent_d8bf2c24": {
+    "message": "Silent"
+  },
+  "silent_and_dark_with_elevator_music_if_y_9af350b3": {
+    "message": "Silent and dark, with elevator music if you like."
+  },
   "size_a6478e7c": {
     "message": "Size"
   },
@@ -2107,9 +2023,6 @@
   },
   "small_player_corner_6ce2775a": {
     "message": "Small player corner"
-  },
-  "small_player_size_224af5fa": {
-    "message": "Small player size"
   },
   "small_player_when_scrolling_d7542e0c": {
     "message": "Small player when scrolling"
@@ -2198,6 +2111,9 @@
   "stops_videos_from_playing_on_their_own_ad5f205d": {
     "message": "Stops videos from playing on their own."
   },
+  "store_6da32dce": {
+    "message": "Store"
+  },
   "streams_open_with_the_chat_showing_f87d9c40": {
     "message": "Streams open with the chat showing."
   },
@@ -2252,17 +2168,11 @@
   "the_browser_didn_t_allow_reading_the_fon_33028ac8": {
     "message": "The browser didn't allow reading the fonts."
   },
-  "the_channel_name_picture_and_subscribe_b_3418a8c9": {
-    "message": "The channel name, picture and Subscribe button under the video."
-  },
   "the_command_is_long_copy_takes_all_of_it_16b72a06": {
     "message": "The command is long; Copy takes all of it."
   },
   "the_creator_s_own_products_de7272fa": {
     "message": "The creator’s own products."
-  },
-  "the_dark_background_used_in_dark_mode_548f05bb": {
-    "message": "The dark background used in dark mode."
   },
   "the_helper_didn_t_answer_6e7c0862": {
     "message": "The helper didn't answer."
@@ -2291,9 +2201,6 @@
   "the_quality_every_video_starts_at_a_vide_1a3a70dd": {
     "message": "The quality every video starts at. A video that does not go that high plays at its best."
   },
-  "the_round_pictures_beside_comments_and_r_8398272c": {
-    "message": "The round pictures beside comments and replies."
-  },
   "the_speed_every_video_starts_at_c2203c6d": {
     "message": "The speed every video starts at."
   },
@@ -2306,20 +2213,14 @@
   "the_video_follows_in_a_corner_as_you_scr_25d51912": {
     "message": "The video follows in a corner as you scroll down."
   },
+  "the_video_follows_in_a_corner_as_you_scr_b28294d9": {
+    "message": "The video follows in a corner as you scroll down. Pick a size, or turn it off."
+  },
   "the_video_sits_in_the_middle_the_up_next_e251874e": {
     "message": "The video sits in the middle. The Up next list slides in from the screen edge, and extra buttons move into menus."
   },
-  "the_videos_beside_the_video_suggestions__fa658070": {
-    "message": "The videos beside the video. Suggestions elsewhere stay."
-  },
   "the_volume_every_video_starts_at_66a2054e": {
     "message": "The volume every video starts at."
-  },
-  "the_wall_of_videos_when_a_video_ends_e60f3065": {
-    "message": "The wall of videos when a video ends."
-  },
-  "the_whole_comments_section_980c7376": {
-    "message": "The whole comments section."
   },
   "the_whole_playlist_will_be_downloaded_co_1207b345": {
     "message": "The whole playlist will be downloaded. Continue?"
@@ -2335,9 +2236,6 @@
   },
   "this_cannot_be_undone_f97155ee": {
     "message": "This cannot be undone."
-  },
-  "this_changes_the_settings_the_setup_asks_1cdec36f": {
-    "message": "This changes the settings the setup asks about. Continue?"
   },
   "this_replaces_the_choices_you_made_by_ha_7f613307": {
     "message": "This replaces the choices you made by hand. Continue?"
@@ -2371,9 +2269,6 @@
   },
   "today_e7c0775e": {
     "message": "Today"
-  },
-  "top_bar_e5e63711": {
-    "message": "Top bar"
   },
   "top_center_8b20f85d": {
     "message": "Top center"
@@ -2420,12 +2315,6 @@
   "unsubscribed_from_1_bfee5f09": {
     "message": "Unsubscribed from $1"
   },
-  "up_next_cb3b6d31": {
-    "message": "Up next"
-  },
-  "up_next_the_end_screen_wall_the_full_scr_2505bb59": {
-    "message": "Up next, the end-screen wall, the full-screen grid and the strip on a paused video. Home becomes a search page."
-  },
   "up_to_3_minutes_saving_plays_that_part_o_76dd7029": {
     "message": "Up to 3 minutes. Saving plays that part once."
   },
@@ -2447,23 +2336,14 @@
   "video_mp4_fa612612": {
     "message": "Video (MP4)"
   },
-  "video_and_channel_boxes_over_the_last_se_e1f969d9": {
-    "message": "Video and channel boxes over the last seconds, and info cards."
-  },
   "video_ended_a749dc50": {
     "message": "Video ended"
   },
   "video_hidden_cc666b08": {
     "message": "Video hidden"
   },
-  "video_info_1f96ac98": {
-    "message": "Video info"
-  },
   "video_page_c06ecf1f": {
     "message": "Video page"
-  },
-  "video_player_f7326419": {
-    "message": "Video player"
   },
   "video_quality_d0231605": {
     "message": "Video quality"
@@ -2474,11 +2354,11 @@
   "video_titles_26533213": {
     "message": "Video titles"
   },
-  "video_menu_4e313f7d": {
-    "message": "Video ⋮ menu"
-  },
   "videos_63609fed": {
     "message": "Videos"
+  },
+  "videos_as_usual_just_a_search_box_or_str_3b008389": {
+    "message": "Videos as usual, just a search box, or straight to Subscriptions."
   },
   "videos_continue_where_you_stopped_58957f2f": {
     "message": "Videos continue where you stopped."
@@ -2525,9 +2405,6 @@
   "views_and_dates_658e3b51": {
     "message": "Views and dates"
   },
-  "views_date_and_the_text_under_the_video_60480786": {
-    "message": "Views, date and the text under the video."
-  },
   "visibility_1_8a23e348": {
     "message": "Visibility: $1"
   },
@@ -2542,9 +2419,6 @@
   },
   "waiting_in_line_5186b2c3": {
     "message": "Waiting in line…"
-  },
-  "waiting_music_during_ads_456cc6ee": {
-    "message": "Waiting music during ads"
   },
   "watch_history_d72a0aa0": {
     "message": "Watch history"
@@ -2567,8 +2441,14 @@
   "weight_993014d9": {
     "message": "Weight"
   },
+  "welcome_588a5993": {
+    "message": "Welcome"
+  },
   "welcome_to_justtubeplus_bdad2274": {
     "message": "Welcome to JustTubePlus"
+  },
+  "what_a_channel_page_shows_first_it_can_a_49c806c4": {
+    "message": "What a channel page shows first. It can also leave the Home tab out."
   },
   "what_happens_to_shorts_a208f4bc": {
     "message": "What happens to Shorts."
@@ -2591,6 +2471,9 @@
   "what_to_do_with_sponsor_parts_b851906b": {
     "message": "What to do with sponsor parts."
   },
+  "what_you_get_when_you_open_home_497b5ae6": {
+    "message": "What you get when you open Home."
+  },
   "when_you_scroll_down_the_video_shrinks_i_2a32a734": {
     "message": "When you scroll down, the video shrinks into a small player in a corner and keeps playing."
   },
@@ -2605,6 +2488,9 @@
   },
   "with_commands_cb956161": {
     "message": "With commands"
+  },
+  "with_music_f102a236": {
+    "message": "With music"
   },
   "write_a_comment_1fbc5040": {
     "message": "Write a comment…"
@@ -2642,6 +2528,9 @@
   "youtube_search_history_b49830fe": {
     "message": "YouTube search history"
   },
+  "youtube_shows_as_it_is_turn_justtubeplus_aadc4c07": {
+    "message": "YouTube shows as it is. Turn JustTubePlus on with the switch above."
+  },
   "youtube_watch_history_b6e6780d": {
     "message": "YouTube watch history"
   },
@@ -2653,6 +2542,9 @@
   },
   "youtube_s_own_font_left_as_it_is_a0d9a5d1": {
     "message": "YouTube’s own font, left as it is."
+  },
+  "youtube_s_recommendations_6595e6c0": {
+    "message": "YouTube’s recommendations."
   },
   "youtube_s_size_7d7f18cb": {
     "message": "YouTube’s size."
@@ -2672,14 +2564,8 @@
   "your_videos_5c24ea4a": {
     "message": "Your videos"
   },
-  "click_to_hide_8e7d89a4": {
-    "message": "click to hide"
-  },
   "drag_to_reorder_27678eb3": {
     "message": "drag to reorder"
-  },
-  "hidden_click_to_show_51a5fde5": {
-    "message": "hidden, click to show"
   },
   "just_now_a715ef0f": {
     "message": "just now"

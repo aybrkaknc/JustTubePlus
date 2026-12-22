@@ -191,31 +191,12 @@
     hideSurveys: { type: 'bool', default: true },
     subsLatestOnly: { type: 'bool', default: true },
     subscriptionsButton: { type: 'bool', default: true },
-    // Hide parts of YouTube (the map in the popup, focus.css).
-    // Suggested videos everywhere: Up next, the end of video wall, the full
-    // screen grid. Home becomes a search page.
-    hideSuggested: { type: 'bool', default: false },
-    hideUpNext: { type: 'bool', default: false }, // Only the videos beside the video.
-    hideVideo: { type: 'bool', default: false }, // The whole player; the sound plays.
-    hideEndFeed: { type: 'bool', default: false }, // The wall of videos at the end.
-    hideEndCards: { type: 'bool', default: false }, // The creator's boxes at the end, and info cards.
-    hideComments: { type: 'bool', default: false },
-    hideCommentAvatars: { type: 'bool', default: false }, // Profile photos in comments.
-    hideMerch: { type: 'bool', default: false }, // Merch, tickets and product shelves.
-    // Everything under the video (title, channel, buttons, description)…
-    hideVideoInfo: { type: 'bool', default: false },
-    // …or parts of it.
-    hideVideoButtons: { type: 'bool', default: false },
     // Share, Thanks and Report beside Like; each can be taken away.
     hideShare: { type: 'bool', default: false },
     hideThanks: { type: 'bool', default: false },
     hideReport: { type: 'bool', default: false },
     saveInBar: { type: 'bool', default: true }, // Save in the player's bottom bar.
     channelMenuArrow: { type: 'bool', default: true }, // An arrow on Subscribe with Block channel.
-    hideVideoChannel: { type: 'bool', default: false },
-    hideVideoDescription: { type: 'bool', default: false },
-    // The top bar hides and comes back when you point at the top edge.
-    hideHeader: { type: 'bool', default: false },
     // Hide Home videos with fewer views than this.
     minViews: { type: 'enum', values: ['off', '1000', '10000', '100000'], default: '1000' },
   };

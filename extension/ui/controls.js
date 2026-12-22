@@ -11,15 +11,51 @@
  *
  * Each control saves to storage.sync, and every control updates when a setting
  * changes, so the popup, options page and other devices stay the same.
+ * - class="segmented" with button[data-toggle="key"]: each switches one setting.
+ *
  * data-implied-by="key": the switch is on and locked while that setting is on
  * (data-implied-title says why).
- * data-reflect="key": gets data-value="<value>", for previews that follow a
- * setting, and --value: <value> when it's a number.
  */
 (() => {
   'use strict';
 
   const { load, save, onChange } = globalThis.JustTube;
+
+  // Controls that stand for more than one setting: how to read the choice from
+  // the settings, and what picking a value saves.
+  const VIRTUAL = {
+    // Theme, and the shade of the dark one.
+    themePick: {
+      read: (s) => (s.theme === 'dark' && s.themeShade !== 'default' ? s.themeShade : s.theme),
+      write: (v) => (v === 'system' || v === 'light' || v === 'dark' ? { theme: v, themeShade: 'default' } : { theme: 'dark', themeShade: v }),
+    },
+    channelOpen: {
+      read: (s) => (s.channelHideHome ? 'hide' : s.channelVideos ? 'videos' : 'keep'),
+      write: (v) => ({ channelVideos: v !== 'keep', channelHideHome: v === 'hide' }),
+    },
+    homeOpen: {
+      read: (s) => (s.homeRedirect ? 'subs' : s.searchHome ? 'search' : 'normal'),
+      write: (v) => ({ searchHome: v === 'search', homeRedirect: v === 'subs' }),
+    },
+    floatPick: {
+      read: (s) => (s.floatPlayer ? s.floatSize : 'off'),
+      write: (v) => (v === 'off' ? { floatPlayer: false } : { floatPlayer: true, floatSize: v }),
+    },
+    adSound: {
+      read: (s) => (!s.adSkip ? 'off' : s.adMusic ? 'music' : 'silent'),
+      write: (v) => (v === 'off' ? { adSkip: false } : { adSkip: true, adMusic: v === 'music' }),
+    },
+  };
+
+  const valueOf = (key, s) => (VIRTUAL[key] ? VIRTUAL[key].read(s) : String(s[key]));
+  const patchFor = (key, v) => (VIRTUAL[key] ? VIRTUAL[key].write(v) : { [key]: v });
+
+  /** "key=value" or "key!=value"; several, space-separated, must all hold. */
+  const holds = (rule, s) =>
+    rule.split(' ').every((part) => {
+      const [, key, not, value] = part.match(/^(\w+?)(!?)=(.*)$/);
+      return (String(s[key]) === value) !== !!not;
+    });
 
   function render(root, settings) {
     root.dataset.enabled = String(settings.enabled);
@@ -36,14 +72,21 @@
     }
 
     for (const group of root.querySelectorAll('.segmented[data-setting]')) {
-      const value = settings[group.dataset.setting];
+      const value = valueOf(group.dataset.setting, settings);
       for (const btn of group.querySelectorAll('button[data-value]')) {
         btn.setAttribute('aria-pressed', String(btn.dataset.value === value));
       }
     }
 
+    // Buttons that each switch one setting; pressed means on.
+    for (const btn of root.querySelectorAll('button[data-toggle]')) {
+      const implied = !!btn.dataset.implied && holds(btn.dataset.implied, settings);
+      btn.setAttribute('aria-pressed', String(implied || !!settings[btn.dataset.toggle]));
+      btn.disabled = implied;
+    }
+
     for (const select of root.querySelectorAll('select[data-setting]')) {
-      select.value = String(settings[select.dataset.setting]);
+      select.value = valueOf(select.dataset.setting, settings);
     }
 
     for (const input of root.querySelectorAll('input[type="range"][data-setting]')) {
@@ -57,17 +100,11 @@
       input.dispatchEvent(new Event('jt:value'));
     }
 
-    // data-show-when="key=value": only shown while the setting has that value.
+    // data-show-when: only shown while the rule holds (see holds).
     for (const el of root.querySelectorAll('[data-show-when]')) {
-      const [key, value] = el.dataset.showWhen.split('=');
-      el.style.display = String(settings[key]) === value ? '' : 'none';
+      el.style.display = holds(el.dataset.showWhen, settings) ? '' : 'none';
     }
 
-    for (const el of root.querySelectorAll('[data-reflect]')) {
-      const value = settings[el.dataset.reflect];
-      el.dataset.value = String(value);
-      if (typeof value === 'number') el.style.setProperty('--value', String(value));
-    }
   }
 
   /** Writes a slider's value into its <output> and its fill (--fill). */
@@ -185,11 +222,15 @@
       group.setAttribute('role', 'group');
       for (const btn of group.querySelectorAll('button[data-value]')) {
         btn.type = 'button';
-        btn.addEventListener('click', () => save({ [group.dataset.setting]: btn.dataset.value }));
+        btn.addEventListener('click', () => save(patchFor(group.dataset.setting, btn.dataset.value)));
       }
     }
     for (const select of root.querySelectorAll('select[data-setting]')) {
-      select.addEventListener('change', () => save({ [select.dataset.setting]: select.value }));
+      select.addEventListener('change', () => save(patchFor(select.dataset.setting, select.value)));
+    }
+    for (const btn of root.querySelectorAll('button[data-toggle]')) {
+      btn.type = 'button';
+      btn.addEventListener('click', () => save({ [btn.dataset.toggle]: btn.getAttribute('aria-pressed') !== 'true' }));
     }
     for (const input of root.querySelectorAll('input.num-input[data-setting]')) {
       input.addEventListener('change', () => {
@@ -200,12 +241,11 @@
       });
     }
     // Saved when let go (storage.sync limits how often it can be written);
-    // the number and previews follow while dragging.
+    // the number follows while dragging.
     for (const input of root.querySelectorAll('input[type="range"][data-setting]')) {
       const key = input.dataset.setting;
       input.addEventListener('input', () => {
         showRange(root, input);
-        for (const el of root.querySelectorAll(`[data-reflect="${key}"]`)) el.style.setProperty('--value', input.value);
       });
       input.addEventListener('change', () => save({ [key]: Number(input.value) }));
     }

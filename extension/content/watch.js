@@ -493,17 +493,12 @@
     return !!chat && flexy.hasAttribute('should-stamp-chat') && !chat.hidden && !chat.hasAttribute('collapsed');
   }
 
-  /** Up next is hidden in Hide parts (on its own or with all suggestions). */
-  function upNextOff() {
-    return !!(settings.hideUpNext || settings.hideSuggested);
-  }
-
   /**
    * Another extension (Unhook, for one) hides the suggested videos. The panel
    * would open empty, so its tab is hidden instead.
    */
   function hiddenElsewhere(flexy) {
-    if (upNextOff() || !flexy || flexy.classList.contains('show-skeleton')) return false;
+    if (!flexy || flexy.classList.contains('show-skeleton')) return false;
     const items = flexy.querySelector('#related ytd-watch-next-secondary-results-renderer #items');
     return !!items?.firstElementChild && typeof items.checkVisibility === 'function' && !items.checkVisibility();
   }
@@ -529,11 +524,7 @@
     // the right with Up next under it (data-jt-chat-open). With chat hidden,
     // the panel is back.
     const chat = on() && chatOpen(flexy);
-    // Up next hidden (focus.css): unless there's a playlist or open chat, the
-    // side column is hidden. Side view would show an empty column, so the
-    // video stays centred.
-    const empty = settings.enabled && upNextOff() && !flexy?.hasAttribute('playlist') && !chatOpen(flexy);
-    const mode = on() && !chat && (!sideView || empty) && !!flexy?.matches(PANEL_MODE);
+    const mode = on() && !chat && !sideView && !!flexy?.matches(PANEL_MODE);
     upNextHidden = mode && !flexy.hasAttribute('playlist') && hiddenElsewhere(flexy);
     if (upNextHidden) {
       upNextWant = false;
@@ -546,7 +537,6 @@
       kit.setFlag(f, 'data-jt-panel', mode && mine);
       kit.setFlag(f, 'data-jt-upnext-hidden', upNextHidden && mine);
       kit.setFlag(f, 'data-jt-chat-open', chat && mine);
-      kit.setFlag(f, 'data-jt-panel-empty', empty && mine);
     }
     if (mode === panelMode) return;
     const first = panelMode === null;
@@ -930,8 +920,7 @@
     const columns = flexy?.querySelector('#columns');
     const player = flexy?.querySelector('#movie_player');
     if (!columns || !player || getComputedStyle(columns).display !== 'flex') return false;
-    if (settings.enabled && settings.hideVideo) return true;
-    if (!flexy.hasAttribute('is-two-columns_') || !flexy.matches(PANEL_MODE) || flexy.hasAttribute('theater') || (sideView && !upNextOff())) return true;
+    if (!flexy.hasAttribute('is-two-columns_') || !flexy.matches(PANEL_MODE) || flexy.hasAttribute('theater') || sideView) return true;
     const rect = player.getBoundingClientRect();
     if (rect.width < 100) return false;
     const width = html.clientWidth;

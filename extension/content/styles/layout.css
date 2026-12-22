@@ -1601,7 +1601,7 @@
 /* YouTube undocks the sidebar for a moment while changing pages, which drew
    a dark bar over ☰ and the logo. In rail mode it stays under the top bar
    with no header. */
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide #header {
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide #header:not(ytd-guide-collapsible-section-entry-renderer #header) {
   display: none !important;
 }
 
@@ -2904,15 +2904,15 @@
   view-transition-name: jt-search;
 }
 
-::view-transition-group(jt-search) {
+:root::view-transition-group(jt-search) {
   animation: none;
 }
 
-::view-transition-old(jt-search) {
+:root::view-transition-old(jt-search) {
   display: none;
 }
 
-::view-transition-new(jt-search) {
+:root::view-transition-new(jt-search) {
   animation: none;
 }
 

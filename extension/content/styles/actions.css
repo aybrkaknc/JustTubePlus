@@ -228,3 +228,8 @@ tp-yt-paper-listbox > .jt-bell-row {
   height: 18px;
   flex: none;
 }
+
+/* A button turned off in the settings (content/actions.js, syncRemoved). */
+ytd-watch-metadata #actions [data-jt-removed] {
+  display: none !important;
+}

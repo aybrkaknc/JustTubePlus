@@ -234,7 +234,7 @@
 
 /* ---------- Beside the sort chips ---------- */
 
-:root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) {
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -243,12 +243,12 @@
   padding: 20px 0 16px !important; /* The list starts 4px under the tab bar. */
 }
 
-:root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) > chip-bar-view-model {
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-row > chip-bar-view-model {
   margin: 0 !important;
   padding: 0 !important;
 }
 
-:root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) > chip-bar-view-model :is(div, chip-view-model) {
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-row > chip-bar-view-model :is(div, chip-view-model) {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
 }
@@ -259,7 +259,7 @@
 }
 
 /* YouTube's sort chips and ours, one size. */
-:root[data-jt="on"] ytd-browse[page-subtype="channels"] :has(> .jt-ch-tools) :is(chip-bar-view-model button, chip-bar-view-model button > div:first-child, .jt-ch-btn) {
+:root[data-jt="on"] ytd-browse[page-subtype="channels"] .jt-ch-row :is(chip-bar-view-model button, chip-bar-view-model button > div:first-child, .jt-ch-btn) {
   height: 36px !important;
 }
 
@@ -516,7 +516,7 @@
 
 /* ---------- Search: the row above the results ---------- */
 
-::highlight(jt-ch-find) {
+:root::highlight(jt-ch-find) {
   background-color: rgb(255 0 51 / 0.3);
 }
 

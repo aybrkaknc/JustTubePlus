@@ -29,7 +29,7 @@
 }
 
 /* A preview playing over a list card, its buttons and the video's watched mark would mislead too. */
-:root[data-jt="on"][data-jt-playlist-window]:has(a[href*="list="]:not([href*="list=RD"]) yt-collections-stack:hover) :is(#video-preview, .jt-thumb-bar),
+:root[data-jt="on"][data-jt-playlist-window][data-jt-over-list] :is(#video-preview, .jt-thumb-bar),
 :root[data-jt="on"][data-jt-playlist-window] a[href*="list="]:not([href*="list=RD"]) yt-collections-stack .jt-mark {
   display: none !important;
 }
@@ -579,7 +579,6 @@
   opacity: 1;
 }
 
-:root[data-jt="on"][data-jt-playlist-window]:has(ytd-playlist-renderer ytd-playlist-thumbnail:hover) :is(#video-preview, .jt-thumb-bar),
 :root[data-jt="on"][data-jt-playlist-window] ytd-playlist-renderer .jt-mark {
   display: none !important;
 }

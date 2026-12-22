@@ -100,7 +100,7 @@
   function watchEdits() {
     const main = document.querySelector('.wz-main');
     const changed = (e) => {
-      if (!e.isTrusted || e.target.closest?.('.wz-packs') || !e.target.closest?.('[data-setting]')) return;
+      if (!e.isTrusted || e.target.closest?.('.wz-packs') || !e.target.closest?.('[data-setting], [data-toggle]')) return;
       edited = true;
       if (pack !== 'custom') markPack('custom');
     };

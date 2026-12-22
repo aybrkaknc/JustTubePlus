@@ -882,6 +882,8 @@
     openList(id, title);
   }
 
+  const LIST_THUMB = 'a[href*="list="]:not([href*="list=RD"]) yt-collections-stack, ytd-playlist-renderer ytd-playlist-thumbnail';
+
   /** For the stylesheet: list cards open the window on this page. */
   function markPage() {
     document.documentElement.toggleAttribute('data-jt-playlist-window', !!on() && listPage());
@@ -897,6 +899,8 @@
     window.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('yt-navigate-start', close);
     window.addEventListener('popstate', close);
+    // For playlists.css. A :has(:hover) rule there made every mouse move restyle the page.
+    document.addEventListener('pointerover', (e) => document.documentElement.toggleAttribute('data-jt-over-list', !!e.target.closest?.(LIST_THUMB)), { passive: true });
     document.addEventListener('yt-navigate-finish', shuffleOnPage);
     document.addEventListener('yt-navigate-finish', markPage);
     shuffleOnPage();

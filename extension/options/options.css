@@ -10,12 +10,6 @@
   --sb-placeholder: #888888;
   --sb-focus: #1c62b9;
   /* Preview pictures are greys only. */
-  --t1: #d4d4d8;
-  --t2: #c6c6cc;
-  --t3: #dddde1;
-  --t-strong: #9e9ea6;
-  --pv-screen: linear-gradient(160deg, #55555c, #26262a);
-  --line-soft: var(--hairline-strong);
   --topbar: 56px;
   --nav-w: 240px;
 }
@@ -28,10 +22,6 @@
     --sb-btn-border: #303030;
     --sb-btn-hover: #2c2c2c;
     --sb-placeholder: #8a8a8a;
-    --t1: #3a3a40;
-    --t2: #46464d;
-    --t3: #333338;
-    --t-strong: #63636b;
   }
 }
 
@@ -309,8 +299,7 @@ mark {
 
 .content {
   width: 100%;
-  max-width: 1600px;
-  padding: 16px 40px 64px 24px;
+  padding: 16px 24px 32px;
 }
 
 /* ---------- Sections ---------- */
@@ -532,28 +521,16 @@ label.field:hover {
   background: color-mix(in srgb, var(--surface) 55%, transparent);
 }
 
-/* Settings with a picture beside them. */
-.field:has(> .preview) {
-  grid-template-columns: 128px minmax(0, 1fr) auto;
-  grid-template-areas: "preview text control";
-  column-gap: 20px;
-}
-
 /* Buttons go under the description. */
 .field:has(> .segmented) {
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: "text" "control";
 }
 
-.field:has(> .preview):has(> .segmented) {
-  grid-template-columns: 128px minmax(0, 1fr);
-  grid-template-areas: "preview text" "preview control";
-}
-
 /* A slider goes under the description, like buttons. */
-.field:has(> .preview):has(> .range-row) {
-  grid-template-columns: 128px minmax(0, 1fr);
-  grid-template-areas: "preview text" "preview control";
+.field:has(> .range-row) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "text" "control";
 }
 
 .range-row {
@@ -569,42 +546,6 @@ label.field:hover {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   text-align: right;
-}
-
-/* Hide parts of YouTube: the map, with its caption and buttons beside it. */
-.field:has(> .fmap) {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "text" "control";
-}
-
-.field > .fmap {
-  grid-area: control;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  column-gap: 24px;
-  align-items: start;
-}
-
-.field > .fmap > .fmap-stage {
-  grid-row: span 2;
-}
-
-.field > .fmap > .fmap-caption {
-  text-align: left;
-}
-
-@media (max-width: 640px) {
-  .field > .fmap {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .field > .fmap > .fmap-stage {
-    grid-row: auto;
-  }
-
-  .field > .fmap > .fmap-caption {
-    text-align: center;
-  }
 }
 
 .field > .segmented {
@@ -638,408 +579,6 @@ label.field:hover {
   height: 32px;
   padding: 0 16px;
   font-weight: 500;
-}
-
-/* ---------- Previews ---------- */
-
-.preview {
-  grid-area: preview;
-  position: relative;
-  display: grid;
-  align-self: start;
-  width: 128px;
-  height: 72px;
-  padding: 8px;
-  overflow: hidden;
-  border: var(--line) solid var(--hairline);
-  border-radius: 8px;
-  background: var(--surface);
-}
-
-.field:has(> .preview):not(:has(> .segmented)) > .preview {
-  align-self: center;
-}
-
-/* A card: thumbnail with a title line under it. */
-.preview i {
-  display: grid;
-  align-content: start;
-  gap: 2px;
-  min-width: 0;
-  transition: filter 200ms ease, opacity 200ms ease;
-}
-
-.preview i::before {
-  content: "";
-  aspect-ratio: 16 / 9;
-  border-radius: 2px;
-  background: var(--t1);
-}
-
-.preview i:nth-child(3n + 2)::before {
-  background: var(--t2);
-}
-
-.preview i:nth-child(3n)::before {
-  background: var(--t3);
-}
-
-.preview i::after {
-  content: "";
-  width: 70%;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--line-soft);
-}
-
-/* Videos per row */
-.pv-columns {
-  --n: 4;
-  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-  align-content: center;
-  gap: 4px;
-}
-
-.pv-columns[data-value="3"] { --n: 3; }
-.pv-columns[data-value="5"] { --n: 5; }
-
-.pv-columns i:nth-child(n + 9) { display: none; }
-.pv-columns[data-value="3"] i:nth-child(n + 7) { display: none; }
-.pv-columns[data-value="5"] i:nth-child(n + 9) { display: grid; }
-
-/* Search as a grid or list. */
-.pv-search {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-content: center;
-  gap: 4px;
-}
-
-.pv-search[data-value="false"] {
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  gap: 4px;
-}
-
-.pv-search[data-value="false"] i {
-  grid-template-columns: 26px minmax(0, 1fr);
-  column-gap: 6px;
-}
-
-.pv-search[data-value="false"] i::after {
-  width: 80%;
-  margin-top: 2px;
-}
-
-.pv-search[data-value="false"] i:nth-child(n + 4) {
-  display: none;
-}
-
-/* Corner roundness: two cards and a button, at a third of the real size. */
-.pv-corners {
-  --r: 4px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: auto auto;
-  align-content: center;
-  gap: 6px;
-}
-
-.pv-corners[data-value="square"] { --r: 0px; }
-.pv-corners[data-value="small"] { --r: 2px; }
-.pv-corners[data-value="large"] { --r: 6px; }
-
-.pv-corners i::before {
-  border-radius: var(--r);
-  transition: border-radius 200ms ease;
-}
-
-.pv-corners b {
-  grid-column: 1 / -1;
-  justify-self: start;
-  width: 36px;
-  height: 10px;
-  border-radius: calc(var(--r) * 2.5);
-  background: var(--t2);
-  transition: border-radius 200ms ease;
-}
-
-.pv-corners[data-value="square"] b { border-radius: 0; }
-
-/* Text size: "Aa" and two lines, scaled. */
-.pv-text {
-  --scale: 1;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  justify-items: start;
-  gap: 4px;
-}
-
-.pv-text[data-value="90"] { --scale: 0.9; }
-.pv-text[data-value="110"] { --scale: 1.1; }
-.pv-text[data-value="120"] { --scale: 1.2; }
-
-.pv-text span {
-  color: var(--text-2);
-  font-size: calc(16px * var(--scale));
-  font-weight: 500;
-  line-height: 1;
-}
-
-.pv-text i {
-  width: calc(80px * var(--scale));
-  height: calc(4px * var(--scale));
-  border-radius: 2px;
-  background: var(--line-soft);
-}
-
-.pv-text i + i {
-  width: calc(56px * var(--scale));
-}
-
-.pv-text i::before,
-.pv-text i::after {
-  display: none;
-}
-
-/* Dim thumbnails */
-.pv-dim {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-content: center;
-  gap: 4px;
-}
-
-.pv-dim i:not(:nth-child(5)) {
-  filter: brightness(calc(var(--value, 100) / 100));
-}
-
-.pv-pointer {
-  position: absolute;
-  left: 66px;
-  top: 44px;
-  width: 9px;
-  height: 12px;
-  fill: #fff;
-  stroke: #111;
-  stroke-width: 1;
-}
-
-/* Video quality: a picture that gets sharper. */
-.pv-quality {
-  padding: 0;
-}
-
-.pv-scene {
-  position: absolute;
-  inset: -4px;
-  display: block;
-  width: calc(100% + 8px);
-  height: calc(100% + 8px);
-  object-fit: cover;
-  transition: filter 250ms ease;
-}
-
-.pv-quality[data-value="auto"] .pv-scene { filter: blur(0.6px); }
-.pv-quality[data-value="1080"] .pv-scene { filter: blur(0.4px); }
-.pv-quality[data-value="720"] .pv-scene { filter: blur(0.9px); }
-.pv-quality[data-value="480"] .pv-scene { filter: blur(1.6px); }
-.pv-quality[data-value="360"] .pv-scene { filter: blur(2.4px); }
-
-.pv-badge {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  padding: 2px 4px;
-  border-radius: 4px;
-  background: rgb(0 0 0 / 0.75);
-  color: #fff;
-  font: 500 10px/12px inherit;
-  font-family: inherit;
-}
-
-.pv-quality[data-value="auto"] .pv-badge::after { content: "Auto"; }
-.pv-quality[data-value="best"] .pv-badge::after { content: "Best"; }
-.pv-quality[data-value="2160"] .pv-badge::after { content: "4K"; }
-.pv-quality[data-value="1440"] .pv-badge::after { content: "1440p"; }
-.pv-quality[data-value="1080"] .pv-badge::after { content: "1080p"; }
-.pv-quality[data-value="720"] .pv-badge::after { content: "720p"; }
-.pv-quality[data-value="480"] .pv-badge::after { content: "480p"; }
-.pv-quality[data-value="360"] .pv-badge::after { content: "360p"; }
-
-/* Search-only Home: a feed, or a logo over a search box. */
-.pv-feed {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-content: center;
-  gap: 4px;
-  transition: opacity 200ms ease;
-}
-
-.pv-hero {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 6px;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-.pv-hero b {
-  width: 28px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--t-strong);
-}
-
-.pv-pill {
-  width: 80px;
-  height: 12px;
-  border: var(--line) solid var(--t-strong);
-  border-radius: 6px;
-  background: var(--bg);
-}
-
-.pv-home[data-value="true"] .pv-feed {
-  opacity: 0;
-}
-
-.pv-home[data-value="true"] .pv-hero {
-  opacity: 1;
-}
-
-/* Minimal Video Player */
-.pv-watch {
-  padding: 0;
-}
-
-.pv-video,
-.pv-under,
-.pv-related,
-.pv-tab {
-  position: absolute;
-  transition: all 250ms ease;
-}
-
-.pv-video {
-  left: 8px;
-  top: 8px;
-  width: 104px;
-  height: 44px;
-  border-radius: 4px;
-  background: var(--pv-screen);
-}
-
-.pv-under {
-  left: 8px;
-  top: 56px;
-  display: flex;
-  gap: 3px;
-}
-
-.pv-under i,
-.pv-related i {
-  display: block;
-}
-
-.pv-under i::before,
-.pv-under i::after {
-  content: none;
-}
-
-.pv-under i {
-  width: 12px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--line-soft);
-}
-
-.pv-under i:nth-child(n + 3) {
-  opacity: 0;
-}
-
-.pv-related {
-  left: calc(100% + 4px);
-  top: 8px;
-  width: 36px;
-  display: grid;
-  gap: 4px;
-}
-
-.pv-related i {
-  grid-template-columns: 16px minmax(0, 1fr);
-  display: grid;
-  column-gap: 3px;
-}
-
-.pv-related i::after {
-  width: 100%;
-}
-
-.pv-tab {
-  right: 2px;
-  top: 22px;
-  width: 3px;
-  height: 20px;
-  border-radius: 2px;
-  background: var(--text-3);
-}
-
-.pv-watch[data-value="false"] .pv-video {
-  width: 74px;
-  height: 42px;
-}
-
-.pv-watch[data-value="false"] .pv-under i {
-  opacity: 1;
-}
-
-.pv-watch[data-value="false"] .pv-related {
-  left: 86px;
-}
-
-.pv-watch[data-value="false"] .pv-tab {
-  opacity: 0;
-}
-
-/* Shorts */
-.pv-shorts {
-  align-content: start;
-  gap: 6px;
-}
-
-.pv-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-}
-
-.pv-tall {
-  display: none;
-  grid-template-columns: repeat(4, 12px);
-  gap: 4px;
-}
-
-.pv-tall i::before {
-  aspect-ratio: auto;
-  height: 22px;
-  background: var(--t-strong) !important;
-}
-
-.pv-tall i::after {
-  content: none;
-}
-
-.pv-shorts[data-value="youtube"] .pv-row i:nth-child(n + 4) {
-  display: none;
-}
-
-.pv-shorts[data-value="youtube"] .pv-tall {
-  display: grid;
-}
-
-/* A Short among your videos, playing in the normal player. */
-.pv-shorts[data-value="player"] .pv-row i:nth-child(5)::before {
-  background: var(--t-strong);
 }
 
 /* ---------- Empty search, footer ---------- */
@@ -1135,16 +674,6 @@ label.field:hover {
 
   .search-button {
     width: 48px;
-  }
-
-  .field:has(> .preview),
-  .field:has(> .preview):has(> .segmented) {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "preview preview" "text control";
-  }
-
-  .field:has(> .preview):has(> .segmented) {
-    grid-template-areas: "preview preview" "text text" "control control";
   }
 }
 
@@ -1870,38 +1399,10 @@ label.field:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.section-nav {
-  display: flex;
-  gap: 8px;
-  margin-top: 24px;
-}
 
-.searching .section-nav {
-  display: none;
-}
 
-.section-nav button {
-  max-width: 48%;
-  padding: 6px 12px;
-  overflow: hidden;
-  border: 0;
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  cursor: pointer;
-}
 
-.section-nav button:hover {
-  background: var(--hairline);
-}
 
-.section-nav .section-next {
-  margin-left: auto;
-}
 
 /* Narrow window: sections are chips again, as before. */
 @media (max-width: 960px) {
@@ -1929,3 +1430,368 @@ label.field:hover {
     animation: none;
   }
 }
+
+/* ---------- Full page: use the screen ---------- */
+/* As many columns as fit, and tighter rows, so a page needs no scrolling. */
+
+html:not(.panel) .section-col {
+  max-width: 560px;
+}
+
+html:not(.panel) .field {
+  padding: 10px 16px;
+  row-gap: 8px;
+}
+
+html:not(.panel) .section-head {
+  margin-bottom: 12px;
+}
+
+html:not(.panel) .section {
+  margin-bottom: 24px;
+}
+
+/* ---------- Descriptions behind an "i" ---------- */
+
+.field .row-text.has-tip {
+  grid-template-columns: minmax(0, max-content) max-content;
+  justify-content: start;
+  align-items: center;
+  column-gap: 6px;
+}
+
+.row-text.has-tip > :not(.row-label, .tip-q) {
+  grid-column: 1 / -1;
+}
+
+/* Out of sight, still read and searched. */
+.row-text.has-tip > .row-desc:not([id]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tip-q {
+  width: 14px;
+  color: var(--text-3);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 500;
+  text-align: center;
+  cursor: help;
+}
+
+.tip-q::before {
+  content: "i";
+}
+
+/* A search that matched the description marks its "i". */
+.tip-q:hover,
+.tip-q:focus-visible {
+  color: var(--text);
+}
+
+.row-text:has(> .row-desc mark) > .tip-q {
+  color: var(--accent);
+}
+
+.tip {
+  position: fixed;
+  z-index: 100;
+  max-width: 260px;
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: var(--surface-hover);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+/* ---------- Choices on the setting's own line ---------- */
+/* Full page only; they drop to a second line when the card is too narrow. */
+
+html:not(.panel) .field:has(> .segmented) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+html:not(.panel) .field > .segmented {
+  flex: none;
+  width: auto;
+}
+
+html:not(.panel) .field > .segmented button {
+  flex: none;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+/* Tighter, for a page that would not fit the window otherwise (options.js, balance). */
+html:not(.panel) .section.dense .field {
+  padding: 4px 12px;
+  row-gap: 4px;
+}
+
+html:not(.panel) .section.dense .card-title {
+  padding-block: 5px;
+}
+
+/* A font's name and its lists share one line. */
+html:not(.panel) .section.dense .field.font-field {
+  gap: 4px 6px;
+}
+
+html:not(.panel) .section.dense .font-field:has(.font-select) .row-text {
+  flex: 0 0 96px;
+}
+
+html:not(.panel) .section.dense .font-field .font-select {
+  flex: 1 1 90px;
+  width: auto;
+  min-width: 0;
+}
+
+html:not(.panel) .section.dense .font-field .select:not(.font-select) {
+  min-width: 0;
+}
+
+html:not(.panel) .section.dense :is(.section-cols, .section-col) {
+  gap: 10px;
+}
+
+html:not(.panel) .section.dense .section-head {
+  margin-bottom: 8px;
+}
+
+html:not(.panel) .section.dense {
+  margin-bottom: 0;
+}
+
+/* Tightest, for short windows: smaller controls and headings, same text. */
+:root:not(.panel):has(.section.is-active.tight) {
+  --topbar: 52px;
+}
+
+html:not(.panel) .content:has(> .section.is-active.tight) {
+  padding-block: 6px 8px;
+}
+
+html:not(.panel) .section.tight .section-head {
+  margin-bottom: 4px;
+}
+
+html:not(.panel) .section.tight .section-icon {
+  width: 28px;
+  height: 28px;
+}
+
+html:not(.panel) .section.tight .section-title {
+  font-size: 20px;
+}
+
+html:not(.panel) .section.tight .field {
+  padding: 2px 10px;
+  row-gap: 2px;
+}
+
+html:not(.panel) .section.tight .card-title {
+  padding-block: 3px;
+}
+
+html:not(.panel) .section.tight :is(.section-cols, .section-col) {
+  gap: 8px;
+}
+
+html:not(.panel) .section.tight .field > .segmented button {
+  padding-block: 1px;
+}
+
+html:not(.panel) .section.tight :is(.select, .num, .text-button, .font-input) {
+  height: 26px;
+  min-height: 0;
+}
+
+html:not(.panel) .section.tight .code-input {
+  height: 64px;
+}
+
+html:not(.panel) .section.tight .font-sample {
+  padding: 8px;
+}
+
+html:not(.panel) .section.tight .font-sample > i {
+  display: none;
+}
+
+/* A font's three lists get their own line, so their text isn't cut off. */
+html:not(.panel) .section.dense .font-field:has(select[data-setting$="Size"]) .row-text {
+  flex: 1 1 100%;
+}
+
+/* Short windows: the whole sidebar without scrolling it. */
+@media (min-width: 961px) and (max-height: 720px) {
+  :root:not(.panel) .nav {
+    gap: 0;
+    padding-block: 4px;
+  }
+
+  :root:not(.panel) .nav-item {
+    height: 30px;
+    flex: none;
+  }
+
+  :root:not(.panel) .nav-group {
+    padding-block: 6px 2px;
+  }
+
+  :root:not(.panel) .nav-links {
+    gap: 0;
+    padding-top: 4px;
+  }
+}
+
+/* ---------- Panel scale ---------- */
+/* Beside the menu the settings use the menu's own measures (13px text, short
+   rows, 28px controls), so about twice as many show without scrolling. */
+.panel .shell {
+  grid-template-columns: 45px minmax(0, 1fr);
+}
+
+.panel .nav {
+  width: 44px;
+  padding: 8px 5px;
+}
+
+.panel .nav:is(:hover, :focus-within):not(.held) {
+  width: 176px;
+}
+
+.panel .nav-item {
+  gap: 12px;
+  height: 30px;
+  padding: 0 7px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.panel .nav-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+.panel .nav-ind {
+  left: 5px;
+  right: 5px;
+}
+
+.panel .nav-ind::before {
+  left: -5px;
+}
+
+.panel .content {
+  padding: 8px 10px 14px;
+}
+
+.panel .section-head {
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.panel .section-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+}
+
+.panel .section-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.panel .section-title {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.panel .open-full {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+}
+
+.panel :is(.section-cols, .section-col) {
+  gap: 8px;
+}
+
+.panel .card {
+  border-radius: 10px;
+}
+
+.panel .card-title {
+  padding: 5px 12px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.panel .field {
+  column-gap: 8px;
+  row-gap: 6px;
+  min-height: 36px;
+  box-sizing: border-box;
+  padding: 5px 12px;
+}
+
+.panel .row-label {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.panel .row-desc {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* A choice sits on its title's line, and drops under it only when too long. */
+.panel .field:has(> .segmented) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.panel .field > .segmented {
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 100%;
+}
+
+/* On one line the title takes the spare room, so the buttons stay their own
+   size at the right; on a line of their own they fill it. */
+.panel .field:has(> .segmented) > .row-text {
+  flex: 999 1 auto;
+}
+
+.panel .segmented button {
+  flex: 1 0 auto;
+  padding: 3px 7px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.panel :is(.select, .num, .text-button, .font-input) {
+  height: 28px;
+  font-size: 12px;
+}
+
+.panel :is(.num-input, .num-unit) {
+  font-size: 12px;
+}
+

@@ -223,6 +223,11 @@
   border-top-color: #fff;
   border-radius: 50%;
   background: rgb(0 0 0 / 0.35);
+}
+
+/* Only while loading: a see-through spinner that keeps turning still costs a
+   style pass every frame. */
+:root[data-jt="on"] .jt-glance-stage[data-loading="true"] .jt-glance-spin i {
   animation: jt-glance-spin 800ms linear infinite;
 }
 
@@ -366,7 +371,7 @@
     transition: none;
   }
 
-  :root[data-jt="on"] .jt-glance-spin i {
+  :root[data-jt="on"] .jt-glance-stage[data-loading="true"] .jt-glance-spin i {
     animation: none;
   }
 }

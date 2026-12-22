@@ -53,28 +53,17 @@
                             <button data-value="large">Large</button>
                           </div>
                         </div>
-            <div class="field" data-keywords="theme light dark system mode windows">
-                          <div class="row-text">
-                            <span class="row-label" id="theme-label">Theme</span>
-                            <span class="row-desc">YouTube and these pages: follow the computer, or always light or dark.</span>
-                          </div>
-                          <div class="segmented" data-setting="theme" aria-labelledby="theme-label">
-                            <button data-value="system">System</button>
-                            <button data-value="light">Light theme</button>
-                            <button data-value="dark">Dark theme</button>
-                          </div>
+            <div class="field" data-keywords="theme light dark system mode windows black grey amoled shade">
+  <div class="row-text"><span class="row-label" id="theme-label">Theme</span>
+    <span class="row-desc">YouTube and these pages: follow the computer, or always light or dark.</span></div>
+  <div class="segmented" data-setting="themePick" aria-labelledby="theme-label">
+    <button data-value="system">System</button>
+    <button data-value="light">Light theme</button>
+    <button data-value="dark">Dark theme</button>
+    <button data-value="black">Black</button>
+    <button data-value="grey">Grey</button>
+  </div>
 </div>
-            <div class="field" data-keywords="theme dark black grey amoled">
-                          <div class="row-text">
-                            <span class="row-label" id="themeShade-label">Dark mode shade</span>
-                            <span class="row-desc">Dark background: default, pure black or grey. Only in dark mode.</span>
-                          </div>
-                          <div class="segmented" data-setting="themeShade" aria-labelledby="themeShade-label">
-                            <button data-value="default">Default</button>
-                            <button data-value="black">Black</button>
-                            <button data-value="grey">Grey</button>
-                          </div>
-                        </div>
             <div class="field" data-keywords="text size font zoom smaller bigger larger readable">
                           
                           <div class="row-text">
@@ -159,21 +148,17 @@
                           </span>
                           <input type="checkbox" class="switch" data-setting="feedsBar" />
                         </label>
-            <label class="field" data-keywords="search only home page feed empty logo">
-                          
+            <div class="field" data-keywords="search only home page feed empty logo subscriptions redirect">
                           <span class="row-text">
-                            <span class="row-label">Search-only Home</span>
-                            <span class="row-desc">Home shows just a search box, no videos.</span>
+                            <span class="row-label">Opening Home</span>
+                            <span class="row-desc">Videos as usual, just a search box, or straight to Subscriptions.</span>
                           </span>
-                          <input type="checkbox" class="switch" data-setting="searchHome" data-implied-by="hideSuggested" data-implied-title="On while suggested videos are hidden" />
-                        </label>
-            <label class="field" data-keywords="home subscriptions redirect">
-                          <span class="row-text">
-                            <span class="row-label">Home opens Subscriptions</span>
-                            <span class="row-desc">Home takes you to Subscriptions.</span>
-                          </span>
-                          <input type="checkbox" class="switch" data-setting="homeRedirect" />
-                        </label>
+                          <div class="segmented" data-setting="homeOpen">
+                            <button data-value="normal">Normal</button>
+                            <button data-value="search">Search only</button>
+                            <button data-value="subs">Subscriptions</button>
+                          </div>
+                        </div>
         </div>
       </section>
       <section class="step" data-step="watch" data-name="Video page" hidden>
@@ -220,27 +205,17 @@
                           </span>
                           <input type="checkbox" class="switch" data-setting="channelMenuArrow" />
                         </label>
-            <label class="field" data-keywords="share button hide remove">
+            <div class="field" data-keywords="share thanks report button hide remove">
                           <span class="row-text">
-                            <span class="row-label">Remove Share</span>
-                            <span class="row-desc">No Share button beside Like.</span>
+                            <span class="row-label">Buttons to remove under the video</span>
+                            <span class="row-desc">Pressed buttons are not shown beside Like.</span>
                           </span>
-                          <input type="checkbox" class="switch" data-setting="hideShare" />
-                        </label>
-            <label class="field" data-keywords="thanks super button hide remove tip">
-                          <span class="row-text">
-                            <span class="row-label">Remove Thanks</span>
-                            <span class="row-desc">No Thanks button beside Like.</span>
-                          </span>
-                          <input type="checkbox" class="switch" data-setting="hideThanks" />
-                        </label>
-            <label class="field" data-keywords="report flag button hide remove">
-                          <span class="row-text">
-                            <span class="row-label">Remove Report</span>
-                            <span class="row-desc">No Report button beside Like.</span>
-                          </span>
-                          <input type="checkbox" class="switch" data-setting="hideReport" />
-                        </label>
+                          <div class="segmented">
+                            <button data-toggle="hideShare">Share</button>
+                            <button data-toggle="hideThanks">Thanks</button>
+                            <button data-toggle="hideReport">Report</button>
+                          </div>
+                        </div>
         </div>
       </section>
       <section class="step" data-step="player" data-name="Player" hidden>
@@ -357,14 +332,14 @@
                           <option value="meta">Meta</option>
                         </select>
                       </label>
-            <label class="field" data-keywords="glance playlist list videos grid window manage remove reorder rename">
+            <label class="field" data-keywords="glance playlist list videos grid window manage remove reorder rename" data-show-when="glanceMode!=off">
                         <span class="row-text">
                           <span class="row-label">Playlist window</span>
                           <span class="row-desc">On the Playlists page, channel pages and search, a list opens in a window with its videos.</span>
                         </span>
                         <input type="checkbox" class="switch" data-setting="playlistGlance" />
                       </label>
-            <label class="field" data-keywords="glance volume sound loudness start">
+            <label class="field" data-keywords="glance volume sound loudness start" data-show-when="glanceMode!=off">
                           <span class="row-text">
                             <span class="row-label">Glance volume</span>
                             <span class="row-desc">How loud a video starts in the window. In percent.</span>
@@ -384,13 +359,17 @@
                           </span>
                           <input type="checkbox" class="switch" data-setting="blockAds" />
                         </label>
-            <label class="field" data-keywords="ads adverts advertisement skip mute dim quiet sponsored">
+            <div class="field" data-keywords="ads adverts advertisement skip mute dim quiet sponsored music">
                           <span class="row-text">
-                            <span class="row-label">Mute and dim ads</span>
-                            <span class="row-desc">Ads that get through are silent and dark.</span>
+                            <span class="row-label">Ads that get through</span>
+                            <span class="row-desc">Silent and dark, with elevator music if you like.</span>
                           </span>
-                          <input type="checkbox" class="switch" data-setting="adSkip" />
-                        </label>
+                          <div class="segmented" data-setting="adSound">
+                            <button data-value="off">Off</button>
+                            <button data-value="silent">Silent</button>
+                            <button data-value="music">With music</button>
+                          </div>
+                        </div>
             <label class="field" data-keywords="sponsorblock sponsor skip segments community">
                           <span class="row-text">
                             <span class="row-label">SponsorBlock</span>
@@ -398,7 +377,7 @@
                           </span>
                           <input type="checkbox" class="switch" data-setting="sponsorBlock" />
                         </label>
-            <label class="field" data-keywords="sponsorblock skip segment sponsor">
+            <label class="field" data-keywords="sponsorblock skip segment sponsor" data-show-when="sponsorBlock=true">
                           <span class="row-text">
                             <span class="row-label"><span class="sb-dot" style="background:#00d400"></span>Sponsor</span>
                             <span class="row-desc">Paid promotion.</span>
@@ -410,7 +389,7 @@
                             <option value="off">Off</option>
                           </select>
                         </label>
-            <label class="field" data-keywords="sponsorblock skip segment intro">
+            <label class="field" data-keywords="sponsorblock skip segment intro" data-show-when="sponsorBlock=true">
                         <span class="row-text">
                           <span class="row-label"><span class="sb-dot" style="background:#00ffff"></span>Intro</span>
                           <span class="row-desc">Opening animation or recap.</span>
@@ -422,7 +401,7 @@
                           <option value="off">Off</option>
                         </select>
                       </label>
-          <label class="field" data-keywords="sponsorblock skip segment self-promotion">
+          <label class="field" data-keywords="sponsorblock skip segment self-promotion" data-show-when="sponsorBlock=true">
                         <span class="row-text">
                           <span class="row-label"><span class="sb-dot" style="background:#ffff00"></span>Self-promotion</span>
                           <span class="row-desc">The creator’s own products.</span>
@@ -434,7 +413,7 @@
                           <option value="off">Off</option>
                         </select>
                       </label>
-          <label class="field" data-keywords="sponsorblock skip segment subscribe reminder">
+          <label class="field" data-keywords="sponsorblock skip segment subscribe reminder" data-show-when="sponsorBlock=true">
                         <span class="row-text">
                           <span class="row-label"><span class="sb-dot" style="background:#cc00ff"></span>Subscribe reminder</span>
                           <span class="row-desc">Asks to like, subscribe or follow.</span>
@@ -446,7 +425,7 @@
                           <option value="off">Off</option>
                         </select>
                       </label>
-          <label class="field" data-keywords="sponsorblock skip segment outro">
+          <label class="field" data-keywords="sponsorblock skip segment outro" data-show-when="sponsorBlock=true">
                         <span class="row-text">
                           <span class="row-label"><span class="sb-dot" style="background:#0202ed"></span>Outro</span>
                           <span class="row-desc">Ending credits and cards.</span>

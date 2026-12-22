@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 EXT = Path(__file__).resolve().parent.parent / 'extension'
-ATTRS = {'aria-label', 'title', 'placeholder', 'data-tip', 'data-implied-title'}
+ATTRS = {'aria-label', 'title', 'placeholder', 'data-tip', 'data-implied-title', 'data-name'}
 PAGES = ['options/options.html', 'popup/popup.html', 'welcome/welcome.html']
 STRING = r"""('(?:[^'\\]|\.)*'|"(?:[^"\\]|\.)*")"""
 
@@ -46,8 +46,6 @@ def strings():
         source = path.read_text(encoding='utf-8')
         found += [unquote(s) for s in re.findall(r'\bt\(' + STRING, source)]
     # Text passed to t() through a variable.
-    source = (EXT / 'ui/focus-map.js').read_text(encoding='utf-8')
-    found += [unquote(s) for s in re.findall(r'\b(?:label|desc): ' + STRING, source)]
     source = (EXT / 'content/enhance.js').read_text(encoding='utf-8')
     for start in ('const YOU_LINKS', 'const CREATE_LINKS'):
         found += re.findall(r"\['\w+', '([^']+)'", block(source, start, '];'))

@@ -1406,7 +1406,7 @@
   function homeIsEmpty() {
     const home = document.querySelector('ytd-page-manager > ytd-browse[page-subtype="home"]:not([hidden])');
     if (!home) return false;
-    if (settings.searchHome || settings.hideSuggested) return true;
+    if (settings.searchHome) return true;
     return !!home.querySelector('ytd-feed-nudge-renderer') && !home.querySelector('ytd-rich-item-renderer');
   }
 

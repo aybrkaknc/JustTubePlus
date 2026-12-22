@@ -25,7 +25,7 @@
   const MARGIN = 8; // Closest the box goes to the window's edges.
   let drag = null;
 
-  const wanted = () => settings.enabled && settings.floatPlayer && !settings.hideVideo;
+  const wanted = () => settings.enabled && settings.floatPlayer;
 
   function watchFlexy() {
     return location.pathname === '/watch' ? document.querySelector('ytd-watch-flexy:not([hidden])') : null;

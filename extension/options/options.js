@@ -9,7 +9,6 @@
   localize();
 
   globalThis.JustTubeUI.bindControls();
-  for (const el of document.querySelectorAll('[data-focus-map]')) globalThis.JustTubeFocusMap.mount(el);
 
   // Inside the menu's Settings column (popup.js): the sections are tabs, one
   // at a time, and the top bar is left to the menu.
@@ -17,6 +16,56 @@
   const panel = params.has('panel');
   if (params.get('theme') === 'light' || params.get('theme') === 'dark') document.documentElement.dataset.theme = params.get('theme');
   if (panel) document.documentElement.classList.add('panel');
+
+  // ---- Descriptions: behind an "i" beside the setting's name ----
+
+  const tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.hidden = true;
+  tip.setAttribute('aria-hidden', 'true');
+  document.body.append(tip);
+
+  /** Above the "i", or below it when there's no room; kept inside the window. */
+  function showTip(q, text) {
+    tip.textContent = text;
+    tip.hidden = false;
+    const at = q.getBoundingClientRect();
+    const left = Math.min(at.left - 12, document.documentElement.clientWidth - tip.offsetWidth - 8);
+    const above = at.top - tip.offsetHeight - 6;
+    tip.style.left = `${Math.max(8, left)}px`;
+    tip.style.top = `${above >= 8 ? above : at.bottom + 6}px`;
+  }
+
+  const hideTip = () => {
+    tip.hidden = true;
+  };
+  addEventListener('scroll', hideTip, { capture: true, passive: true });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideTip();
+  });
+
+  // Descriptions with an id are status lines that change; they stay in view.
+  for (const desc of document.querySelectorAll('.field .row-text > .row-desc:not([id])')) {
+    const label = desc.parentElement.querySelector(':scope > .row-label');
+    if (!label) continue;
+    // A span, not a button: a button would take the row's label from its control.
+    const q = document.createElement('span');
+    q.className = 'tip-q';
+    q.tabIndex = 0;
+    q.setAttribute('role', 'img');
+    q.setAttribute('aria-label', desc.textContent.trim());
+    const show = () => showTip(q, desc.textContent.trim());
+    q.addEventListener('mouseenter', show);
+    q.addEventListener('focus', show);
+    q.addEventListener('mouseleave', hideTip);
+    q.addEventListener('blur', hideTip);
+    q.addEventListener('click', (e) => {
+      e.preventDefault(); // Not a click on the row: the switch stays as it is.
+      show();
+    });
+    label.after(q);
+    desc.parentElement.classList.add('has-tip');
+  }
 
   // ---- Side nav: jumps to a section and highlights the one in view ----
 
@@ -97,7 +146,15 @@
 
   // ---- Pages: one section at a time, its cards in balanced columns ----
 
-  const MIN_COL = 420; // The narrowest a column gets, in px.
+  // Tried in order until the page fits the window: the narrowest a column gets
+  // (px), and whether rows and gaps are tightened.
+  const LAYOUTS = [
+    { min: 420, dense: false },
+    { min: 360, dense: false },
+    { min: 360, dense: true },
+    { min: 310, dense: true },
+    { min: 310, dense: true, tight: true }, // Short windows.
+  ];
   const GAP = 16;
   const cardsOf = new Map(); // section -> its cards, in order
   for (const s of sections) {
@@ -148,13 +205,31 @@
     return best;
   }
 
-  /** Puts a page's cards in as many columns as fit, with the columns ending at about the same height. */
+  /** Whether a page's cards end inside the window. */
+  function fits(wrap) {
+    let bottom = wrap.offsetHeight + parseFloat(getComputedStyle(wrap.parentElement).marginBottom)
+      + parseFloat(getComputedStyle(wrap.closest('.content')).paddingBottom);
+    for (let el = wrap; el; el = el.offsetParent) bottom += el.offsetTop;
+    return bottom <= innerHeight;
+  }
+
+  /** Lays a page out so it needs no scrolling, if any layout manages that. */
   function balance(s) {
     const wrap = s.querySelector(':scope > .section-cols');
     const cards = cardsOf.get(s);
     if (!wrap || !cards || !wrap.clientWidth) return;
+    for (const layout of panel ? LAYOUTS.slice(0, 1) : LAYOUTS) {
+      s.classList.toggle('dense', layout.dense);
+      s.classList.toggle('tight', !!layout.tight);
+      arrange(wrap, cards, layout.min);
+      if (fits(wrap)) break;
+    }
+  }
+
+  /** Puts a page's cards in as many columns as fit, with the columns ending at about the same height. */
+  function arrange(wrap, cards, min) {
     const shown = cards.filter((c) => !c.hidden);
-    const n = Math.max(1, Math.min(shown.length, Math.floor((wrap.clientWidth + GAP) / (MIN_COL + GAP))));
+    const n = Math.max(1, Math.min(shown.length, Math.floor((wrap.clientWidth + GAP) / (min + GAP))));
     const cols = Array.from({ length: n }, () => {
       const col = document.createElement('div');
       col.className = 'section-col';
@@ -189,6 +264,11 @@
     cancelAnimationFrame(balancing);
     balancing = requestAnimationFrame(balanceAll);
   }).observe(document.querySelector('.content'));
+  // A change of height alone leaves .content's size as it was.
+  addEventListener('resize', () => {
+    cancelAnimationFrame(balancing);
+    balancing = requestAnimationFrame(balanceAll);
+  });
 
   /** Shows one section, from the top. */
   function showTab(id) {
@@ -224,27 +304,6 @@
       }
     });
   }
-
-  // Previous and next section at the end of each page.
-  sections.forEach((s, i) => {
-    const bar = document.createElement('div');
-    bar.className = 'section-nav';
-    for (const k of [i - 1, i + 1]) {
-      const other = sections[k];
-      if (!other) continue;
-      const name = other.querySelector('.section-title').textContent;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = k < i ? t('Previous: $1', name) : t('Next: $1', name);
-      if (k > i) b.className = 'section-next';
-      b.addEventListener('click', () => {
-        showTab(other.id);
-        if (!panel) history.replaceState(null, '', `#${other.id}`);
-      });
-      bar.append(b);
-    }
-    s.append(bar);
-  });
 
   if (panel) {
     // One button in every section's head: the same settings, full page, in a new tab.

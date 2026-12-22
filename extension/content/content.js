@@ -108,19 +108,6 @@
     hideSurveys: 'data-jt-hide-surveys',
     subsLatestOnly: 'data-jt-subs-latest',
     subscriptionsButton: 'data-jt-subs-button',
-    hideSuggested: 'data-jt-hide-suggested',
-    hideUpNext: 'data-jt-hide-up-next',
-    hideVideo: 'data-jt-hide-video',
-    hideEndFeed: 'data-jt-hide-end-feed',
-    hideEndCards: 'data-jt-hide-end-cards',
-    hideComments: 'data-jt-hide-comments',
-    hideCommentAvatars: 'data-jt-hide-comment-avatars',
-    hideMerch: 'data-jt-hide-merch',
-    hideVideoInfo: 'data-jt-hide-video-info',
-    hideVideoButtons: 'data-jt-hide-video-buttons',
-    hideVideoChannel: 'data-jt-hide-video-channel',
-    hideVideoDescription: 'data-jt-hide-video-description',
-    hideHeader: 'data-jt-hide-header',
     // Read by quality.js, player-api.js and codecs.js.
     qualityFullscreen: 'data-jt-quality-fs',
     qualityPlaylist: 'data-jt-quality-list',
@@ -145,12 +132,6 @@
     for (const [key, name] of Object.entries(ATTRS)) {
       const v = s[key];
       attrs[name] = typeof v === 'boolean' ? (v ? 'on' : 'off') : v;
-    }
-    // Hiding all suggested videos also makes Home a search page and hides Up
-    // next.
-    if (s.hideSuggested) {
-      attrs['data-jt-search-home'] = 'on';
-      attrs['data-jt-hide-up-next'] = 'on';
     }
     attrs['data-jt-dim-thumbs'] = s.dimLevel < 100 ? 'on' : 'off';
     attrs['data-jt-font'] = s.font === 'inter' || s.font === 'youtube' ? s.font : 'custom';

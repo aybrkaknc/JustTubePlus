@@ -1,5 +1,4 @@
-/* The menu is one 336px column. "Hide parts of YouTube" adds a second one.
-   The panel in YouTube's top bar is as wide as the columns. */
+/* The menu is one 336px column; Settings opens as a second one. The panel in YouTube's top bar is as wide as the columns. */
 body {
   display: flex;
   align-items: stretch;
@@ -27,7 +26,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px 2px;
+  padding: 10px 14px;
 }
 
 /* Rate, Ko-fi, feedback, Discord and GitHub, right of All settings. */
@@ -160,24 +159,37 @@ main .row {
 }
 
 /* All settings: opens the settings page. */
+/* One capsule, two buttons: ‹‹ opens the settings beside the menu, the gear
+   opens the full page. */
+.settings-split {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: var(--line) solid var(--hairline-strong);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
 .settings-button {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 12px 0 8px;
-  border: var(--line) solid var(--hairline-strong);
-  border-radius: var(--r-sm);
-  background: var(--bg);
+  justify-content: center;
+  min-width: 36px;
+  height: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--text);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 120ms ease;
+  transition: background-color 120ms ease, color 120ms ease;
 }
 
 .settings-button:hover {
-  background: var(--surface);
+  background: var(--hairline-strong);
 }
 
 .settings-button:focus-visible {
@@ -186,13 +198,48 @@ main .row {
 }
 
 .settings-button svg {
+  flex: none;
   width: 18px;
   height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.settings-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--hairline-strong);
+}
+
+/* The name slides out on hover or keyboard focus. */
+.settings-label {
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 220ms ease, margin 220ms ease, opacity 160ms ease;
+}
+
+.settings-button:is(:hover, :focus-visible) .settings-label {
+  max-width: 130px;
+  margin-left: 6px;
+  opacity: 1;
+}
+
+.when-open,
+.settings-here[aria-expanded="true"] .when-closed {
+  display: none;
+}
+
+.settings-here[aria-expanded="true"] .when-open {
+  display: inline;
+}
+
+.settings-here[aria-expanded="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* First open after installing: a note above All settings, its arrow at the
@@ -239,7 +286,7 @@ main .row {
   cursor: pointer;
 }
 
-.settings-hint:not([hidden]) ~ .settings-button {
+.settings-hint:not([hidden]) ~ .settings-split {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -260,127 +307,8 @@ main .row-label {
   min-width: 0;
 }
 
-/* ---------- Hide parts of YouTube ---------- */
-/* A row like the others. Clicking it opens the map (focus-map.js) in a
-   column to the right. The column grows wider, so the panel widens instead
-   of scrolling. */
-.hide-parts-toggle {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  margin: 0 -16px -16px;
-  padding: 0 16px;
-  border: 0;
-  border-top: var(--line) solid var(--hairline);
-  background: none;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 120ms ease;
-}
-
-.hide-parts-toggle:hover,
-.hide-parts-toggle[aria-expanded="true"] {
-  background: var(--surface);
-}
-
-.hide-parts-toggle svg {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.hide-parts-icon,
-.hide-parts-chevron {
-  color: var(--text-2);
-}
-
-.hide-parts-toggle .row-label {
-  flex: 1;
-}
-
-.hide-parts-count {
-  white-space: nowrap;
-  color: var(--text-2);
-  font-size: 12px;
-}
-
-.hide-parts-count[data-n]:not([data-n="0"]) {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-}
-
-.hide-parts-chevron {
-  transition: rotate 240ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.hide-parts-toggle[aria-expanded="true"] .hide-parts-chevron {
-  rotate: 180deg;
-}
-
-/* The side column. */
-.hide-parts {
-  width: 0;
-  /* Takes no height when closed. */
-  height: 0;
-  align-self: flex-start;
-  overflow: hidden;
-  border-left: var(--line) solid transparent;
-  transition: width 280ms cubic-bezier(0.2, 0, 0, 1), border-color 280ms ease;
-}
-
-.popup-open .hide-parts {
-  width: 353px; /* 352 + the divider. */
-  height: auto;
-  align-self: stretch;
-  border-left-color: var(--hairline);
-}
-
-.hide-parts-inner {
-  display: grid;
-  align-content: start;
-  gap: 12px;
-  width: 352px;
-  padding: 16px 24px;
-  opacity: 0;
-  transition: opacity 200ms ease;
-}
-
-.popup-open .hide-parts-inner {
-  opacity: 1;
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-  .hide-parts,
-  .hide-parts-inner,
-  .hide-parts-chevron {
-    transition: none;
-  }
-}
-
 .brand .logo-plus {
   margin-left: -8px;
-}
-
-/* ---------- One page: no scrolling ---------- */
-/* The browser cuts a menu at 600px. Everything is tight so the whole menu
-   fits, also with the first-open note. */
-
-.popup-status {
-  margin: 0;
-  padding: 0 14px 8px;
-  border-bottom: var(--line) solid var(--hairline);
-  color: var(--text-2);
-  font-size: 11.5px;
 }
 
 main {
@@ -392,225 +320,8 @@ main .row {
   min-height: 30px;
 }
 
-/* ---------- Quick switches ---------- */
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.tile {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  padding: 8px 4px 7px;
-  border: var(--line) solid var(--hairline);
-  border-radius: 10px;
-  line-height: 1.2;
-  text-align: center;
-  cursor: pointer;
-  transition: background-color 120ms ease, border-color 120ms ease;
-}
-
-.tile:hover {
-  background: var(--surface);
-}
-
-.tile-input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.tile svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.tile-name {
-  font-size: 11.5px;
-  font-weight: 500;
-}
-
-/* On or off: a dot in the corner, red when on. */
-.tile::after {
-  content: "";
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--hairline-strong);
-}
-
-.tile:has(.tile-input:checked) {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
-}
-
-.tile:has(.tile-input:checked)::after {
-  background: var(--accent);
-}
-
-.tile:has(.tile-input:focus-visible) {
-  outline: 2px solid var(--focus);
-}
-
-/* ---------- Choices ---------- */
-
-.row-columns {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.row-columns .row-label {
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.row-columns .segmented {
-  flex: none;
-}
-
-.row-columns .segmented button {
-  flex: none;
-  min-width: 0;
-  padding: 0 8px;
-  font-size: 12px;
-}
-
-/* Quality and Speed side by side, each a label with its list. */
-.pairs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.pair {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  height: 32px;
-  padding: 0 4px 0 10px;
-  border: var(--line) solid var(--hairline-strong);
-  border-radius: var(--r-sm);
-}
-
-.pair-label {
-  font-size: 12px;
-}
-
-main .pair .select {
-  width: auto;
-  min-width: 0;
-  height: 28px;
-  border: 0;
-  background-color: transparent;
-  color: var(--text-2);
-  font-size: 12px;
-}
-
-/* ---------- This video ---------- */
-
-.this-video {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-width: 0;
-  gap: 6px;
-  padding: 8px 10px;
-  border: var(--line) solid var(--hairline);
-  border-radius: 10px;
-}
-
-.this-video[hidden] {
-  display: none;
-}
-
-.this-video-open {
-  padding: 0;
-  border: 0;
-}
-
-.video-info {
-  min-width: 0;
-  overflow: hidden;
-}
-
-.video-text {
-  display: block;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.video-channel {
-  font-weight: 500;
-}
-
-.video-title {
-  color: var(--text-2);
-  font-size: 11.5px;
-}
-
-.video-title::before {
-  content: " · ";
-}
-
-.video-buttons {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.video-buttons .text-button,
-#open-youtube {
-  height: 28px;
-  padding: 0 8px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-#open-youtube {
-  width: 100%;
-}
-
-/* ---------- The package ---------- */
-
-#pack button {
-  flex: 1;
-}
-
-/* ---------- Bottom ---------- */
-
-.hide-parts-toggle {
-  min-height: 40px;
-  margin: 0 -14px -10px;
-  padding: 0 14px;
-}
-
 .popup-footer {
   padding: 8px 14px;
-}
-
-/* The first-open note takes room: the "Hide parts" row waits until it is gone. */
-body:has(.settings-hint:not([hidden])) .hide-parts-toggle {
-  display: none;
 }
 
 /* The setup wizard, a button like the links beside it. */
@@ -621,37 +332,9 @@ button.icon-link {
   cursor: pointer;
 }
 
-/* ---------- The map fits the menu ---------- */
-/* Open, the side column is not taller than the menu, so the menu does not
-   stretch and push its footer down. */
-.hide-parts-inner {
-  gap: 8px;
-  padding: 12px 24px;
-}
-
-.hide-parts .fmap-stage {
-  zoom: 0.75;
-}
-
-.hide-parts .fmap-caption {
-  min-height: 50px;
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.35;
-}
-
-.hide-parts .fmap-chips {
-  gap: 4px;
-}
-
-.hide-parts .fmap-chip {
-  height: 24px;
-  padding: 0 9px;
-}
-
 /* ---------- Settings column ---------- */
 /* The settings page beside the menu, section by section (options.html?panel=1).
-   Opens like the Hide parts column: the panel grows and the column slides in.
+   When it opens, the panel grows and the column slides in.
    Closed, it takes no room; open, it is as tall as the menu. */
 .settings-col {
   position: relative;
@@ -688,14 +371,6 @@ button.icon-link {
 }
 
 .settings-chevron {
-  width: 18px;
-  height: 18px;
-  margin-left: auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
   transition: rotate 280ms ease;
 }
 
@@ -706,18 +381,17 @@ button.icon-link {
 @media (prefers-reduced-motion: reduce) {
   .settings-col,
   .settings-frame,
-  .settings-chevron {
+  .settings-chevron,
+  .settings-label {
     transition: none;
   }
 }
 
 /* ---------- Separate cards ---------- */
-/* Settings, the menu and Hide parts of YouTube are three cards with a gap
-   between, each with its own border and corners. Settings opens on the left,
-   Hide parts on the right. In YouTube's panel the page shows through the gaps
-   and both can be open at once. In the toolbar's window nothing is see-through,
-   so a backdrop shows in the gaps, and, as the window is at most 800px wide,
-   only one side card is open at a time (popup.js). */
+/* Settings and the menu are two cards with a gap between, each with its own
+   border and corners. Settings opens on the left. In YouTube's panel the page
+   shows through the gap. In the toolbar's window nothing is see-through, so a
+   backdrop shows there. */
 :root {
   --card-bg: #f8f8f9;
   --backdrop: #ffffff;
@@ -757,7 +431,7 @@ html:not(.embedded) body {
 }
 
 html:not(.embedded) {
-  --settings-w: 430px; /* 16 + 338 + 10 + 430 fits the 800px window. */
+  --settings-w: 440px; /* 338 + 440 fits the 800px window. */
 }
 
 html:not(.embedded) body {
@@ -765,8 +439,7 @@ html:not(.embedded) body {
 }
 
 .popup-col,
-.settings-col,
-.hide-parts {
+.settings-col {
   position: relative;
   overflow: hidden;
   border-radius: 12px;
@@ -778,8 +451,7 @@ html:not(.embedded) body {
 }
 
 .popup-col::after,
-.settings-col::after,
-.hide-parts::after {
+.settings-col::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -789,8 +461,7 @@ html:not(.embedded) body {
   pointer-events: none;
 }
 
-.settings-col,
-.hide-parts {
+.settings-col {
   border: 0;
   margin: 0;
   transition: width 280ms cubic-bezier(0.2, 0, 0, 1), margin 280ms cubic-bezier(0.2, 0, 0, 1);
@@ -801,14 +472,196 @@ html:not(.embedded) body {
   margin-right: 10px;
 }
 
-.popup-open .hide-parts {
-  width: 354px; /* 352 + the border. */
-  margin-left: 10px;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .settings-col,
-  .hide-parts {
+  .settings-col {
     transition: none;
   }
 }
+
+/* The toolbar's window can't be see-through, so there the cards fill it edge
+   to edge, with no backdrop around them; a line parts Settings from the menu. */
+html:not(.embedded) body {
+  padding: 0;
+}
+
+html:not(.embedded) :is(.popup-col, .settings-col) {
+  margin: 0;
+  border-radius: 0;
+}
+
+html:not(.embedded) :is(.popup-col, .settings-col)::after {
+  content: none;
+}
+
+html:not(.embedded) .settings-open .settings-col {
+  border-right: var(--line) solid var(--hairline);
+}
+
+html:not(.embedded),
+html:not(.embedded) body {
+  background: var(--bg);
+}
+
+/* In YouTube's panel the cards hold on to the right edge, where the panel is
+   pinned, while Settings slides out to the left. */
+.embedded body {
+  margin-left: auto;
+}
+
+/* ---------- Header ---------- */
+.brand-block {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.popup-status {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+/* ---------- Blocks ---------- */
+.popup-col > main {
+  display: block;
+  padding: 0;
+}
+
+.sec {
+  padding: 10px 14px;
+  border-top: var(--line) solid var(--hairline);
+}
+
+/* A tab that is neither (a YouTube tab still loading) has no top block. */
+.sec-top:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+.sec-top .row-columns {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0;
+}
+
+.sec-top .row-columns[hidden],
+.this-video[hidden] {
+  display: none;
+}
+
+.row-columns .segmented button {
+  flex: none;
+  min-width: 34px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+.video-text {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.video-channel {
+  margin-right: 6px;
+  font-weight: 500;
+}
+
+.video-title {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+.video-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+#open-youtube {
+  width: 100%;
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  height: 30px;
+  padding: 0 2px 0 10px;
+  border: var(--line) solid var(--hairline-strong);
+  border-radius: var(--r-sm);
+}
+
+.pair-label {
+  font-weight: 500;
+}
+
+main .pair .select {
+  width: auto;
+  min-width: 0;
+  height: 26px;
+  border: 0;
+  background-color: transparent;
+}
+
+/* ---------- Quick switches ---------- */
+.sec-quick {
+  padding-block: 6px;
+}
+
+.quick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  cursor: pointer;
+}
+
+.quick svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.quick:has(input:checked) svg {
+  stroke: var(--accent);
+}
+
+.quick-name {
+  flex: 1;
+  font-size: 13px;
+}
+
+/* ---------- Switched off ---------- */
+.popup-off {
+  display: none;
+  margin: 0;
+  padding: 18px 14px;
+  border-top: var(--line) solid var(--hairline);
+  color: var(--text-2);
+  text-align: center;
+}
+
+.jt-off .popup-col > main {
+  display: none;
+}
+
+.jt-off .popup-off {
+  display: block;
+}
+

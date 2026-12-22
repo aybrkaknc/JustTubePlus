@@ -237,6 +237,8 @@
       half.classList.add('jt-ch-half');
       own.append(only, half);
       if (globalThis.JustTubeApi?.signedIn()) own.append(button('play', t('Play all'), () => playAll(listKind())));
+      // Marked for channel.css: a :has() here would be tried on every element.
+      chips.parentElement.classList.add('jt-ch-row');
       chips.parentElement.append(own);
     }
     own.querySelector('.jt-ch-only').setAttribute('aria-pressed', String(unwatched));
@@ -316,7 +318,7 @@
   }
 
   function searchRow(page) {
-    const row = kit.el('div', 'jt-ch-search');
+    const row = kit.el('div', 'jt-ch-search jt-ch-row');
     const kinds = kit.el('div', 'jt-ch-kinds');
     for (const [value, label] of [['all', t('All')], ['videos', t('Video results')], ['lists', t('Lists')]]) {
       const b = kit.el('button', 'jt-ch-btn');

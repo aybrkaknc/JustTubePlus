@@ -10,7 +10,7 @@
 }
 
 /* Not over a full-screen video. */
-:root[data-jt="on"]:has(:fullscreen) .jt-tray {
+:root[data-jt="on"][data-jt-full] .jt-tray {
   display: none;
 }
 

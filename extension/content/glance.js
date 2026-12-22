@@ -227,6 +227,16 @@
     }, 900);
   }
 
+  /** Jumps in the open video. An ad is left to play. */
+  function seekBy(seconds) {
+    if (!player.ready || player.ad || player.id !== want?.id) return;
+    // Kept here too, so quick presses add up before the player reports back.
+    player.time = Math.max(0, Math.min((player.time ?? 0) + seconds, player.dur || Infinity));
+    send('seekTo', player.time, true);
+    showEnd(false);
+    flash(`${seconds > 0 ? '+' : '−'}${Math.abs(seconds)} s`);
+  }
+
   /**
    * The wheel, as on the video page: volume, or with Ctrl the speed. With the
    * setting off it does nothing, but the page behind still doesn't scroll.
@@ -1042,9 +1052,9 @@
   const typing = (el) => el instanceof Element && !!el.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]');
 
   /**
-   * The window's keys: Right or N next video, Left or B previous, P pin, Esc
-   * close; Tab stays inside the open window. The arrows take over the player's
-   * 5 second seek while the window is open (not pinned). True when the key was used.
+   * The window's keys: N next video, B previous, Right and Left 5 seconds on
+   * or back, P pin, Esc close; Tab stays inside the open window. The arrows are
+   * the window's while it is open (not pinned). True when the key was used.
    */
   function handleKey(e) {
     if (state === 'idle') return false;
@@ -1068,8 +1078,9 @@
     if (typing(e.target) || e.ctrlKey || e.altKey || e.metaKey) return false;
     if (e.key === 'Escape') closeGlance();
     else if (e.shiftKey) return false;
-    else if (e.key === 'n' || e.key === 'N' || (e.key === 'ArrowRight' && state === 'open')) step(1);
-    else if (e.key === 'b' || e.key === 'B' || (e.key === 'ArrowLeft' && state === 'open')) step(-1);
+    else if (e.key === 'n' || e.key === 'N') step(1);
+    else if (e.key === 'b' || e.key === 'B') step(-1);
+    else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && state === 'open') seekBy(e.key === 'ArrowRight' ? 5 : -5);
     else if (e.key === 'p' || e.key === 'P') setPinned(state !== 'pinned');
     else return false;
     e.preventDefault();

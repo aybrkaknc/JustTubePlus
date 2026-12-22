@@ -14,14 +14,12 @@
   const forcedTheme = params.get('theme');
   if (forcedTheme === 'light' || forcedTheme === 'dark') document.documentElement.dataset.theme = forcedTheme;
 
-  // The Settings column is as wide as the window allows: 440 to 553px. With
-  // Hide parts of YouTube open too, that column's width is taken off first.
+  // The Settings column is as wide as the window allows: 380 to 440px.
   let hostWidth = 0;
   function fitSettings() {
     if (!hostWidth) return;
-    const hide = document.body.classList.contains('popup-open') ? 354 + 10 : 0;
-    const room = hostWidth - 16 - 338 - 10 - hide; // The panel's margin, the menu card, the gap to Settings.
-    document.documentElement.style.setProperty('--settings-w', `${Math.max(440, Math.min(553, Math.floor(room)))}px`);
+    const room = hostWidth - 16 - 338 - 10; // The panel's margin, the menu card, the gap to Settings.
+    document.documentElement.style.setProperty('--settings-w', `${Math.max(380, Math.min(440, Math.floor(room)))}px`);
   }
   window.addEventListener('message', (e) => {
     // The Settings card asks to close the panel after it opened the full page.
@@ -42,11 +40,24 @@
     // The menu does not scroll, so a wheel turn over it would move YouTube's
     // page behind the panel. (The Settings column holds its own scroll, below.)
     document.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
-    // Reports the size every frame, so the panel grows with the side column.
-    new ResizeObserver(() => {
-      const r = document.body.getBoundingClientRect();
-      tellPage({ height: Math.ceil(r.height), width: Math.ceil(r.width) });
-    }).observe(document.body);
+    new ResizeObserver(() => tellSize()).observe(document.body);
+  }
+
+  /*
+   * The size of YouTube's panel. While Settings is open it is the full width
+   * from the first frame: the page resizes the panel a frame late, which made
+   * the menu shake if it grew along with the column. The spare room is
+   * see-through, and the cards stay at the right edge (popup.css).
+   */
+  function tellSize() {
+    if (!embedded) return;
+    const r = document.body.getBoundingClientRect();
+    let width = r.width;
+    if (document.body.classList.contains('settings-open')) {
+      const column = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--settings-w')) || 440;
+      width = Math.max(width, document.querySelector('.popup-col').offsetWidth + 10 + column);
+    }
+    tellPage({ height: Math.ceil(r.height), width: Math.ceil(width) });
   }
 
   // First open after installing: a note that more settings are in All
@@ -70,40 +81,22 @@
   // ---- The line under the logo ----
 
   async function showStatus(settings) {
+    if (!settings.enabled) return void ($('status').textContent = t('JustTubePlus is off'));
     const parts = [settings.blockAds ? t('Ad blocking on') : t('Ad blocking off')];
     const saved = Math.round(((await api.storage.local.get('sbSaved').catch(() => ({}))).sbSaved || 0) / 60);
     if (settings.sponsorBlock && saved > 0) parts.push(t('SponsorBlock saved $1', saved >= 60 ? t('$1 h $2 min', Math.floor(saved / 60), saved % 60) : t('$1 min', saved)));
     $('status').textContent = parts.join(' · ');
   }
 
-  // ---- Switches that change more than one setting ----
+  // ---- Hide Shorts: one choice of the three the setting has ----
 
-  const clips = document.querySelector('[data-tile="clips"]');
   const shorts = document.querySelector('[data-tile="shorts"]');
 
-  function showTiles(settings) {
-    clips.checked = settings.clipButton || settings.downloadButton;
+  function showShorts(settings) {
     shorts.checked = settings.shorts === 'hide';
   }
 
-  clips.addEventListener('change', () => save({ clipButton: clips.checked, downloadButton: clips.checked }));
   shorts.addEventListener('change', () => save({ shorts: shorts.checked ? 'hide' : 'player' }));
-
-  // ---- Package ----
-
-  function showPack(settings) {
-    const now = globalThis.JustTubePresets.detect(settings);
-    for (const button of document.querySelectorAll('#pack button')) button.setAttribute('aria-pressed', String(button.dataset.pack === now));
-  }
-
-  for (const button of document.querySelectorAll('#pack button')) {
-    button.addEventListener('click', async () => {
-      if (button.dataset.pack === 'custom') return openSettings();
-      if (!confirm(t('This changes the settings the setup asks about. Continue?'))) return;
-      await globalThis.JustTubePresets.apply(button.dataset.pack);
-      api.storage.local.set({ wizardPack: button.dataset.pack }).catch(() => {});
-    });
-  }
 
   // ---- This video ----
 
@@ -119,7 +112,10 @@
   async function showVideo() {
     const info = await sendToPage({ type: 'jt:page-info' });
     $('not-youtube').hidden = !!info || embedded;
-    $('this-video').hidden = !info?.watch || !info.channel;
+    const onVideo = !!info?.watch && !!info.channel;
+    $('this-video').hidden = !onVideo;
+    // Videos per row: on YouTube's lists, where it shows at once.
+    $('feed-block').hidden = onVideo || (!info && !embedded);
     if (info?.watch && info.channel) {
       $('video-channel').textContent = info.channel.name;
       $('video-title').textContent = info.title;
@@ -154,33 +150,35 @@
     closeMenu();
   }
 
-  // Settings: the settings page opens as a column beside the menu, like Hide
-  // parts of YouTube. Settings is on the left, Hide parts on the right, and
-  // both can be open.
+  // Settings: the settings page opens as a column beside the menu.
   const settingsButton = document.getElementById('open-options');
   const settingsFrame = document.querySelector('.settings-frame');
 
+  function loadSettings() {
+    if (settingsFrame.getAttribute('src')) return;
+    const dark = document.documentElement.dataset.theme;
+    settingsFrame.src = settingsFrame.dataset.src + (dark ? `&theme=${dark}` : '');
+  }
+  // Loaded once the menu is up, still closed: loading it as the column opened
+  // froze the slide for a few frames.
+  setTimeout(loadSettings, 250);
+
   function setSettings(open) {
+    if (open) loadSettings();
     settingsButton.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('settings-open', open);
     settingsFrame.inert = !open;
-    if (open && !settingsFrame.getAttribute('src')) {
-      const dark = document.documentElement.dataset.theme;
-      settingsFrame.src = settingsFrame.dataset.src + (dark ? `&theme=${dark}` : '');
-    }
+    tellSize();
   }
 
-  function setHideParts(open) {
-    toggle.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('popup-open', open);
-    inner.inert = !open;
-    fitSettings();
-  }
+  $('open-full').addEventListener('click', () => {
+    if (!hint.hidden) closeHint();
+    openSettings();
+  });
 
   settingsButton.addEventListener('click', () => {
     if (!hint.hidden) closeHint();
     const open = settingsButton.getAttribute('aria-expanded') !== 'true';
-    if (open && !embedded) setHideParts(false); // The toolbar window has room for one.
     setSettings(open);
   });
 
@@ -192,26 +190,12 @@
 
   const render = (settings) => {
     showStatus(settings);
-    showTiles(settings);
-    showPack(settings);
+    showShorts(settings);
+    // Switched off, only the switch and the footer stay.
+    document.body.classList.toggle('jt-off', !settings.enabled);
   };
   load().then(render);
   onChange(render);
   showVideo();
 
-  // Hide parts of YouTube: opens the map in a column beside the menu.
-  const toggle = document.querySelector('.hide-parts-toggle');
-  const inner = document.querySelector('.hide-parts-inner');
-  const count = document.getElementById('hide-parts-count');
-  const mapRoot = document.querySelector('[data-focus-map]');
-  mapRoot.addEventListener('fmap-change', (e) => {
-    count.dataset.n = String(e.detail);
-    count.textContent = e.detail ? t('$1 hidden', e.detail) : t('None hidden');
-  });
-  globalThis.JustTubeFocusMap.mount(mapRoot);
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    if (open && !embedded) setSettings(false);
-    setHideParts(open);
-  });
 })();
