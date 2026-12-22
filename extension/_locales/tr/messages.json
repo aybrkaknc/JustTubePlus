@@ -155,9 +155,6 @@
   "a_short_channel_header_with_its_numbers__ae301292": {
     "message": "Sayılarıyla kısa kanal başlığı; videoların üstünde İzlediklerimi Gizle, Yarıda Bıraktıklarım ve Tümünü oynat."
   },
-  "a_shorter_left_menu_without_explore_and__99633fe3": {
-    "message": "Sol menüden Keşfet ve alt bağlantılar kalkar."
-  },
   "a_sunny_walk_along_the_bosphorus_ee667803": {
     "message": "Işığın şöleni: Boğaz kıyısında güneşli bir yürüyüş"
   },
@@ -944,11 +941,29 @@
   "hide_watched_videos_14942ee5": {
     "message": "İzlenen videoları gizle"
   },
+  "hides_explore_and_the_footer_links_in_th_20c1859d": {
+    "message": "Sol menüdeki Keşfet ve alt bağlantıları gizler."
+  },
   "hides_little_watched_videos_on_home_topi_4632a980": {
     "message": "Ana sayfa, konu sayfaları ve önerilerde az izlenenleri gizler."
   },
+  "hides_the_ask_button_ai_summaries_and_qu_b39e908": {
+    "message": "Sor düğmesini, yapay zeka özetlerini ve testleri gizler."
+  },
+  "hides_the_join_buttons_and_members_only__72e8a287": {
+    "message": "Katıl düğmelerini ve üyelere özel videoları gizler."
+  },
+  "hides_the_shorts_rows_on_subscriptions_b49ea026": {
+    "message": "Abonelikler sayfasındaki Shorts satırlarını gizler."
+  },
   "hides_the_little_and_t_key_labels_keys_s_421eee22": {
     "message": "/ ve T tuş etiketleri gizlenir, tuşlar çalışır."
+  },
+  "hides_the_topic_row_all_music_gaming_on__33e4168e": {
+    "message": "Ana sayfadaki konu satırını (Tümü, Müzik, Oyun) gizler."
+  },
+  "hides_watched_videos_on_home_subscriptio_e44f6b38": {
+    "message": "İzlenen videoları ana sayfa, Abonelikler, kanal ve konu sayfaları ile önerilerde gizler."
   },
   "history_7d96597f": {
     "message": "Geçmiş"
@@ -1096,9 +1111,6 @@
   },
   "layout_f788421f": {
     "message": "Düzen"
-  },
-  "leaves_the_shorts_rows_out_of_subscripti_13b0af9": {
-    "message": "Abonelikler sayfasında Shorts satırlarını göstermez."
   },
   "light_8ad2f8cf": {
     "message": "İnce"
@@ -1310,12 +1322,6 @@
   "next_1_6b3eb479": {
     "message": "Sıradaki: $1"
   },
-  "no_ask_button_ai_summaries_or_quizzes_8aef6365": {
-    "message": "Sor düğmesi, yapay zeka özeti ve testleri kalkar."
-  },
-  "no_join_buttons_or_members_only_videos_ece7dac2": {
-    "message": "Katıl düğmeleri ve üyelere özel videolar görünmez."
-  },
   "no_turkish_or_english_subtitles_abc64a4": {
     "message": "Türkçe veya İngilizce altyazı yok."
   },
@@ -1354,9 +1360,6 @@
   },
   "no_settings_match_3e235bd6": {
     "message": "Eşleşen ayar yok: “"
-  },
-  "no_topic_row_all_music_gaming_on_home_73835f79": {
-    "message": "Ana sayfadaki Tümü, Müzik, Oyun satırı kalkar."
   },
   "no_videos_from_this_feed_in_what_s_loade_14f83ff5": {
     "message": "Şimdiye kadar yüklenenlerde bu akıştan video yok."
@@ -2440,9 +2443,6 @@
   },
   "watched_and_watch_later_buttons_on_thumb_d6e969a8": {
     "message": "Küçük resimde İzlendi ve Daha sonra izle düğmeleri."
-  },
-  "watched_videos_leave_home_subscriptions__40db3cfa": {
-    "message": "İzlenenler ana sayfa, Abonelikler, kanal ve konu sayfaları ile önerilerden kalkar."
   },
   "weight_993014d9": {
     "message": "Kalınlık"

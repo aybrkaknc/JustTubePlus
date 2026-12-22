@@ -835,37 +835,150 @@ label.field:hover {
   }
 }
 
+/* Fonts: the preview beside the rows in a wide card, above them in a narrow
+   one, so the card stays short enough for the page to fit without squeezing. */
+.card:has(> .font-body) {
+  container: fonts / inline-size;
+}
+
+@container fonts (min-width: 460px) {
+  .font-body {
+    display: flex;
+  }
+
+  .font-body > .font-preview {
+    flex: 0 0 34%;
+    border-right: var(--line) solid var(--hairline);
+    border-bottom: 0;
+    background: linear-gradient(180deg, var(--surface), transparent);
+  }
+
+  .font-preview .font-sample {
+    background: none;
+  }
+
+  .font-body > .font-rows {
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Each font's three lists share one line under its name. */
+  .font-body .font-rows .field.font-field {
+    gap: 6px;
+    padding: 8px 12px;
+  }
+
+  .font-body .font-rows .font-field .font-select {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+  }
+
+  .font-body .font-rows .font-field .select:not(.font-select) {
+    min-width: 0;
+    padding-inline: 8px 6px;
+    gap: 4px;
+  }
+
+  .font-body .font-rows .font-field:has(#list-fonts) .row-desc {
+    display: none;
+  }
+
+  .font-body .font-rows .font-field:has(#list-fonts) {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  .font-body .font-rows .font-field:has(#list-fonts) .row-text {
+    flex: 0 1 auto;
+  }
+}
+
+/* The preview opens the Fonts card, edge to edge. */
+.field.font-preview,
+html:not(.panel) .field.font-preview {
+  display: block;
+  padding: 0;
+}
+
 .font-sample {
-  display: flex;
-  flex-basis: 100%;
-  gap: 14px;
-  padding: 14px;
-  border-radius: var(--r-sm);
-  background: var(--surface);
+  padding: 20px;
+  background: linear-gradient(180deg, var(--surface), transparent);
   color: var(--text);
 }
 
-.font-sample > i {
-  flex: none;
-  width: 160px;
-  height: 90px;
-  border-radius: var(--r-sm);
-  background: var(--surface-hover);
+.font-preview {
+  container-type: inline-size;
+}
+
+.sample-video {
+  display: grid;
+  grid-template-columns: 136px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.sample-video > i {
+  align-self: start;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  height: 77px;
+  padding: 4px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #3b5b7a, #c9825a);
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9);
 }
 
 .font-sample p {
-  margin: 0 0 3px;
+  margin: 0;
   font-size: 13px;
 }
 
 .font-sample .sample-title {
-  font-size: 16px;
+  margin-bottom: 4px;
+  font-size: 15px;
   font-weight: 500;
+  line-height: 1.35;
 }
 
 .font-sample .sample-small {
   color: var(--text-2);
   font-size: 12px;
+  line-height: 1.5;
+}
+
+.font-sample .sample-desc {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-hover);
+}
+
+.sample-comment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* A narrow column: the picture above its title. */
+@container (max-width: 340px) {
+  .sample-video {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+.sample-comment b {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #7b5ea7;
 }
 
 /* ---------- Downloads ---------- */
@@ -1621,14 +1734,6 @@ html:not(.panel) .section.tight :is(.select, .num, .text-button, .font-input) {
 
 html:not(.panel) .section.tight .code-input {
   height: 64px;
-}
-
-html:not(.panel) .section.tight .font-sample {
-  padding: 8px;
-}
-
-html:not(.panel) .section.tight .font-sample > i {
-  display: none;
 }
 
 /* A font's three lists get their own line, so their text isn't cut off. */

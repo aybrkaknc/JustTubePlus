@@ -218,12 +218,17 @@
     const wrap = s.querySelector(':scope > .section-cols');
     const cards = cardsOf.get(s);
     if (!wrap || !cards || !wrap.clientWidth) return;
-    for (const layout of panel ? LAYOUTS.slice(0, 1) : LAYOUTS) {
+    const use = (layout) => {
       s.classList.toggle('dense', layout.dense);
       s.classList.toggle('tight', !!layout.tight);
       arrange(wrap, cards, layout.min);
-      if (fits(wrap)) break;
+    };
+    for (const layout of panel ? LAYOUTS.slice(0, 1) : LAYOUTS) {
+      use(layout);
+      if (fits(wrap)) return;
     }
+    // It scrolls either way: no reason to squeeze it.
+    use(LAYOUTS[0]);
   }
 
   /** Puts a page's cards in as many columns as fit, with the columns ending at about the same height. */
