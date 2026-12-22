@@ -164,6 +164,13 @@
     quietSidebar: { type: 'bool', default: true },
     hideFeedChips: { type: 'bool', default: true },
     feedsBar: { type: 'bool', default: true }, // Your own feeds on the Subscriptions page.
+    // Filter menu, compact view, channel strip and unread counts there (subs-view.js).
+    subscriptionTools: { type: 'bool', default: true },
+    subsChannels: { type: 'bool', default: true }, // The line of channel pictures.
+    subsUnread: { type: 'bool', default: true }, // Unread counts, dots and "Open all".
+    subsView: { type: 'enum', values: ['normal', 'compact'], default: 'normal' }, // Each feed can differ.
+    subsSort: { type: 'enum', values: ['new', 'old', 'views', 'dur', 'ch'], default: 'new' },
+    subsHideShorts: { type: 'bool', default: false },
     hideVoiceSearch: { type: 'bool', default: true },
     hideKeyHints: { type: 'bool', default: false }, // The "/" key in the search box.
     // Where History, Playlists, Watch later… go: in the sidebar under Channels,

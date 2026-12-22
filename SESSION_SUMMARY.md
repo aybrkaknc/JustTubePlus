@@ -1,6 +1,6 @@
 # Session summary
 
-Last updated: 2026-12-12. Version 1.16.0. Last commit before this summary: `6269c3c`.
+Last updated: 2026-12-12. Version 1.17.0. Last commit before this summary: `6269c3c`.
 
 ## Done
 
@@ -140,3 +140,4 @@ Header redesign (1.13.0): spacing 8/12/16/24/32px on one content column, control
 Channel search (1.14.0): `syncField` / `syncSearch` in `content/channel-header.js`; YouTube's own renderers are re-laid out in `styles/channel.css`.
 Theme (1.15.0): setting `theme` (system/light/dark); `content/content.js` `wantDark`; extension pages via `shared/theme.js`; dark shade in `ui/ui.css`.
 Own boxes (1.16.0): number box (`numberBox`) and themed select list in `ui/controls.js` + `ui/ui.css`; in-page checkboxes in `download.css` and `blocklist.css`.
+Subscriptions tools (1.17.0): `content/subs-view.js` + `styles/subs.css`, setting `subscriptionTools`; only marks YouTube's cards (CSS order, hidden, day heading). Unread = videos appearing above known ones, kept in storage.local `subsUnread`.

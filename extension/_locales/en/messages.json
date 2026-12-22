@@ -83,11 +83,17 @@
   "1_skipped_4823a4a": {
     "message": "$1 skipped"
   },
+  "1_unread_d97db451": {
+    "message": "$1 unread"
+  },
   "1_videos_720c333e": {
     "message": "$1 videos"
   },
   "1_videos_added_to_downloads_ca8855dc": {
     "message": "$1 videos added to downloads"
+  },
+  "1_videos_marked_as_watched_424d349c": {
+    "message": "$1 videos marked as watched"
   },
   "1_videos_will_be_downloaded_continue_d08827cc": {
     "message": "$1 videos will be downloaded. Continue?"
@@ -103,6 +109,9 @@
   },
   "a_download_button_on_thumbnails_acc7fc28": {
     "message": "A Download button on thumbnails."
+  },
+  "a_filter_menu_a_compact_list_and_your_ch_a2beef8f": {
+    "message": "A Filter menu, a compact list and your channels with unread counts on Subscriptions."
   },
   "a_home_button_to_delete_your_history_ask_e48f57be": {
     "message": "A Home button to delete your history. Asks twice."
@@ -284,6 +293,9 @@
   "appearance_31018b9f": {
     "message": "Appearance"
   },
+  "applies_to_the_videos_loaded_so_far_59de8505": {
+    "message": "Applies to the videos loaded so far."
+  },
   "arrow_on_subscribe_37ef5917": {
     "message": "Arrow on Subscribe"
   },
@@ -422,6 +434,9 @@
   "channel_layout_866406c2": {
     "message": "Channel layout"
   },
+  "channel_name_a_z_daa32f8b": {
+    "message": "Channel name A-Z"
+  },
   "channel_names_da22f5bc": {
     "message": "Channel names"
   },
@@ -433,6 +448,9 @@
   },
   "channel_pages_open_on_their_videos_tab_78f222a6": {
     "message": "Channel pages open on their Videos tab."
+  },
+  "channel_pictures_655037b7": {
+    "message": "Channel pictures"
   },
   "channels_c9409495": {
     "message": "Channels"
@@ -527,6 +545,9 @@
   "comments_unavailable_87c26599": {
     "message": "Comments unavailable"
   },
+  "compact_b89ead86": {
+    "message": "Compact"
+  },
   "complete_setup_9f098553": {
     "message": "Complete setup"
   },
@@ -584,6 +605,9 @@
   "couldn_t_load_all_subscriptions_5ccb38ba": {
     "message": "Couldn’t load all subscriptions"
   },
+  "counts_new_videos_until_you_watch_them_w_a45c0732": {
+    "message": "Counts new videos until you watch them, with Open all."
+  },
   "create_990de47d": {
     "message": "Create"
   },
@@ -610,6 +634,12 @@
   },
   "default_19dc307e": {
     "message": "Default"
+  },
+  "default_sort_878ed2ea": {
+    "message": "Default sort"
+  },
+  "default_view_fe1042f3": {
+    "message": "Default view"
   },
   "delete_5797ea6a": {
     "message": "Delete"
@@ -866,6 +896,9 @@
   "grey_32bdf8c6": {
     "message": "Grey"
   },
+  "grid_or_a_compact_list_with_one_video_a__9979e065": {
+    "message": "Grid, or a compact list with one video a line. Each feed can differ."
+  },
   "groups_your_subscriptions_into_feeds_of__46240e0d": {
     "message": "Groups your subscriptions into feeds of your own, such as Music. A feed shows only its channels’ videos."
   },
@@ -895,6 +928,12 @@
   },
   "hide_shorts_a1f721e4": {
     "message": "Hide Shorts"
+  },
+  "hide_shorts_shelves_4d8db914": {
+    "message": "Hide Shorts shelves"
+  },
+  "hide_shorts_shelves_here_eb400a": {
+    "message": "Hide Shorts shelves here"
   },
   "hide_youtube_s_ai_features_19c2ef8f": {
     "message": "Hide YouTube's AI features"
@@ -1118,6 +1157,9 @@
   "layout_f788421f": {
     "message": "Layout"
   },
+  "leaves_the_shorts_rows_out_of_subscripti_13b0af9": {
+    "message": "Leaves the Shorts rows out of Subscriptions."
+  },
   "light_8ad2f8cf": {
     "message": "Light"
   },
@@ -1202,6 +1244,9 @@
   "manual_order_801fb2ab": {
     "message": "Manual order"
   },
+  "mark_all_as_watched_acaa53b3": {
+    "message": "Mark all as watched"
+  },
   "mark_as_not_watched_1aa09bd3": {
     "message": "Mark as not watched"
   },
@@ -1262,6 +1307,9 @@
   "more_videos_size_b5572661": {
     "message": "More videos size"
   },
+  "most_viewed_30b52b26": {
+    "message": "Most viewed"
+  },
   "mouse_wheel_over_the_video_7dc9f293": {
     "message": "Mouse wheel over the video"
   },
@@ -1310,6 +1358,9 @@
   "newest_added_4af28749": {
     "message": "Newest added"
   },
+  "newest_first_d714b9c5": {
+    "message": "Newest first"
+  },
   "newest_subscriptions_f47f3909": {
     "message": "Newest subscriptions"
   },
@@ -1351,6 +1402,9 @@
   },
   "no_channel_matches_276c6c38": {
     "message": "No channel matches"
+  },
+  "no_channels_found_ca447d56": {
+    "message": "No channels found"
   },
   "no_comments_b5b60230": {
     "message": "No comments"
@@ -1433,11 +1487,17 @@
   "off_dc6b4aa": {
     "message": "Off"
   },
+  "older_a6ead101": {
+    "message": "Older"
+  },
   "oldest_4aa405ee": {
     "message": "Oldest"
   },
   "oldest_added_be664708": {
     "message": "Oldest added"
+  },
+  "oldest_first_e606cbf0": {
+    "message": "Oldest first"
   },
   "oldest_subscriptions_63730024": {
     "message": "Oldest subscriptions"
@@ -1469,6 +1529,12 @@
   "only_tabs_you_are_not_looking_at_stay_pa_90bdcc2e": {
     "message": "Only tabs you are not looking at stay paused."
   },
+  "only_unread_1a443472": {
+    "message": "Only unread"
+  },
+  "only_unwatched_6d964728": {
+    "message": "Only unwatched"
+  },
   "only_when_you_hold_a_key_alt_by_default__ef0e2d16": {
     "message": "Only when you hold a key (Alt by default) while clicking a video."
   },
@@ -1483,6 +1549,9 @@
   },
   "open_youtube_26279f78": {
     "message": "Open YouTube"
+  },
+  "open_all_1_a3e357d4": {
+    "message": "Open all ($1)"
   },
   "open_in_full_page_8d79c89c": {
     "message": "Open in full page"
@@ -1844,6 +1913,9 @@
   "search_1_6d498ee4": {
     "message": "Search $1"
   },
+  "search_channels_79842fc3": {
+    "message": "Search channels"
+  },
   "search_comments_7f2b2dbd": {
     "message": "Search comments"
   },
@@ -1937,6 +2009,9 @@
   "short_video_limit_3265a475": {
     "message": "Short video limit"
   },
+  "short_videos_under_1_min_f3d6635d": {
+    "message": "Short videos (under $1 min)"
+  },
   "short_videos_under_20_minutes_by_default_1fb551cf": {
     "message": "Short videos (under 20 minutes by default) open in the window."
   },
@@ -1945,6 +2020,9 @@
   },
   "shortcuts_f09038a0": {
     "message": "Shortcuts"
+  },
+  "shortest_first_ad0d331": {
+    "message": "Shortest first"
   },
   "shorts_f042f072": {
     "message": "Shorts"
@@ -1960,6 +2038,9 @@
   },
   "shorts_side_by_side_in_a_shorts_shelf_39dc61a0": {
     "message": "Shorts side by side in a Shorts shelf."
+  },
+  "show_29742e5c": {
+    "message": "Show"
   },
   "show_channels_ef3b947c": {
     "message": "Show channels"
@@ -2038,6 +2119,9 @@
   },
   "some_text_ca6a1d44": {
     "message": "Some text"
+  },
+  "sort_8459a7f1": {
+    "message": "Sort"
   },
   "sort_by_e64a63fe": {
     "message": "Sort by"
@@ -2138,6 +2222,9 @@
   "subscriptions_aa1d9745": {
     "message": "Subscriptions"
   },
+  "subscriptions_tools_a2811ebe": {
+    "message": "Subscriptions tools"
+  },
   "subtitles_44d6b09e": {
     "message": "Subtitles"
   },
@@ -2194,6 +2281,9 @@
   },
   "the_next_video_doesn_t_start_by_itself_328eb45e": {
     "message": "The next video doesn't start by itself."
+  },
+  "the_order_the_page_starts_with_2ed3fe81": {
+    "message": "The order the page starts with."
   },
   "the_parts_below_a_video_s_description_ch_e3210894": {
     "message": "The parts below a video’s description: chapters, transcript, music and video details."
@@ -2258,6 +2348,9 @@
   "this_video_can_t_play_in_a_preview_b835b10b": {
     "message": "This video can’t play in a preview."
   },
+  "this_week_d7d31673": {
+    "message": "This week"
+  },
   "thumbnail_brightness_e58c162a": {
     "message": "Thumbnail brightness"
   },
@@ -2275,6 +2368,9 @@
   },
   "tip_pin_justtubeplus_from_the_puzzle_ico_850c509": {
     "message": "Tip: pin JustTubePlus from the puzzle icon in the toolbar. The block list and shortcuts are in the settings."
+  },
+  "today_e7c0775e": {
+    "message": "Today"
   },
   "top_bar_e5e63711": {
     "message": "Top bar"
@@ -2314,6 +2410,9 @@
   },
   "unpin_b0b13f81": {
     "message": "Unpin"
+  },
+  "unread_counts_35972fb2": {
+    "message": "Unread counts"
   },
   "unsubscribe_fd265e36": {
     "message": "Unsubscribe"
@@ -2413,6 +2512,9 @@
   },
   "videos_1_24233340": {
     "message": "Videos: $1"
+  },
+  "view_5e4baa18": {
+    "message": "View"
   },
   "view_your_channel_458dad90": {
     "message": "View your channel"
@@ -2554,6 +2656,9 @@
   },
   "youtube_s_size_7d7f18cb": {
     "message": "YouTube’s size."
+  },
+  "your_channels_in_a_line_with_a_searchabl_af0094f8": {
+    "message": "Your channels in a line, with a searchable list of all of them."
   },
   "your_choices_are_saved_95328087": {
     "message": "Your choices are saved."

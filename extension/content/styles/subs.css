@@ -1,0 +1,403 @@
+/* Tools on the Subscriptions page (content/subs-view.js). */
+
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools, .jt-subs-menu) [hidden] {
+  display: none !important;
+}
+
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools, .jt-subs-menu) button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--jt-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools, .jt-subs-menu) button:focus-visible {
+  outline: 2px solid var(--jt-text);
+  outline-offset: 2px;
+}
+
+:root[data-jt="on"] .jt-subs-tools {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+:root[data-jt="on"] .jt-subs-seg {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-sm);
+}
+
+:root[data-jt="on"] .jt-subs-seg button {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+
+:root[data-jt="on"] .jt-subs-seg button[aria-pressed="true"] {
+  background: var(--jt-surface-active);
+}
+
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools) .jt-subs-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--jt-r-sm);
+  background: var(--jt-surface);
+  white-space: nowrap;
+}
+
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools) .jt-subs-btn:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools) .jt-subs-main,
+:root[data-jt="on"] :is(.jt-subs, .jt-subs-tools) .jt-subs-main:hover {
+  background: var(--jt-text);
+  color: var(--jt-bg);
+}
+
+:root[data-jt="on"] .jt-subs-btn b {
+  min-width: 18px;
+  border-radius: 999px;
+  background: var(--jt-accent);
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---------- Menu ---------- */
+
+:root[data-jt="on"] .jt-subs-menu {
+  position: fixed;
+  z-index: 2200;
+  box-sizing: border-box;
+  width: 260px;
+  padding: 6px;
+  overflow: auto;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-lg);
+  background: var(--jt-surface);
+  color: var(--jt-text);
+  font-size: 13px;
+}
+
+:root[data-jt="on"] .jt-subs-menu h4 {
+  margin: 6px 10px 2px;
+  color: var(--jt-text-2);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:root[data-jt="on"] .jt-subs-menu hr {
+  margin: 4px;
+  border: 0;
+  border-top: var(--jt-line) solid var(--jt-hairline);
+}
+
+:root[data-jt="on"] .jt-subs-menu p {
+  margin: 4px 10px;
+  color: var(--jt-text-2);
+  font-size: 11px;
+}
+
+:root[data-jt="on"] .jt-subs-menu button {
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  gap: 10px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+:root[data-jt="on"] .jt-subs-menu button:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] :is(.jt-subs-radio, .jt-subs-check) {
+  flex: none;
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--jt-text-2);
+}
+
+:root[data-jt="on"] .jt-subs-radio {
+  border-radius: 50%;
+}
+
+:root[data-jt="on"] .jt-subs-check {
+  border-radius: 5px;
+}
+
+:root[data-jt="on"] button[aria-checked="true"] .jt-subs-radio {
+  border: 5px solid var(--jt-accent);
+}
+
+:root[data-jt="on"] button[aria-checked="true"] .jt-subs-check {
+  border: 8px solid var(--jt-accent);
+}
+
+/* ---------- Channel line: pictures, the chosen channel, all channels ---------- */
+
+:root[data-jt="on"] .jt-subs {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px calc(var(--ytd-rich-grid-gutter-margin, 16px) + var(--jt-page-gutter, 0px)) 8px;
+  color: var(--jt-text);
+}
+
+:root[data-jt="on"] .jt-subs-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Fades out where more channels are; "All channels" has them. */
+:root[data-jt="on"] .jt-subs-strip {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  min-width: 0;
+  margin: -6px -6px;
+  padding: 8px 6px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, #000 92%, transparent);
+}
+
+:root[data-jt="on"] .jt-subs .jt-subs-channel {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border-radius: 50%;
+}
+
+:root[data-jt="on"] .jt-subs-avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--jt-surface-active);
+  color: var(--jt-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:root[data-jt="on"] .jt-subs-avatar[data-size="small"] {
+  width: 24px;
+  height: 24px;
+  font-size: 11px;
+}
+
+:root[data-jt="on"] .jt-subs-avatar img {
+  width: 100%;
+  height: 100%;
+}
+
+:root[data-jt="on"] .jt-subs-channel[data-unread] .jt-subs-avatar {
+  box-shadow: 0 0 0 2px var(--jt-bg), 0 0 0 4px var(--jt-accent);
+}
+
+:root[data-jt="on"] .jt-subs-channel[aria-pressed="true"] .jt-subs-avatar {
+  box-shadow: 0 0 0 2px var(--jt-bg), 0 0 0 4px var(--jt-text);
+}
+
+:root[data-jt="on"] :is(.jt-subs-badge, .jt-subs-count) {
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--jt-accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+:root[data-jt="on"] .jt-subs-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  border: 2px solid var(--jt-bg);
+  line-height: 14px;
+}
+
+:root[data-jt="on"] .jt-subs-count {
+  line-height: 18px;
+}
+
+:root[data-jt="on"] .jt-subs-line .jt-subs-tools {
+  margin-left: 0;
+}
+
+/* ---------- All channels ---------- */
+
+:root[data-jt="on"] .jt-subs-panel {
+  margin-top: 8px;
+  padding: 8px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-lg);
+  background: var(--jt-surface);
+}
+
+:root[data-jt="on"] .jt-subs-panel input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  padding: 0 10px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: var(--jt-r-sm);
+  outline: none;
+  background: var(--jt-bg);
+  color: var(--jt-text);
+  font: inherit;
+  font-size: 13px;
+}
+
+:root[data-jt="on"] .jt-subs-panel input:focus {
+  border-color: var(--jt-text-2);
+}
+
+:root[data-jt="on"] .jt-subs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 2px;
+  max-height: 260px;
+  margin-top: 6px;
+  overflow: auto;
+}
+
+:root[data-jt="on"] .jt-subs .jt-subs-row {
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  gap: 8px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+:root[data-jt="on"] .jt-subs .jt-subs-row:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-subs .jt-subs-row[aria-pressed="true"] {
+  background: var(--jt-surface-active);
+}
+
+:root[data-jt="on"] .jt-subs-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-jt="on"] .jt-subs-list p {
+  margin: 8px;
+  color: var(--jt-text-2);
+  font-size: 13px;
+}
+
+/* The count on a feed chip. */
+:root[data-jt="on"] .jt-feed-unread {
+  min-width: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  background: var(--jt-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* ---------- The cards ---------- */
+
+:root[data-jt="on"] [data-jt-subs-hide],
+:root[data-jt="on"] [data-jt-subs-stop],
+:root[data-jt="on"] [data-jt-subs-noshorts] ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2) {
+  display: none !important;
+}
+
+/* A dot before the title of an unread video. */
+:root[data-jt="on"] [data-jt-subs-new] h3 a::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--jt-accent);
+}
+
+/* ---------- Compact view: one video a line ---------- */
+
+:root[data-jt="on"] [data-jt-subs-view="compact"] > #contents > ytd-rich-item-renderer {
+  width: calc(100% - 32px) !important;
+  margin: 0 16px 6px !important;
+}
+
+:root[data-jt="on"] [data-jt-subs-view="compact"] > #contents > ytd-rich-item-renderer .ytLockupViewModelVertical {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+:root[data-jt="on"] [data-jt-subs-view="compact"] > #contents > ytd-rich-item-renderer .ytLockupViewModelContentImage {
+  flex: none;
+  width: 128px;
+  margin: 0;
+  padding: 0;
+}
+
+:root[data-jt="on"] [data-jt-subs-view="compact"] > #contents > ytd-rich-item-renderer .ytLockupViewModelMetadata {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+:root[data-jt="on"] [data-jt-subs-view="compact"] > #contents > ytd-rich-item-renderer .ytLockupMetadataViewModelAvatar {
+  display: none;
+}
+
+:root[data-jt="on"] [data-jt-subs-view="compact"] > #contents > ytd-rich-item-renderer lockup-attachments-view-model {
+  max-width: 180px;
+  margin-top: 4px;
+}
+
+:root[data-jt="on"] [data-jt-subs-view="compact"] > #contents > ytd-rich-item-renderer[data-jt-day]::before {
+  content: attr(data-jt-day);
+  display: block;
+  margin: 10px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: var(--jt-line) solid var(--jt-hairline);
+  color: var(--jt-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+:root[data-jt="on"] [data-jt-subs-view="compact"] > #contents > ytd-rich-item-renderer[data-jt-day] {
+  flex-direction: column;
+}

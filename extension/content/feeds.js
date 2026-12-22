@@ -9,7 +9,10 @@
  * order. Channels are added in the edit dialog, from a video's ⋮ menu or from
  * the "Subscribed" menu (blocklist.js adds the rows).
  *
- * Exposes globalThis.JustTubeFeeds = { openPicker }.
+ * With the Subscriptions tools on (subs-view.js), the chips carry unread counts
+ * and the bar ends with the view switch and the Filter button.
+ *
+ * Exposes globalThis.JustTubeFeeds = { openPicker, current, keys, channels, refresh }.
  */
 (() => {
   'use strict';
@@ -198,7 +201,10 @@
     const top = grid.querySelector(':scope > #header');
     const header = top && getComputedStyle(top).display !== 'none' ? top : grid;
     let bar = header.querySelector(':scope > .jt-feeds');
-    const next = JSON.stringify([selected, feeds.map((f) => [f.id, f.name, f.channels.length, dots.has(f.id)])]);
+    const subs = globalThis.JustTubeSubs;
+    const counts = [subs?.unread() ?? 0, ...feeds.map((f) => subs?.unread(keysOf(f)) ?? 0)];
+    const tools = subs?.toolbar() ?? null;
+    const next = JSON.stringify([selected, counts, !!tools, feeds.map((f) => [f.id, f.name, f.channels.length, dots.has(f.id)])]);
     if (bar && next === signature) return;
     signature = next;
     if (!bar) {
@@ -217,7 +223,9 @@
     });
     // Always in its place, so nothing shifts; shown only with a feed chosen.
     edit.style.visibility = selected ? 'visible' : 'hidden';
-    bar.replaceChildren(kit.el('h2', 'jt-feed-title', t('Feeds')), kit.el('span', 'jt-feed-rule'), chip(t('All'), '', null), ...feeds.map((f) => chip(f.name, f.id, f, dots.has(f.id) && f.id !== selected)), add, edit);
+    const chips = [chip(t('All'), '', null), ...feeds.map((f) => chip(f.name, f.id, f, dots.has(f.id) && f.id !== selected))];
+    chips.forEach((el, i) => counts[i] && el.append(kit.el('span', 'jt-feed-unread', String(counts[i]))));
+    bar.replaceChildren(kit.el('h2', 'jt-feed-title', t('Feeds')), kit.el('span', 'jt-feed-rule'), ...chips, add, edit, ...(tools ? [tools] : []));
   }
 
   /** Under the cards: loading, nothing found, or "Load more" once paused. */
@@ -792,5 +800,7 @@
     if (observer) schedule();
   });
 
-  globalThis.JustTubeFeeds = Object.freeze({ openPicker, subscribed, enabled: active });
+  const current = () => (active() ? (feeds.find((f) => f.id === selected) ?? null) : null);
+
+  globalThis.JustTubeFeeds = Object.freeze({ openPicker, subscribed, enabled: active, current, keys: keysOf, channels: allSubscriptions, refresh: schedule });
 })();

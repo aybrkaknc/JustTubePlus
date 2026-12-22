@@ -70,6 +70,7 @@ Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.
 
 **Akışlar**
 - Abonelikler sayfasının üstünde Reddit'in özel akışları gibi kendi akışların: her biri bir kanal grubu ve yalnızca onların videolarını, Shorts'larını ve yazılarını gösterir
+- Abonelik araçları: Filtre menüsü (yeni, eski, en çok izlenen, en kısa, kanal adı; yalnızca izlenmemiş, yalnızca okunmamış, kısa videolar, Shorts'u gizle), gün başlıklı ve "Tümünü izlendi işaretle" düğmeli tek satırlık kompakt görünüm, yalnızca izledikçe azalan okunmamış sayılı kanal resimleri, hepsini arayabildiğin liste ve kanalın okunmamış videolarını Glance'te oynatan "Hepsini aç". Kanal satırı, okunmamış sayaçları, varsayılan görünüm ve sıralama ile Shorts için ayrı ayarlar var. Sıralama ve filtre şu ana kadar yüklenen videolara uygulanır.
 - Çipleri sürükleyip sırala, nokta yeni video olduğunu gösterir; kanalları düzenleme penceresinden, herhangi bir videonun menüsünden veya "Abone olundu" menüsünden (kanal sayfası, video sayfası, kanal listesi) ekle
 
 **Topluluk ve yorumlar**

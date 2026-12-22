@@ -258,6 +258,57 @@
               </span>
               <input type="checkbox" class="switch" data-setting="feedsBar" />
             </label>
+<label class="field" data-keywords="subscriptions filter sort compact list unread channels badge open all">
+              <span class="row-text">
+                <span class="row-label">Subscriptions tools</span>
+                <span class="row-desc">A Filter menu, a compact list and your channels with unread counts on Subscriptions.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="subscriptionTools" />
+            </label>
+<label class="field" data-keywords="subscriptions channel pictures strip line list" data-show-when="subscriptionTools=true">
+              <span class="row-text">
+                <span class="row-label">Channel pictures</span>
+                <span class="row-desc">Your channels in a line, with a searchable list of all of them.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="subsChannels" />
+            </label>
+<label class="field" data-keywords="subscriptions unread counts badge dot open all" data-show-when="subscriptionTools=true">
+              <span class="row-text">
+                <span class="row-label">Unread counts</span>
+                <span class="row-desc">Counts new videos until you watch them, with Open all.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="subsUnread" />
+            </label>
+<label class="field" data-keywords="subscriptions view compact grid list default" data-show-when="subscriptionTools=true">
+              <span class="row-text">
+                <span class="row-label">Default view</span>
+                <span class="row-desc">Grid, or a compact list with one video a line. Each feed can differ.</span>
+              </span>
+              <select class="select" data-setting="subsView">
+                <option value="normal">Normal</option>
+                <option value="compact">Compact</option>
+              </select>
+            </label>
+<label class="field" data-keywords="subscriptions sort order default" data-show-when="subscriptionTools=true">
+              <span class="row-text">
+                <span class="row-label">Default sort</span>
+                <span class="row-desc">The order the page starts with.</span>
+              </span>
+              <select class="select" data-setting="subsSort">
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+                <option value="views">Most viewed</option>
+                <option value="dur">Shortest first</option>
+                <option value="ch">Channel name A-Z</option>
+              </select>
+            </label>
+<label class="field" data-keywords="subscriptions shorts shelves hide" data-show-when="subscriptionTools=true">
+              <span class="row-text">
+                <span class="row-label">Hide Shorts shelves here</span>
+                <span class="row-desc">Leaves the Shorts rows out of Subscriptions.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="subsHideShorts" />
+            </label>
 <label class="field" data-keywords="reset recommendations algorithm history delete home">
               <span class="row-text">
                 <span class="row-label">Reset recommendations button</span>

@@ -70,6 +70,7 @@ English and Turkish interface, a first-time setup, and no analytics or tracking.
 
 **Feeds**
 - Your own feeds at the top of Subscriptions, like Reddit's custom feeds: each is a set of channels and shows only their videos, Shorts and posts
+- Subscriptions tools: a Filter menu (newest, oldest, most viewed, shortest, channel name; only unwatched, only unread, short videos, hide Shorts), a compact one-video-a-line view with day headings and Mark all as watched, a line of your channels' pictures with unread counts that go down only as you watch, a searchable list of all of them, and Open all to play a channel's unread videos in Glance. Channel line, unread counts, default view and sort, and Shorts have their own settings. Sorting and filtering apply to the videos loaded so far.
 - Drag chips to reorder, a dot marks new videos, and add channels from the edit dialog, any video's menu or a "Subscribed" menu (channel page, video page, channel list)
 
 **Community and comments**

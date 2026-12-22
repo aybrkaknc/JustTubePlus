@@ -83,11 +83,17 @@
   "1_skipped_4823a4a": {
     "message": "$1 atlandı"
   },
+  "1_unread_d97db451": {
+    "message": "$1 okunmamış"
+  },
   "1_videos_720c333e": {
     "message": "$1 video"
   },
   "1_videos_added_to_downloads_ca8855dc": {
     "message": "$1 video indirmeye eklendi"
+  },
+  "1_videos_marked_as_watched_424d349c": {
+    "message": "$1 video izlendi işaretlendi"
   },
   "1_videos_will_be_downloaded_continue_d08827cc": {
     "message": "$1 video indirilecek. Devam edilsin mi?"
@@ -103,6 +109,9 @@
   },
   "a_download_button_on_thumbnails_acc7fc28": {
     "message": "Küçük resimde İndir düğmesi."
+  },
+  "a_filter_menu_a_compact_list_and_your_ch_a2beef8f": {
+    "message": "Abonelikler sayfasında Filtre menüsü, kompakt liste ve okunmamış sayılı kanalların."
   },
   "a_home_button_to_delete_your_history_ask_e48f57be": {
     "message": "Ana sayfada geçmiş silme düğmesi. İki kez sorar."
@@ -284,6 +293,9 @@
   "appearance_31018b9f": {
     "message": "Görünüm"
   },
+  "applies_to_the_videos_loaded_so_far_59de8505": {
+    "message": "Şu ana kadar yüklenen videolara uygulanır."
+  },
   "arrow_on_subscribe_37ef5917": {
     "message": "Abone ol okunu göster"
   },
@@ -422,6 +434,9 @@
   "channel_layout_866406c2": {
     "message": "Kanal düzeni"
   },
+  "channel_name_a_z_daa32f8b": {
+    "message": "Kanal adı A-Z"
+  },
   "channel_names_da22f5bc": {
     "message": "Kanal adları"
   },
@@ -433,6 +448,9 @@
   },
   "channel_pages_open_on_their_videos_tab_78f222a6": {
     "message": "Kanal sayfaları doğrudan Videolar sekmesinde açılır."
+  },
+  "channel_pictures_655037b7": {
+    "message": "Kanal resimleri"
   },
   "channels_c9409495": {
     "message": "Kanallar"
@@ -527,6 +545,9 @@
   "comments_unavailable_87c26599": {
     "message": "Yorumlar alınamadı"
   },
+  "compact_b89ead86": {
+    "message": "Kompakt"
+  },
   "complete_setup_9f098553": {
     "message": "Kurulumu tamamla"
   },
@@ -584,6 +605,9 @@
   "couldn_t_load_all_subscriptions_5ccb38ba": {
     "message": "Abonelikler tümüyle yüklenemedi"
   },
+  "counts_new_videos_until_you_watch_them_w_a45c0732": {
+    "message": "Yeni videoları izleyene kadar sayar; Hepsini aç düğmesiyle."
+  },
   "create_990de47d": {
     "message": "Oluştur"
   },
@@ -610,6 +634,12 @@
   },
   "default_19dc307e": {
     "message": "Varsayılan"
+  },
+  "default_sort_878ed2ea": {
+    "message": "Varsayılan sıralama"
+  },
+  "default_view_fe1042f3": {
+    "message": "Varsayılan görünüm"
   },
   "delete_5797ea6a": {
     "message": "Sil"
@@ -795,7 +825,7 @@
     "message": "Süz"
   },
   "filters_b3aa6ec": {
-    "message": "Filtreler"
+    "message": "Filtre"
   },
   "finished_a7b2cec3": {
     "message": "Bitti"
@@ -866,6 +896,9 @@
   "grey_32bdf8c6": {
     "message": "Gri"
   },
+  "grid_or_a_compact_list_with_one_video_a__9979e065": {
+    "message": "Izgara ya da satır başına bir videoluk kompakt liste. Her akışta ayrı seçilebilir."
+  },
   "groups_your_subscriptions_into_feeds_of__46240e0d": {
     "message": "Aboneliklerini Müzik gibi kendi akışlarına ayırır. Akış yalnızca kendi kanallarının videolarını gösterir."
   },
@@ -895,6 +928,12 @@
   },
   "hide_shorts_a1f721e4": {
     "message": "Shorts’u gizle"
+  },
+  "hide_shorts_shelves_4d8db914": {
+    "message": "Shorts raflarını gizle"
+  },
+  "hide_shorts_shelves_here_eb400a": {
+    "message": "Burada Shorts raflarını gizle"
   },
   "hide_youtube_s_ai_features_19c2ef8f": {
     "message": "YouTube'un yapay zeka özelliklerini gizle"
@@ -1118,6 +1157,9 @@
   "layout_f788421f": {
     "message": "Düzen"
   },
+  "leaves_the_shorts_rows_out_of_subscripti_13b0af9": {
+    "message": "Abonelikler sayfasında Shorts satırlarını göstermez."
+  },
   "light_8ad2f8cf": {
     "message": "İnce"
   },
@@ -1202,6 +1244,9 @@
   "manual_order_801fb2ab": {
     "message": "Elle sıralama"
   },
+  "mark_all_as_watched_acaa53b3": {
+    "message": "Tümünü izlendi işaretle"
+  },
   "mark_as_not_watched_1aa09bd3": {
     "message": "İzlendi işaretini kaldır"
   },
@@ -1262,6 +1307,9 @@
   "more_videos_size_b5572661": {
     "message": "Diğer videolar boyutu"
   },
+  "most_viewed_30b52b26": {
+    "message": "En çok izlenen"
+  },
   "mouse_wheel_over_the_video_7dc9f293": {
     "message": "Video üzerinde fare tekerleği"
   },
@@ -1310,6 +1358,9 @@
   "newest_added_4af28749": {
     "message": "En yeni eklenen"
   },
+  "newest_first_d714b9c5": {
+    "message": "Yeni önce"
+  },
   "newest_subscriptions_f47f3909": {
     "message": "Yeni abone olunanlar"
   },
@@ -1351,6 +1402,9 @@
   },
   "no_channel_matches_276c6c38": {
     "message": "Eşleşen kanal yok"
+  },
+  "no_channels_found_ca447d56": {
+    "message": "Kanal bulunamadı"
   },
   "no_comments_b5b60230": {
     "message": "Yorum yok"
@@ -1433,11 +1487,17 @@
   "off_dc6b4aa": {
     "message": "Kapalı"
   },
+  "older_a6ead101": {
+    "message": "Daha eski"
+  },
   "oldest_4aa405ee": {
     "message": "En eski"
   },
   "oldest_added_be664708": {
     "message": "En eski eklenen"
+  },
+  "oldest_first_e606cbf0": {
+    "message": "Eski önce"
   },
   "oldest_subscriptions_63730024": {
     "message": "Eski abonelikler"
@@ -1469,6 +1529,12 @@
   "only_tabs_you_are_not_looking_at_stay_pa_90bdcc2e": {
     "message": "Yalnız bakmadığın sekmeler duraklatılmış kalır."
   },
+  "only_unread_1a443472": {
+    "message": "Yalnızca okunmamış"
+  },
+  "only_unwatched_6d964728": {
+    "message": "Yalnızca izlenmemiş"
+  },
   "only_when_you_hold_a_key_alt_by_default__ef0e2d16": {
     "message": "Yalnızca bir videoya tıklarken bir tuşa (varsayılan Alt) basılı tutarsan."
   },
@@ -1483,6 +1549,9 @@
   },
   "open_youtube_26279f78": {
     "message": "YouTube'u aç"
+  },
+  "open_all_1_a3e357d4": {
+    "message": "Hepsini aç ($1)"
   },
   "open_in_full_page_8d79c89c": {
     "message": "Tam sayfada aç"
@@ -1844,6 +1913,9 @@
   "search_1_6d498ee4": {
     "message": "$1 içinde ara"
   },
+  "search_channels_79842fc3": {
+    "message": "Kanal ara"
+  },
   "search_comments_7f2b2dbd": {
     "message": "Yorumlarda ara"
   },
@@ -1937,6 +2009,9 @@
   "short_video_limit_3265a475": {
     "message": "Kısa video sınırı"
   },
+  "short_videos_under_1_min_f3d6635d": {
+    "message": "Kısa videolar ($1 dk altı)"
+  },
   "short_videos_under_20_minutes_by_default_1fb551cf": {
     "message": "Kısa videolar (varsayılan 20 dakikanın altı) pencerede açılır."
   },
@@ -1945,6 +2020,9 @@
   },
   "shortcuts_f09038a0": {
     "message": "Kısayollar"
+  },
+  "shortest_first_ad0d331": {
+    "message": "Kısadan uzuna"
   },
   "shorts_f042f072": {
     "message": "Shorts"
@@ -1960,6 +2038,9 @@
   },
   "shorts_side_by_side_in_a_shorts_shelf_39dc61a0": {
     "message": "Shorts rafında yan yana kaç video olacağı."
+  },
+  "show_29742e5c": {
+    "message": "Göster"
   },
   "show_channels_ef3b947c": {
     "message": "Kanalları göster"
@@ -2038,6 +2119,9 @@
   },
   "some_text_ca6a1d44": {
     "message": "Some text"
+  },
+  "sort_8459a7f1": {
+    "message": "Sırala"
   },
   "sort_by_e64a63fe": {
     "message": "Sıralama ölçütü"
@@ -2138,6 +2222,9 @@
   "subscriptions_aa1d9745": {
     "message": "Abonelikler"
   },
+  "subscriptions_tools_a2811ebe": {
+    "message": "Abonelik araçları"
+  },
   "subtitles_44d6b09e": {
     "message": "Altyazı"
   },
@@ -2194,6 +2281,9 @@
   },
   "the_next_video_doesn_t_start_by_itself_328eb45e": {
     "message": "Video bitince sıradaki başlamaz."
+  },
+  "the_order_the_page_starts_with_2ed3fe81": {
+    "message": "Sayfanın açıldığı sıra."
   },
   "the_parts_below_a_video_s_description_ch_e3210894": {
     "message": "Videonun açıklamasının altındaki bölümler: bölümler, transkript, müzik ve video ayrıntıları."
@@ -2258,6 +2348,9 @@
   "this_video_can_t_play_in_a_preview_b835b10b": {
     "message": "Bu video önizlemede oynatılamıyor."
   },
+  "this_week_d7d31673": {
+    "message": "Bu hafta"
+  },
   "thumbnail_brightness_e58c162a": {
     "message": "Küçük resim parlaklığı"
   },
@@ -2275,6 +2368,9 @@
   },
   "tip_pin_justtubeplus_from_the_puzzle_ico_850c509": {
     "message": "İpucu: JustTubePlus’ı araç çubuğundaki bulmaca simgesinden sabitle. Engel listesi ve kısayollar ayarlarda."
+  },
+  "today_e7c0775e": {
+    "message": "Bugün"
   },
   "top_bar_e5e63711": {
     "message": "Üst çubuk"
@@ -2314,6 +2410,9 @@
   },
   "unpin_b0b13f81": {
     "message": "Sabitlemeyi kaldır"
+  },
+  "unread_counts_35972fb2": {
+    "message": "Okunmamış sayaçları"
   },
   "unsubscribe_fd265e36": {
     "message": "Abonelikten çık"
@@ -2413,6 +2512,9 @@
   },
   "videos_1_24233340": {
     "message": "Video sayısı: $1"
+  },
+  "view_5e4baa18": {
+    "message": "Görünüm"
   },
   "view_your_channel_458dad90": {
     "message": "Kanalını görüntüle"
@@ -2554,6 +2656,9 @@
   },
   "youtube_s_size_7d7f18cb": {
     "message": "YouTube’un boyutu."
+  },
+  "your_channels_in_a_line_with_a_searchabl_af0094f8": {
+    "message": "Kanalların tek satırda, hepsini arayabildiğin listeyle."
   },
   "your_choices_are_saved_95328087": {
     "message": "Seçimlerin kaydedildi."
