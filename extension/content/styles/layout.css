@@ -1673,7 +1673,6 @@
 
 /* Text that would show in the 72px rail fades out on close and back on open. */
 :root[data-jt="on"] tp-yt-app-drawer#guide #guide-content #guide-section-title:not(jt-w),
-:root[data-jt="on"] tp-yt-app-drawer#guide #guide-content :is(ytd-guide-collapsible-section-entry-renderer #header-entry),
 :root[data-jt="on"] tp-yt-app-drawer#guide #guide-content :where([data-jt-channels-header]):not(jt-w#jt-w),
 :root[data-jt="on"] tp-yt-app-drawer#guide #guide-content ytd-guide-signin-promo-renderer:not(#jt-w),
 :root[data-jt="on"] tp-yt-app-drawer#guide #guide-content :where(.jt-guide-entry span):not(jt-w#jt-w) {
@@ -1681,7 +1680,6 @@
 }
 
 :root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content #guide-section-title:not(jt-w),
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content :is(ytd-guide-collapsible-section-entry-renderer #header-entry),
 :root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content :where([data-jt-channels-header]):not(jt-w#jt-w),
 :root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content ytd-guide-signin-promo-renderer:not(#jt-w),
 :root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content :where(.jt-guide-entry span):not(jt-w#jt-w) {
