@@ -26,6 +26,7 @@
     check: 'M4.5 12.5 9.5 17.5 19.5 7',
     clock: 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM12 7.5V12l3 2',
     sound: 'M11 5 6.5 9H3v6h3.5L11 19zM15.5 9.5l5 5M20.5 9.5l-5 5',
+    soundOn: 'M11 5 6.5 9H3v6h3.5L11 19zM15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',
     captions: 'M3.5 6.5h17v11h-17zM10.5 10.5a2 2 0 1 0 0 3M17 10.5a2 2 0 1 0 0 3',
     download: 'M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14',
   };
@@ -125,7 +126,7 @@
     return controls.querySelector(PROXIES[name]);
   }
 
-  /** Our sound and subtitles buttons look like the preview's, or faded. */
+  /** Our sound and subtitles buttons show the preview's state, or are faded. Always in our own icons. */
   function mirror() {
     const save = bar.querySelector('[data-name="download"]');
     const id = thumb && idOf(thumb);
@@ -139,23 +140,19 @@
       b.hidden = !settings.hoverPreview;
       b.disabled = !real;
       label(b, real?.getAttribute('aria-label') || (name === 'sound' ? t('Sound') : t('Subtitles')), real?.getAttribute('aria-pressed') === 'true');
-      const drawn = real?.querySelector('svg');
-      const signature = drawn?.innerHTML ?? '';
-      if (b.dataset.signature === signature) continue;
-      b.dataset.signature = signature;
-      const copy = drawn?.cloneNode(true);
-      copy?.removeAttribute('style');
-      copy?.setAttribute('width', '18');
-      copy?.setAttribute('height', '18');
-      copy?.setAttribute('fill', 'currentColor');
-      b.replaceChildren(copy ?? icon(name));
+      const video = document.querySelector('ytd-video-preview video');
+      const kind = name === 'sound' && real && video && !video.muted ? 'soundOn' : name;
+      if (b.dataset.icon === kind) continue;
+      b.dataset.icon = kind;
+      b.replaceChildren(icon(kind));
     }
   }
 
   function proxy(name) {
     const b = button(name, () => {
       previewButton(name)?.click();
-      setTimeout(() => thumb && mirror(), 100);
+      // The preview's button has changed by the next tick.
+      setTimeout(() => thumb && mirror(), 10);
     });
     b.dataset.proxy = '';
     return b;
@@ -170,7 +167,10 @@
       e.preventDefault();
       e.stopPropagation();
       const id = thumb && idOf(thumb);
-      if (id) onClick(id, b);
+      if (!id) return;
+      // A dip and a small bounce. Not :active: the pointer goes past these buttons.
+      if (!kit.reducedMotion.matches) b.animate([{ scale: 1 }, { scale: 0.82, offset: 0.35 }, { scale: 1.08, offset: 0.7 }, { scale: 1 }], { duration: 320, easing: 'ease-out' });
+      onClick(id, b);
     });
     return b;
   }
@@ -196,22 +196,48 @@
       return true;
     }
     const add = !later.has(id);
+    // Shown at once; taken back if YouTube refuses.
+    const set = (on) => {
+      if (on) later.add(id);
+      else later.delete(id);
+      refresh();
+    };
+    set(add);
     try {
       const action = add ? { action: 'ACTION_ADD_VIDEO', addedVideoId: id } : { action: 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID', removedVideoId: id };
       const result = await globalThis.JustTubeApi.post('browse/edit_playlist', { playlistId: 'WL', actions: [action] });
       if (result.status !== 'STATUS_SUCCEEDED') throw new Error(result.status);
-      if (add) later.add(id);
-      else later.delete(id);
-      refresh();
       return true;
     } catch (err) {
       console.warn('[JustTube] watch later failed', err);
+      set(!add);
       label(b, t("Couldn't change Watch later"), false);
       return false;
     }
   }
 
   const onLater = (id) => later.has(id) || !!globalThis.JustTubeWatchLater?.has(id);
+
+  /**
+   * Stops and hides the hover preview over a video just marked watched, so its
+   * mark shows. YouTube has no way to close it, and takes it off itself once
+   * the pointer leaves.
+   */
+  function holdPreview(on) {
+    const video = document.querySelector('ytd-video-preview video');
+    const held = document.documentElement.hasAttribute('data-jt-preview-off');
+    document.documentElement.toggleAttribute('data-jt-preview-off', on);
+    if (on) video?.pause();
+    else if (held) video?.play().catch(() => {});
+  }
+
+  // The next video's preview shows again; a watched one is stopped once more.
+  function onPreviewPlay(e) {
+    if (!(e.target instanceof HTMLVideoElement) || !e.target.closest('ytd-video-preview')) return;
+    if (!document.documentElement.hasAttribute('data-jt-preview-off')) return;
+    if (thumb?.querySelector('.jt-mark-watched')) e.target.pause();
+    else document.documentElement.removeAttribute('data-jt-preview-off');
+  }
 
   /** Shows what the buttons would do for the current thumbnail. */
   function refresh() {
@@ -248,7 +274,10 @@
       const box = kit.el('div', 'jt-thumb-bar');
       box.append(
         button('check', (id) => {
-          history.mark(id, !stateOf(thumb, id).watched);
+          const watched = !stateOf(thumb, id).watched;
+          history.mark(id, watched);
+          paint(thumb); // The mark is there at once, not on the next pass.
+          holdPreview(watched && settings.markWatched);
           refresh();
         }),
         button('clock', toggleLater),
@@ -317,6 +346,7 @@
     });
     kit.whenElement('ytd-app').then((app) => observer.observe(app, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] }));
     document.addEventListener('pointermove', onPointerMove, { passive: true, capture: true });
+    document.addEventListener('playing', onPreviewPlay, true);
     for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) window.addEventListener(type, onPress, true);
     window.addEventListener('scroll', hide, { passive: true });
     document.addEventListener('yt-navigate-start', hide);

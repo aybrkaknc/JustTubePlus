@@ -9,6 +9,11 @@
   visibility: hidden !important;
 }
 
+/* A video marked watched while its preview played (marks.js). */
+:root[data-jt="on"][data-jt-preview-off] #video-preview {
+  display: none !important;
+}
+
 /* ---------- Watched marks ---------- */
 
 :root[data-jt="on"] :is(ytd-thumbnail, yt-thumbnail-view-model):has(> .jt-mark) {
@@ -38,7 +43,6 @@
 
 .jt-mark-watched {
   background: rgb(0 0 0 / 0.65);
-  transition: opacity 150ms ease;
 }
 
 .jt-mark-watched .jt-mark-label {
@@ -48,10 +52,6 @@
   translate: -50% -50%;
   background: none;
   font-size: 15px;
-}
-
-:root[data-jt="on"] :is(ytd-rich-item-renderer, yt-lockup-view-model, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, ytd-playlist-video-renderer):hover .jt-mark-watched {
-  opacity: 0;
 }
 
 .jt-mark-bar {
@@ -83,10 +83,11 @@
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 8px;
   background: rgb(0 0 0 / 0.72);
   color: #fff;
   cursor: pointer;
+  transition: background-color 80ms ease-out, color 80ms ease-out;
 }
 
 .jt-thumb-button.jt-hover:not(:disabled),

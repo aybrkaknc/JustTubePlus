@@ -244,8 +244,9 @@
   window.addEventListener(
     'mouseenter',
     (e) => {
-      if (!settings.enabled || settings.hoverPreview) return;
-      if (e.target instanceof Element && e.target.matches(PREVIEW_HOSTS)) e.stopImmediatePropagation();
+      if (!settings.enabled || !(e.target instanceof Element) || !e.target.matches(PREVIEW_HOSTS)) return;
+      // A watched video gets no preview either: it would cover its mark.
+      if (!settings.hoverPreview || e.target.querySelector('.jt-mark-watched')) e.stopImmediatePropagation();
     },
     true,
   );
