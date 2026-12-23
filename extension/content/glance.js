@@ -24,6 +24,9 @@
  * Opened from a playlist (playlists.js), the list stands beside the picture and
  * a button goes back to it. Once a video plays, its first comments are read
  * (glance-comments.js) and wait behind "Show comments" in the same place.
+ *
+ * A video in the bell's menu opens here whatever its length; a like or comment
+ * notification opens its video with that comment shown first.
  */
 (() => {
   'use strict';
@@ -315,6 +318,8 @@
     }
     const rows = comments.list.map((c) => {
       const row = kit.el('div', 'jt-glance-comment');
+      if (c.linked) row.classList.add('jt-glance-linked');
+      if (c.reply) row.classList.add('jt-glance-reply');
       const avatar = kit.el('img');
       avatar.alt = '';
       avatar.loading = 'lazy';
@@ -370,10 +375,11 @@
   async function loadComments(id) {
     const reader = globalThis.JustTubeGlanceComments;
     if (!reader || !globalThis.JustTubeApi?.signedIn() || comments.id === id) return;
-    comments = { id, state: 'waiting', list: [], params: null };
+    const linked = current?.comment;
+    comments = { id, linked, state: 'waiting', list: [], params: null };
     const mine = comments;
     try {
-      const { list, params, me } = await reader.get(id);
+      const { list, params, me } = await reader.get(id, linked);
       mine.me = me;
       mine.list = [...list];
       mine.params = params;
@@ -467,7 +473,16 @@
     // Glance's page has no content script, so the history is kept from here.
     if (want && player.ready && player.id === want.id && !player.ad) globalThis.JustTubeHistory?.record(player.id, player.time, player.dur);
     showSeen();
+    showName();
     drive();
+  }
+
+  /** A notification says little about its video: the title and channel come from the player. */
+  function showName() {
+    if (!current?.notice || player.rid !== current.id || !player.title || ui.title.textContent === player.title) return;
+    ui.title.textContent = player.title;
+    ui.sub.textContent = player.author;
+    ui.panel.setAttribute('aria-label', player.title);
   }
 
   /** The video of Glance's page is in picture-in-picture (from its own player button). */
@@ -797,7 +812,7 @@
   // ---- Opening and closing ----
 
   function posterUrl(info) {
-    const img = info.card.querySelector('img');
+    const img = info.notice ? null : info.card.querySelector('img');
     return img?.complete && img.naturalWidth && img.currentSrc ? img.currentSrc : `https://i.ytimg.com/vi/${info.id}/hqdefault.jpg`;
   }
 
@@ -816,6 +831,7 @@
 
   /** The cards a step can go to: the ones on the page that Glance would open. */
   function cards() {
+    if (current?.notice) return [current]; // From the bell: nothing to step through.
     if (source) return source().filter((info) => !unplayable.has(info.id));
     const list = [];
     const ids = new Set();
@@ -851,12 +867,12 @@
   /** Shows `info` in the window (open or pinned), and asks the player for it. */
   function show(info) {
     current = info;
-    ui.title.textContent = info.card.querySelector(TITLE)?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+    ui.title.textContent = info.title ?? info.card.querySelector(TITLE)?.textContent.replace(/\s+/g, ' ').trim() ?? '';
     const list = source ? cards() : null;
     ui.sub.textContent = list ? [info.channel, `${list.findIndex((x) => x.id === info.id) + 1} / ${list.length}`].filter(Boolean).join(' · ') : subtitleOf(info);
     if (list) drawSide(list);
     else ui.sideList.replaceChildren();
-    if (comments.id !== info.id) {
+    if (comments.id !== info.id || comments.linked !== info.comment) {
       comments = { id: null, state: 'waiting', list: [], params: null };
       resetCompose();
     }
@@ -1063,11 +1079,12 @@
   /** Closes the window and opens `info`'s own page, from `at` seconds. */
   function goToPage(info, at) {
     if (!info) return;
-    const { link, id } = info;
+    const { link, id, url } = info;
     closeGlance();
     bypass = true;
     try {
-      if (link.isConnected) link.click();
+      if (url) location.assign(url);
+      else if (link.isConnected) link.click();
       else location.assign(`/watch?v=${id}`);
     } finally {
       bypass = false;
@@ -1092,6 +1109,39 @@
   // ---- Clicks and keys ----
 
   let bypass = false;
+
+  /** A click on a video, like or comment in the bell's menu, or null (a post, the row's menu). */
+  function noticeOf(target) {
+    const row = target.closest('ytd-notification-renderer');
+    if (!row || target.closest('button, ytd-menu-renderer')) return null;
+    const link = row.querySelector('a');
+    const href = link?.getAttribute('href') ?? '';
+    let id = href ? kit.videoIdOf(href) : null; // A /watch or /shorts link.
+    let comment;
+    if (!id && row.dataset.jtComment) ({ v: id, c: comment } = JSON.parse(row.dataset.jtComment));
+    if (!id) return null;
+    const title = row.querySelector('.message')?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+    const url = comment ? `/watch?v=${id}&lc=${comment}` : href;
+    return { card: row, link, id, seconds: null, notice: true, title, url, comment };
+  }
+
+  /**
+   * The bell's menu. Heard on the window, before the document's listeners: the
+   * Shorts redirect (content.js) would take a Short's link first.
+   */
+  function onNoticeClick(e) {
+    if (bypass || !settings.enabled || settings.glanceMode === 'off' || e.button !== 0 || !(e.target instanceof Element)) return;
+    const notice = noticeOf(e.target);
+    if (!notice) return;
+    const held = modifierOf(e);
+    if (unplayable.has(notice.id) || (anyModifier(e) ? !held : !auto())) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    notice.card.dispatchEvent(new CustomEvent('jt-glance-notice', { bubbles: true }));
+    if (state !== 'idle') closeGlance();
+    openGlance(notice);
+    if (notice.comment) showComments(true);
+  }
 
   function onClick(e) {
     if (bypass || !settings.enabled || settings.glanceMode === 'off' || e.button !== 0 || !(e.target instanceof Element)) return;
@@ -1197,6 +1247,7 @@
   function attach() {
     if (attached) return;
     attached = true;
+    window.addEventListener('click', onNoticeClick, true);
     document.addEventListener('click', onClick, true);
     document.addEventListener('keydown', onKeyDown, true);
     document.addEventListener('pointerover', onPointerOver, { passive: true, capture: true });

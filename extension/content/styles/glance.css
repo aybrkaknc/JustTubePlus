@@ -667,6 +667,16 @@
   padding: 6px 4px;
 }
 
+/* The comment a notification was about, and a reply under the one it answers. */
+:root[data-jt="on"] .jt-glance-comment.jt-glance-linked {
+  border-radius: 8px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}
+
+:root[data-jt="on"] .jt-glance-comment.jt-glance-reply {
+  margin-left: 26px;
+}
+
 :root[data-jt="on"] .jt-glance-comment img {
   flex: none;
   width: 26px;

@@ -1,7 +1,8 @@
 /*
  * The first comments of a video, for the Glance window (glance.js), asked with
  * YouTube's own requests (JustTubeApi). The first request finds where the
- * comments are, the second one reads them. A comment of your own is posted only
+ * comments are, the second one reads them. For a notification's comment YouTube
+ * is asked for the video's link to it, and puts that comment first. A comment of your own is posted only
  * when you press Send, and a vote only when you press its button.
  *
  * Exposes globalThis.JustTubeGlanceComments.
@@ -22,9 +23,14 @@
     return out;
   }
 
-  async function read(videoId) {
+  async function read(videoId, linked) {
     const api = globalThis.JustTubeApi;
-    const watch = await api.post('next', { videoId });
+    let params;
+    if (linked) {
+      const url = `https://www.youtube.com/watch?v=${videoId}&lc=${linked}`;
+      params = (await api.post('navigation/resolve_url', { url })).endpoint?.watchEndpoint?.params;
+    }
+    const watch = await api.post('next', { videoId, ...(params && { params }) });
     const section = all(watch, 'itemSectionRenderer').find((s) => s.sectionIdentifier === 'comment-item-section');
     const token = all(section, 'token')[0];
     if (!token) return { list: [], params: null }; // Turned off.
@@ -34,16 +40,22 @@
     const buttons = keyed('engagementToolbarSurfaceEntityPayload');
     const states = keyed('engagementToolbarStateEntityPayload');
     // The threads give the order; replies are not among them.
-    const list = all(answer.onResponseReceivedEndpoints, 'commentThreadRenderer')
+    const threads = all(answer.onResponseReceivedEndpoints, 'commentThreadRenderer');
+    // A linked reply comes with its thread, under the comment it answers.
+    const reply = linked?.includes('.') ? all(threads[0], 'commentViewModel').find((v) => v.commentId === linked) : null;
+    const rows = threads.slice(0, SHOWN);
+    if (reply) rows.splice(1, 0, reply);
+    const list = rows
       .map((thread) => ({ thread, c: byKey.get(all(thread, 'commentKey')[0]) }))
       .filter((found) => found.c)
-      .slice(0, SHOWN)
       .map(({ thread, c }) => {
         const surface = buttons.get(all(thread, 'toolbarSurfaceKey')[0]);
         const state = states.get(all(thread, 'toolbarStateKey')[0])?.likeState ?? '';
         // What YouTube's own buttons send; missing when you are signed out.
         const action = (name) => all(surface?.[`${name}Command`], 'performCommentActionEndpoint')[0]?.action ?? null;
         return {
+          linked: !!linked && c.properties?.commentId === linked,
+          reply: thread === reply,
           author: c.author?.displayName ?? '',
           avatar: c.author?.avatarThumbnailUrl ?? '',
           time: c.properties?.publishedTime ?? '',
@@ -60,14 +72,15 @@
     return { list, params: all(answer, 'createCommentParams')[0] ?? null, me };
   }
 
-  /** { list: [{ author, avatar, time, text, likes, vote, actions }], params, me }. A failed read is asked again next time. */
-  function get(videoId) {
-    let found = cache.get(videoId);
+  /** { list: [{ author, avatar, time, text, likes, vote, actions, linked, reply }], params, me }. A failed read is asked again next time. */
+  function get(videoId, linked) {
+    const key = linked ? `${videoId} ${linked}` : videoId;
+    let found = cache.get(key);
     if (!found) {
       if (cache.size >= KEPT) cache.delete(cache.keys().next().value);
-      found = read(videoId);
-      cache.set(videoId, found);
-      found.catch(() => cache.delete(videoId));
+      found = read(videoId, linked);
+      cache.set(key, found);
+      found.catch(() => cache.delete(key));
     }
     return found;
   }
@@ -79,7 +92,7 @@
     const answer = await globalThis.JustTubeApi.post('comment/create_comment', { commentText: text, createCommentParams: params });
     const status = answer.actionResult?.status ?? all(answer, 'status')[0];
     if (status !== 'STATUS_SUCCEEDED') throw new Error(status ?? 'not posted');
-    cache.delete(videoId); // Read again next time, with the new one.
+    for (const key of cache.keys()) if (key.startsWith(videoId)) cache.delete(key); // Read again next time, with the new one.
   }
 
   /** Likes or dislikes a comment of the list as you; the same one again takes it back. */

@@ -60,10 +60,14 @@
       flush(p);
       let status = '';
       let rid = '';
+      let title = '';
+      let author = '';
       try {
         const response = p.getPlayerResponse?.();
         status = response?.playabilityStatus?.status ?? '';
         rid = response?.videoDetails?.videoId ?? '';
+        title = response?.videoDetails?.title ?? '';
+        author = response?.videoDetails?.author ?? '';
       } catch {}
       s = {
         ready: 1,
@@ -75,6 +79,8 @@
         // The video can't play at all (members only, private, age check…).
         bad: status && status !== 'OK' ? 1 : 0,
         rid,
+        title,
+        author,
         vol: p.getVolume?.() ?? 100,
         muted: p.isMuted?.() ? 1 : 0,
         rate: Math.round((p.querySelector('video.html5-main-video')?.playbackRate ?? 1) * 100) / 100,
@@ -86,6 +92,19 @@
     f.dataset.p = json;
     f.dispatchEvent(new CustomEvent('jt-glance-state'));
   }
+
+  // A like or comment notification has no link: its video and comment are only
+  // in the page's data, so they are noted on the row before glance.js sees the click.
+  window.addEventListener('pointerdown', (e) => {
+    const row = e.target instanceof Element && e.target.closest('ytd-notification-renderer');
+    if (!row) return;
+    const found = row.data?.navigationEndpoint?.getCommentsFromInboxCommand;
+    if (found) row.dataset.jtComment = JSON.stringify({ v: found.videoId, c: found.linkedCommentId });
+    else delete row.dataset.jtComment;
+  }, true);
+
+  // Glance took the click: the bell's menu closes, as it would on its own.
+  window.addEventListener('jt-glance-notice', (e) => e.target.closest?.('tp-yt-iron-dropdown')?.close?.(), true);
 
   // The player says when its state changes, so a picture is noticed at once
   // (the timer only keeps the time up to date).
