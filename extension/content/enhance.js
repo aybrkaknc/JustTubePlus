@@ -1221,6 +1221,35 @@
     }
   }
 
+  // Pointing at the docked icon rail widens it over the page ("Widen sidebar on
+  // hover"). The short waits keep a passing pointer from opening it.
+  const WIDEN_DELAY = 120;
+  const NARROW_DELAY = 150;
+  let widenTimer = 0;
+  let widenWant = false;
+
+  function widenRail(want) {
+    if (want === widenWant) return;
+    widenWant = want;
+    clearTimeout(widenTimer);
+    widenTimer = setTimeout(() => {
+      const drawer = document.querySelector('tp-yt-app-drawer#guide');
+      drawer?.toggleAttribute('data-jt-hover', want);
+    }, want ? WIDEN_DELAY : NARROW_DELAY);
+  }
+
+  document.addEventListener(
+    'pointerover',
+    (e) => {
+      if (e.pointerType === 'touch' || !(e.target instanceof Element)) return;
+      const on = html.getAttribute('data-jt') === 'on' && html.getAttribute('data-jt-widen-sidebar') === 'on';
+      widenRail(on && !!e.target.closest('tp-yt-app-drawer#guide #contentContainer'));
+    },
+    { passive: true, capture: true },
+  );
+  // Out of the window: no more pointer events follow.
+  document.addEventListener('pointerout', (e) => e.relatedTarget || widenRail(false), { passive: true, capture: true });
+
   function syncPageState() {
     const set = (name, on) => {
       if (html.hasAttribute(name) !== on) html.toggleAttribute(name, on);

@@ -118,6 +118,7 @@
     quietPlayer: 'data-jt-quiet-player',
     simpleWatch: 'data-jt-simple-watch',
     hoverSidebars: 'data-jt-hover-sidebars',
+    widenSidebar: 'data-jt-widen-sidebar', // Read by enhance.js.
     panelSize: 'data-jt-panel-size',
     floatPlayer: 'data-jt-float-player',
     moveCreate: 'data-jt-move-create',

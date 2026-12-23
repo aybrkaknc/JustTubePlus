@@ -1658,6 +1658,9 @@
   "point_at_a_setting_to_see_what_it_does_a_dd6f2e25": {
     "message": "Bir ayarın üstüne gel, ne yaptığını ve YouTube’u nasıl değiştirdiğini gör."
   },
+  "pointing_at_the_icon_bar_on_the_left_ope_21d9e9a6": {
+    "message": "Soldaki simge çubuğunun üzerine gelince çubuk sayfanın üstüne açılır."
+  },
   "pop_up_18a051d2": {
     "message": "Pencere"
   },
@@ -2617,6 +2620,9 @@
   },
   "wide_77501a0a": {
     "message": "Geniş"
+  },
+  "widen_sidebar_on_hover_771866bb": {
+    "message": "Kenar çubuğu üzerine gelince genişlesin"
   },
   "with_commands_cb956161": {
     "message": "Komutla"

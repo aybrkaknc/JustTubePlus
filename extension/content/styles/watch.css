@@ -318,7 +318,7 @@
   display: none;
 }
 
-:root[data-jt="on"][data-jt-peek] tp-yt-app-drawer#guide:not([opened]) #contentContainer {
+:root[data-jt="on"][data-jt-peek] tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #contentContainer {
   animation: jt-peek-in var(--jt-motion) var(--jt-ease);
   border-right: var(--jt-line) solid var(--jt-hairline);
 }
@@ -332,7 +332,7 @@
 /* Moving off: the rail slides out (data-jt-peek-closing). Then, while
    YouTube closes the sidebar, its big box can't be seen or clicked
    (data-jt-peek-out), since it covered ☰. */
-:root[data-jt="on"][data-jt-peek-closing] tp-yt-app-drawer#guide:not([opened]) #contentContainer {
+:root[data-jt="on"][data-jt-peek-closing] tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #contentContainer {
   animation: jt-peek-out var(--jt-motion) var(--jt-ease) forwards;
   pointer-events: none !important;
   border-right: var(--jt-line) solid var(--jt-hairline);
@@ -344,9 +344,9 @@
   }
 }
 
-:root[data-jt="on"][data-jt-peek-out] tp-yt-app-drawer#guide:not([opened]),
-:root[data-jt="on"][data-jt-peek-out] tp-yt-app-drawer#guide:not([opened]) #contentContainer,
-:root[data-jt="on"][data-jt-peek-out] tp-yt-app-drawer#guide:not([opened]) #scrim {
+:root[data-jt="on"][data-jt-peek-out] tp-yt-app-drawer#guide:not([opened], [data-jt-hover]),
+:root[data-jt="on"][data-jt-peek-out] tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #contentContainer,
+:root[data-jt="on"][data-jt-peek-out] tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #scrim {
   transition: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
@@ -354,7 +354,7 @@
 
 /* The rail shows as the rail straight away, without the sidebar's own
    open/close changes. */
-:root[data-jt="on"]:is([data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #contentContainer * {
+:root[data-jt="on"]:is([data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #contentContainer * {
   transition: none !important;
 }
 
@@ -386,7 +386,7 @@
 }
 
 /* The page isn't dimmed behind the rail. */
-:root[data-jt="on"]:is([data-jt-peek], [data-jt-peek-closing]) ytd-app[is-watch-page] tp-yt-app-drawer#guide:not([opened]) #scrim {
+:root[data-jt="on"]:is([data-jt-peek], [data-jt-peek-closing]) ytd-app[is-watch-page] tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #scrim {
   opacity: 0 !important;
 }
 

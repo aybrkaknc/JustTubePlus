@@ -131,6 +131,7 @@
     // Minimal Video Player: pointing at the left or right edge opens the icon
     // rail or More videos. Off, they open only with ☰ or the More videos tab.
     hoverSidebars: { type: 'bool', default: true },
+    widenSidebar: { type: 'bool', default: true }, // Pointing at the icon rail widens it.
     // Minimal Video Player: thumbnail and title size in the More videos panel.
     panelSize: { type: 'enum', values: ['small', 'medium', 'large'], default: 'medium' },
     // The video plays in a small player in the corner while scrolled off screen.

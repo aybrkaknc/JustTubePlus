@@ -1457,23 +1457,34 @@
   background: var(--jt-sidebar) !important;
 }
 
-/* The line between sidebar and page. It's fixed (so scrolling past the top
-   can't open a gap) and slides with the sidebar. */
-:root[data-jt="on"] ytd-app:is([guide-persistent-and-visible], [mini-guide-visible])::after {
+/* The page's rounded top left corner: a little piece of the frame's colour,
+   fixed where the bar and the sidebar meet, so it stays while scrolling and
+   slides with the sidebar. */
+:root[data-jt="on"] ytd-app::after {
   content: "";
   position: fixed;
-  z-index: 2025;
-  top: 56px;
-  bottom: 0;
-  left: 240px;
-  width: var(--jt-line);
-  background: var(--jt-hairline);
+  z-index: 2024;
+  top: var(--ytd-masthead-height, 56px);
+  left: 0;
+  width: var(--jt-shell-radius, 16px);
+  height: var(--jt-shell-radius, 16px);
+  background: radial-gradient(circle at 100% 100%, transparent var(--jt-shell-radius, 16px), var(--jt-sidebar) calc(var(--jt-shell-radius, 16px) + 0.5px));
   pointer-events: none;
   transition: left var(--jt-motion) var(--jt-ease);
 }
 
+:root[data-jt="on"] ytd-app[guide-persistent-and-visible]::after {
+  left: 240px;
+}
+
 :root[data-jt="on"] ytd-app[mini-guide-visible]::after {
   left: 72px;
+}
+
+/* No bar, no corner. */
+:root[data-jt="on"] ytd-app:is([masthead-hidden], [theater][masthead-hidden])::after,
+:root[data-jt="on"]:has(:fullscreen) ytd-app::after {
+  display: none;
 }
 
 :root[data-jt="on"] tp-yt-app-drawer#guide #guide-content ytd-guide-entry-renderer[active] tp-yt-paper-item {
@@ -1508,8 +1519,33 @@
   transition: clip-path var(--jt-motion) var(--jt-ease) !important;
 }
 
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #contentContainer {
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #contentContainer {
   clip-path: inset(0 calc(100% - var(--ytd-mini-guide-width, 72px)) 0 0);
+}
+
+/* Widened by pointing at it (enhance.js): it lies over the page, which stays put. */
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek]) tp-yt-app-drawer#guide[data-jt-hover]:not([opened]) {
+  z-index: 2026 !important;
+}
+
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek]) tp-yt-app-drawer#guide[data-jt-hover]:not([opened]) #contentContainer {
+  background: var(--jt-bg) !important;
+  border-right: var(--jt-line) solid var(--jt-hairline);
+}
+
+/* YouTube cuts the content to its own icon bar and hides the names there. */
+:root[data-jt="on"] tp-yt-app-drawer#guide[data-jt-hover]:not([opened]) #guide-content#guide-content {
+  clip-path: none !important;
+}
+
+:root[data-jt="on"] tp-yt-app-drawer#guide[data-jt-hover]:not([opened]) {
+  --ytd-guide-collapse-label-opacity: 1;
+  /* And keeps the lists under Subscriptions and "More" at no height there. */
+  --ytd-guide-collapse-section-rows: 1fr;
+}
+
+:root[data-jt="on"] tp-yt-app-drawer#guide[data-jt-hover]:not([opened]) ytd-guide-entry-renderer .title {
+  opacity: 1 !important;
 }
 
 /* The rail is the sidebar now, so YouTube's icon bar isn't needed while it's
@@ -1540,8 +1576,8 @@
   transition: max-width var(--jt-motion) var(--jt-ease), background-color 150ms ease !important;
 }
 
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #guide-content :where(ytd-guide-entry-renderer tp-yt-paper-item):not(.jt-w),
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #guide-content .jt-guide-entry {
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content :where(ytd-guide-entry-renderer tp-yt-paper-item):not(.jt-w),
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content .jt-guide-entry {
   max-width: 48px;
 }
 
@@ -1554,7 +1590,7 @@
   transition: max-width var(--jt-motion) var(--jt-ease);
 }
 
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #guide-content ytd-guide-entry-renderer {
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content ytd-guide-entry-renderer {
   max-width: 48px;
 }
 
@@ -1578,7 +1614,7 @@
 }
 
 /* The rail scrolls with no scrollbar. */
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #guide-inner-content {
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-inner-content {
   scrollbar-width: none;
 }
 
@@ -1644,11 +1680,11 @@
   transition: opacity calc(var(--jt-motion) * 0.6) var(--jt-ease);
 }
 
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #guide-content #guide-section-title:not(jt-w),
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #guide-content :is(ytd-guide-collapsible-section-entry-renderer #header-entry),
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #guide-content :where([data-jt-channels-header]):not(jt-w#jt-w),
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #guide-content ytd-guide-signin-promo-renderer:not(#jt-w),
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) #guide-content :where(.jt-guide-entry span):not(jt-w#jt-w) {
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content #guide-section-title:not(jt-w),
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content :is(ytd-guide-collapsible-section-entry-renderer #header-entry),
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content :where([data-jt-channels-header]):not(jt-w#jt-w),
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content ytd-guide-signin-promo-renderer:not(#jt-w),
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content :where(.jt-guide-entry span):not(jt-w#jt-w) {
   opacity: 0;
   pointer-events: none;
 }
@@ -1909,8 +1945,8 @@
   transition: max-height var(--jt-motion) var(--jt-ease), opacity calc(var(--jt-motion) * 0.6) var(--jt-ease);
 }
 
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) [data-jt-channels-section] :where(ytd-guide-entry-renderer):not(.jt-w),
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) [data-jt-channels-section] .jt-channels-heading {
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) [data-jt-channels-section] :where(ytd-guide-entry-renderer):not(.jt-w),
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) [data-jt-channels-section] .jt-channels-heading {
   max-height: 0;
   opacity: 0;
   pointer-events: none;
@@ -1924,7 +1960,7 @@
   transition: max-height var(--jt-motion) var(--jt-ease), opacity var(--jt-motion) var(--jt-ease), background-color 150ms ease !important;
 }
 
-:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) .jt-channels-rail-entry {
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) .jt-channels-rail-entry {
   max-height: 40px;
   opacity: 1;
   pointer-events: auto;
@@ -1954,7 +1990,7 @@
   max-height: 40px;
 }
 
-:root[data-jt="on"][data-jt-channels-collapsed]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened]) [data-jt-channels-section] .jt-channels-heading {
+:root[data-jt="on"][data-jt-channels-collapsed]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) [data-jt-channels-section] .jt-channels-heading {
   max-height: calc(var(--jt-guide-item) + 8px);
 }
 
@@ -3002,7 +3038,7 @@
 /* The watch page has no sidebar: while it's closed, nothing of it shows or
    catches clicks, unless the icon rail is peeking or has just closed
    (watch.css). Hidden after the closing slide. */
-:root[data-jt="on"]:not([data-jt-peek], [data-jt-peek-closing], [data-jt-peek-out]) ytd-app[is-watch-page] tp-yt-app-drawer#guide:not([opened]) #contentContainer {
+:root[data-jt="on"]:not([data-jt-peek], [data-jt-peek-closing], [data-jt-peek-out]) ytd-app[is-watch-page] tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #contentContainer {
   visibility: hidden !important;
   pointer-events: none !important;
   transition: transform var(--jt-motion) var(--jt-ease), clip-path var(--jt-motion) var(--jt-ease), visibility 0s linear var(--jt-motion) !important;

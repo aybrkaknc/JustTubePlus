@@ -89,6 +89,7 @@ Türkçe ve İngilizce arayüz, ilk kurulum sihirbazı. Analiz ve izleme yoktur.
 - Liste penceresi: Oynatma listeleri sayfasında, kanal sayfalarında ve arama sonuçlarında liste, sayfanın üstünde bir ızgara olarak açılır. Videolarını aynı pencerede, liste videonun yanındayken izle, ara, birden çoğunu kaldır ya da taşı (Shift+tık aralık seçer, İzlenenleri temizle izlenenleri, Hepsini sil bütün videoları onay alıp kaldırır), sürükleyerek sırala, eklenme tarihine göre diz, adını ve görünürlüğünü değiştir, indir.
 - Daha sonra izle sayfası: toplam süre ve izlenen sayısı, arama, İzlenenleri temizle, Hepsini sil (10 saniye Geri al), Yönet, Geri al seçenekli tek tıkla kaldırma ve videonun yanında listeyi gösteren Glance. Beğenilen videolar sayfasında da aynısı var; orada Hepsini sil yerine Tüm beğenileri kaldır bulunur, tek tıkla kaldırma yoktur.
 - Abone olunan kanallar sayfası: kompakt ızgara, her kanalda ✕ ile abonelikten çıkma (birkaç saniye geri alınabilir) ve bir soru sorulduktan sonra "Tüm aboneliklerden çık". Eklentinin tutmaya başladığı günden itibaren gördüğü tarihlerle "Yakın zamanda abone olunanlar" sıralaması.
+- Çerçeve ve kenar çubuğu: üst başlık ve kenar çubuğu sayfayı çizgisiz tek çerçeve olarak sarar; simge çubuğunun üzerine gelince çubuk sayfanın üstüne açılır (kapatılabilir).
 
 **Oynatıcı araçları** (oynatıcının dişli menüsünde)
 - Ekran görüntüsü, A-B döngü, çevirme, karartma, geniş oynatıcı, resim içinde resim, açılır pencere

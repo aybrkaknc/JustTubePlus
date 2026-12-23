@@ -72,19 +72,13 @@
 
 /* ---------- Top bar ---------- */
 
+/* The bar and the sidebar are one frame, in the sidebar's colour, and the page
+   sits in it with a rounded corner (layout.css). No lines between them. */
 :root[data-jt="on"] ytd-masthead #background,
 :root[data-jt="on"] ytd-app #frosted-glass {
-  background: var(--jt-bg) !important;
+  background: var(--jt-sidebar) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-}
-
-/* Line under the top bar. On pages with a chip bar, YouTube hides the top
-   bar's background and uses #frosted-glass behind both rows instead; the
-   pinned chips then carry the line on their top edge, since they cover it. */
-:root[data-jt="on"] ytd-masthead #background,
-:root[data-jt="on"] ytd-app #frosted-glass:is(.with-chipbar, .loading-with-chipbar) {
-  border-bottom: var(--jt-line) solid var(--jt-hairline);
 }
 
 /* That background grows to 112px to sit behind the chips. Without chips it
@@ -96,7 +90,6 @@
 
 :root[data-jt="on"] ytd-feed-filter-chip-bar-renderer:not([not-sticky], [transparent-background]) #chips-wrapper {
   background-color: var(--jt-bg) !important;
-  border-top: var(--jt-line) solid var(--jt-hairline);
 }
 
 /* The search box and the bell keep their dark-bar colours when the theme

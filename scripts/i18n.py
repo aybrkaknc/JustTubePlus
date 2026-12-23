@@ -600,6 +600,8 @@ TR = {
     'The list stays, its videos are taken out. You can undo for 10 seconds, not after that. Closing the tab before then cancels it.': 'Liste kalır, içindeki videolar kaldırılır. 10 saniye içinde geri alabilirsin, sonrası geri alınamaz. O süre dolmadan sekmeyi kapatırsan hiçbir şey silinmez.',
     '$1 videos removed · $2 s': '$1 video silindi · $2 sn',
     "Couldn't remove every video. Still in the list: $1": 'Videoların hepsi silinemedi. Listede kalan: $1',
+    'Widen sidebar on hover': 'Kenar çubuğu üzerine gelince genişlesin',
+    'Pointing at the icon bar on the left opens it over the page.': 'Soldaki simge çubuğunun üzerine gelince çubuk sayfanın üstüne açılır.',
     'Select all': 'Tümünü seç',
     'Set up the download helper first: use Download on a video page.': 'Önce indirme yardımcısını kur: bir video sayfasında İndir düğmesini kullan.',
     'Shuffle': 'Karışık',

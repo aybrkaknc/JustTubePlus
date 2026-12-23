@@ -1658,6 +1658,9 @@
   "point_at_a_setting_to_see_what_it_does_a_dd6f2e25": {
     "message": "Point at a setting to see what it does and how it changes YouTube."
   },
+  "pointing_at_the_icon_bar_on_the_left_ope_21d9e9a6": {
+    "message": "Pointing at the icon bar on the left opens it over the page."
+  },
   "pop_up_18a051d2": {
     "message": "Pop-up"
   },
@@ -2617,6 +2620,9 @@
   },
   "wide_77501a0a": {
     "message": "Wide"
+  },
+  "widen_sidebar_on_hover_771866bb": {
+    "message": "Widen sidebar on hover"
   },
   "with_commands_cb956161": {
     "message": "With commands"
