@@ -1533,6 +1533,35 @@
   border-right: var(--jt-line) solid var(--jt-hairline);
 }
 
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek]) tp-yt-app-drawer#guide[data-jt-hover][data-jt-narrowing]:not([opened]) #contentContainer {
+  clip-path: inset(0 calc(100% - var(--ytd-mini-guide-width, 72px)) 0 0);
+}
+
+/* Pointing wants a quicker answer than the ☰ button. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-jt="on"] tp-yt-app-drawer#guide[data-jt-hover] {
+    --jt-motion: 180ms;
+  }
+}
+
+/* With Subscriptions fully open there are hundreds of rows, and widening or
+   narrowing restyled them all. The rail shows none of the lists, so they are
+   skipped there, and rows scrolled out of sight are skipped when wide. */
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek], [data-jt-peek-closing]) tp-yt-app-drawer#guide:not([opened], [data-jt-hover]) #guide-content :is(#section-items, #expandable-items),
+:root[data-jt="on"] tp-yt-app-drawer#guide[data-jt-narrowing]:not([opened]) #guide-content :is(#section-items, #expandable-items) {
+  content-visibility: hidden;
+}
+
+/* While narrowing the lists are gone at once, and the highlight is already the rail's. */
+:root[data-jt="on"]:is([data-jt-rail], [data-jt-peek]) tp-yt-app-drawer#guide[data-jt-narrowing]:not([opened]) #guide-content ytd-guide-entry-renderer {
+  max-width: 48px;
+}
+
+:root[data-jt="on"] tp-yt-app-drawer#guide #guide-content ytd-guide-entry-renderer:not(#header-entry) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 204px auto 40px;
+}
+
 /* YouTube cuts the content to its own icon bar and hides the names there. */
 :root[data-jt="on"] tp-yt-app-drawer#guide[data-jt-hover]:not([opened]) #guide-content#guide-content {
   clip-path: none !important;
@@ -1673,6 +1702,7 @@
 
 /* Text that would show in the 72px rail fades out on close and back on open. */
 :root[data-jt="on"] tp-yt-app-drawer#guide #guide-content #guide-section-title:not(jt-w),
+:root[data-jt="on"] tp-yt-app-drawer#guide #guide-content :is(ytd-guide-collapsible-section-entry-renderer #header-entry),
 :root[data-jt="on"] tp-yt-app-drawer#guide #guide-content :where([data-jt-channels-header]):not(jt-w#jt-w),
 :root[data-jt="on"] tp-yt-app-drawer#guide #guide-content ytd-guide-signin-promo-renderer:not(#jt-w),
 :root[data-jt="on"] tp-yt-app-drawer#guide #guide-content :where(.jt-guide-entry span):not(jt-w#jt-w) {

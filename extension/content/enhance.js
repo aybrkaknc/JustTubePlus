@@ -1223,8 +1223,9 @@
 
   // Pointing at the docked icon rail widens it over the page ("Widen sidebar on
   // hover"). The short waits keep a passing pointer from opening it.
-  const WIDEN_DELAY = 120;
-  const NARROW_DELAY = 150;
+  const WIDEN_DELAY = 40;
+  const NARROW_DELAY = 80;
+  const NARROW_TIME = 180; // The narrowing animation (layout.css).
   let widenTimer = 0;
   let widenWant = false;
 
@@ -1232,9 +1233,19 @@
     if (want === widenWant) return;
     widenWant = want;
     clearTimeout(widenTimer);
+    const drawer = document.querySelector('tp-yt-app-drawer#guide');
+    if (want) drawer?.removeAttribute('data-jt-narrowing');
     widenTimer = setTimeout(() => {
-      const drawer = document.querySelector('tp-yt-app-drawer#guide');
-      drawer?.toggleAttribute('data-jt-hover', want);
+      const guide = document.querySelector('tp-yt-app-drawer#guide');
+      if (want) guide?.setAttribute('data-jt-hover', '');
+      else if (guide?.hasAttribute('data-jt-hover')) {
+        // Narrows first, still looking open; the rest goes when it's narrow.
+        guide.setAttribute('data-jt-narrowing', '');
+        widenTimer = setTimeout(() => {
+          guide.removeAttribute('data-jt-hover');
+          guide.removeAttribute('data-jt-narrowing');
+        }, NARROW_TIME);
+      }
     }, want ? WIDEN_DELAY : NARROW_DELAY);
   }
 
