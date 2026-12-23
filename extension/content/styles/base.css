@@ -64,6 +64,12 @@
   background: color-mix(in srgb, var(--jt-accent) 22%, transparent);
 }
 
+/* The page under everything: YouTube paints it from a colour of its own, which
+   the darker and greyer shades don't reach. */
+:root[data-jt="on"] ytd-app {
+  background: var(--jt-bg) !important;
+}
+
 /* ---------- Top bar ---------- */
 
 :root[data-jt="on"] ytd-masthead #background,
@@ -91,6 +97,16 @@
 :root[data-jt="on"] ytd-feed-filter-chip-bar-renderer:not([not-sticky], [transparent-background]) #chips-wrapper {
   background-color: var(--jt-bg) !important;
   border-top: var(--jt-line) solid var(--jt-hairline);
+}
+
+/* The search box and the bell keep their dark-bar colours when the theme
+   changes under them: white on white in light. */
+:root[data-jt="on"] ytd-masthead :is(yt-searchbox, yt-searchbox input, yt-searchbox button, .ytSpecIconBadgeShapeIcon) {
+  color: var(--jt-text) !important;
+}
+
+:root[data-jt="on"] ytd-masthead yt-searchbox input::placeholder {
+  color: var(--jt-text-2) !important;
 }
 
 /* ---------- Search box ---------- */

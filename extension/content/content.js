@@ -55,7 +55,31 @@
     return s.theme === 'system' ? systemDark.matches : s.theme === 'dark';
   }
 
+  // YouTube marks its top bar dark on its own, apart from <html>: its buttons
+  // would stay white on a light bar.
+  let masthead = null;
+  let mastheadOurs = false;
+
+  function syncMasthead() {
+    // Left alone while we're off, unless we changed it before.
+    if (!masthead || (!themeIsForced(settings) && !mastheadOurs)) return;
+    mastheadOurs = themeIsForced(settings);
+    const on = wantDark(settings);
+    masthead.toggleAttribute('dark', on);
+    masthead.toggleAttribute('light', !on && mastheadOurs);
+  }
+
+  JustTubeKit.whenElement('ytd-masthead').then((found) => {
+    masthead = found;
+    new MutationObserver(syncMasthead).observe(masthead, { attributes: true, attributeFilter: ['dark'] });
+    syncMasthead();
+  });
+
   function setDark(on) {
+    // YouTube's newer colours are its own dark or light ones until an element
+    // says which: without "light", a page served dark stays dark underneath.
+    root.toggleAttribute('light', !on && themeIsForced(settings));
+    syncMasthead();
     if (on === root.hasAttribute('dark')) return;
     if (on) root.setAttribute('dark', '');
     else root.removeAttribute('dark');
