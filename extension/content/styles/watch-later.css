@@ -1,5 +1,6 @@
 /*
- * The Watch later page's own header, row and messages (watch-later.js).
+ * The Watch later and Liked videos pages' own header, row and messages
+ * (watch-later.js).
  *
  * The header, the row and the cards share one left and one right edge. Every
  * control, YouTube's too, is as tall as the others, with the same gap, colour
@@ -112,7 +113,7 @@
 
 /* ---------- One row: search, YouTube's sort button, Clear watched, hidden videos ---------- */
 
-:root[data-jt="on"] ytd-browse[data-jt-wl] ytd-item-section-renderer > #header {
+:root[data-jt="on"] ytd-browse[data-jt-wl] :is(ytd-item-section-renderer, yt-item-section-renderer) > #header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -120,7 +121,17 @@
   margin-bottom: 16px;
 }
 
-:root[data-jt="on"] ytd-browse[data-jt-wl] ytd-item-section-renderer > #header > chip-bar-view-model {
+/* Liked videos has three chips: the same gap between them as between buttons. */
+:root[data-jt="on"] ytd-browse[data-jt-wl] #header chip-bar-view-model .ytChipBarViewModelChipBarScrollContainer {
+  gap: var(--jt-wl-gap);
+}
+
+/* Liked videos wraps its Videos and Shorts chips in a box of its own. */
+:root[data-jt="on"] ytd-browse[data-jt-wl] yt-item-section-renderer > #header > div:has(> chip-bar-view-model) {
+  display: contents;
+}
+
+:root[data-jt="on"] ytd-browse[data-jt-wl] :is(ytd-item-section-renderer, yt-item-section-renderer) > #header chip-bar-view-model {
   order: 2;
   flex: none;
   width: auto;
@@ -129,19 +140,23 @@
   padding: 0;
 }
 
-:root[data-jt="on"] ytd-browse[data-jt-wl] #header > chip-bar-view-model .ytChipBarViewModelChipWrapper {
+:root[data-jt="on"] ytd-browse[data-jt-wl] #header chip-bar-view-model .ytChipBarViewModelChipWrapper {
   margin: 0;
 }
 
-:root[data-jt="on"] ytd-browse[data-jt-wl] #header > chip-bar-view-model :is(.ytChipBarViewModelChipBarScrollContainer, .ytChipBarViewModelChipWrapper, chip-view-model, button) {
+:root[data-jt="on"] ytd-browse[data-jt-wl] #header chip-bar-view-model :is(.ytChipBarViewModelChipBarScrollContainer, .ytChipBarViewModelChipWrapper, chip-view-model, button) {
   height: var(--jt-wl-h) !important;
 }
 
 /* The part of the sort button that is seen. */
-:root[data-jt="on"] ytd-browse[data-jt-wl] #header > chip-bar-view-model .ytChipShapeChip {
+:root[data-jt="on"] ytd-browse[data-jt-wl] #header chip-bar-view-model .ytChipShapeChip {
   box-sizing: border-box;
   height: var(--jt-wl-h) !important;
   font-size: 13px !important;
+}
+
+/* Watch later's sort button; a chosen chip elsewhere keeps its own colour. */
+:root[data-jt="on"] ytd-browse[data-jt-wl] ytd-item-section-renderer > #header chip-bar-view-model .ytChipShapeChip:not(.ytChipShapeActive) {
   color: var(--jt-text) !important;
 }
 
@@ -270,11 +285,13 @@
 }
 
 :root[data-jt="on"] .jt-wl-none[hidden],
-:root[data-jt="on"] ytd-browse[data-jt-wl-empty] ytd-playlist-video-list-renderer {
+:root[data-jt="on"] ytd-browse[data-jt-wl-empty] ytd-playlist-video-list-renderer,
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl-empty] yt-item-section-renderer > #contents {
   display: none !important;
 }
 
-:root[data-jt="on"] ytd-playlist-video-renderer[data-jt-wl-gone] {
+:root[data-jt="on"] ytd-playlist-video-renderer[data-jt-wl-gone],
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] yt-item-section-renderer > #contents > :has(> yt-lockup-view-model[data-jt-wl-gone]) {
   display: none !important;
 }
 

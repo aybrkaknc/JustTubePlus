@@ -114,10 +114,15 @@
     }
   }
 
-  async function remove(listId, videos) {
+  /** `progress(done)` is told after each like taken back. */
+  async function remove(listId, videos, progress) {
     // Liked videos is not an ordinary list: removing is taking the like back.
     if (listId === 'LL') {
-      for (const video of videos) await post('like/removelike', { target: { videoId: video.id } });
+      let done = 0;
+      for (const video of videos) {
+        await post('like/removelike', { target: { videoId: video.id } });
+        progress?.(++done);
+      }
       return;
     }
     await edit(listId, videos.map((v) => ({ action: 'ACTION_REMOVE_VIDEO', setVideoId: v.setId })));

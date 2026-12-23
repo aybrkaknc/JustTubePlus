@@ -1760,6 +1760,9 @@
   "remove_21a5901d": {
     "message": "Kaldır"
   },
+  "remove_1_likes_b39f29d8": {
+    "message": "$1 beğeniyi kaldır"
+  },
   "remove_1_videos_ac1d48b8": {
     "message": "$1 videoyu sil"
   },
@@ -1775,11 +1778,17 @@
   "remove_all_1_videos_from_2_33f8061e": {
     "message": "\"$2\" listesindeki $1 videonun hepsi silinsin mi?"
   },
+  "remove_all_likes_369b78fa": {
+    "message": "Tüm beğenileri kaldır"
+  },
   "remove_from_watch_later_5222f9de": {
     "message": "Daha sonra izle listesinden çıkar"
   },
   "remove_from_list_f210690d": {
     "message": "Listeden kaldır"
+  },
+  "remove_your_like_from_all_1_videos_429fbf14": {
+    "message": "$1 videonun hepsinden beğenin kaldırılsın mı?"
   },
   "removed_1_videos_from_the_list_f41614b7": {
     "message": "$1 video listeden kaldırıldı"
@@ -1798,6 +1807,9 @@
   },
   "removes_the_watched_videos_from_the_list_a447a248": {
     "message": "İzlenen videoları listeden kaldırır"
+  },
+  "removing_likes_1_of_2_e38ce5a6": {
+    "message": "Beğeniler kaldırılıyor: $1 / $2"
   },
   "rename_c80631f3": {
     "message": "Adı değiştir"
@@ -1940,8 +1952,8 @@
   "search_this_list_by_title_or_channel_5209d1e": {
     "message": "Listede başlık veya kanal ara"
   },
-  "search_clear_watched_and_manage_on_the_w_41a5240": {
-    "message": "Daha sonra izle sayfasında arama, İzlenenleri temizle ve Yönet."
+  "search_clear_watched_and_manage_on_the_w_60ee4ba1": {
+    "message": "Daha sonra izle ve Beğenilen videolar sayfalarında arama, İzlenenleri temizle ve Yönet."
   },
   "sections_cb46d1cd": {
     "message": "Bölümler"
@@ -2240,6 +2252,9 @@
   "system_8f3184bc": {
     "message": "Sistem"
   },
+  "takes_back_your_like_on_every_video_da6059c9": {
+    "message": "Her videodan beğenini geri alır"
+  },
   "text_size_2c041143": {
     "message": "Yazı boyutu"
   },
@@ -2278,6 +2293,9 @@
   },
   "the_helper_needs_an_update_set_it_up_onc_daaae7a5": {
     "message": "Yardımcının güncellenmesi gerekiyor. Kurulumu bir kez daha yap."
+  },
+  "the_likes_are_taken_back_one_by_one_you__98fe5c51": {
+    "message": "Beğeniler tek tek geri alınır. 10 saniye içinde geri alabilirsin, sonrasında alamazsın. İşlem bitene kadar bu sekmeyi açık tut."
   },
   "the_list_stays_its_videos_are_taken_out__83fd1fe0": {
     "message": "Liste kalır, içindeki videolar kaldırılır. 10 saniye içinde geri alabilirsin, sonrası geri alınamaz. O süre dolmadan sekmeyi kapatırsan hiçbir şey silinmez."
@@ -2540,8 +2558,8 @@
   "watch_later_48d1eaa2": {
     "message": "Daha sonra izle"
   },
-  "watch_later_tools_139995f9": {
-    "message": "Daha sonra izle araçları"
+  "watch_later_and_liked_videos_tools_6c2fb10d": {
+    "message": "Daha sonra izle ve Beğenilen videolar araçları"
   },
   "watch_short_videos_without_leaving_the_p_35e3c3b6": {
     "message": "Kısa videoları sayfadan ayrılmadan izle."

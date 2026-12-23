@@ -1760,6 +1760,9 @@
   "remove_21a5901d": {
     "message": "Remove"
   },
+  "remove_1_likes_b39f29d8": {
+    "message": "Remove $1 likes"
+  },
   "remove_1_videos_ac1d48b8": {
     "message": "Remove $1 videos"
   },
@@ -1775,11 +1778,17 @@
   "remove_all_1_videos_from_2_33f8061e": {
     "message": "Remove all $1 videos from \"$2\"?"
   },
+  "remove_all_likes_369b78fa": {
+    "message": "Remove all likes"
+  },
   "remove_from_watch_later_5222f9de": {
     "message": "Remove from Watch later"
   },
   "remove_from_list_f210690d": {
     "message": "Remove from list"
+  },
+  "remove_your_like_from_all_1_videos_429fbf14": {
+    "message": "Remove your like from all $1 videos?"
   },
   "removed_1_videos_from_the_list_f41614b7": {
     "message": "Removed $1 videos from the list"
@@ -1798,6 +1807,9 @@
   },
   "removes_the_watched_videos_from_the_list_a447a248": {
     "message": "Removes the watched videos from the list"
+  },
+  "removing_likes_1_of_2_e38ce5a6": {
+    "message": "Removing likes: $1 of $2"
   },
   "rename_c80631f3": {
     "message": "Rename"
@@ -1940,8 +1952,8 @@
   "search_this_list_by_title_or_channel_5209d1e": {
     "message": "Search this list by title or channel"
   },
-  "search_clear_watched_and_manage_on_the_w_41a5240": {
-    "message": "Search, Clear watched and Manage on the Watch later page."
+  "search_clear_watched_and_manage_on_the_w_60ee4ba1": {
+    "message": "Search, Clear watched and Manage on the Watch later and Liked videos pages."
   },
   "sections_cb46d1cd": {
     "message": "Sections"
@@ -2240,6 +2252,9 @@
   "system_8f3184bc": {
     "message": "System"
   },
+  "takes_back_your_like_on_every_video_da6059c9": {
+    "message": "Takes back your like on every video"
+  },
   "text_size_2c041143": {
     "message": "Text size"
   },
@@ -2278,6 +2293,9 @@
   },
   "the_helper_needs_an_update_set_it_up_onc_daaae7a5": {
     "message": "The helper needs an update. Set it up once more."
+  },
+  "the_likes_are_taken_back_one_by_one_you__98fe5c51": {
+    "message": "The likes are taken back one by one. You can undo for 10 seconds, not after that. Keep this tab open until it finishes."
   },
   "the_list_stays_its_videos_are_taken_out__83fd1fe0": {
     "message": "The list stays, its videos are taken out. You can undo for 10 seconds, not after that. Closing the tab before then cancels it."
@@ -2540,8 +2558,8 @@
   "watch_later_48d1eaa2": {
     "message": "Watch later"
   },
-  "watch_later_tools_139995f9": {
-    "message": "Watch later tools"
+  "watch_later_and_liked_videos_tools_6c2fb10d": {
+    "message": "Watch later and Liked videos tools"
   },
   "watch_short_videos_without_leaving_the_p_35e3c3b6": {
     "message": "Watch short videos without leaving the page."

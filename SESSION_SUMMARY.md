@@ -145,3 +145,7 @@ Subscriptions tools (1.17.0): `content/subs-view.js` + `styles/subs.css`, settin
 ## Watch later page (2.4.0)
 
 `content/watch-later.js` + `styles/watch-later.css`, setting `watchLaterTools`: totals, search and "Clear watched" (in the playlist window), "Manage", one click removal with Undo, Glance with the list beside it. "Clear watched" now removes (after a question) instead of selecting. `content/playlist-empty.js`: "Remove all" there and in the playlist window; asks, waits 10 s with Undo, then sends; not in Liked videos. Not tested: a removal YouTube accepts from this page, drag to reorder with `content-visibility` on the cards.
+
+## Liked videos page (2.5.0)
+
+`content/watch-later.js` now runs on `list=WL` and `list=LL`, same header and row. LL has "Remove all likes" (`playlist-empty.js`, one `like/removelike` per video, with a counter; never run live) and no thumbnail removal. Its cards are `yt-lockup-view-model`. "Clear watched" (not tried live) would remove likes.

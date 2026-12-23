@@ -3,7 +3,8 @@
  * window (playlists.js) and the Watch later page (watch-later.js).
  *
  * It asks first, then hides the videos at once and waits: for UNDO_S seconds a
- * message offers Undo, and only after that is anything sent to YouTube. The
+ * message offers Undo, and only after that is anything sent to YouTube. In
+ * Liked videos it takes the likes back, one request each, and counts them. The
  * message belongs to the page, so closing the window or going to another page
  * doesn't shorten the wait. Closing the tab in that time removes nothing.
  *
@@ -25,6 +26,9 @@
   let message = null;
 
   const data = () => globalThis.JustTubePlaylistData;
+  const LIKED = 'LL';
+  // Liked videos has no set IDs, only the video's own.
+  const keyOf = (video) => video.setId ?? video.id;
 
   function button(label, className, onClick) {
     const b = kit.el('button', className, label);
@@ -51,15 +55,19 @@
     const box = kit.el('div', 'jt-pl-box');
     box.setAttribute('role', 'alertdialog');
     box.setAttribute('aria-modal', 'true');
-    const text = kit.el('p', '', t('Remove all $1 videos from "$2"?', videos.length, title));
+    const liked = id === LIKED;
+    const text = kit.el('p', '', liked ? t('Remove your like from all $1 videos?', videos.length) : t('Remove all $1 videos from "$2"?', videos.length, title));
     box.setAttribute('aria-label', text.textContent);
     const row = kit.el('div', 'jt-pl-actions');
     const no = button(t('Cancel'), 'jt-pl-btn', closeDialog);
-    row.append(no, button(t('Remove $1 videos', videos.length), 'jt-pl-btn jt-pl-yes', () => {
+    row.append(no, button(liked ? t('Remove $1 likes', videos.length) : t('Remove $1 videos', videos.length), 'jt-pl-btn jt-pl-yes', () => {
       closeDialog();
       empty(id, videos);
     }));
-    box.append(text, kit.el('small', '', t('The list stays, its videos are taken out. You can undo for 10 seconds, not after that. Closing the tab before then cancels it.')), row);
+    const note = liked
+      ? t('The likes are taken back one by one. You can undo for 10 seconds, not after that. Keep this tab open until it finishes.')
+      : t('The list stays, its videos are taken out. You can undo for 10 seconds, not after that. Closing the tab before then cancels it.');
+    box.append(text, kit.el('small', '', note), row);
     cover.append(box);
     root.append(cover);
     cover.addEventListener('click', (e) => e.target === cover && closeDialog());
@@ -120,16 +128,19 @@
   }
 
   async function send(id, videos) {
+    const counter = id === LIKED ? show(t('Removing likes: $1 of $2', 0, videos.length)) : null;
     try {
-      await data().remove(id, videos);
+      await data().remove(id, videos, (done) => counter?.say(t('Removing likes: $1 of $2', done, videos.length)));
+      counter?.box.remove();
       taken.delete(id);
     } catch (err) {
       console.warn('[JustTube] list not emptied', err);
+      counter?.box.remove();
       // Part of it may have gone: only what YouTube still has comes back.
       let still = videos;
       try {
-        const there = new Set((await data().read(id)).videos.map((v) => v.setId));
-        still = videos.filter((v) => there.has(v.setId));
+        const there = new Set((await data().read(id)).videos.map(keyOf));
+        still = videos.filter((v) => there.has(keyOf(v)));
       } catch {}
       taken.delete(id);
       tell(id, still, false);

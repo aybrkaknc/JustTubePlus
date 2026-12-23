@@ -126,7 +126,6 @@
       flush(); // What was being removed one by one goes first.
       globalThis.JustTubePlaylistEmpty.ask(open.id, open.list.title, open.list.videos);
     }, 'trash');
-    removeAll.title = t('Removes every video from the list');
     bar.append(search, selectMode, clean, sort, removeAll);
 
     const grid = kit.el('div', 'jt-pl-grid');
@@ -339,7 +338,11 @@
     ui.clean.hidden = !canRemove();
     ui.clean.disabled = !list?.done;
     // Not in Liked videos: there every like would be taken back.
-    ui.removeAll.hidden = !list?.editable || open.id === 'LL';
+    // Liked videos isn't "editable": there it takes the likes back.
+    const liked = open.id === 'LL';
+    ui.removeAll.hidden = !(list?.editable || (liked && list));
+    ui.removeAll.lastChild.textContent = liked ? t('Remove all likes') : t('Remove all');
+    ui.removeAll.title = liked ? t('Takes back your like on every video') : t('Removes every video from the list');
     ui.removeAll.disabled = !list?.done || !list.videos.length;
     ui.selectMode.hidden = !(canRemove() || canDownload());
 
@@ -833,8 +836,8 @@
       .read(state.id, (list) => {
         if (mine !== generation) return false;
         // Being emptied: out of sight, though YouTube still has them.
-        const out = new Set((globalThis.JustTubePlaylistEmpty?.waiting(state.id) ?? []).map((v) => v.setId));
-        const kept = (videos) => videos.filter((v) => !out.has(v.setId));
+        const out = new Set((globalThis.JustTubePlaylistEmpty?.waiting(state.id) ?? []).map((v) => v.setId ?? v.id));
+        const kept = (videos) => videos.filter((v) => !out.has(v.setId ?? v.id));
         // The pages that follow add to what the window already changed.
         if (!state.list) {
           state.list = { ...list, videos: kept(list.videos) };

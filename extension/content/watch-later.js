@@ -1,9 +1,11 @@
 /*
- * The Watch later page (/playlist?list=WL): how long the list is and how much
+ * The Watch later and Liked videos pages (/playlist?list=WL and LL): how long the list is and how much
  * of it is watched (under the title), one row with a search box, YouTube's sort
  * button, "Clear watched" (search and clearing happen in the playlist window,
  * playlists.js) and the number of unavailable videos, "Manage" in the page's header, one click removal with
  * Undo from a thumbnail (marks.js), and a Glance that keeps the list beside it.
+ * On Liked videos "Remove all" is "Remove all likes", and there is no
+ * thumbnail removal. Its cards are the newer lockups.
  *
  * YouTube doesn't redraw its cards when a video is removed with a request, so
  * removed ones are hidden here.
@@ -16,10 +18,12 @@
   const kit = globalThis.JustTubeKit;
   const { t } = globalThis.JustTubeI18n;
 
-  const LIST = 'WL';
+  const WATCH_LATER = 'WL';
+  const LIKED = 'LL';
   const UNDO_MS = 5000;
   const PAGE = 'ytd-browse[page-subtype="playlist"]:not([hidden])';
-  const CARD = `${PAGE} ytd-playlist-video-renderer`;
+  const CARD = `${PAGE} ytd-playlist-video-renderer, ${PAGE} yt-item-section-renderer yt-lockup-view-model`;
+  const THUMB_LINK = 'a#thumbnail[href], a.ytLockupViewModelContentImage[href]';
 
   const LINE = { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
   const ICONS = {
@@ -35,6 +39,7 @@
   let observer = null;
   let queued = false;
   let videos = null; // The list, once read.
+  let loaded = ''; // Which list that is.
   let name = ''; // Its title, as YouTube has it.
   let reading = null;
   const gone = new Set(); // Video IDs taken out, their cards hidden.
@@ -43,25 +48,32 @@
   let toastBox = null;
 
   const data = () => globalThis.JustTubePlaylistData;
-  const onPage = () => settings.enabled && settings.watchLaterTools && location.pathname === '/playlist' && new URLSearchParams(location.search).get('list') === LIST;
-  const title = () => name || t('Watch later');
-  const manage = (options) => globalThis.JustTubePlaylists?.open(LIST, title(), options);
-  const idOf = (card) => kit.videoIdOf(card.querySelector('a#thumbnail[href]')?.getAttribute('href') ?? '');
+  const listId = () => new URLSearchParams(location.search).get('list');
+  const onPage = () => settings.enabled && settings.watchLaterTools && location.pathname === '/playlist' && [WATCH_LATER, LIKED].includes(listId());
+  const title = () => name || (listId() === LIKED ? t('Liked videos') : t('Watch later'));
+  const manage = (options) => globalThis.JustTubePlaylists?.open(listId(), title(), options);
+  const idOf = (card) => kit.videoIdOf(card.querySelector(THUMB_LINK)?.getAttribute('href') ?? '');
 
   // ---- The list's numbers ----
 
   // A failed read is not repeated until the next visit.
   function read() {
-    reading ??= data()
-      .read(LIST)
+    if (reading) return reading;
+    const id = listId();
+    const mine = data()
+      .read(id)
       .then((list) => {
+        // Another page by now: not its list.
+        if (reading !== mine) return;
         videos = list.videos;
+        loaded = id;
         name = list.title;
         draw();
       })
       .catch((err) => {
-        console.warn('[JustTube] Watch later not read', err);
+        console.warn('[JustTube] list not read', err);
       });
+    reading = mine;
     return reading;
   }
 
@@ -88,6 +100,10 @@
       : t('Loading…');
     if (bar.summary.textContent !== text) bar.summary.textContent = text;
     bar.clean.disabled = !seen;
+    const liked = listId() === LIKED;
+    const label = liked ? t('Remove all likes') : t('Remove all');
+    if (bar.all.lastChild.textContent !== label) bar.all.lastChild.textContent = label;
+    bar.all.title = liked ? t('Takes back your like on every video') : t('Removes every video from the list');
     bar.all.disabled = !list.length;
     // Emptied here: YouTube's cards stay in the page, so a line stands for them.
     const none = !!videos && !list.length;
@@ -136,8 +152,7 @@
     clean.title = t('Removes the watched videos from the list');
     const hidden = iconButton('hidden', '', 'jt-wl-hidden', () => manage());
     hidden.hidden = true;
-    const all = iconButton('trash', t('Remove all'), 'jt-wl-all', () => globalThis.JustTubePlaylistEmpty.ask(LIST, title(), videos.filter((v) => !gone.has(v.id))));
-    all.title = t('Removes every video from the list');
+    const all = iconButton('trash', t('Remove all'), 'jt-wl-all', () => globalThis.JustTubePlaylistEmpty.ask(listId(), title(), videos.filter((v) => !gone.has(v.id))));
     const none = kit.el('p', 'jt-wl-none', t('No videos in this list'));
     none.hidden = true;
     root.append(box, clean, hidden, all, none);
@@ -157,7 +172,7 @@
     if (!bar) build();
     kit.setFlag(primary.closest('ytd-browse'), 'data-jt-wl', true);
     // In the row of YouTube's sort button, so the three make one line.
-    const row = primary.querySelector('ytd-item-section-renderer > #header');
+    const row = primary.querySelector(':is(ytd-item-section-renderer, yt-item-section-renderer) > #header');
     if (row) {
       if (bar.root.parentElement !== row) row.append(bar.root);
     } else if (bar.root.parentElement !== primary) {
@@ -215,10 +230,11 @@
   async function send(id) {
     waiting.delete(id);
     try {
-      await read();
-      const video = videos?.find((v) => v.id === id) ?? (await data().read(LIST)).videos.find((v) => v.id === id);
-      if (video) await data().remove(LIST, [video]);
-      videos = videos?.filter((v) => v.id !== id) ?? null;
+      await reading;
+      const known = loaded === WATCH_LATER ? videos?.find((v) => v.id === id) : null;
+      const video = known ?? (await data().read(WATCH_LATER)).videos.find((v) => v.id === id);
+      if (video) await data().remove(WATCH_LATER, [video]);
+      if (loaded === WATCH_LATER) videos = videos?.filter((v) => v.id !== id) ?? null;
       draw();
     } catch (err) {
       console.warn('[JustTube] not removed from Watch later', err);
@@ -257,18 +273,19 @@
 
   // ---- Glance ----
 
-  const has = (id) => onPage() && !gone.has(id) && [...document.querySelectorAll(CARD)].some((card) => idOf(card) === id);
+  /** Is this video on the open Watch later page? Only there the thumbnail button removes. */
+  const has = (id) => onPage() && listId() === WATCH_LATER && !gone.has(id) && [...document.querySelectorAll(CARD)].some((card) => idOf(card) === id);
 
   function asVideo(card) {
     const id = idOf(card);
     // The badge can hold the text twice ("11:4211:42"): the first clock is taken.
-    const length = card.querySelector('ytd-thumbnail badge-shape, ytd-thumbnail-overlay-time-status-renderer')?.textContent.match(/\d+(?::\d\d){1,2}/)?.[0] ?? '';
+    const length = card.querySelector('ytd-thumbnail badge-shape, ytd-thumbnail-overlay-time-status-renderer, yt-thumbnail-view-model badge-shape')?.textContent.match(/\d+(?::\d\d){1,2}/)?.[0] ?? '';
     return {
       card,
-      link: card.querySelector('a#thumbnail[href]'),
+      link: card.querySelector(THUMB_LINK),
       id,
       seconds: length ? length.split(':').reduce((sum, n) => sum * 60 + Number(n), 0) : null,
-      title: card.querySelector('#video-title')?.textContent.trim() ?? '',
+      title: card.querySelector('#video-title, h3')?.textContent.trim() ?? '',
       channel: kit.channelOf(card)?.name ?? '',
       length,
     };
@@ -304,13 +321,14 @@
       // A new visit reads the list again.
       videos = null;
       reading = null;
+      name = '';
       gone.clear();
-      for (const v of globalThis.JustTubePlaylistEmpty?.waiting(LIST) ?? []) gone.add(v.id);
+      for (const v of globalThis.JustTubePlaylistEmpty?.waiting(listId()) ?? []) gone.add(v.id);
       start();
     });
     document.addEventListener('yt-navigate-start', flush);
     window.addEventListener('pagehide', flush);
-    document.addEventListener('justtube:playlist-changed', (e) => e.detail.list === LIST && changed(e.detail.ids, e.detail.removed));
+    document.addEventListener('justtube:playlist-changed', (e) => e.detail.list === listId() && changed(e.detail.ids, e.detail.removed));
     globalThis.JustTubeHistory?.onChange(draw);
   }
 
