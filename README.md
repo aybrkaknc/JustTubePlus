@@ -87,6 +87,7 @@ English and Turkish interface, a first-time setup, and no analytics or tracking.
 - Channel pages: a short header with subscribers, videos, views and join year (description and links under "Channel info" in the Subscribe menu), Hide watched, Half watched and Play all above Videos and Live, and the Home, Posts, Store and Shorts tabs left off (each a setting; without Home, channels open on Videos).
 - Channel search: a field in the tab bar; results show playlists first, then videos in a grid, with the word marked, All / Videos / Lists, Hide watched, Half watched and Play all.
 - Playlist window: on the Playlists page, on channel pages and in search results, a list opens in a grid over the page. Watch its videos in the same window with the list beside the picture, search, remove or move several at once (Shift+click picks a range, Clear watched picks the watched and unavailable ones), drag to reorder, sort by date added, rename, change who can see it, and download.
+- Subscribed channels page: a compact grid, a ✕ on each channel to leave it (Undo for a few seconds), and "Unsubscribe from all" after a question. A "Recently subscribed" order, from the dates the extension has seen since it started keeping them.
 
 **Player tools** (in the player's gear menu)
 - Screenshot, A-B loop, flip, lights off, wide player, picture in picture, pop-up window

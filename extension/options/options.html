@@ -302,6 +302,60 @@
           </div>
 
           <div class="card">
+            <h3 class="card-title">Channels page</h3>
+            <div class="field field-wide" data-keywords="channels subscribed grid columns width compact avatar size">
+              <div class="row-text">
+                <span class="row-label" id="subsColumns-label">Columns</span>
+                <span class="row-desc">How many channels fit in a row. Automatic fits the window's width.</span>
+              </div>
+              <div class="segmented" data-setting="subsColumns" aria-labelledby="subsColumns-label">
+                <button data-value="6">6</button>
+                <button data-value="8">8</button>
+                <button data-value="10">10</button>
+                <button data-value="auto">Automatic</button>
+              </div>
+            </div>
+            <div class="field field-wide" data-keywords="channels subscribed avatar picture size small medium large">
+              <div class="row-text">
+                <span class="row-label" id="subsAvatar-label">Picture size</span>
+              </div>
+              <div class="segmented" data-setting="subsAvatar" aria-labelledby="subsAvatar-label">
+                <button data-value="40">Small</button>
+                <button data-value="52">Medium</button>
+                <button data-value="68">Large</button>
+              </div>
+            </div>
+            <label class="field" data-keywords="channels handle address name @">
+              <span class="row-text">
+                <span class="row-label">Show handle</span>
+                <span class="row-desc">The @address under each channel's name.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="subsHandle" />
+            </label>
+            <label class="field" data-keywords="channels subscribers count number">
+              <span class="row-text">
+                <span class="row-label">Show subscriber count</span>
+                <span class="row-desc">How many subscribers each channel has.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="subsCount" />
+            </label>
+            <label class="field" data-keywords="channels leave unsubscribe cross x always hover">
+              <span class="row-text">
+                <span class="row-label">Leave button always shown</span>
+                <span class="row-desc">The ✕ on each channel. Otherwise it shows when you point at the channel.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="subsAlways" />
+            </label>
+            <label class="field" data-keywords="channels leave unsubscribe all bulk button">
+              <span class="row-text">
+                <span class="row-label">Unsubscribe from all button</span>
+                <span class="row-desc">Above the channels. It asks first.</span>
+              </span>
+              <input type="checkbox" class="switch" data-setting="subsBulk" />
+            </label>
+          </div>
+
+          <div class="card">
             <h3 class="card-title">Feed filters</h3>
 <div class="field" data-keywords="shorts vertical">
               <div class="row-text">

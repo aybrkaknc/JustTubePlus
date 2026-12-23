@@ -41,8 +41,14 @@
   "1_blocked_but_you_couldn_t_be_unsubscrib_a3c850b0": {
     "message": "$1 engellendi ama abonelikten çıkılamadı"
   },
+  "1_channels_25cd6252": {
+    "message": "$1 kanal"
+  },
   "1_channels_selected_23cececf": {
     "message": "$1 kanal seçili"
+  },
+  "1_channels_will_be_unsubscribed_to_subsc_539873ca": {
+    "message": "$1 kanaldan çıkılacak. Yeniden abone olmak için her kanala tek tek abone olman gerekir."
   },
   "1_comments_not_loaded_yet_e9f8500a": {
     "message": "$1 yorum henüz yüklenmedi."
@@ -169,6 +175,9 @@
   },
   "a_b_loop_on_ba94a860": {
     "message": "A-B döngü açık"
+  },
+  "above_the_channels_it_asks_first_a756307e": {
+    "message": "Kanalların üstünde. Önce sorar."
   },
   "account_59f8a2fc": {
     "message": "Hesap"
@@ -443,6 +452,9 @@
   "channels_c9409495": {
     "message": "Kanallar"
   },
+  "channels_page_8a07b34": {
+    "message": "Kanal sayfası"
+  },
   "chapter_list_c58f6922": {
     "message": "Bölüm listesi"
   },
@@ -490,6 +502,9 @@
   },
   "closed_rows_that_slide_open_when_you_pre_32bc82ce": {
     "message": "Basınca kayarak açılan kapalı satırlar."
+  },
+  "columns_ea156fdc": {
+    "message": "Sütun sayısı"
   },
   "comedy_f3910972": {
     "message": "Komedi"
@@ -569,6 +584,9 @@
   "couldn_t_unsubscribe_from_1_31a33295": {
     "message": "$1 aboneliği bırakılamadı"
   },
+  "couldn_t_unsubscribe_from_1_channels_2_d_daeca5ed": {
+    "message": "$1 kanaldan çıkılamadı. $2 kanaldan çıkıldı."
+  },
   "couldn_t_vote_on_the_comment_c0e55e4": {
     "message": "Yorum oylanamadı"
   },
@@ -592,6 +610,9 @@
   },
   "dark_theme_5a026490": {
     "message": "Koyu"
+  },
+  "dates_are_recorded_for_subscriptions_mad_92bd4e37": {
+    "message": "Tarihler bundan sonraki abonelikler için kaydedilir."
   },
   "decrease_54696761": {
     "message": "Azalt"
@@ -992,6 +1013,12 @@
   "how_loud_a_video_starts_in_the_window_in_833acee2": {
     "message": "Videonun pencerede kaç sesle başlayacağı. Yüzde olarak."
   },
+  "how_many_channels_fit_in_a_row_automatic_deb3ac89": {
+    "message": "Bir sırada kaç kanal olacağı. Otomatik, pencerenin genişliğine göre sığdırır."
+  },
+  "how_many_subscribers_each_channel_has_b7688eb3": {
+    "message": "Her kanalın kaç abonesi olduğu."
+  },
   "how_many_videos_sit_side_by_side_on_home_838312fc": {
     "message": "Ana sayfada, Aboneliklerde ve aramada yan yana kaç video olacağı."
   },
@@ -1111,6 +1138,9 @@
   },
   "layout_f788421f": {
     "message": "Düzen"
+  },
+  "leave_button_always_shown_2d1f440": {
+    "message": "Çıkış düğmesi her zaman görünsün"
   },
   "light_8ad2f8cf": {
     "message": "İnce"
@@ -1337,6 +1367,9 @@
   "no_channels_found_ca447d56": {
     "message": "Kanal bulunamadı"
   },
+  "no_channels_to_show_reload_the_page_to_t_d5500619": {
+    "message": "Gösterilecek kanal yok. Yeniden denemek için sayfayı yenile."
+  },
   "no_comments_b5b60230": {
     "message": "Yorum yok"
   },
@@ -1408,6 +1441,9 @@
   },
   "nothing_to_clean_up_17eb17cb": {
     "message": "Temizlenecek video yok"
+  },
+  "nothing_to_unsubscribe_from_4f44e9f2": {
+    "message": "Çıkılacak kanal yok"
   },
   "now_8b3dc597": {
     "message": "Şimdi"
@@ -1550,6 +1586,9 @@
   "picture_in_picture_isn_t_available_2341ac18": {
     "message": "Resim içinde resim kullanılamıyor"
   },
+  "picture_size_5b59648a": {
+    "message": "Resim boyutu"
+  },
   "pin_to_corner_fdb16f86": {
     "message": "Köşeye sabitle"
   },
@@ -1675,6 +1714,9 @@
   },
   "ready_bca3294": {
     "message": "Hazır"
+  },
+  "recently_subscribed_3e67217": {
+    "message": "Yakın zamanda abone olunanlar"
   },
   "recommended_7865024c": {
     "message": "Önerilen"
@@ -1973,6 +2015,9 @@
   "show_dislikes_35079788": {
     "message": "Beğenmeme sayısını göster"
   },
+  "show_handle_fdccf57a": {
+    "message": "Kanal adresini göster"
+  },
   "show_in_folder_63890d31": {
     "message": "Klasörde göster"
   },
@@ -1984,6 +2029,9 @@
   },
   "show_or_hide_the_list_ea028008": {
     "message": "Listeyi gizle veya göster"
+  },
+  "show_subscriber_count_e3aab6a5": {
+    "message": "Abone sayısını göster"
   },
   "show_the_chapters_in_the_description_and_f1de00ea": {
     "message": "Açıklamada ve videonun yanında bölümleri göster."
@@ -2168,6 +2216,9 @@
   "that_file_isn_t_a_justtubeplus_settings__7be56dc5": {
     "message": "Bu dosya bir JustTubePlus ayar dosyası değil."
   },
+  "the_address_under_each_channel_s_name_55254cc9": {
+    "message": "Her kanalın adının altındaki @adresi."
+  },
   "the_justtubeplus_default_1a09aff1": {
     "message": "JustTubePlus’ın varsayılanı."
   },
@@ -2233,6 +2284,9 @@
   },
   "the_whole_playlist_will_be_downloaded_co_1207b345": {
     "message": "Listenin tamamı indirilecek. Devam edilsin mi?"
+  },
+  "the_on_each_channel_otherwise_it_shows_w_7e455a6f": {
+    "message": "Her kanaldaki ✕. Kapalıysa yalnızca kanalın üzerine gelince görünür."
   },
   "theatre_25e3c5ec": {
     "message": "Sinema"
@@ -2321,8 +2375,23 @@
   "unsubscribe_fd265e36": {
     "message": "Abonelikten çık"
   },
+  "unsubscribe_from_all_235af2c9": {
+    "message": "Tüm aboneliklerden çık"
+  },
+  "unsubscribe_from_all_button_eeb9c373": {
+    "message": "Tüm aboneliklerden çık düğmesi"
+  },
+  "unsubscribe_from_this_channel_33c9d841": {
+    "message": "Bu kanaldan çık"
+  },
   "unsubscribed_from_1_bfee5f09": {
     "message": "$1 aboneliği bırakıldı"
+  },
+  "unsubscribed_from_1_channels_aba7c283": {
+    "message": "$1 kanaldan çıkıldı"
+  },
+  "unsubscribing_1_2_d3e5e681": {
+    "message": "Çıkılıyor… $1 / $2"
   },
   "up_to_3_minutes_saving_plays_that_part_o_76dd7029": {
     "message": "En fazla 3 dakika. Kaydederken o bölüm bir kez oynar."

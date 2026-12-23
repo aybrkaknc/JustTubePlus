@@ -1,0 +1,339 @@
+/* The subscribed channels page (subscriptions-page.js). The settings arrive as attributes on <html>:
+   data-jt-subs-cols, data-jt-subs-avatar and the flags for handle, count, always, bulk. */
+
+/* ---------- Width: the grid uses the page's whole width ---------- */
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] ytd-two-column-browse-results-renderer,
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] #primary,
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] ytd-section-list-renderer {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* Title, filter chips, count and toolbar: one row, starting at the grid's left edge. */
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] #page-header-container {
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-inline: 72px !important; /* The grid's inset. */
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] #page-header {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 14px;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] yt-page-header-renderer {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] #page-header chip-bar-view-model {
+  flex: 0 1 auto;
+  margin: 0;
+}
+
+:root[data-jt="on"] .jt-subs-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+:root[data-jt="on"] .jt-subs-total {
+  font-size: 12px;
+  color: var(--jt-text-2);
+}
+
+
+
+:root[data-jt="on"][data-jt-subs-avatar="40"] ytd-browse[page-subtype="subscriptions-channels"] { --jt-subs-av: 40px; }
+:root[data-jt="on"][data-jt-subs-avatar="52"] ytd-browse[page-subtype="subscriptions-channels"] { --jt-subs-av: 52px; }
+:root[data-jt="on"][data-jt-subs-avatar="68"] ytd-browse[page-subtype="subscriptions-channels"] { --jt-subs-av: 68px; }
+
+/* ---------- ✕: a channel's own unsubscribe ---------- */
+
+:root[data-jt="on"] .jt-subs-x {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--jt-text-2);
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-subs-x:hover {
+  background: rgb(255 107 129 / 0.16);
+  color: #ff6b81;
+}
+
+/* ---------- The bar above the grid ---------- */
+
+:root[data-jt="on"][data-jt-subs-nobulk] .jt-subs-bar {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-subs-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--jt-surface);
+  color: #ff6b81;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-subs-all:hover:not(:disabled) {
+  background: rgb(255 107 129 / 0.14);
+}
+
+:root[data-jt="on"] .jt-subs-all:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Message and question ---------- */
+
+:root[data-jt="on"] .jt-subs-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 92vw;
+  min-height: 36px;
+  padding: 2px 8px 2px 14px;
+  border-radius: 12px;
+  background: var(--jt-text);
+  color: var(--jt-bg);
+  font-size: 13px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+:root[data-jt="on"] .jt-subs-toast[hidden] {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-subs-toast button {
+  height: 30px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-subs-ask {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.6);
+}
+
+:root[data-jt="on"] .jt-subs-askbox {
+  box-sizing: border-box;
+  max-width: 360px;
+  padding: 16px;
+  border: var(--jt-line) solid var(--jt-hairline-strong);
+  border-radius: 16px;
+  background: var(--jt-surface);
+  color: var(--jt-text);
+  font-size: 14px;
+}
+
+:root[data-jt="on"] .jt-subs-askbox p {
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
+:root[data-jt="on"] .jt-subs-askrow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+:root[data-jt="on"] .jt-subs-askrow button {
+  height: 32px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--jt-surface-hover);
+  color: var(--jt-text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-subs-askrow .jt-subs-danger {
+  background: #ff4d6a;
+  color: #fff;
+}
+
+/* ---------- The grid, in place of YouTube's heavy list ---------- */
+
+/* Not laid out, so YouTube stops loading more of it. */
+:root[data-jt="on"][data-jt-subs-own] ytd-browse[page-subtype="subscriptions-channels"] ytd-section-list-renderer > #contents {
+  display: none !important;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-own {
+  padding: 0 24px 24px;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-note {
+  margin: 0 0 12px;
+  color: var(--jt-text-2);
+  font-size: 12px;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+}
+
+:root[data-jt="on"][data-jt-subs-cols="6"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+:root[data-jt="on"][data-jt-subs-cols="10"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-grid {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+:root[data-jt="on"][data-jt-subs-cols="auto"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-grid {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card {
+  position: relative;
+  min-width: 0;
+  padding: 12px 6px;
+  border-radius: 12px;
+  background: var(--jt-surface);
+  text-align: center;
+  content-visibility: auto; /* Cards off screen aren't drawn. */
+  contain-intrinsic-size: auto 140px;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card:hover {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--jt-text);
+  text-decoration: none;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card img {
+  width: var(--jt-subs-av, 52px);
+  height: var(--jt-subs-av, 52px);
+  border-radius: 50%;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--jt-text-2);
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card .jt-subs-name {
+  font-size: 13px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: var(--jt-text);
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-tick {
+  margin-inline-start: 4px;
+  color: var(--jt-text-2);
+  vertical-align: -1px;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-number {
+  display: none;
+}
+
+:root[data-jt="on"][data-jt-subs-count] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-number {
+  display: block;
+}
+
+:root[data-jt="on"][data-jt-subs-nohandle] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-handle {
+  display: none;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card:hover > .jt-subs-x,
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card > .jt-subs-x:focus-visible,
+:root[data-jt="on"][data-jt-subs-always] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card > .jt-subs-x {
+  display: inline-flex;
+}
+
+:root[data-jt="on"] ytd-browse[page-subtype="subscriptions-channels"] .jt-subs-card[data-jt-leaving] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Our choice in YouTube's sort menu, which is otherwise sized for its own three. */
+:root[data-jt="on"] tp-yt-iron-dropdown yt-sheet-view-model:has(.jt-subs-option) {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+:root[data-jt="on"] .jt-subs-option {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--jt-text);
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-subs-option:hover {
+  background: var(--jt-surface-hover);
+}

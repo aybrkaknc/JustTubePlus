@@ -171,6 +171,13 @@
     subsView: { type: 'enum', values: ['normal', 'compact'], default: 'normal' }, // Each feed can differ.
     subsSort: { type: 'enum', values: ['new', 'old', 'views', 'dur', 'ch'], default: 'new' },
     subsHideShorts: { type: 'bool', default: false },
+    // The subscribed channels page (subscriptions-page.js).
+    subsColumns: { type: 'enum', values: ['6', '8', '10', 'auto'], default: '8' },
+    subsAvatar: { type: 'enum', values: ['40', '52', '68'], default: '52' },
+    subsHandle: { type: 'bool', default: true }, // The channel's @handle under its name.
+    subsCount: { type: 'bool', default: false }, // Its subscriber count.
+    subsAlways: { type: 'bool', default: false }, // The ✕ shows without hovering.
+    subsBulk: { type: 'bool', default: true }, // "Unsubscribe from all" above the grid.
     hideVoiceSearch: { type: 'bool', default: true },
     hideKeyHints: { type: 'bool', default: false }, // The "/" key in the search box.
     // Where History, Playlists, Watch later… go: in the sidebar under Channels,

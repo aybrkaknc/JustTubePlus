@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "JustTubePlus - Minimal Interface for YouTube",
   "short_name": "JustTubePlus",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "default_locale": "en",
   "description": "__MSG_ext_description__",
   "homepage_url": "https://github.com/aybrkaknc/JustTubePlus",
@@ -55,6 +55,7 @@
         "content/styles/description.css",
         "content/styles/glance.css",
         "content/styles/playlists.css",
+        "content/styles/subscriptions-page.css",
         "content/styles/channel.css"
       ],
       "js": [
@@ -85,6 +86,7 @@
         "content/glance.js",
         "content/playlist-data.js",
         "content/playlists.js",
+        "content/subscriptions-page.js",
         "content/sponsor.js",
         "content/comments.js",
         "content/actions.js",
@@ -117,7 +119,8 @@
         "content/poster.js",
         "content/channel-page.js",
         "content/yt-flags.js",
-        "content/glance-bridge.js"
+        "content/glance-bridge.js",
+        "content/subs-data.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"
