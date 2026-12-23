@@ -182,6 +182,19 @@
   }
 
   async function toggleLater(id, b) {
+    const list = globalThis.JustTubeWatchLater;
+    // On the Watch later page the video is on the list: the button takes it off.
+    if (list?.has(id)) {
+      later.delete(id);
+      list.remove(id);
+      refresh();
+      return true;
+    }
+    // Put back before the removal was sent: nothing to ask YouTube.
+    if (list?.cancel(id)) {
+      refresh();
+      return true;
+    }
     const add = !later.has(id);
     try {
       const action = add ? { action: 'ACTION_ADD_VIDEO', addedVideoId: id } : { action: 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID', removedVideoId: id };
@@ -198,6 +211,8 @@
     }
   }
 
+  const onLater = (id) => later.has(id) || !!globalThis.JustTubeWatchLater?.has(id);
+
   /** Shows what the buttons would do for the current thumbnail. */
   function refresh() {
     const id = thumb && idOf(thumb);
@@ -205,7 +220,7 @@
     const [watched, watchLater] = bar.children;
     const seen = stateOf(thumb, id).watched;
     label(watched, seen ? t('Mark as not watched') : t('Mark as watched'), seen);
-    label(watchLater, later.has(id) ? t('Remove from Watch later') : t('Watch later'), later.has(id));
+    label(watchLater, onLater(id) ? t('Remove from Watch later') : t('Watch later'), onLater(id));
     watchLater.hidden = !globalThis.JustTubeApi.signedIn();
   }
 
@@ -319,5 +334,5 @@
   });
 
   // For Glance: Watch later for a video, and whether it was added in this tab.
-  globalThis.JustTubeMarks = Object.freeze({ toggleLater: (id) => toggleLater(id, document.createElement('button')), isLater: (id) => later.has(id) });
+  globalThis.JustTubeMarks = Object.freeze({ toggleLater: (id) => toggleLater(id, document.createElement('button')), isLater: onLater });
 })();

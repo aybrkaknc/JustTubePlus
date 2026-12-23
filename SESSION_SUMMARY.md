@@ -141,3 +141,7 @@ Channel search (1.14.0): `syncField` / `syncSearch` in `content/channel-header.j
 Theme (1.15.0): setting `theme` (system/light/dark); `content/content.js` `wantDark`; extension pages via `shared/theme.js`; dark shade in `ui/ui.css`.
 Own boxes (1.16.0): number box (`numberBox`) and themed select list in `ui/controls.js` + `ui/ui.css`; in-page checkboxes in `download.css` and `blocklist.css`.
 Subscriptions tools (1.17.0): `content/subs-view.js` + `styles/subs.css`, setting `subscriptionTools`; only marks YouTube's cards (CSS order, hidden, day heading). Unread = videos appearing above known ones, kept in storage.local `subsUnread`.
+
+## Watch later page (2.4.0)
+
+`content/watch-later.js` + `styles/watch-later.css`, setting `watchLaterTools`: totals, search and "Clear watched" (in the playlist window), "Manage", one click removal with Undo, Glance with the list beside it. "Clear watched" now removes (after a question) instead of selecting. `content/playlist-empty.js`: "Remove all" there and in the playlist window; asks, waits 10 s with Undo, then sends; not in Liked videos. Not tested: a removal YouTube accepts from this page, drag to reorder with `content-visibility` on the cards.

@@ -385,7 +385,8 @@
       if (native) native.before(own);
       else rows.push(own);
     }
-    if (id) {
+    // Watch later is your own list: nothing to hide from it.
+    if (id && !(location.pathname === '/playlist' && location.search.includes('list=WL'))) {
       rows.push(menuRow('hide', t('Hide video'), (menu) => {
         feedback(menu, NOT_INTERESTED);
         hideVideo(id, title);

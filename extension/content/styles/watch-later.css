@@ -1,0 +1,307 @@
+/*
+ * The Watch later page's own header, row and messages (watch-later.js).
+ *
+ * The header, the row and the cards share one left and one right edge. Every
+ * control, YouTube's too, is as tall as the others, with the same gap, colour
+ * and text. The long selectors are there to win over layout.css.
+ */
+
+:root[data-jt="on"] ytd-browse[data-jt-wl] {
+  --jt-wl-h: 36px;
+  --jt-wl-gap: 8px;
+}
+
+/* ---------- Header: picture, title over summary, buttons at the right edge ---------- */
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer:not([hidden]) {
+  align-self: stretch;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .thumbnail-and-metadata-wrapper {
+  gap: 12px;
+  padding: 20px 0 16px !important;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .thumbnail-and-metadata-wrapper > a,
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .thumbnail-and-metadata-wrapper > a :is(.thumbnail-wrapper, .horizontally-centered-container, .image-wrapper),
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .thumbnail-and-metadata-wrapper > a :is(ytd-hero-playlist-thumbnail-renderer, yt-img-shadow, yt-image, img) {
+  width: 96px !important;
+  height: 54px !important;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .thumbnail-and-metadata-wrapper > a {
+  border-radius: var(--jt-r-sm, 10px);
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-wrapper {
+  column-gap: var(--jt-wl-gap);
+  row-gap: 2px;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer #title-display #container,
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer #title-display #text {
+  font-family: "JustTube Bricolage", "JustTube Inter", system-ui, sans-serif !important;
+  font-size: 20px !important;
+  line-height: 26px !important;
+}
+
+/* The summary stands for owner, count and views. */
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-text-wrapper:has(> .jt-wl-summary) > :not(.jt-wl-summary) {
+  display: none !important;
+}
+
+:root[data-jt="on"] .jt-wl-summary {
+  color: var(--jt-text-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-wrapper > .play-menu,
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-buttons-wrapper {
+  align-items: center;
+  gap: var(--jt-wl-gap);
+}
+
+/* YouTube's own buttons, in the size and colour of ours. */
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer :is(.play-menu, .metadata-buttons-wrapper) :is(yt-button-shape, ytd-menu-renderer, yt-icon-button) {
+  height: var(--jt-wl-h) !important;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-wrapper > .play-menu > ytd-button-renderer :is(button, a),
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-buttons-wrapper :is(button, a) {
+  box-sizing: border-box !important;
+  height: var(--jt-wl-h) !important;
+  padding: 0 12px !important;
+  border-radius: var(--jt-r-sm, 10px) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: var(--jt-wl-h) !important;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-wrapper > .play-menu > .play-button :is(button, a) {
+  background: var(--jt-text) !important;
+  color: var(--jt-bg) !important;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-wrapper > .play-menu > .shuffle-button :is(button, a),
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-buttons-wrapper :is(button, a) {
+  width: var(--jt-wl-h) !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  background: var(--jt-surface) !important;
+  color: var(--jt-text) !important;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-wrapper > .play-menu > .shuffle-button :is(button, a):hover,
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .metadata-buttons-wrapper :is(button, a):hover {
+  background: var(--jt-surface-hover) !important;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer :is(.play-menu, .metadata-buttons-wrapper) :is(.ytSpecButtonShapeNextIcon, .ytSpecButtonShapeNextIcon *, yt-icon) {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer .shuffle-button .ytSpecButtonShapeNextButtonTextContent {
+  display: none;
+}
+
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] ytd-playlist-header-renderer :is(.shuffle-button, .metadata-buttons-wrapper) .ytSpecButtonShapeNextIcon {
+  margin: 0 !important;
+}
+
+/* ---------- One row: search, YouTube's sort button, Clear watched, hidden videos ---------- */
+
+:root[data-jt="on"] ytd-browse[data-jt-wl] ytd-item-section-renderer > #header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jt-wl-gap);
+  margin-bottom: 16px;
+}
+
+:root[data-jt="on"] ytd-browse[data-jt-wl] ytd-item-section-renderer > #header > chip-bar-view-model {
+  order: 2;
+  flex: none;
+  width: auto;
+  height: var(--jt-wl-h);
+  margin: 0;
+  padding: 0;
+}
+
+:root[data-jt="on"] ytd-browse[data-jt-wl] #header > chip-bar-view-model .ytChipBarViewModelChipWrapper {
+  margin: 0;
+}
+
+:root[data-jt="on"] ytd-browse[data-jt-wl] #header > chip-bar-view-model :is(.ytChipBarViewModelChipBarScrollContainer, .ytChipBarViewModelChipWrapper, chip-view-model, button) {
+  height: var(--jt-wl-h) !important;
+}
+
+/* The part of the sort button that is seen. */
+:root[data-jt="on"] ytd-browse[data-jt-wl] #header > chip-bar-view-model .ytChipShapeChip {
+  box-sizing: border-box;
+  height: var(--jt-wl-h) !important;
+  font-size: 13px !important;
+  color: var(--jt-text) !important;
+}
+
+/* Its parts are items of the row above. Without that row, a line of its own. */
+:root[data-jt="on"] .jt-wl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+:root[data-jt="on"] #header > .jt-wl-bar {
+  display: contents;
+}
+
+:root[data-jt="on"] .jt-wl-bar > .jt-wl-search {
+  order: 1;
+}
+
+:root[data-jt="on"] .jt-wl-bar > .jt-wl-btn {
+  order: 3;
+}
+
+:root[data-jt="on"] .jt-wl-search,
+:root[data-jt="on"] .jt-wl-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--jt-wl-h, 36px);
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--jt-r-sm, 10px);
+  background: var(--jt-surface);
+  color: var(--jt-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+:root[data-jt="on"] :is(.jt-wl-search, .jt-wl-btn) svg {
+  flex: none;
+}
+
+:root[data-jt="on"] .jt-wl-search {
+  flex: 1;
+  min-width: 200px;
+  color: var(--jt-text-2);
+  cursor: text;
+}
+
+:root[data-jt="on"] .jt-wl-search:focus-within {
+  border-color: var(--jt-hairline-strong);
+}
+
+:root[data-jt="on"] .jt-wl-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--jt-text);
+  font: inherit;
+  font-weight: 400;
+}
+
+:root[data-jt="on"] .jt-wl-btn {
+  flex: none;
+  justify-content: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:root[data-jt="on"] .jt-wl-btn[hidden] {
+  display: none;
+}
+
+:root[data-jt="on"] .jt-wl-btn.jt-wl-hidden {
+  color: var(--jt-text-2);
+}
+
+:root[data-jt="on"] .jt-wl-btn:hover:not(:disabled) {
+  background: var(--jt-surface-hover);
+}
+
+:root[data-jt="on"] .jt-wl-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Small pages: the search has a line of its own. */
+@media (max-width: 760px) {
+  :root[data-jt="on"] .jt-wl-bar > .jt-wl-search {
+    flex-basis: 100%;
+  }
+}
+
+/* The notice about unavailable videos is the "hidden" button here. */
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"][data-jt-wl] #alerts ytd-alert-with-button-renderer[is-displayed] {
+  display: none !important;
+}
+
+/* ---------- Removed videos, messages ---------- */
+
+:root[data-jt="on"] .jt-wl-btn.jt-wl-all {
+  color: #ff4d6a;
+}
+
+:root[data-jt="on"] .jt-wl-btn.jt-wl-all:hover:not(:disabled) {
+  background: rgb(255 77 106 / 0.14);
+}
+
+:root[data-jt="on"] .jt-wl-bar > .jt-wl-none {
+  order: 4;
+  flex-basis: 100%;
+  margin: 48px 0;
+  color: var(--jt-text-2);
+  font-size: 14px;
+  text-align: center;
+}
+
+:root[data-jt="on"] .jt-wl-none[hidden],
+:root[data-jt="on"] ytd-browse[data-jt-wl-empty] ytd-playlist-video-list-renderer {
+  display: none !important;
+}
+
+:root[data-jt="on"] ytd-playlist-video-renderer[data-jt-wl-gone] {
+  display: none !important;
+}
+
+:root[data-jt="on"] .jt-wl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 2200;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 10px 0 16px;
+  border-radius: 12px;
+  background: var(--jt-text);
+  color: var(--jt-bg);
+  font-size: 13px;
+  transform: translateX(-50%);
+}
+
+:root[data-jt="on"] .jt-wl-undo {
+  margin: 0;
+  padding: 6px 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}

@@ -2719,6 +2719,13 @@
 }
 
 /* While being dragged, it still lifts. */
+/* A few hundred cards: those out of view are not laid out or painted. */
+:root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"] ytd-playlist-video-renderer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
+  overflow-clip-margin: 12px; /* The ⋮ button sits a little outside. */
+}
+
 :root[data-jt="on"][data-jt-page="playlist-grid"] ytd-browse[page-subtype="playlist"] ytd-playlist-video-renderer.dragging {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
   border-radius: var(--jt-r-md);

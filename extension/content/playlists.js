@@ -118,11 +118,16 @@
       draw();
     }, 'select');
     const clean = button(t('Clear watched'), 'jt-pl-btn', cleanUp, 'clean');
-    clean.title = t('Selects the watched and unavailable videos');
+    clean.title = t('Removes the watched videos from the list');
     const sort = button('', 'jt-pl-btn', (e) => menu(e, sort, sortItems()), 'sort');
     const sortLabel = kit.el('span');
     sort.append(sortLabel, icon('down'));
-    bar.append(search, selectMode, clean, sort);
+    const removeAll = button(t('Remove all'), 'jt-pl-btn jt-pl-danger', () => {
+      flush(); // What was being removed one by one goes first.
+      globalThis.JustTubePlaylistEmpty.ask(open.id, open.list.title, open.list.videos);
+    }, 'trash');
+    removeAll.title = t('Removes every video from the list');
+    bar.append(search, selectMode, clean, sort, removeAll);
 
     const grid = kit.el('div', 'jt-pl-grid');
 
@@ -155,7 +160,7 @@
     panel.addEventListener('click', closeMenus);
     // Typing and keys in here are not YouTube's shortcuts.
     root.addEventListener('keydown', (e) => e.stopPropagation());
-    ui = { root, panel, cover, titleBox, privacy, summary, playAll, shuffle, downloadAll, input, search, selectMode, clean, sort, sortLabel, grid, selbar, count, get, move, drop, toast, ask, toastTimer: 0 };
+    ui = { root, panel, cover, titleBox, privacy, summary, playAll, shuffle, downloadAll, input, search, selectMode, clean, sort, sortLabel, removeAll, grid, selbar, count, get, move, drop, toast, ask, toastTimer: 0 };
   }
 
   // ---- What is shown ----
@@ -331,7 +336,12 @@
     ui.downloadAll.disabled = !any || !list.done;
     ui.sort.hidden = !(list?.canSort && list.editable);
     if (list) ui.sortLabel.textContent = ORDER_NAMES()[list.order] ?? list.orderName;
-    ui.clean.hidden = ui.selectMode.hidden = !(canRemove() || canDownload());
+    ui.clean.hidden = !canRemove();
+    ui.clean.disabled = !list?.done;
+    // Not in Liked videos: there every like would be taken back.
+    ui.removeAll.hidden = !list?.editable || open.id === 'LL';
+    ui.removeAll.disabled = !list?.done || !list.videos.length;
+    ui.selectMode.hidden = !(canRemove() || canDownload());
 
     ui.grid.dataset.selecting = String(selecting);
     const drag = canDrag();
@@ -521,6 +531,9 @@
     }
   }
 
+  /** Tells the page behind (watch-later.js hides its own cards). */
+  const announce = (list, videos, removed) => document.dispatchEvent(new CustomEvent('justtube:playlist-changed', { detail: { list, ids: videos.map((v) => v.id), removed } }));
+
   /** Takes `videos` out of the window now and out of YouTube after the Undo time. */
   function takeOut(videos, message, run) {
     flush();
@@ -528,9 +541,11 @@
     const before = [...list.videos];
     const restore = () => {
       list.videos = before;
+      announce(id, videos, false);
       draw();
     };
     list.videos = list.videos.filter((v) => !videos.includes(v));
+    announce(id, videos, true);
     for (const v of videos) selected.delete(v);
     if (!selected.size) open.selecting = false;
     recount(id, -videos.length);
@@ -657,14 +672,17 @@
     if (mine === generation) load();
   }
 
-  /** Selects what can go: watched and unavailable videos. */
+  /** Takes the watched videos off the list, after a question. */
   function cleanUp() {
     open.query = '';
     ui.input.value = '';
-    open.selected = new Set(open.list.videos.filter((v) => !v.playable || watched(v)));
-    open.selecting = open.selected.size > 0;
+    open.selected.clear();
+    open.selecting = false;
     draw();
-    toast(open.selected.size ? t('Selected $1 watched or unavailable videos', open.selected.size) : t('Nothing to clean up'));
+    const seen = open.list.videos.filter((v) => v.playable && watched(v));
+    const id = open.id;
+    if (!seen.length) toast(t('Nothing to clean up'));
+    else confirmBox(t('Remove $1 watched videos from this list?', seen.length), t('Remove'), true, () => takeOut(seen, t('Removed $1 videos from the list', seen.length), () => data().remove(id, seen)));
   }
 
   // ---- Playing and downloading ----
@@ -814,16 +832,24 @@
     data()
       .read(state.id, (list) => {
         if (mine !== generation) return false;
+        // Being emptied: out of sight, though YouTube still has them.
+        const out = new Set((globalThis.JustTubePlaylistEmpty?.waiting(state.id) ?? []).map((v) => v.setId));
+        const kept = (videos) => videos.filter((v) => !out.has(v.setId));
         // The pages that follow add to what the window already changed.
         if (!state.list) {
-          state.list = { ...list, videos: [...list.videos] };
+          state.list = { ...list, videos: kept(list.videos) };
           state.seen = list.videos.length;
         } else {
-          state.list.videos.push(...list.videos.slice(state.seen));
+          state.list.videos.push(...kept(list.videos.slice(state.seen)));
           state.seen = list.videos.length;
           state.list.done = list.done;
         }
         draw();
+        // Asked for from the page: once every video is here.
+        if (state.clean && state.list.done) {
+          state.clean = false;
+          cleanUp();
+        }
         return true;
       })
       .catch((err) => {
@@ -835,14 +861,33 @@
       });
   }
 
-  function openList(id, title) {
+  /** "Remove all" emptied a list, or brought its videos back. */
+  document.addEventListener('justtube:playlist-changed', ({ detail }) => {
+    if (!detail.emptied) return;
+    recount(detail.list, detail.removed ? -detail.ids.length : detail.ids.length);
+    if (open?.id !== detail.list || !open.list) return;
+    if (!detail.removed) {
+      load();
+      return;
+    }
+    open.list.videos = [];
+    open.selected.clear();
+    open.selecting = false;
+    draw();
+  });
+
+  /** `query` starts in the search box; `clean` goes on to "Clear watched". */
+  function openList(id, title, { query = '', clean = false } = {}) {
+    attach();
     close();
     build();
     lastFocus = document.activeElement;
-    open = { id, title, query: '', selected: new Set(), selecting: false, list: null, last: null, drag: null };
+    open = { id, title, query, clean, selected: new Set(), selecting: false, list: null, last: null, drag: null };
+    ui.input.value = query;
     document.documentElement.setAttribute('data-jt-playlist-open', '');
     load();
-    ui.panel.focus();
+    if (query) ui.input.focus();
+    else ui.panel.focus();
   }
 
   function close() {
@@ -913,5 +958,5 @@
     else close();
   });
 
-  globalThis.JustTubePlaylists = Object.freeze({ close });
+  globalThis.JustTubePlaylists = Object.freeze({ open: openList, close });
 })();

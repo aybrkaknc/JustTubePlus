@@ -62,6 +62,9 @@
   "1_here_8a44d1b4": {
     "message": "$1 here"
   },
+  "1_hidden_af0e887a": {
+    "message": "$1 hidden"
+  },
   "1_matches_61f83343": {
     "message": "$1 matches"
   },
@@ -83,6 +86,9 @@
   "1_skipped_4823a4a": {
     "message": "$1 skipped"
   },
+  "1_unavailable_videos_are_hidden_fb133052": {
+    "message": "$1 unavailable videos are hidden"
+  },
   "1_unread_d97db451": {
     "message": "$1 unread"
   },
@@ -95,8 +101,14 @@
   "1_videos_marked_as_watched_424d349c": {
     "message": "$1 videos marked as watched"
   },
+  "1_videos_removed_2_s_1b202a4e": {
+    "message": "$1 videos removed · $2 s"
+  },
   "1_videos_will_be_downloaded_continue_d08827cc": {
     "message": "$1 videos will be downloaded. Continue?"
+  },
+  "1_watched_797af710": {
+    "message": "$1 watched"
   },
   "1_2_3_left_c8471db1": {
     "message": "$1% · $2 · $3 left"
@@ -574,6 +586,9 @@
   },
   "couldn_t_reach_the_helper_deb32219": {
     "message": "Couldn't reach the helper."
+  },
+  "couldn_t_remove_every_video_still_in_the_9ca34126": {
+    "message": "Couldn't remove every video. Still in the list: $1"
   },
   "couldn_t_subscribe_to_1_116b083": {
     "message": "Couldn't subscribe to $1"
@@ -1220,6 +1235,9 @@
   "makes_all_of_youtube_s_text_smaller_or_b_b385984b": {
     "message": "Makes all of YouTube’s text smaller or bigger."
   },
+  "manage_d7aff116": {
+    "message": "Manage"
+  },
   "manual_order_801fb2ab": {
     "message": "Manual order"
   },
@@ -1742,8 +1760,20 @@
   "remove_21a5901d": {
     "message": "Remove"
   },
+  "remove_1_videos_ac1d48b8": {
+    "message": "Remove $1 videos"
+  },
   "remove_1_videos_from_this_list_8d3704b9": {
     "message": "Remove $1 videos from this list?"
+  },
+  "remove_1_watched_videos_from_this_list_a543cffb": {
+    "message": "Remove $1 watched videos from this list?"
+  },
+  "remove_all_11a18b82": {
+    "message": "Remove all"
+  },
+  "remove_all_1_videos_from_2_33f8061e": {
+    "message": "Remove all $1 videos from \"$2\"?"
   },
   "remove_from_watch_later_5222f9de": {
     "message": "Remove from Watch later"
@@ -1757,11 +1787,17 @@
   "removed_from_watch_later_cba764a0": {
     "message": "Removed from Watch later"
   },
+  "removes_every_video_from_the_list_8c53cb37": {
+    "message": "Removes every video from the list"
+  },
   "removes_the_buttons_you_press_from_the_r_593a48ce": {
     "message": "Removes the buttons you press from the row beside Like. Thanks only shows on some videos."
   },
   "removes_the_topic_filters_all_music_gami_8344d7ea": {
     "message": "Removes the topic filters (All, Music, Gaming…) above the Home feed."
+  },
+  "removes_the_watched_videos_from_the_list_a447a248": {
+    "message": "Removes the watched videos from the list"
   },
   "rename_c80631f3": {
     "message": "Rename"
@@ -1904,6 +1940,9 @@
   "search_this_list_by_title_or_channel_5209d1e": {
     "message": "Search this list by title or channel"
   },
+  "search_clear_watched_and_manage_on_the_w_41a5240": {
+    "message": "Search, Clear watched and Manage on the Watch later page."
+  },
   "sections_cb46d1cd": {
     "message": "Sections"
   },
@@ -1915,12 +1954,6 @@
   },
   "select_all_6af21072": {
     "message": "Select all"
-  },
-  "selected_1_watched_or_unavailable_videos_16685b4c": {
-    "message": "Selected $1 watched or unavailable videos"
-  },
-  "selects_the_watched_and_unavailable_vide_b94e2e54": {
-    "message": "Selects the watched and unavailable videos"
   },
   "self_promotion_2d5f46f7": {
     "message": "Self-promotion"
@@ -2246,6 +2279,9 @@
   "the_helper_needs_an_update_set_it_up_onc_daaae7a5": {
     "message": "The helper needs an update. Set it up once more."
   },
+  "the_list_stays_its_videos_are_taken_out__83fd1fe0": {
+    "message": "The list stays, its videos are taken out. You can undo for 10 seconds, not after that. Closing the tab before then cancels it."
+  },
   "the_mouse_wheel_over_the_video_changes_t_c44bedb": {
     "message": "The mouse wheel over the video changes the volume. With Ctrl it changes the speed."
   },
@@ -2503,6 +2539,9 @@
   },
   "watch_later_48d1eaa2": {
     "message": "Watch later"
+  },
+  "watch_later_tools_139995f9": {
+    "message": "Watch later tools"
   },
   "watch_short_videos_without_leaving_the_p_35e3c3b6": {
     "message": "Watch short videos without leaving the page."

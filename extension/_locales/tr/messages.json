@@ -62,6 +62,9 @@
   "1_here_8a44d1b4": {
     "message": "Burada: $1"
   },
+  "1_hidden_af0e887a": {
+    "message": "$1 gizli"
+  },
   "1_matches_61f83343": {
     "message": "$1 eşleşme"
   },
@@ -83,6 +86,9 @@
   "1_skipped_4823a4a": {
     "message": "$1 atlandı"
   },
+  "1_unavailable_videos_are_hidden_fb133052": {
+    "message": "$1 kullanılamayan video gizli"
+  },
   "1_unread_d97db451": {
     "message": "$1 okunmamış"
   },
@@ -95,8 +101,14 @@
   "1_videos_marked_as_watched_424d349c": {
     "message": "$1 video izlendi işaretlendi"
   },
+  "1_videos_removed_2_s_1b202a4e": {
+    "message": "$1 video silindi · $2 sn"
+  },
   "1_videos_will_be_downloaded_continue_d08827cc": {
     "message": "$1 video indirilecek. Devam edilsin mi?"
+  },
+  "1_watched_797af710": {
+    "message": "$1 izlendi"
   },
   "1_2_3_left_c8471db1": {
     "message": "%$1 · $2 · $3 kaldı"
@@ -574,6 +586,9 @@
   },
   "couldn_t_reach_the_helper_deb32219": {
     "message": "Yardımcıya ulaşılamadı."
+  },
+  "couldn_t_remove_every_video_still_in_the_9ca34126": {
+    "message": "Videoların hepsi silinemedi. Listede kalan: $1"
   },
   "couldn_t_subscribe_to_1_116b083": {
     "message": "$1 kanalına abone olunamadı"
@@ -1220,6 +1235,9 @@
   "makes_all_of_youtube_s_text_smaller_or_b_b385984b": {
     "message": "YouTube’daki tüm yazıyı küçültür ya da büyütür."
   },
+  "manage_d7aff116": {
+    "message": "Yönet"
+  },
   "manual_order_801fb2ab": {
     "message": "Elle sıralama"
   },
@@ -1742,8 +1760,20 @@
   "remove_21a5901d": {
     "message": "Kaldır"
   },
+  "remove_1_videos_ac1d48b8": {
+    "message": "$1 videoyu sil"
+  },
   "remove_1_videos_from_this_list_8d3704b9": {
     "message": "$1 video bu listeden kaldırılsın mı?"
+  },
+  "remove_1_watched_videos_from_this_list_a543cffb": {
+    "message": "$1 izlenen video bu listeden kaldırılsın mı?"
+  },
+  "remove_all_11a18b82": {
+    "message": "Hepsini sil"
+  },
+  "remove_all_1_videos_from_2_33f8061e": {
+    "message": "\"$2\" listesindeki $1 videonun hepsi silinsin mi?"
   },
   "remove_from_watch_later_5222f9de": {
     "message": "Daha sonra izle listesinden çıkar"
@@ -1757,11 +1787,17 @@
   "removed_from_watch_later_cba764a0": {
     "message": "Daha sonra izle listesinden çıkarıldı"
   },
+  "removes_every_video_from_the_list_8c53cb37": {
+    "message": "Listedeki bütün videoları kaldırır"
+  },
   "removes_the_buttons_you_press_from_the_r_593a48ce": {
     "message": "Bastığın düğmeleri Beğeninin yanındaki sıradan kaldırır. Teşekkürler yalnız bazı videolarda çıkar."
   },
   "removes_the_topic_filters_all_music_gami_8344d7ea": {
     "message": "Ana sayfa akışının üstündeki konu filtrelerini (Tümü, Müzik, Oyun…) kaldırır."
+  },
+  "removes_the_watched_videos_from_the_list_a447a248": {
+    "message": "İzlenen videoları listeden kaldırır"
   },
   "rename_c80631f3": {
     "message": "Adı değiştir"
@@ -1904,6 +1940,9 @@
   "search_this_list_by_title_or_channel_5209d1e": {
     "message": "Listede başlık veya kanal ara"
   },
+  "search_clear_watched_and_manage_on_the_w_41a5240": {
+    "message": "Daha sonra izle sayfasında arama, İzlenenleri temizle ve Yönet."
+  },
   "sections_cb46d1cd": {
     "message": "Bölümler"
   },
@@ -1915,12 +1954,6 @@
   },
   "select_all_6af21072": {
     "message": "Tümünü seç"
-  },
-  "selected_1_watched_or_unavailable_videos_16685b4c": {
-    "message": "$1 izlenen veya kullanılamayan video seçildi"
-  },
-  "selects_the_watched_and_unavailable_vide_b94e2e54": {
-    "message": "İzlenen ve kullanılamayan videoları seçer"
   },
   "self_promotion_2d5f46f7": {
     "message": "Kendi tanıtımı"
@@ -2246,6 +2279,9 @@
   "the_helper_needs_an_update_set_it_up_onc_daaae7a5": {
     "message": "Yardımcının güncellenmesi gerekiyor. Kurulumu bir kez daha yap."
   },
+  "the_list_stays_its_videos_are_taken_out__83fd1fe0": {
+    "message": "Liste kalır, içindeki videolar kaldırılır. 10 saniye içinde geri alabilirsin, sonrası geri alınamaz. O süre dolmadan sekmeyi kapatırsan hiçbir şey silinmez."
+  },
   "the_mouse_wheel_over_the_video_changes_t_c44bedb": {
     "message": "Video üstünde fare tekerleği sesi değiştirir. Ctrl ile hızı değiştirir."
   },
@@ -2503,6 +2539,9 @@
   },
   "watch_later_48d1eaa2": {
     "message": "Daha sonra izle"
+  },
+  "watch_later_tools_139995f9": {
+    "message": "Daha sonra izle araçları"
   },
   "watch_short_videos_without_leaving_the_p_35e3c3b6": {
     "message": "Kısa videoları sayfadan ayrılmadan izle."

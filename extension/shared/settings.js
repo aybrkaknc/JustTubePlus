@@ -104,6 +104,8 @@
     glanceVolume: { type: 'number', min: 0, max: 100, default: 50 },
     // On the Playlists page a list opens its videos in a window (playlists.js).
     playlistGlance: { type: 'bool', default: true },
+    // Search, "Clear watched" and "Manage" on the Watch later page (watch-later.js).
+    watchLaterTools: { type: 'bool', default: true },
     // Blocks ads (content/adblock.js, from uBlock Origin).
     blockAds: { type: 'bool', default: true },
     // Video ads are muted (you can unmute) and dimmed. The name is from when it

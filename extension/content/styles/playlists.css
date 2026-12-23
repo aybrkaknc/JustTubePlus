@@ -588,3 +588,36 @@
 :root[data-jt="on"][data-jt-playlist-window] ytd-browse[page-subtype="channels"] yt-lockup-view-model .ytContentMetadataViewModelMetadataRow:has(a[href^="/playlist?list="]) {
   display: none !important;
 }
+
+/* ---------- "Remove all" (playlist-empty.js): its question and message ---------- */
+
+:root[data-jt="on"] .jt-pl.jt-pl-over {
+  z-index: 2350; /* Over the playlist window. */
+}
+
+:root[data-jt="on"] .jt-pl-over .jt-pl-box p {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+:root[data-jt="on"] .jt-pl-over .jt-pl-box small {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--jt-text-2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:root[data-jt="on"] .jt-pl-over .jt-pl-box .jt-pl-btn.jt-pl-yes,
+:root[data-jt="on"] .jt-pl-over .jt-pl-box .jt-pl-btn.jt-pl-yes:hover {
+  background: #ff4d6a;
+  color: #1a0408;
+}
+
+:root[data-jt="on"] .jt-wl-toast.jt-pl-emptied {
+  z-index: 2350;
+}
+
+:root[data-jt="on"] .jt-pl .jt-pl-danger:not(:disabled):hover {
+  background: rgb(255 77 106 / 0.14);
+}

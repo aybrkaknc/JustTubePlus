@@ -806,8 +806,11 @@
   /** "Channel · 1.2M views · 3 days ago", as far as the card shows it. */
   function subtitleOf(info) {
     const channel = channelOf(info.card)?.name;
-    const rows = [...info.card.querySelectorAll(META_ROW)].map((r) => r.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean);
-    const meta = rows.filter((r) => r !== channel).pop();
+    const clean = (node) => node?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+    // A row holding only a separator says nothing.
+    const rows = [...info.card.querySelectorAll(META_ROW)].map(clean).filter((r) => r && !/^[•·\s]+$/.test(r));
+    // Watch later's older list keeps views and date in #video-info.
+    const meta = clean(info.card.querySelector('#video-info')) || rows.filter((r) => r !== channel).pop();
     return [channel, meta].filter(Boolean).join(' · ');
   }
 
@@ -1109,7 +1112,11 @@
     e.stopImmediatePropagation();
     // A pinned window takes the new video; otherwise the window opens.
     source = null;
-    if (state === 'pinned') show(info);
+    // Watch later keeps its list beside the video.
+    const from = globalThis.JustTubeWatchLater?.glanceSource();
+    const own = from?.list().find((v) => v.id === info.id);
+    if (own) openFrom(own, from.list, from.name, from.back);
+    else if (state === 'pinned') show(info);
     else openGlance(info);
   }
 
